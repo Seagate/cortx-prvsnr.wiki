@@ -36,9 +36,11 @@ Components implemented and tested:
 * [ ] S3 Server
 * [ ] CSM/Dashboard/Management
 * [ ] Peripheral support software
-  * [ ] Corosync
-  * [ ] Keepalive
-  * [ ] HAProxy
+  * [ ] ha
+    * [ ] corosync
+  * [ ] loadbalancer
+    * [ ] keepalived
+    * [ ] haproxy
 * [ ] Platform
   * [ ] Log rotation
   * [ ] Time setup
