@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # Introduction
 
 # Setup VirtualBox
