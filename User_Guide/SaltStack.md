@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # Introduction
 https://docs.saltstack.com/en/latest/topics/index.html
 
