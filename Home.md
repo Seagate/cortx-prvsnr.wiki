@@ -23,7 +23,7 @@ This is the top level state file referred to by highstate when executing SaltSta
 This directory consists of custom grains.
 It has a module to fetch MAC address and IP address data over IPMI and present it as `bmc_network` grain item. 
 
-### _modules
+### _modules <sup>[[*](https://docs.saltstack.com/en/latest/ref/states/writing.html#using-custom-state-modules)]</sup>
 This directory consists of custom modules.
 The `stx_disks.py` is available as a sample module for reference. 
 
