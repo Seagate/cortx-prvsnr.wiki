@@ -12,22 +12,22 @@ Create
 1.  Create project folder:
 `mkdir ~/projects && cd ~/projects`
 
-Clone git repo for ees-prvsnr:
-`git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/`
+1. Clone git repo for ees-prvsnr:  
+`git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/`  
 `cd ~/projects/ees-prvsnr`
 
-Add Vargrant box created for EES:
+1. Add Vargrant box created for EES:  
 `vagrant box add http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/vagrant.boxes/centos_7.5.1804.box --name centos_7.5.1804`
 
 ## Start VagrantBox
-The ees setup comes with Vagrantfile configured to create a 2 node Vagrant setup. However, due to [limitation with iterations in Vagrantfile](https://www.vagrantup.com/docs/vagrantfile/tips.html), each node needs to be initialized independently.
-`vagrant up ees-node1`
+The ees setup comes with Vagrantfile configured to create a 2 node Vagrant setup. However, due to [limitation with iterations in Vagrantfile](https://www.vagrantup.com/docs/vagrantfile/tips.html), each node needs to be initialized independently:  
+`vagrant up ees-node1`  
 `vagrant up ees-node2`
 
 ## Synchronize code
-To synchronize code in git repo on host (`~/projects/ees-prvsnr`) and `/opt/seagate/eesprvsnr`
+To synchronize code in git repo on host (`~/projects/ees-prvsnr`) and `/opt/seagate/eesprvsnr`:  
 `vagrant rsync`
 
 ## Destroy Vagrantbox
-To cleanup Vagrant setup with deletion of all created boxes and supported virtual hardware:
+To cleanup Vagrant setup with deletion of all created boxes and supported virtual hardware:  
 `vagrant destroy -f`
