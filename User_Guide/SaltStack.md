@@ -16,8 +16,12 @@ $ `cd /opt/seagate/ees-prvsnr`
 $ `cd /srv/components`   
 $ `salt-call state.apply components.sspl`  
 
-* NOTE: You need to install one more RPM'S of SSPL.  
+* NOTE: You need to install one more RPM'S of SSPL. 
+  * `sspl-test-1.0.2-7457b63.noarch`
+ 
 http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/  
+
+* NOTE: You can check installed RPM'S with this `rpm -qa |grep **Your rpm name**
 
 * Run this command  
    
