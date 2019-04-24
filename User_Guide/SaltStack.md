@@ -7,7 +7,7 @@ https://docs.saltstack.com/en/latest/topics/index.html
 ## Platform
 
 ## SSPL
-*Vagrant Sanity Test*
+__Vagrant Sanity Test with SSPL__
  
 ## Mero
 
