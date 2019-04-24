@@ -34,7 +34,7 @@ $ `./run_tests.sh`
 
 __Vagrant Sanity Test with MERO & HALON__  
 
-* You need to install the SSPL RPM'S.
+* You need to install the MERO & HALON RPM'S.
   * Follow the commands:  
   
 $ `cd /opt/seagate/ees-prvsnr`  
@@ -74,7 +74,7 @@ Note :- `RGB(0,255,0) 0x7200000000000001:0x20`     127.0.0.1@tcp:12345:34:101 ha
 
 __Vagrant Sanity Test with S3SERVER__  
 
-* You need to install the SSPL RPM'S.
+* You need to install the S3SERVER RPM'S.
   * Follow the commands: 
  
 $ `cd /opt/seagate/ees-prvsnr`  
