@@ -7,10 +7,6 @@ https://docs.saltstack.com/en/latest/topics/index.html
 ## Platform
 
 ## SSPL
-__Vagrant Sanity Test with SSPL__
-* You need to install the SSPL RPM'S.
-* Follow the commands.
-
  
 ## Mero
 
