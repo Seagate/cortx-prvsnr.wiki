@@ -63,7 +63,7 @@ CLOVIS_PROF: <0x7000000000000001:0x57>  # Profile
 CLOVIS_PROCESS_FID: <0x7200000000000001:0x20>
 Note :- 0x7200000000000001:0x20     127.0.0.1@tcp:12345:34:101 halon
  
-`$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`
+`$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`  
 `$ m0crate -S sanity_io.yaml -U`
 
 
