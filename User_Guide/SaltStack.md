@@ -12,7 +12,8 @@ __Vagrant Sanity Test with SSPL__
   * Follow the commands:  
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `cd /srv/components`   
-$ `salt-call state.apply components.sspl`
+$ `salt-call state.apply components.sspl`  
+## NOTE: You need to install one more RPM'S of SSPL.
  
 ## Mero
 
