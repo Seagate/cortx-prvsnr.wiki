@@ -46,7 +46,7 @@ $ `salt-call state.apply components.halon`
  
 `$ pdsh -w eos hctl mero status`
 
-* NOTE: You need to make a .yaml file before doing the given steps.  
+* NOTE: You need to make a `.yaml` file before doing given below steps.  
 
 [sanity_io.yaml.txt](uploads/b7588c33bd0a20759feb67f09f1c4d6b/sanity_io.yaml.txt) 
  
