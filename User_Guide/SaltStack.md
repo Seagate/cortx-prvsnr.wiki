@@ -52,9 +52,9 @@ $ `salt-call state.apply components.halon`
  
 * Change this line with current ip address….
  
-MERO_LOCAL_ADDR: `RGB(0,255,0) 127.0.0.1@tcp:12345:41:302`  
-MERO_CONFD_ADDR: `RGB(0,255,0) 127.0.0.1@tcp:12345:44:101`  
-MERO_HA_ADDR: `RGB(0,255,0) 127.0.0.1@tcp:12345:34:101`  
+MERO_LOCAL_ADDR: `RGB(0,255,0) 127.0.0.1`@tcp:12345:41:302    
+MERO_CONFD_ADDR: `RGB(0,255,0) 127.0.0.1`@tcp:12345:44:101  
+MERO_HA_ADDR: `RGB(0,255,0) 127.0.0.1`@tcp:12345:34:101  
  
 CLOVIS_PROF: <0x7000000000000001:0x57>  # Profile  
  Note :-   profile:    0x7000000000000001:0x57
