@@ -67,7 +67,7 @@ $ `cd /opt/seagate/ees-prvsnr`
 $ `cd /srv/components`  
 $ `salt-call state.apply components.s3server`
 
-1. Create Account
+* Create Account
 
 `$ s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
 * Create an account
