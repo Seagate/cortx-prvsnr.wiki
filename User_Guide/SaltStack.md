@@ -52,16 +52,16 @@ $ `salt-call state.apply components.halon`
  
 * Change this line with current ip address….
  
-MERO_LOCAL_ADDR: `RGB(0,255,0) 127.0.0.1`@tcp:12345:41:302    
-MERO_CONFD_ADDR: `RGB(0,255,0) 127.0.0.1`@tcp:12345:44:101  
-MERO_HA_ADDR: `RGB(0,255,0) 127.0.0.1`@tcp:12345:34:101  
+MERO_LOCAL_ADDR: `127.0.0.1`@tcp:12345:41:302    
+MERO_CONFD_ADDR: `127.0.0.1`@tcp:12345:44:101  
+MERO_HA_ADDR: `127.0.0.1`@tcp:12345:34:101  
  
 CLOVIS_PROF: <0x7000000000000001:0x57>  # Profile  
  Note :-   profile:    0x7000000000000001:0x57
  
-CLOVIS_PROCESS_FID: `RGB(0,255,0) <0x7200000000000001:0x20>`  
+CLOVIS_PROCESS_FID: `<0x7200000000000001:0x20>`  
    
-Note :- `RGB(0,255,0) 0x7200000000000001:0x20`     127.0.0.1@tcp:12345:34:101 halon
+Note :- `0x7200000000000001:0x20`     127.0.0.1@tcp:12345:34:101 halon
  
 `$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`  
 `$ m0crate -S sanity_io.yaml -U`
