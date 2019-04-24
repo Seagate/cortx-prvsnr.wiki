@@ -87,6 +87,7 @@ WORKLOAD_SPEC:               # Workload specification section
 > MERO_LOCAL_ADDR: `127.0.0.1`@tcp:12345:41:302    
 > MERO_CONFD_ADDR: `127.0.0.1`@tcp:12345:44:101  
 > MERO_HA_ADDR: `127.0.0.1`@tcp:12345:34:101  
+
 > CLOVIS_PROF: <0x7000000000000001:0x57>  # Profile  
 Note :-   profile:    0x7000000000000001:0x57
  
