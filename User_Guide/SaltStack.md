@@ -44,12 +44,11 @@ $ `salt-call state.apply components.halon`
 
 * Mero / Halon 
  
-`$ Check ip a`
-`$ ssh-copy-id root@192.168.215.150`
-
-* Note :- Change the ip address to your current machine ip.
- 
 `$ pdsh -w eos hctl mero status`
+
+* NOTE: You need to make a .yaml file before doing the given steps.  
+
+[sanity_io.yaml.txt](uploads/b7588c33bd0a20759feb67f09f1c4d6b/sanity_io.yaml.txt) 
  
 * Change this line with current ip address….
  
