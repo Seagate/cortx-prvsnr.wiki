@@ -23,11 +23,13 @@ $ `./run_tests.sh`
  
 ## Mero  
 
-__Vagrant Sanity Test with SSPL__
+__Vagrant Sanity Test with MERO & HALON__
 * You need to install the SSPL RPM'S.
   * Follow the commands:  
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `cd /srv/components`   
+$ `salt-call state.apply components.mero`  
+$ `salt-call state.apply components.halon`  
 
 * Mero / Halon 
  
@@ -56,4 +58,58 @@ Note :- 0x7200000000000001:0x20     127.0.0.1@tcp:12345:34:101 halon
 
 ## Halon
 
-## S3Server
+## S3Server  
+
+__Vagrant Sanity Test with S3SERVER__
+* You need to install the SSPL RPM'S.
+  * Follow the commands:  
+$ `cd /opt/seagate/ees-prvsnr`  
+$ `cd /srv/components`  
+$ `salt-call state.apply components.s3server`
+
+1. Create Account
+
+`$ s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
+* Create an account
+`$ Enter Ldap User Id :   sgiamadmin`  
+`$ Enter Ldap password :    ldapadmin`   
+
+* Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey.
+`$ vim ~/.s3cfg`  
+ 	
+* List all accounts information.
+
+`$ s3iamcli ListAccounts`  
+
+* Bucket creation.
+ 
+`$ s3cmd -c /root/.s3cfg mb s3://seagate`  
+
+* List existing buckets information
+ 
+`$ s3cmd -c /root/.s3cfg ls`  
+
+* Upload an object
+		`$ cat > hello.txt`  
+Hello World!
+		`$ s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
+upload: 'hello.txt' -> 's3://seagate/hello.txt'  [1 of 1]
+13 of 13   100% in    0s   116.78 B/s  done
+   	
+* Download an object
+		`$ s3cmd -c /root/.s3cfg get s3://seagate/hello.txt`  
+download: 's3://seagate/hello.txt' -> './hello.txt'  [1 of 1]
+13 of 13   100% in    0s   171.11 B/s  done
+		`$ cat hello.txt` 
+Hello World!
+	
+ 
+* List Objects in the Buckets
+		`$ s3cmd -c /root/.s3cfg ls s3://seagate/`  
+ 
+* Delete file from bucket 
+`$ s3cmd -c /root/.s3cfg del s3://seagate/hello.txt`  
+	
+* Remove bucket
+`$ s3cmd -c /root/.s3cfg rb s3://seagate`  
+  
