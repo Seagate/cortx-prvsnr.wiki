@@ -21,7 +21,7 @@ $ `salt-call state.apply components.sspl`
  
 http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/ **[ Make sure which Sprint Build you want to take ]**
 
-* NOTE: You can check installed RPM'S with this `rpm -qa |grep **Your rpm name**`
+* NOTE: You can check installed RPM'S with this `rpm -qa |grep` **Your rpm name**
 
 * Run this command  
    
