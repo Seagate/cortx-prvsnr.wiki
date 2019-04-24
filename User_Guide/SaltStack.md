@@ -8,15 +8,15 @@ https://docs.saltstack.com/en/latest/topics/index.html
 
 ## SSPL  
 
-__Vagrant Sanity Test with SSPL__
-* You need to install the SSPL RPM'S.
+__Vagrant Sanity Test with Sspl__
+* You need to install the Sspl rpm's.
   * Follow the commands:  
   
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `cd /srv/components`   
 $ `salt-call state.apply components.sspl`  
 
-* NOTE: You need to install one more RPM'S of SSPL. 
+* NOTE: You need to install one more RPM'S of Sspl. 
   * `sspl-test-1.0.2-7457b63.noarch`
  
 http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/ **[ Make sure which Sprint Build you want to take ]**
@@ -32,9 +32,9 @@ $ `./run_tests.sh`
  
 ## Mero  
 
-__Vagrant Sanity Test with MERO & HALON__  
+__Vagrant Sanity Test with Mero & Halon__  
 
-* You need to install the MERO & HALON RPM'S.
+* You need to install the Mero & Halon rpm's.
   * Follow the commands:  
   
 $ `cd /opt/seagate/ees-prvsnr`  
@@ -72,9 +72,9 @@ Note :- `0x7200000000000001:0x20`     127.0.0.1@tcp:12345:34:101 halon
 
 ## S3Server  
 
-__Vagrant Sanity Test with S3SERVER__  
+__Vagrant Sanity Test with S3server__  
 
-* You need to install the S3SERVER RPM'S.
+* You need to install the S3server rpm's.
   * Follow the commands: 
  
 $ `cd /opt/seagate/ees-prvsnr`  
