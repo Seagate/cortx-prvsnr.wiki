@@ -44,7 +44,7 @@ $ `salt-call state.apply components.halon`
 
 * Mero / Halon 
  
-`$ pdsh -w eos hctl mero status`
+$ `pdsh -w eos hctl mero status`
 
 * NOTE: You need to make `.yaml` file before doing given below steps.  
 
@@ -83,54 +83,54 @@ $ `salt-call state.apply components.s3server`
 
 * Create Account
 
-`$ s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
+$ `s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
 
 * Create an account  
  
-`$ Enter Ldap User Id :   sgiamadmin`  
-`$ Enter Ldap password :    ldapadmin`   
+$ `Enter Ldap User Id :   sgiamadmin`  
+$ `Enter Ldap password :    ldapadmin`   
 
 * Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey.  
 
-`$ vim ~/.s3cfg`  
+$ `vim ~/.s3cfg`  
  	
 * List all accounts information.
 
-`$ s3iamcli ListAccounts`  
+$ `s3iamcli ListAccounts`  
 
 * Bucket creation.
  
-`$ s3cmd -c /root/.s3cfg mb s3://seagate`  
+$ `s3cmd -c /root/.s3cfg mb s3://seagate`  
 
 * List existing buckets information
  
-`$ s3cmd -c /root/.s3cfg ls`  
+$ `s3cmd -c /root/.s3cfg ls`  
 
 * Upload an object  
 
-`$ cat > hello.txt`  
+$ `cat > hello.txt`  
 Hello World!  
 
-`$ s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
+$ `s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
 upload: 'hello.txt' -> 's3://seagate/hello.txt'  [1 of 1]
 13 of 13   100% in    0s   116.78 B/s  done
    	
 * Download an object
 		
-`$ s3cmd -c /root/.s3cfg get s3://seagate/hello.txt`  
+$ `s3cmd -c /root/.s3cfg get s3://seagate/hello.txt`  
 download: 's3://seagate/hello.txt' -> './hello.txt'  [1 of 1]
 13 of 13   100% in    0s   171.11 B/s  done
 		
-`$ cat hello.txt` 
+$ `cat hello.txt` 
 Hello World!
 	
  
 * List Objects in the Buckets
-`$ s3cmd -c /root/.s3cfg ls s3://seagate/`  
+$ `s3cmd -c /root/.s3cfg ls s3://seagate/`  
  
 * Delete file from bucket 
-`$ s3cmd -c /root/.s3cfg del s3://seagate/hello.txt`  
+$ `s3cmd -c /root/.s3cfg del s3://seagate/hello.txt`  
 	
 * Remove bucket
-`$ s3cmd -c /root/.s3cfg rb s3://seagate`  
+$ `s3cmd -c /root/.s3cfg rb s3://seagate`  
   
