@@ -8,6 +8,8 @@ https://docs.saltstack.com/en/latest/topics/index.html
 
 ## SSPL
 
+*Vagrant Sanity Test*
+ 
 ## Mero
 
 ## Halon
