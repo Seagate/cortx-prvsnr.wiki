@@ -45,10 +45,6 @@ $ `salt-call state.apply components.halon`
 $ `pdsh -w eos hctl mero status`
 
 * NOTE: You need to make `.yaml` file before doing given below steps.  
-
- 
-`$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`  
-`$ m0create -S sanity_io.yaml -U`  
 `sanity_io.yaml`
 ```
 CrateConfig_Sections: [MERO_CONFIG, WORKLOAD_SPEC]
@@ -87,19 +83,20 @@ WORKLOAD_SPEC:               # Workload specification section
       SOURCE_FILE: /tmp/128M # Source data file
 ```
 
-* Change this line with current ip address….
+* In the above file, change these lines with local IP address:
+> MERO_LOCAL_ADDR: `127.0.0.1`@tcp:12345:41:302    
+> MERO_CONFD_ADDR: `127.0.0.1`@tcp:12345:44:101  
+> MERO_HA_ADDR: `127.0.0.1`@tcp:12345:34:101  
+> CLOVIS_PROF: <0x7000000000000001:0x57>  # Profile  
+Note :-   profile:    0x7000000000000001:0x57
  
-MERO_LOCAL_ADDR: `127.0.0.1`@tcp:12345:41:302    
-MERO_CONFD_ADDR: `127.0.0.1`@tcp:12345:44:101  
-MERO_HA_ADDR: `127.0.0.1`@tcp:12345:34:101  
- 
-CLOVIS_PROF: <0x7000000000000001:0x57>  # Profile  
- Note :-   profile:    0x7000000000000001:0x57
- 
-CLOVIS_PROCESS_FID: `<0x7200000000000001:0x20>`  
-   
-Note :- `0x7200000000000001:0x20`     127.0.0.1@tcp:12345:34:101 halon
- 
+> CLOVIS_PROCESS_FID: `<0x7200000000000001:0x20>`  
+Note :- `0x7200000000000001:0x20`  
+127.0.0.1@tcp:12345:34:101 halon
+
+`$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`  
+`$ m0create -S sanity_io.yaml -U`  
+
 
 ## Halon
 
