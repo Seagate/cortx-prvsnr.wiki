@@ -30,7 +30,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/ **[ Make sur
 
 ## Mero  
 
-__Vagrant Sanity Test with Mero & Halon__  
+__Vagrant Sanity Test with Mero & Halon 🐛__  
 
 * You need to install the Mero & Halon rpm's.
   * Follow the commands:  
