@@ -30,7 +30,9 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/ **[ Make sur
 
 ## Mero  
 
-__Vagrant Sanity Test with Mero & Halon 🐛__  
+* https://jts.seagate.com/browse/MERO-2903 🐛
+
+__Vagrant Sanity Test with Mero & Halon__  
 
 * You need to install the Mero & Halon rpm's.
   * Follow the commands:  
@@ -98,7 +100,9 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 `$ m0create -S sanity_io.yaml -U`  
 
 
-## Halon
+## Halon  
+
+* https://jts.seagate.com/browse/MERO-2903 🐛
 
 ## S3Server  
 
