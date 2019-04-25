@@ -33,14 +33,14 @@ Components implemented and tested:
 * [x] SSPL
 * [x] Mero
 * [x] Halon
-* [ ] S3 Server
+* [x] S3 Server
+  * [ ] keepalived
+  * [ ] haproxy
 * [ ] CSM/Dashboard/Management
 * [ ] Peripheral support software
   * [ ] ha
     * [ ] corosync
   * [ ] loadbalancer
-    * [ ] keepalived
-    * [ ] haproxy
 * [ ] Platform
   * [ ] Log rotation
   * [ ] Time setup
