@@ -117,33 +117,33 @@ $ `salt-call state.apply components.s3server`
 
 * Create Account
 
-$ `s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
+ $ `s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
 
 * Create an account  
  
-$ `Enter Ldap User Id :   sgiamadmin`  
-$ `Enter Ldap password :    ldapadmin`   
+ $ `Enter Ldap User Id :   sgiamadmin`  
+ $ `Enter Ldap password :    ldapadmin`   
 
 * Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey.  
 
-$ `vim ~/.s3cfg`  
+ $ `vim ~/.s3cfg`  
  	
 * List all accounts information.
 
-$ `s3iamcli ListAccounts`  
+ $ `s3iamcli ListAccounts`  
 
 * Bucket creation.
  
-$ `s3cmd -c /root/.s3cfg mb s3://seagate`  
+ $ `s3cmd -c /root/.s3cfg mb s3://seagate`  
 
 * List existing buckets information
  
-$ `s3cmd -c /root/.s3cfg ls`  
+ $ `s3cmd -c /root/.s3cfg ls`  
 
 * Upload an object  
 
-$ `cat > hello.txt`  
-Hello World!  
+ $ `cat > hello.txt`  
+  Hello World!  
 
   $ `s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
 upload: 'hello.txt' -> 's3://seagate/hello.txt'  [1 of 1]
@@ -156,7 +156,7 @@ download: 's3://seagate/hello.txt' -> './hello.txt'  [1 of 1]
 13 of 13   100% in    0s   171.11 B/s  done
 		
 $ `cat hello.txt` 
-Hello World!
+  Hello World!
 	
  
 * List Objects in the Buckets  
