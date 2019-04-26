@@ -159,12 +159,12 @@ $ `cat hello.txt`
 Hello World!
 	
  
-* List Objects in the Buckets
+* List Objects in the Buckets  
 $ `s3cmd -c /root/.s3cfg ls s3://seagate/`  
  
-* Delete file from bucket 
+* Delete file from bucket   
 $ `s3cmd -c /root/.s3cfg del s3://seagate/hello.txt`  
 	
-* Remove bucket
+* Remove bucket  
 $ `s3cmd -c /root/.s3cfg rb s3://seagate`  
   
