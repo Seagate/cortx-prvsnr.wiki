@@ -26,7 +26,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/ **[ Make sur
 > $ `cd /opt/seagate/sspl/test`  
 > $ `/opt/seagate/sspl/sspl_init`   
 > $ `./run_tests.sh`  
->  Note: If you want to Reset any components use the command given below:
+>  Note: If you want to Reset any components use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
 
 ## Mero  
@@ -99,14 +99,14 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 
 `$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`  
 `$ m0create -S sanity_io.yaml -U`  
-> Note: If you want to Reset any components use the command given below:
+> Note: If you want to Reset any components use the command given below:  
 	$ salt-call state.apply components.mero.teardown
 
 ## Halon  
 
 * https://jts.seagate.com/browse/MERO-2903 🐛
-> Note: If you want to Reset any components use the command given below:
-	$ salt-call state.apply components.s3server.teardown  
+> Note: If you want to Reset any components use the command given below:  
+	$ salt-call state.apply components.halon.teardown  
 
 ## S3Server  
 
@@ -172,5 +172,5 @@ $ `s3cmd -c /root/.s3cfg del s3://seagate/hello.txt`
 * Remove bucket  
 $ `s3cmd -c /root/.s3cfg rb s3://seagate`  
   
-> Note: If you want to Reset any components use the command given below:
+> Note: If you want to Reset any components use the command given below:  
 	$ salt-call state.apply components.s3server.teardown
