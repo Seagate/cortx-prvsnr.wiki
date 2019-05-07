@@ -5,6 +5,24 @@ https://docs.saltstack.com/en/latest/topics/index.html
 
 # Provisioning EOS Components
 ## Platform
+### Non-vagrant Setup
+* Setup SaltStack yum repo  
+  `curl -ks http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/files/etc/yum.repos.d/saltsatck.repo -o /etc/yum.repos.d/saltsatck.repo`
+
+* Install `salt-minion`  
+  `sudo yum install salt-minion`
+
+* Setup Salt minion to execute in masterless mode:  
+  `cp /etc/salt/minion /etc/salt/minion.org`
+  `curl -ks http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/files/etc/salt/minion -o /etc/salt/minion`
+
+ * Stop and disable minion service  
+  `systemctl stop salt-minion`  
+  `systemctl disable salt-minion`
+
+
+### Vagrant setup
+Everything is taken care during `vagrant up` by Vagrantfile provisioning section.
 
 ## SSPL  
 
