@@ -33,3 +33,6 @@ To synchronize code in git repo on host (`~/projects/ees-prvsnr`) and `/opt/seag
 ## Destroy Vagrantbox
 To cleanup Vagrant setup with deletion of all created boxes and supported virtual hardware:  
 `vagrant destroy -f`
+
+## Vagrant Videos
+https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
