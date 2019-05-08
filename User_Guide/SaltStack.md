@@ -12,14 +12,14 @@ It is essential to clone this repo before proceeding any further.
 ## Platform
 ### Non-vagrant Setup
 * Setup SaltStack yum repo  
-  `cp /opt/seagate/ees-prvsnr/files/etc/yum.repos.d/saltsatck.repo -o /etc/yum.repos.d/saltsatck.repo`
+  `cp /opt/seagate/ees-prvsnr/files/etc/yum.repos.d/saltsatck.repo /etc/yum.repos.d/saltsatck.repo`
 
 * Install `salt-minion`  
   `sudo yum install salt-minion`
 
 * Setup Salt minion to execute in masterless mode:  
   `cp /etc/salt/minion /etc/salt/minion.org`
-  `cp /opt/seagate/ees-prvsnr/files/etc/salt/minion -o /etc/salt/minion`
+  `cp /opt/seagate/ees-prvsnr/files/etc/salt/minion /etc/salt/minion`
 
  * Stop and disable minion service  
   `systemctl stop salt-minion`  
