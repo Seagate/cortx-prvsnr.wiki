@@ -18,7 +18,7 @@ It is essential to clone this repo before proceeding any further.
   `sudo yum install salt-minion`
 
 * Setup Salt minion to execute in masterless mode:  
-  `cp /etc/salt/minion /etc/salt/minion.org`
+  `cp /etc/salt/minion /etc/salt/minion.org`  
   `cp /opt/seagate/ees-prvsnr/files/etc/salt/minion /etc/salt/minion`
 
  * Stop and disable minion service  
