@@ -39,7 +39,11 @@ $ `cd /opt/seagate/ees-prvsnr`
 $ `cd /srv/components`   
 $ `salt-call state.apply components.sspl`  
 
-http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/ **[ Make sure which Sprint Build you want to take ]**
+http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/    
+**[ Make sure which Sprint Build you want to take ]**  
+
+* Changing defaults.yaml file  
+  * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
 
 >  This also installs and runs sspl sanity test suite
 
@@ -65,8 +69,9 @@ $ `cd /opt/seagate/ees-prvsnr`
 $ `cd /srv/components`   
 $ `salt-call state.apply components.mero`  
 $ `salt-call state.apply components.halon`  
-## Installing Mero Rpm
-https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
+
+* Installing Mero Rpm
+  * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
 
 * Mero / Halon 
  
