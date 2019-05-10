@@ -70,7 +70,7 @@ $ `cd /srv/components`
 $ `salt-call state.apply components.mero`  
 $ `salt-call state.apply components.halon`  
 
-* Installing Mero Rpm
+* Installing Mero Rpm Video.  
   * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
 
 * Mero / Halon 
