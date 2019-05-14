@@ -9,7 +9,7 @@ It is essential to clone this repo before proceeding any further.
 `cd /opt/seagate`  
 `git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git`
 
-## Platform
+## Base Setup
 ### Non-vagrant Setup
 * Setup SaltStack yum repo  
   `cp /opt/seagate/ees-prvsnr/files/etc/yum.repos.d/saltsatck.repo /etc/yum.repos.d/saltsatck.repo`
@@ -29,10 +29,14 @@ It is essential to clone this repo before proceeding any further.
 ### Vagrant setup
 Everything is taken care during `vagrant up` by Vagrantfile provisioning section.
 
-## SSPL  
+## Platform Setup  
+To execute the basic pre-requisites to installation of EOS components, run:  
+`salt-call state.apply components.system`
 
-__Vagrant Sanity Test with Sspl__
-* You need to install the Sspl rpm's.
+## SSPL Setup  
+
+__Vagrant Sanity Test with sspl__
+* You need to install the sspl rpm's.
   * Follow the commands:  
   
 $ `cd /opt/seagate/ees-prvsnr`  
@@ -56,7 +60,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
 
-## Mero  
+## Mero Setup  
 
 * https://jts.seagate.com/browse/MERO-2903 🐛
 
@@ -132,13 +136,13 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 > Note: If you want to Reset `mero` component use the command given below:  
 	$ salt-call state.apply components.mero.teardown
 
-## Halon  
+## Halon Setup  
 
 * https://jts.seagate.com/browse/MERO-2903 🐛
 > Note: If you want to Reset `halon` component use the command given below:  
 	$ salt-call state.apply components.halon.teardown  
 
-## S3Server  
+## S3Server Setup  
 
 __Vagrant Sanity Test with S3server__  
 
