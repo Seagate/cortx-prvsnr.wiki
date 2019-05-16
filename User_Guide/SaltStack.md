@@ -31,7 +31,8 @@ Everything is taken care during `vagrant up` by Vagrantfile provisioning section
 
 ## Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
-`salt-call state.apply components.system`
+`salt-call state.apply components.system`  
+This should setup the basic yum repos.
 
 ## SSPL Setup  
 
