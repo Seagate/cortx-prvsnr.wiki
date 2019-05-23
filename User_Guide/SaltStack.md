@@ -44,7 +44,7 @@ $ `cd /opt/seagate/ees-prvsnr`
 $ `cd /srv/components`   
 $ `salt-call state.apply components.sspl`  
 
-http://ci-storage.mero.colo.seagate.com/releases/eos/eos1-sprint13/    
+http://ci-storage.mero.colo.seagate.com/releases/eos/    
 **[ Make sure which Sprint Build you want to take ]**  
 
 * Changing defaults.yaml file video.   
