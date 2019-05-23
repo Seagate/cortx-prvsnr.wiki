@@ -63,7 +63,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 
 ## Mero Setup  
 
-* https://jts.seagate.com/browse/MERO-2903 🐛
+
 
 __Vagrant Sanity Test with Mero & Halon__  
 
@@ -139,7 +139,7 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 
 ## Halon Setup  
 
-* https://jts.seagate.com/browse/MERO-2903 🐛
+
 > Note: If you want to Reset `halon` component use the command given below:  
 	$ salt-call state.apply components.halon.teardown  
 
