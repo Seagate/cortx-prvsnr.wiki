@@ -28,6 +28,36 @@ It is essential to clone this repo before proceeding any further.
 
 ### Vagrant setup
 Everything is taken care during `vagrant up` by Vagrantfile provisioning section.
+For more information refer: [Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User_Guide/Vagrant_Setup)
+
+## Prepare Base Config
+Populate the system config file with relevant values for both candidate nodes in EES server pair:  
+`$ vim /opt/seagate/ees-prvsnr/pillar/components/system.yaml`  
+
+    facts:
+        node_1:
+            fqdn: <node FQDN> (e.g. ees-node1.mero.colo.seagate.com)
+            mgmt_if: <Management interface name> (e.g. mgmt0)
+            mgmt_ip_addr: <mgmt IP Address>
+            data_if: <Data interface name> (e.g. data0)
+            data_ip_addr: <data IP Address>
+            # Metadata drive
+            disk_1: <Metadata device> (e.g. /dev/sdb)
+            # Data device
+            disk_2:  <Data device> (e.g. /dev/sdc)
+            gateway_ip: <Gateway IP Address>
+        node_2:
+            fqdn: <node FQDN> (e.g. ees-node2.mero.colo.seagate.com)
+            mgmt_if: <Management interface name> (e.g. mgmt0)
+            mgmt_ip_addr: <mgmt IP Address>
+            data_if: <Data interface name> (e.g. data0)
+            data_ip_addr: <data IP Address>
+            # Metadata device
+            disk_1:  <Metadata device> (e.g. /dev/sdb)
+            # Data drive
+            disk_2:  <Data device> (e.g. /dev/sdc)
+            gateway_ip: <Gateway IP Address>
+
 
 ## Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
@@ -39,7 +69,6 @@ This should setup the basic yum repos.
 __Vagrant Sanity Test with sspl__
 * You need to install the sspl rpm's.
   * Follow the commands:  
-  
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `cd /srv/components`   
 $ `salt-call state.apply components.sspl`  
@@ -62,24 +91,24 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 	$ salt-call state.apply components.sspl.teardown
 
 ## Mero Setup  
-
-
-
-__Vagrant Sanity Test with Mero & Halon__  
-
-* You need to install the Mero & Halon rpm's.
-  * Follow the commands:  
-  
+Follow these steps to Setup Mero:  
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `cd /srv/components`   
 $ `salt-call state.apply components.mero`  
-$ `salt-call state.apply components.halon`  
 
 * Installing Mero Rpm Video.  
-  * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
+  * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
 
-* Mero / Halon 
- 
+## Halon Setup  
+Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
+$ `cd /opt/seagate/ees-prvsnr`  
+$ `cd /srv/components`   
+$ `salt-call state.apply components.halon`  
+
+> Note: If you want to Reset `halon` component use the command given below:  
+ $ salt-call state.apply components.halon.teardown  
+
+### Mero & Halon Sanity testing
 $ `pdsh -w eos hctl mero status`
 
 * NOTE: You need to make `yaml` file before doing given below steps.  
@@ -135,13 +164,7 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 `$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`  
 `$ m0create -S sanity_io.yaml -U`  
 > Note: If you want to Reset `mero` component use the command given below:  
-	$ salt-call state.apply components.mero.teardown
-
-## Halon Setup  
-
-
-> Note: If you want to Reset `halon` component use the command given below:  
-	$ salt-call state.apply components.halon.teardown  
+	$ salt-call state.apply components.mero.teardown  
 
 ## S3Server Setup  
 Execute following steps:  
