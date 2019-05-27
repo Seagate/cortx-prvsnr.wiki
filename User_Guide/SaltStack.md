@@ -4,26 +4,27 @@
 https://docs.saltstack.com/en/latest/topics/index.html
 
 # Provisioning EOS Components
-It is essential to clone this repo before proceeding any further.  
-`mkdir /opt/seagate`  
-`cd /opt/seagate`  
-`git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git`
 
 ## Base Setup
 ### Non-vagrant Setup
+* It is essential to clone this repo before proceeding any further  
+  $ `mkdir /opt/seagate`  
+  $ `cd /opt/seagate`  
+  $ `git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git`
+
 * Setup SaltStack yum repo  
-  `cp /opt/seagate/ees-prvsnr/files/etc/yum.repos.d/saltsatck.repo /etc/yum.repos.d/saltsatck.repo`
+  $ `cp /opt/seagate/ees-prvsnr/files/etc/yum.repos.d/saltsatck.repo /etc/yum.repos.d/saltstack.repo`
 
 * Install `salt-minion`  
-  `sudo yum install salt-minion`
+  $ `yum install salt-minion`
 
 * Setup Salt minion to execute in masterless mode:  
-  `cp /etc/salt/minion /etc/salt/minion.org`  
-  `cp /opt/seagate/ees-prvsnr/files/etc/salt/minion /etc/salt/minion`
+  $ `cp /etc/salt/minion /etc/salt/minion.org`  
+  $ `cp /opt/seagate/ees-prvsnr/files/etc/salt/minion /etc/salt/minion`
 
  * Stop and disable minion service  
-  `systemctl stop salt-minion`  
-  `systemctl disable salt-minion`
+  $ `systemctl stop salt-minion`  
+  $ `systemctl disable salt-minion`
 
 
 ### Vagrant setup
@@ -32,7 +33,7 @@ For more information refer: [Vagrant Setup](http://gitlab.mero.colo.seagate.com/
 
 ## Prepare Base Config
 Populate the system config file with relevant values for both candidate nodes in EES server pair:  
-`$ vim /opt/seagate/ees-prvsnr/pillar/components/system.yaml`  
+$ `vim /opt/seagate/ees-prvsnr/pillar/components/system.yaml`  
 
     facts:
         node_1:
@@ -61,7 +62,7 @@ Populate the system config file with relevant values for both candidate nodes in
 
 ## Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
-`salt-call state.apply components.system`  
+$ `salt-call state.apply components.system`  
 This should setup the basic yum repos.
 
 ## SSPL Setup  
