@@ -144,60 +144,47 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 	$ salt-call state.apply components.halon.teardown  
 
 ## S3Server Setup  
+Execute following steps:  
+\# Generate SSL certs. To be executed on only one of the nodes (primary node).  
+$ `salt-call state.apply components.s3server.build_ssl_cert_rpms`  
+\# For Secondary node, copy certs from primary node  
+$ `scp root@<node1>:/opt/stx-s3-*.rpm /opt`  
+$ `salt-call state.apply components.s3server`  
 
-__Vagrant Sanity Test with S3server__  
-
-* You need to install the S3server rpm's.
-  * Follow the commands: 
- 
-$ `cd /opt/seagate/ees-prvsnr`  
-$ `cd /srv/components`  
-$ `salt-call state.apply components.s3server`
-
-* Create Account
-
+### S3 Sanity Testing
+* Create S3 IAM Account  
  $ `s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
 
-* Create an account  
- 
- $ `Enter Ldap User Id :   sgiamadmin`  
- $ `Enter Ldap password :    ldapadmin`   
+* Create S3 User Account  
+$ `Enter Ldap User Id :   sgiamadmin`  
+$ `Enter Ldap password :    ldapadmin`   
 
-* Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey.  
-
- $ `vim ~/.s3cfg`  
+* Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey  
+$ `vim ~/.s3cfg`  
  	
-* List all accounts information.
+* List all accounts information  
+$ `s3iamcli ListAccounts`  
 
- $ `s3iamcli ListAccounts`  
+* Bucket creation  
+$ `s3cmd -c /root/.s3cfg mb s3://seagate`  
 
-* Bucket creation.
- 
- $ `s3cmd -c /root/.s3cfg mb s3://seagate`  
-
-* List existing buckets information
- 
- $ `s3cmd -c /root/.s3cfg ls`  
+* List existing buckets information  
+$ `s3cmd -c /root/.s3cfg ls`  
 
 * Upload an object  
-
- $ `cat > hello.txt`  
-  Hello World!  
-
-  $ `s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
-upload: 'hello.txt' -> 's3://seagate/hello.txt'  [1 of 1]
-13 of 13   100% in    0s   116.78 B/s  done
-   	
-* Download an object
-		
-  $ `s3cmd -c /root/.s3cfg get s3://seagate/hello.txt`  
-download: 's3://seagate/hello.txt' -> './hello.txt'  [1 of 1]
-13 of 13   100% in    0s   171.11 B/s  done
-		
-$ `cat hello.txt` 
-  Hello World!
+$ `cat > hello.txt`  
+_Hello World!_  
+$ `s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
+_upload: 'hello.txt' -> 's3://seagate/hello.txt'  [1 of 1]
+13 of 13   100% in    0s   116.78 B/s  done_  
+ 	
+* Download an object  
+$ `s3cmd -c /root/.s3cfg get s3://seagate/hello.txt`  
+_download: 's3://seagate/hello.txt' -> './hello.txt'  [1 of 1]
+13 of 13   100% in    0s   171.11 B/s  done_
+$ `cat hello.txt`  
+_Hello World!_
 	
- 
 * List Objects in the Buckets  
 $ `s3cmd -c /root/.s3cfg ls s3://seagate/`  
  
