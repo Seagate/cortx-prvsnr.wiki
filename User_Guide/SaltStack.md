@@ -71,9 +71,45 @@ __Vagrant Sanity Test with sspl__
 * You need to install the sspl rpm's.
   * Follow the commands:  
 $ `cd /opt/seagate/ees-prvsnr`  
-$ `cd /srv/components`   
 $ `salt-call state.apply components.sspl`  
 
+## Mero Setup  
+Follow these steps to Setup Mero:  
+$ `cd /opt/seagate/ees-prvsnr`  
+$ `salt-call state.apply components.mero`  
+
+* Installing Mero Rpm Video.  
+  * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
+
+## Halon Setup  
+Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
+$ `cd /opt/seagate/ees-prvsnr`  
+$ `salt-call state.apply components.halon`  
+
+> Note: If you want to Reset `halon` component use the command given below:  
+ $ salt-call state.apply components.halon.teardown  
+
+## S3Server Setup  
+Execute following steps:  
+\# Generate SSL certs. To be executed on only one of the nodes (primary node).  
+$ `salt-call state.apply components.s3server.build_ssl_cert_rpms`  
+\# For Secondary node, copy certs from primary node  
+$ `scp root@<node1>:/opt/stx-s3-*.rpm /opt`  
+
+\# To be executed independently on each node  
+$ `salt-call state.apply components.s3server`  
+
+## Bootstrap Cluster
+At this point the cluster is ready for bootstrap.  
+Execute command:  
+$ `hctl mero bootstrap`  
+
+Check status  
+$ `watch -d hctl mero status`
+
+## Sanity Testing
+
+### SSPL Sanity Testing
 http://ci-storage.mero.colo.seagate.com/releases/eos/    
 **[ Make sure which Sprint Build you want to take ]**  
 
@@ -90,24 +126,6 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > $ `./run_tests.sh`  
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
-
-## Mero Setup  
-Follow these steps to Setup Mero:  
-$ `cd /opt/seagate/ees-prvsnr`  
-$ `cd /srv/components`   
-$ `salt-call state.apply components.mero`  
-
-* Installing Mero Rpm Video.  
-  * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
-
-## Halon Setup  
-Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
-$ `cd /opt/seagate/ees-prvsnr`  
-$ `cd /srv/components`   
-$ `salt-call state.apply components.halon`  
-
-> Note: If you want to Reset `halon` component use the command given below:  
- $ salt-call state.apply components.halon.teardown  
 
 ### Mero & Halon Sanity testing
 $ `pdsh -w eos hctl mero status`
@@ -166,14 +184,6 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 `$ m0create -S sanity_io.yaml -U`  
 > Note: If you want to Reset `mero` component use the command given below:  
 	$ salt-call state.apply components.mero.teardown  
-
-## S3Server Setup  
-Execute following steps:  
-\# Generate SSL certs. To be executed on only one of the nodes (primary node).  
-$ `salt-call state.apply components.s3server.build_ssl_cert_rpms`  
-\# For Secondary node, copy certs from primary node  
-$ `scp root@<node1>:/opt/stx-s3-*.rpm /opt`  
-$ `salt-call state.apply components.s3server`  
 
 ### S3 Sanity Testing
 * Create S3 IAM Account  
