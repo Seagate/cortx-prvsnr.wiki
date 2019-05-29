@@ -33,7 +33,7 @@ For more information refer: [Vagrant Setup](http://gitlab.mero.colo.seagate.com/
 
 ## Prepare Base Config
 Populate the system config file with relevant values for both candidate nodes in EES server pair:  
-$ `vim /opt/seagate/ees-prvsnr/pillar/components/system.yaml`  
+$ `vim /opt/seagate/ees-prvsnr/pillar/components/system.sls`  
 
     facts:
         node_1:
