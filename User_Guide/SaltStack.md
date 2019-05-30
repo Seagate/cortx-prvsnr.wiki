@@ -94,7 +94,7 @@ Execute following steps:
 \# Generate SSL certs. To be executed on only one of the nodes (primary node).  
 $ `salt-call state.apply components.s3server.build_ssl_cert_rpms`  
 \# For Secondary node, copy certs from primary node  
-$ `scp root@<node1>:/opt/stx-s3-*.rpm /opt`  
+$ `scp root@<node1>:/opt/seagate/stx-s3-*.rpm /opt/seagate`  
 
 \# To be executed independently on each node  
 $ `salt-call state.apply components.s3server`  
