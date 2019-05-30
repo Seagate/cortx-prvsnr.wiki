@@ -39,24 +39,20 @@ $ `vim /opt/seagate/ees-prvsnr/pillar/components/system.sls`
         node_1:
             fqdn: <node FQDN> (e.g. ees-node1.mero.colo.seagate.com)
             mgmt_if: <Management interface name> (e.g. mgmt0)
-            mgmt_ip_addr: <mgmt IP Address>
             data_if: <Data interface name> (e.g. data0)
-            data_ip_addr: <data IP Address>
             # Metadata drive
-            disk_1: <Metadata device> (e.g. /dev/sdb)
+            metadata_device: <Metadata device> (e.g. /dev/sdb)
             # Data device
-            disk_2:  <Data device> (e.g. /dev/sdc)
+            data_device_1:  <Data device> (e.g. /dev/sdc)
             gateway_ip: <Gateway IP Address>
         node_2:
             fqdn: <node FQDN> (e.g. ees-node2.mero.colo.seagate.com)
             mgmt_if: <Management interface name> (e.g. mgmt0)
-            mgmt_ip_addr: <mgmt IP Address>
             data_if: <Data interface name> (e.g. data0)
-            data_ip_addr: <data IP Address>
             # Metadata device
-            disk_1:  <Metadata device> (e.g. /dev/sdb)
+            metadata_device:  <Metadata device> (e.g. /dev/sdb)
             # Data drive
-            disk_2:  <Data device> (e.g. /dev/sdc)
+            data_device_1:  <Data device> (e.g. /dev/sdc)
             gateway_ip: <Gateway IP Address>
 
 
