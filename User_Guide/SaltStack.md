@@ -8,6 +8,7 @@ https://docs.saltstack.com/en/latest/topics/index.html
 ## Base Setup
 ### Non-vagrant Setup
 * It is essential to clone this repo before proceeding any further  
+  $ `sudo su`
   $ `mkdir /opt/seagate`  
   $ `cd /opt/seagate`  
   $ `git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git`
@@ -29,7 +30,9 @@ https://docs.saltstack.com/en/latest/topics/index.html
 
 ### Vagrant setup
 Everything is taken care during `vagrant up` by Vagrantfile provisioning section.
-For more information refer: [Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User_Guide/Vagrant_Setup)
+For more information refer: [Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User_Guide/Vagrant_Setup)  
+Change user to *root*  
+$ `sudo su`
 
 ## Prepare Base Config
 Populate the system config file with relevant values for both candidate nodes in EES server pair:  
