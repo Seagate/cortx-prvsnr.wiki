@@ -6,13 +6,19 @@ Download the OVA image:-
 http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/centos_7.5.1804_vbox.ova  
 
 ## Import OVA to VM
-Follow the Picture step’s:-
-{{image.png}}
+### Follow the Picture step’s:-
 
-You need to create two virtual disks for your VM.  
-![step_1](uploads/9ec1a06e2adda9997d48b8fe06eee1cf/step_1.png)  
+
+  
+![step_1](uploads/9ec1a06e2adda9997d48b8fe06eee1cf/step_1.png)   
+
+### You need to create two virtual disks for your VM.   
+ 
 ![step_2](uploads/b94a6aa637d6de21382b1700dc7225e2/step_2.png)  
 ![step_3](uploads/003453542ce7c296349ff04d062a0cdc/step_3.png)![step_4](uploads/8c041e97b54b84aa93685db7ccc232b5/step_4.png)  
+
+
+### You can also watch the video of the VirtualBox OVA setup!  
 
 https://drive.google.com/drive/folders/1FYhBOGnqKqBChcWQfxRoCNPgmGnN6scn 
 
