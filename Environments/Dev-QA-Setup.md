@@ -16,6 +16,7 @@ http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/centos_7.5.1
  
 ![step_2](uploads/b94a6aa637d6de21382b1700dc7225e2/step_2.png)  
 ![step_3](uploads/003453542ce7c296349ff04d062a0cdc/step_3.png)![step_4](uploads/8c041e97b54b84aa93685db7ccc232b5/step_4.png)  
+![step_5](uploads/458b16ba6d1dd645834116f9a91d1439/step_5.png)
 
 
 ### You can also watch the video of the VirtualBox OVA setup!  
