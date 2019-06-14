@@ -55,7 +55,7 @@ $ `hctl mero bootstrap`
 $ `hctl mero status`
 
 
-* Working with Existing VM’S  
+# Working with Existing VM’S  
 
 Remove external virtual disk
 
@@ -76,7 +76,7 @@ $ hctl mero bootstrap
 $ hctl mero status
 
 
-* Working with New VM’S
+# Working with New VM’S
 
 Fatch OVA Image..
 
