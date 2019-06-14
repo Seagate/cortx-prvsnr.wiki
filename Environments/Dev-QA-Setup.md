@@ -65,10 +65,10 @@ $ `systemctl start halon-cleanup`
 
 * Remove external virtual disk
 * Attached new virtual disk  
-* Modify system.sls (If required, as new attached disk might be allotted a different device name)  
 * Check disk  
 $ `lsblk -a`  
-* Reconfigure Halon
+* Modify system.sls (If required, as new attached disk might be allotted a different device name)  
+* Reconfigure Halon (This would update halon_facts.yaml based on changes made to system.sls)  
 $ `salt-call state.apply component.halon`  
 * Bootstrap cluster  
 $ `hctl mero bootstrap`  
