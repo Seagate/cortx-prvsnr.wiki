@@ -57,7 +57,7 @@ $ `hctl mero bootstrap`
 $ `hctl mero status`
 
 
-# Working with Existing VM’S  
+# Working with Existing VM   
 * Stop Mero cluster  
 $ `hctl mero stop`  
 * Cleanup Halon
@@ -75,7 +75,7 @@ $ `salt-call state.apply component.halon`
 $ `hctl mero bootstrap`  
 $ `hctl mero status`  
 
-# Working with New VM’S  
+# Working with New VM   
 
 Fatch OVA Image..
 
