@@ -57,7 +57,7 @@ $ `hctl mero bootstrap`
 $ `hctl mero status`
 
 
-# Working with Existing VM  [ When you want to make new disks ]  
+# Working with Existing VM  [ When you want to make new disk ]  
 * Stop Mero cluster  
 $ `hctl mero stop`  
 * Cleanup Halon  
