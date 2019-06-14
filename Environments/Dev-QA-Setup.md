@@ -81,7 +81,9 @@ Fatch OVA Image..
 
 http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/ 
 
-Attached external virtual disk
+Attach external virtual disk
+
+![step_5](uploads/63539b23dab459b094e3abcd5c6c9636/step_5.png)
 
 Check disk “ $ lsblk -a “ [ Note :- If it needs to be required ]
 
