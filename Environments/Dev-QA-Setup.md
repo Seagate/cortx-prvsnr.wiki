@@ -74,3 +74,20 @@ $ `salt-call state.apply component.halon`
 * Bootstrap cluster  
 $ `hctl mero bootstrap`  
 $ `hctl mero status`  
+
+# Working with New VM’S  
+
+Fatch OVA Image..
+
+http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/ 
+
+Attached external virtual disk
+
+Check disk “ $ lsblk -a “ [ Note :- If it needs to be required ]
+
+$ salt-call state.apply
+
+$ hctl mero bootstrap
+
+$ hctl mero status
+
