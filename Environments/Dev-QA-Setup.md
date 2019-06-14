@@ -53,3 +53,42 @@ $ `cat/opt/seagate/ees-prvsnr/pillar/components/system.sls`
 $ `salt-call state.apply`  
 $ `hctl mero bootstrap`  
 $ `hctl mero status`
+
+
+* Working with Existing VM’S  
+
+Remove external virtual disk
+
+Attached new virtual disk
+
+Check disk “ $ lsblk -a “
+
+Modify system.sls [ Note :- If it needs to be required ]
+
+Stop Mero cluster “ $ hctl mero stop “
+
+Cleanup “ $ systemctl start halon-cleanup “
+
+$ salt-call state.apply component.halon
+
+$ hctl mero bootstrap
+
+$ hctl mero status
+
+
+* Working with New VM’S
+
+Fatch OVA Image..
+
+http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/ 
+
+Attached external virtual disk
+
+Check disk “ $ lsblk -a “ [ Note :- If it needs to be required ]
+
+$ salt-call state.apply
+
+$ hctl mero bootstrap
+
+$ hctl mero status
+
