@@ -65,6 +65,7 @@ $ `systemctl start halon-cleanup`
 
 * Remove external virtual disk
 * Attached new virtual disk  
+![step_5](uploads/02e362e6c9e63a9586064e0b36577886/step_5.png)  
 * Check disk  
 $ `lsblk -a`  
 * Modify system.sls (If required, as new attached disk might be allotted a different device name)  
