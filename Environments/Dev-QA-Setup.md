@@ -58,14 +58,18 @@ $ `hctl mero status`
 
 
 # Working with Existing VM’S  
+* Stop Mero cluster  
+$ `hctl mero stop`  
+* Cleanup Halon
+$ `systemctl start halon-cleanup`  
+
 * Remove external virtual disk
 * Attached new virtual disk  
-
+* Modify system.sls (If required, as new attached disk might be allotted a different device name)  
 * Check disk  
-$ `lsblk -a`
-* Modify system.sls [ Note :- If it needs to be required ]
-* Stop Mero cluster “ $ hctl mero stop “
-* Cleanup “ $ systemctl start halon-cleanup  
+$ `lsblk -a`  
+* Reconfigure Halon
 $ `salt-call state.apply component.halon`  
+* Bootstrap cluster  
 $ `hctl mero bootstrap`  
 $ `hctl mero status`  
