@@ -67,6 +67,7 @@ $ `systemctl start halon-cleanup`
 
 * Remove external virtual disk
 * Attached new virtual disk  
+ 
 ![step_5](uploads/02e362e6c9e63a9586064e0b36577886/step_5.png)  
 ![step_5](uploads/67fb9e168acd1745c277ef494a3e2967/step_5.png)  
 * Check disk size    
