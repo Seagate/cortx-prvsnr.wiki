@@ -36,7 +36,7 @@ $ `sudo su`
 
 ## Prepare Base Config
 Populate the system config file with relevant values for both candidate nodes in EES server pair:  
-$ `vim /opt/seagate/ees-prvsnr/pillar/components/system.sls`  
+$ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
 
     facts:
         node_1:
