@@ -72,10 +72,13 @@ $ `systemctl start halon-cleanup`
 ![step_5](uploads/67fb9e168acd1745c277ef494a3e2967/step_5.png)  
 * Check disk size    
 $ `lsblk -a` [ Show you the disk status ]  
+ 
 * Modify   
 $ `vim /opt/seagate/ees-prvsnr/pillar/components/system.sls`(If required, as new attached disk might be allotted a different device name)  
+
 * Reconfigure Halon (This would update halon_facts.yaml based on changes made to system.sls)  
 $ `salt-call state.apply component.halon`  
+ 
 * Bootstrap cluster  
 $ `hctl mero bootstrap`  
 $ `hctl mero status`  
