@@ -85,9 +85,7 @@ Attached external virtual disk
 
 Check disk “ $ lsblk -a “ [ Note :- If it needs to be required ]
 
-$ salt-call state.apply
-
-$ hctl mero bootstrap
-
+$ salt-call state.apply  
+$ hctl mero bootstrap  
 $ hctl mero status
 
