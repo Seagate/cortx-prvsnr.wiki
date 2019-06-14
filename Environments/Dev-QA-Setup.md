@@ -31,7 +31,7 @@ $ `lsblk -a`
 $ `cat /etc/hosts`  
 
 * Check and update the cluster configuration  
-$ `cat/opt/seagate/ees-prvsnr/pillar/components/system.sls`  
+$ `cat/opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
 
 * Provision with Salt  
 $ `salt-call state.apply`  
@@ -49,7 +49,7 @@ $ `lsblk -a`
 $ `cat /etc/hosts`  
 
 * Check and update the cluster configuration  
-$ `cat/opt/seagate/ees-prvsnr/pillar/components/system.sls`  
+$ `cat/opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
 
 * Provision with Salt  
 $ `salt-call state.apply`  
@@ -74,9 +74,9 @@ $ `systemctl start halon-cleanup`
 $ `lsblk -a` [ It will show the disk size ]  
  
 * Modify   
-$ `vim /opt/seagate/ees-prvsnr/pillar/components/system.sls`(If required, as new attached disk might be allotted a different device name)  
+$ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`(If required, as new attached disk might be allotted a different device name)  
 
-* Reconfigure Halon (This would update halon_facts.yaml based on changes made to system.sls)  
+* Reconfigure Halon (This would update halon_facts.yaml based on changes made to cluster.sls)  
 $ `salt-call state.apply component.halon`  
  
 * Bootstrap cluster  
