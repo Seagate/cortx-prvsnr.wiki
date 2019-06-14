@@ -85,9 +85,11 @@ http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
 
 Attach external virtual disk
 
-![step_5](uploads/63539b23dab459b094e3abcd5c6c9636/step_5.png)
+![step_5](uploads/63539b23dab459b094e3abcd5c6c9636/step_5.png)  
+![step_5](uploads/c9a795772807b51b54d45d729d78888b/step_5.png)
 
-Check disk “ $ lsblk -a “ [ Note :- If it needs to be required ]
+Check disk   
+$ lsblk -a [ Note :- If it needs to be required ]
 
 $ salt-call state.apply  
 $ hctl mero bootstrap  
