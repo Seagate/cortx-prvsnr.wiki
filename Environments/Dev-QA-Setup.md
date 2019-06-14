@@ -57,7 +57,7 @@ $ `hctl mero bootstrap`
 $ `hctl mero status`
 
 
-# Working with Existing VM  [ When you want to make new disk ]   
+# Working with Existing VM [Modifying attached disks]  
 
 **Note :- You cannot Increase the size of Present Disk's.**  
 * Stop Mero cluster  
