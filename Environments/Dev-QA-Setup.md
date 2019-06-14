@@ -59,7 +59,7 @@ $ `hctl mero status`
 
 # Working with Existing VM  [ When you want to make new disk ]   
 
-**Note :- You can not Increase the size of Present Disk's.**  
+**Note :- You cannot Increase the size of Present Disk's.**  
 * Stop Mero cluster  
 $ `hctl mero stop`  
 * Cleanup Halon  
@@ -82,22 +82,4 @@ $ `salt-call state.apply component.halon`
 * Bootstrap cluster  
 $ `hctl mero bootstrap`  
 $ `hctl mero status`  
-
-# Working with New VM   
-
-Fatch OVA Image..
-
-http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/ 
-
-Attach external virtual disk
-
-![step_5](uploads/63539b23dab459b094e3abcd5c6c9636/step_5.png)  
-![step_5](uploads/c9a795772807b51b54d45d729d78888b/step_5.png)
-
-Check disk   
-$ lsblk -a [ Note :- If it needs to be required ]
-
-$ salt-call state.apply  
-$ hctl mero bootstrap  
-$ hctl mero status
 
