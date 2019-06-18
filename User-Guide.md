@@ -7,7 +7,7 @@ $ git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git
 
 # OR you may also download the tarball from [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master) (click on the download button on top right corner for options)
 
-# change to ees-prvsnr source directory e.g. `/opt/seagate/ees-prvsnr`
+# change to ees-prvsnr source directory
 `$ cd /opt/seagate/ees-prvsnr`
 
 # If your host os has the python installed run following command to update the EOS release
