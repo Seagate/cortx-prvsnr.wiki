@@ -163,6 +163,22 @@ $ `watch -d hctl mero status`
 **Ensure all the services are in **online** state.**
 **EOS Single node cluster is now ready to use.**
 
+## Teardown the components
+Teardown the installed EOS components
+
+**Execute the following command(s) to tear down the eos components one by one:**  
+
+$ `salt-call state.apply components.s3server.teardown`
+
+$ `salt-call state.apply components.halon.teardown`
+
+$ `salt-call state.apply components.mero.teardown`
+
+$ `salt-call state.apply components.sspl.teardown`
+
+$ `salt-call state.apply components.system.teardown`
+
+
 # Sanity Testing
 
 ### SSPL Sanity Testing
