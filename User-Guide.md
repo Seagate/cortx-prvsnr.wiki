@@ -5,7 +5,7 @@ $ cd /opt/seagate
 $ git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git
 ```
 **OR** 
-You may also download the tarball from [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master) 
+You may also download the tarball from [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master).
 Click on the download button on top right corner for options.
 
 Change to ees-prvsnr source directory
@@ -35,8 +35,9 @@ Replace *eos1-sprint16* with the required release tag e.g. *ees1.0.0-PI.1-sprint
 **Start vagrant node and change user to root**  
 This will also provision the node with all EOS components for the release tag updated in release.sls
 
-$ `vagrant up ees-node1`  
-
+```
+$ vagrant up ees-node1 
+```
 **Login to the vagrant node**
 ```
 $ vagrant-ssh ees-node1` <username: vagrant, password: vagrant> 
