@@ -108,7 +108,11 @@ Check the cluster status
 
 $ `watch -d hctl mero status`
 
+Ensure all the services are in **online** state.
+EOS Single node cluster is now ready to use.
+
 ## Provision individual EOS components one by one
+To install individual EOS components one by one, follow these steps:
 
 ### Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
@@ -117,31 +121,29 @@ This should setup the basic yum repos.
 
 ### SSPL Setup  
 
-__Vagrant Sanity Test with sspl__
-* You need to install the sspl rpm's.
-  * Follow the commands:  
-$ `cd /opt/seagate/ees-prvsnr`  
 $ `salt-call state.apply components.sspl`  
 
 ### Mero Setup  
 Follow these steps to Setup Mero:  
-$ `cd /opt/seagate/ees-prvsnr`  
+
 $ `salt-call state.apply components.mero`  
 
 * Installing Mero Rpm Video.  
   * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
 
 ### Halon Setup  
+
 Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
-$ `cd /opt/seagate/ees-prvsnr`  
+
 $ `salt-call state.apply components.halon`  
 
-> Note: If you want to Reset `halon` component use the command given below:  
- $ salt-call state.apply components.halon.teardown  
 
 ### S3Server Setup  
+
 Execute following steps:  
+
 \# Generate SSL certs. To be executed on only one of the nodes (primary node).  
+
 $ `salt-call state.apply components.s3server.build_ssl_cert_rpms`  
 \# For Secondary node, copy certs from primary node  
 $ `scp root@<node1>:/opt/seagate/stx-s3-*.rpm /opt/seagate`  
@@ -149,13 +151,17 @@ $ `scp root@<node1>:/opt/seagate/stx-s3-*.rpm /opt/seagate`
 \# To be executed independently on each node  
 $ `salt-call state.apply components.s3server`  
 
-### Bootstrap Cluster
+### Bootstrap the Cluster
 At this point the cluster is ready for bootstrap.  
+
 Execute command:  
 $ `hctl mero bootstrap`  
 
 Check status  
 $ `watch -d hctl mero status`
+
+**Ensure all the services are in **online** state.**
+**EOS Single node cluster is now ready to use.**
 
 # Sanity Testing
 
