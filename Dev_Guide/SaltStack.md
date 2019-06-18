@@ -96,6 +96,19 @@ $ `cat <ees-prvsnr source>/pillar/components/sspl.sls`
 
 
 # Provisioning EOS Components
+## Provision using salt highstate
+
+$ `salt-call state.highstate`
+
+### Bootstrap the cluster
+
+$ `hctl mero bootstrap`
+
+Check the cluster status
+
+$ `watch -d hctl mero status`
+
+## Provision individual EOS components one by one
 
 ### Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
