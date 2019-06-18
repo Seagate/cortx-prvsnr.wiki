@@ -10,7 +10,7 @@ OR you may also download the tarball from [here](http://gitlab.mero.colo.seagate
 Change to ees-prvsnr source directory
 `$ cd /opt/seagate/ees-prvsnr`
 
-# Start & provision the vagrant VM with target EOS release
+# Provision the single node vagrant VM with target EOS release.
 
 **Update the target EOS release version (CI release build on Jenkins)**
 
