@@ -163,8 +163,7 @@ $ `watch -d hctl mero status`
 **Ensure all the services are in **online** state.**
 **EOS Single node cluster is now ready to use.**
 
-# Teardown the components
-Teardown the installed EOS components
+# Teardown the installed EOS components one by one
 
 **Execute the following command(s) to tear down the eos components one by one:**  
 
