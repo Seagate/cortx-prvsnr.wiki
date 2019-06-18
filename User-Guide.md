@@ -9,7 +9,9 @@ You may also download the tarball from [here](http://gitlab.mero.colo.seagate.co
 Click on the download button on top right corner for options.
 
 Change to ees-prvsnr source directory
-`$ cd /opt/seagate/ees-prvsnr`
+```
+$ cd /opt/seagate/ees-prvsnr
+```
 
 # Provision the single node vagrant VM with target EOS release.
 
