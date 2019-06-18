@@ -47,9 +47,11 @@ $ `lsblk -a`
 $ `cat /etc/hosts`  
 
 * Check and update the cluster configuration  
+
 Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
 
 * Provision with Salt Highstate
+
 Follow [this](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) guide 
 
 
@@ -76,4 +78,5 @@ $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`(If required, as ne
 $ `salt-call state.apply components.halon`  
  
 * Bootstrap cluster  
+
 Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#bootstrap-the-cluster-1) to bootstrap the cluster
