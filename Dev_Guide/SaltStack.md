@@ -36,7 +36,7 @@ $ `sudo su`
 
 
 # Prepare the config files
-## Prepare Base cluster config
+### Prepare Base cluster config
 Populate the system config file with relevant values for both candidate nodes in EES server pair:  
 $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
 
@@ -60,7 +60,7 @@ $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`
             data_device_1:  <Data device> (e.g. /dev/sdc)
             gateway_ip: <Gateway IP Address>
 
-## Set target release version to be installed
+### Set target release version to be installed
 $ `cat <ees-prvsnr source>/pillar/components/release.sls`
 
        eos_release:
@@ -72,7 +72,7 @@ Run script to set the release tag:
 
 $ `python <ees-prvsnr source>/utils/deploy.py --release eos1-sprint16`
 
-## Set haproxy configuration parameters
+### Set haproxy configuration parameters
 $ `cat <ees-prvsnr source>/pillar/components/haproxy.sls` 
 
     haproxy:
@@ -88,7 +88,7 @@ $ `cat <ees-prvsnr source>/pillar/components/haproxy.sls`
             s3authserver:
                 ssl_enabled: true
 
-## Set sspl configuration parameters
+### Set sspl configuration parameters
 $ `cat <ees-prvsnr source>/pillar/components/sspl.sls`
 
     sspl:
@@ -97,12 +97,12 @@ $ `cat <ees-prvsnr source>/pillar/components/sspl.sls`
 
 # Provisioning EOS Components
 
-## Platform Setup  
+### Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
 $ `salt-call state.apply components.system`  
 This should setup the basic yum repos.
 
-## SSPL Setup  
+### SSPL Setup  
 
 __Vagrant Sanity Test with sspl__
 * You need to install the sspl rpm's.
@@ -110,7 +110,7 @@ __Vagrant Sanity Test with sspl__
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `salt-call state.apply components.sspl`  
 
-## Mero Setup  
+### Mero Setup  
 Follow these steps to Setup Mero:  
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `salt-call state.apply components.mero`  
@@ -118,7 +118,7 @@ $ `salt-call state.apply components.mero`
 * Installing Mero Rpm Video.  
   * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
 
-## Halon Setup  
+### Halon Setup  
 Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
 $ `cd /opt/seagate/ees-prvsnr`  
 $ `salt-call state.apply components.halon`  
@@ -126,7 +126,7 @@ $ `salt-call state.apply components.halon`
 > Note: If you want to Reset `halon` component use the command given below:  
  $ salt-call state.apply components.halon.teardown  
 
-## S3Server Setup  
+### S3Server Setup  
 Execute following steps:  
 \# Generate SSL certs. To be executed on only one of the nodes (primary node).  
 $ `salt-call state.apply components.s3server.build_ssl_cert_rpms`  
@@ -136,7 +136,7 @@ $ `scp root@<node1>:/opt/seagate/stx-s3-*.rpm /opt/seagate`
 \# To be executed independently on each node  
 $ `salt-call state.apply components.s3server`  
 
-## Bootstrap Cluster
+### Bootstrap Cluster
 At this point the cluster is ready for bootstrap.  
 Execute command:  
 $ `hctl mero bootstrap`  
