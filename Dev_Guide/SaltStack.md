@@ -106,7 +106,7 @@ $ `hctl mero bootstrap`
 Check status  
 $ `watch -d hctl mero status`
 
-## Sanity Testing
+# Sanity Testing
 
 ### SSPL Sanity Testing
 http://ci-storage.mero.colo.seagate.com/releases/eos/    
