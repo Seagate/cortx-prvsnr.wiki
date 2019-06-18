@@ -58,6 +58,30 @@ $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`
             data_device_1:  <Data device> (e.g. /dev/sdc)
             gateway_ip: <Gateway IP Address>
 
+## Set target release version to be installed
+$ `cat <ees-prvsnr source>/pillar/components/release.sls` 
+eos_release:
+  target_build: sprint16
+
+## Set haproxy configuration parameters
+$ `cat <ees-prvsnr source>/pillar/components/haproxy.sls` 
+haproxy:
+    nbproc: 4
+    frontend:
+        s3server:
+            ssl_enabled: true
+        s3authserver:
+            ssl_enabled: true
+    backend:
+        s3server:
+            ssl_enabled: false
+        s3authserver:
+            ssl_enabled: true
+
+## Set sspl configuration parameters
+$ `cat <ees-prvsnr source>/pillar/components/sspl.sls`
+sspl:
+    role: gw
 
 ## Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
