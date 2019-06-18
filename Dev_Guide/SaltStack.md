@@ -72,23 +72,25 @@ $ `python <ees-prvsnr source>/utils/deploy.py --release eos1-sprint16`
 
 ## Set haproxy configuration parameters
 $ `cat <ees-prvsnr source>/pillar/components/haproxy.sls` 
-> haproxy:
->     nbproc: 4
->     frontend:
->         s3server:
->             ssl_enabled: true
->         s3authserver:
->             ssl_enabled: true
->     backend:
->         s3server:
->             ssl_enabled: false
->         s3authserver:
->             ssl_enabled: true
+
+    haproxy:
+        nbproc: 4
+        frontend:
+            s3server:
+                ssl_enabled: true
+            s3authserver:
+                ssl_enabled: true
+        backend:
+            s3server:
+                ssl_enabled: false
+            s3authserver:
+                ssl_enabled: true
 
 ## Set sspl configuration parameters
 $ `cat <ees-prvsnr source>/pillar/components/sspl.sls`
-sspl:
-    role: gw
+
+    sspl:
+        role: gw
 
 ## Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
