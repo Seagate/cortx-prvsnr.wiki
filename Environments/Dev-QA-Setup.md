@@ -49,12 +49,11 @@ $ `lsblk -a`
 $ `cat /etc/hosts`  
 
 * Check and update the cluster configuration  
-$ `cat/opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
+Follow [this](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files
+) guide to prepare the configuration
 
-* Provision with Salt  
-$ `salt-call state.apply`  
-$ `hctl mero bootstrap`  
-$ `hctl mero status`
+* Provision with Salt Highstate
+Follow [this](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) guide 
 
 
 # Working with Existing VM [Modifying attached disks]  
