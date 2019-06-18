@@ -31,12 +31,10 @@ $ `lsblk -a`
 $ `cat /etc/hosts`  
 
 * Check and update the cluster configuration  
-$ `cat/opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
+Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
 
-* Provision with Salt  
-$ `salt-call state.apply`  
-$ `hctl mero bootstrap`  
-$ `hctl mero status`
+* Provision with Salt Highstate
+Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) to provision the VM with salt highstate
 
 ## Provisioning with VMware OVA
 ### Procure VM
@@ -49,8 +47,7 @@ $ `lsblk -a`
 $ `cat /etc/hosts`  
 
 * Check and update the cluster configuration  
-Follow [this](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files
-) guide to prepare the configuration
+Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
 
 * Provision with Salt Highstate
 Follow [this](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) guide 
@@ -76,9 +73,7 @@ $ `lsblk -a` [ It will show the disk size ]
 $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`(If required, as new attached disk might be allotted a different device name)  
 
 * Reconfigure Halon (This would update halon_facts.yaml based on changes made to cluster.sls)  
-$ `salt-call state.apply component.halon`  
+$ `salt-call state.apply components.halon`  
  
 * Bootstrap cluster  
-$ `hctl mero bootstrap`  
-$ `hctl mero status`  
-
+Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#bootstrap-the-cluster-1) to bootstrap the cluster
