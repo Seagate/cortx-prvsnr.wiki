@@ -34,9 +34,9 @@ For more information refer: [Vagrant Setup](http://gitlab.mero.colo.seagate.com/
 Change user to *root*  
 $ `sudo su`
 
-# Provisioning EOS Components
 
-## Prepare Base Config
+# Prepare the config files
+## Prepare Base cluster config
 Populate the system config file with relevant values for both candidate nodes in EES server pair:  
 $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
 
@@ -93,6 +93,9 @@ $ `cat <ees-prvsnr source>/pillar/components/sspl.sls`
 
     sspl:
         role: gw
+
+
+# Provisioning EOS Components
 
 ## Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
