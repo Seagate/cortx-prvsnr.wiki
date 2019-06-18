@@ -64,16 +64,16 @@ $ salt-call state.apply components.system.teardown
 ```
 
 # Install the EOS components with different target release on the vagrant VM
-** To install all the EOS components from specific CI build release **
+**To install all the EOS components from specific CI build release**
 
 ```
 $ python ./utils/deploy.py --release ees1.0.0-PI.1-sprint1
 $ salt-call state.highstate
 $ hctl mero bootstrap
 ```
-
-** You can also install the specific component **
-** Note**: Following is the recommended sequence as per the dependencies. 
+**OR**
+**You can also install the specific component**
+**Note**: Following is the recommended sequence as per the dependencies. 
 ```
 $ salt-call state.apply components.system
 $ salt-call state.apply components.sspl
