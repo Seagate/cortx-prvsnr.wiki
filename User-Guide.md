@@ -72,6 +72,7 @@ $ salt-call state.highstate
 $ hctl mero bootstrap
 ```
 **OR**
+
 **You can also install the specific component**.
 
 **Note**: Following is the recommended sequence as per the dependencies. 
