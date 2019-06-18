@@ -62,6 +62,9 @@ $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`
 $ `cat <ees-prvsnr source>/pillar/components/release.sls` 
 eos_release:
   target_build: sprint16
+**OR**
+Run script to set the release tag
+$ `python <ees-prvsnr source>/utils/deploy.py --release eos1-sprint16`
 
 ## Set haproxy configuration parameters
 $ `cat <ees-prvsnr source>/pillar/components/haproxy.sls` 
