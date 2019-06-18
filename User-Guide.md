@@ -49,7 +49,13 @@ $ hctl mero bootstrap
 ```
 
 
-# Reprovision Node
+# Teardown the installed EOS components on vagrant Node
 
-Execute the following command(s) to provision the node:  
-`$ salt-call state.apply`
+**Execute the following command(s) to tearsown the eos components one by one:**  
+```
+$ salt-call state.apply components.s3server.teardown
+salt-call state.apply components.halon.teardown
+salt-call state.apply components.mero.teardown
+salt-call state.apply components.sspl.teardown
+salt-call state.apply components.system.teardown
+```
