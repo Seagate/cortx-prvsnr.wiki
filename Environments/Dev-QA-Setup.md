@@ -32,11 +32,11 @@ $ `cat /etc/hosts`
 
 * Check and update the cluster configuration
 
-Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
+Follow [these steps](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
 
 * Provision with Salt Highstate
 
-Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) to provision the VM with salt highstate
+Follow [these steps](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) to provision the VM with salt highstate
 
 ## Provisioning with VMware OVA
 ### Procure VM
@@ -50,11 +50,11 @@ $ `cat /etc/hosts`
 
 * Check and update the cluster configuration  
 
-Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
+Follow [these steps](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
 
 * Provision with Salt Highstate
 
-Follow [this](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) guide 
+Follow [these steps ](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate)
 
 
 # Working with Existing VM [Modifying attached disks]  
@@ -81,4 +81,4 @@ $ `salt-call state.apply components.halon`
  
 * Bootstrap cluster  
 
-Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#bootstrap-the-cluster-1) to bootstrap the cluster
+Follow [these steps](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#bootstrap-the-cluster-1) to bootstrap the cluster
