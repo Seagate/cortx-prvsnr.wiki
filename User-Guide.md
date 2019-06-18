@@ -1,7 +1,9 @@
 [[_TOC_]]
 # Clone the latest ees-prvsnr git repository.
-`$ cd /opt/seagate`
-`$ git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git`
+```
+$ cd /opt/seagate
+$ git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git
+```
 
 # OR you may also download the tarball from [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master) (click on the download button on top right corner for options)
 
