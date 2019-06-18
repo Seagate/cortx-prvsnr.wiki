@@ -14,6 +14,7 @@ $ cd /opt/seagate/ees-prvsnr
 ```
 
 # Provision the single node vagrant VM with target EOS release.
+If you don't have vagrant installed on your system, follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant_Setup): 
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
