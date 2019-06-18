@@ -59,9 +59,10 @@ $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`
             gateway_ip: <Gateway IP Address>
 
 ## Set target release version to be installed
-$ `cat <ees-prvsnr source>/pillar/components/release.sls` 
-eos_release:
-  target_build: sprint16
+$ `cat <ees-prvsnr source>/pillar/components/release.sls`
+
+       eos_release:
+            target_build: sprint16
 
 **OR**
 
