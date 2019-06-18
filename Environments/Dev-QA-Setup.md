@@ -30,10 +30,12 @@ https://drive.google.com/drive/folders/1FYhBOGnqKqBChcWQfxRoCNPgmGnN6scn
 $ `lsblk -a`  
 $ `cat /etc/hosts`  
 
-* Check and update the cluster configuration  
+* Check and update the cluster configuration
+
 Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#prepare-the-config-files) to prepare the configuration
 
 * Provision with Salt Highstate
+
 Follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack#provision-using-salt-highstate) to provision the VM with salt highstate
 
 ## Provisioning with VMware OVA
