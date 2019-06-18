@@ -39,10 +39,12 @@ $ vagrant-ssh ees-node1` <username: vagrant, password: vagrant>
 $ sudo su  
 ```
 
-# Bootstrap the cluster
+**Bootstrap the cluster**
 
 **Note**: As part of vagrant up all the EOS components will be installed and configured on the node.
-`$ hctl mero bootstrap`
+```
+$ hctl mero bootstrap
+```
 
 
 # Provision Node
