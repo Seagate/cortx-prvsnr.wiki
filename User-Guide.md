@@ -49,13 +49,32 @@ $ hctl mero bootstrap
 ```
 
 
-# Teardown the installed EOS components on vagrant Node
+# Teardown the installed EOS components
 
 **Execute the following command(s) to tearsown the eos components one by one:**  
 ```
 $ salt-call state.apply components.s3server.teardown
-salt-call state.apply components.halon.teardown
-salt-call state.apply components.mero.teardown
-salt-call state.apply components.sspl.teardown
-salt-call state.apply components.system.teardown
+$ salt-call state.apply components.halon.teardown
+$ salt-call state.apply components.mero.teardown
+$ salt-call state.apply components.sspl.teardown
+$ salt-call state.apply components.system.teardown
+```
+
+# Install the EOS components with different target release on the vagrant VM
+** To install all the EOS components from specific CI build release **
+
+```
+$ python ./utils/deploy.py --release ees1.0.0-PI.1-sprint1
+$ salt-call state.highstate
+$ hctl mero bootstrap
+```
+
+** You can also install the specific component **
+** Note**: Following is the recommended sequence as per the dependencies. 
+```
+$ salt-call state.apply components.system
+$ salt-call state.apply components.sspl
+$ salt-call state.apply components.mero
+$ salt-call state.apply components.halon
+$ salt-call state.apply components.s3server
 ```
