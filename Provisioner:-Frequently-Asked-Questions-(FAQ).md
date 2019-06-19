@@ -1,3 +1,41 @@
 # Frequently Asked Question 
 
-https://docs.google.com/document/d/1LXOYYpbFCAOMQCiWpltEqI3Zr-5OVMI-5LGgK7BqyNA/edit?ts=5d031b12#heading=h.1ui14hyuzs9n
+https://docs.google.com/document/d/1LXOYYpbFCAOMQCiWpltEqI3Zr-5OVMI-5LGgK7BqyNA/edit?ts=5d031b12#heading=h.1ui14hyuzs9n  
+
+# Question  
+### When Facing this type of Error....  
+
+[root@ees-node1 ees-prvsnr]# s3iamcli CreateAccount -n cloud -e cloud@seagate.com
+Traceback (most recent call last):
+  File "/bin/s3iamcli", line 5, in <module>
+    from s3iamcli.main import S3IamCli
+ModuleNotFoundError: No module named 's3iamcli'
+
+## Answer  
+[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python3
+lrwxrwxrwx. 1 root root 9 Jun 19 00:22 /usr/bin/python3 -> python3.6
+[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python
+lrwxrwxrwx. 1 root root 7 Mar 22 02:04 /usr/bin/python -> python2
+[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python*
+lrwxrwxrwx. 1 root root     7 Mar 22 02:04 /usr/bin/python -> python2
+lrwxrwxrwx. 1 root root     9 Mar 22 02:04 /usr/bin/python2 -> python2.7
+-rwxr-xr-x. 1 root root  7216 Apr 11  2018 /usr/bin/python2.7
+lrwxrwxrwx. 1 root root     9 Jun 19 00:22 /usr/bin/python3 -> python3.6
+-rwxr-xr-x. 2 root root 11384 Apr  7 22:19 /usr/bin/python3.4
+-rwxr-xr-x. 2 root root 11384 Apr  7 22:19 /usr/bin/python3.4m
+lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3.6
+-rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6
+-rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m
+[root@ees-node1 ees-prvsnr]# rm /usr/bin/python3
+rm: remove symbolic link ‘/usr/bin/python3’? y
+[root@ees-node1 ees-prvsnr]# ln -s /usr/bin/python3.4 /usr/bin/python3
+[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python*
+lrwxrwxrwx. 1 root root     7 Mar 22 02:04 /usr/bin/python -> python2
+lrwxrwxrwx. 1 root root     9 Mar 22 02:04 /usr/bin/python2 -> python2.7
+-rwxr-xr-x. 1 root root  7216 Apr 11  2018 /usr/bin/python2.7
+lrwxrwxrwx. 1 root root    18 Jun 19 02:26 /usr/bin/python3 -> /usr/bin/python3.4
+-rwxr-xr-x. 2 root root 11384 Apr  7 22:19 /usr/bin/python3.4
+-rwxr-xr-x. 2 root root 11384 Apr  7 22:19 /usr/bin/python3.4m
+lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3.6
+-rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6
+-rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m
