@@ -1,8 +1,14 @@
 [[_TOC_]]
 # Clone or download the latest ees-prvsnr git repository.
 ```
+$ mkdir -p /opt/seagate
 $ cd /opt/seagate
+# For non-exsistent repo
 $ git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git
+#OR
+# For pre-existent repo
+$ git fetch origin --all --tags --prune
+$ git checkout -B <tag_name> tags/<tag_name>
 ```
 **OR** 
 You may also download the tarball from [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master).
