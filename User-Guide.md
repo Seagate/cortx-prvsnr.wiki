@@ -7,7 +7,7 @@ $ cd /opt/seagate
 $ git clone http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr.git
 #OR
 # For pre-existent repo
-$ git fetch origin --all --tags --prune
+$ git fetch origin --tags --prune
 $ git checkout -B <tag_name> tags/<tag_name>
 ```
 **OR** 
