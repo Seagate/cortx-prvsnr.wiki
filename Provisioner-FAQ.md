@@ -3,12 +3,7 @@
 https://docs.google.com/document/d/1LXOYYpbFCAOMQCiWpltEqI3Zr-5OVMI-5LGgK7BqyNA/edit?ts=5d031b12#heading=h.1ui14hyuzs9n  
  
 
-# 1 - Issue  
-```
-Note :- While `CreateAccount` we face `ModuleNotFoundError: No module named 's3iamcli'`
-```
-
-### Python Version Error....  
+# 1  Error `ModuleNotFoundError: No module named 's3iamcli'` while creating iam account 
 
 ```
 [root@ees-node1 ees-prvsnr]# s3iamcli CreateAccount -n cloud -e cloud@seagate.com
@@ -19,7 +14,8 @@ ModuleNotFoundError: No module named 's3iamcli'
 ```
 
 ### Solution 
-```[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python3
+```
+[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python3
 lrwxrwxrwx. 1 root root 9 Jun 19 00:22 /usr/bin/python3 -> python3.6
 [root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python
 lrwxrwxrwx. 1 root root 7 Mar 22 02:04 /usr/bin/python -> python2
