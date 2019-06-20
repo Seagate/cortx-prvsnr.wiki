@@ -51,3 +51,26 @@ lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3
 ```
 Note :- While `CreateAccount` we face `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)`
 ```
+```
+You need to change in $vim /etc/haproxy/haproxy.cfg in this file you need to add this line
+```
+```
+server s3authserver-instance1 0.0.0.0:9086 check ssl verify required ca-file /etc/ssl/stx-s3/s3auth/s3authserver.crt
+```
+
+```
+see the given Example given below..
+```
+
+```
+#----------------------------------------------------------------------
+# BackEnd roundrobin as balance algorith for s3 auth server
+#----------------------------------------------------------------------
+backend s3-auth
+    balance static-rr                                     #Balance algorithm
+
+
+    server s3authserver-instance1 0.0.0.0:9086 check ssl verify required ca-file /etc/ssl/stx-s3/s3auth/s3authserver.crt
+    # server s3authserver-instance1 0.0.0.0:9085 check  # s3 auth server instance 1
+    # server s3authserver-instance2 0.0.0.0:9086 check  # s3 auth server instance 2
+```
