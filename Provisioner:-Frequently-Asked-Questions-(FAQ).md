@@ -48,3 +48,6 @@ lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3
 -rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m
 ```
 # 2 - Issue
+```
+Note :- While `CreateAccount` we face `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)`
+```
