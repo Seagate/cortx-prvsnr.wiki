@@ -28,9 +28,11 @@ lrwxrwxrwx. 1 root root     9 Jun 19 00:22 /usr/bin/python3 -> python3.6
 -rwxr-xr-x. 2 root root 11384 Apr  7 22:19 /usr/bin/python3.4m
 lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3.6
 -rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6
--rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m
+-rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m  
+
 [root@ees-node1 ees-prvsnr]# rm /usr/bin/python3
-rm: remove symbolic link ‘/usr/bin/python3’? y
+rm: remove symbolic link ‘/usr/bin/python3’? y  
+
 [root@ees-node1 ees-prvsnr]# ln -s /usr/bin/python3.4 /usr/bin/python3
 [root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python*
 lrwxrwxrwx. 1 root root     7 Mar 22 02:04 /usr/bin/python -> python2
