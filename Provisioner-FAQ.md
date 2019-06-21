@@ -70,3 +70,6 @@ backend s3-auth
     # server s3authserver-instance2 0.0.0.0:9086 check  # s3 auth server instance 2
 
 ```
+```
+systemctl restart haprxoy
+```
