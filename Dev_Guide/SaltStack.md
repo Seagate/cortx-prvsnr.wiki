@@ -199,7 +199,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 	$ salt-call state.apply components.sspl.teardown
 
 ### Mero & Halon Sanity testing
-$ `pdsh -w eos hctl mero status`
+$ `mero status`
 
 * NOTE: You need to make `yaml` file before doing given below steps.  
 `sanity_io.yaml`
