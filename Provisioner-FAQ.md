@@ -1,9 +1,10 @@
-# Frequently Asked Question 
 
 https://docs.google.com/document/d/1LXOYYpbFCAOMQCiWpltEqI3Zr-5OVMI-5LGgK7BqyNA/edit?ts=5d031b12#heading=h.1ui14hyuzs9n  
- 
 
-### *Issue.* Error `ModuleNotFoundError: No module named 's3iamcli'` while creating iam account 
+[[_TOC_]]
+ 
+# Frequently Asked Questions  
+## **Issue.** Error `ModuleNotFoundError: No module named 's3iamcli'` while creating iam account 
 
 ```
 [root@ees-node1 ees-prvsnr]# s3iamcli CreateAccount -n cloud -e cloud@seagate.com
@@ -12,7 +13,6 @@ Traceback (most recent call last):
     from s3iamcli.main import S3IamCli
 ModuleNotFoundError: No module named 's3iamcli'
 ```
-
 ### Solution 
 ```
 [root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python3
@@ -44,19 +44,18 @@ lrwxrwxrwx. 1 root root    18 Jun 19 02:26 /usr/bin/python3 -> /usr/bin/python3.
 lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3.6
 -rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6
 -rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m
-
 ```
-### *Issue.* Error `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)` while CreateAccount
 
+## **Issue.** Error `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)` while CreateAccount
 ```
 [root@ees-node1 .sgs3iamcli]# s3iamcli createaccount -n s3user1 -e s3user1@seagate.com
 Enter Ldap User Id: sgiamadmin
 Enter Ldap password:
 [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)
-```
+```  
 
-### Solution 
-
+### Solution  
+* Modify file */etc/haproxy/haproxy.cfg*
 ```
 #----------------------------------------------------------------------
 # BackEnd roundrobin as balance algorith for s3 auth server
@@ -70,21 +69,22 @@ backend s3-auth
     # server s3authserver-instance2 0.0.0.0:9086 check  # s3 auth server instance 2
 
 ```
+* Restart haproxy service
 ```
 systemctl restart haprxoy
 ```
 
-### *Issue.* Vagrant doesn't rsync OR Files on VM not in sync with files on host after `vagrant up` or `vagrant rsync`
-### Solution 
+## **Issue.** Vagrant doesn't rsync OR Files on VM not in sync with files on host after `vagrant up` or `vagrant rsync`  
+### Solution  
 The issue lies with VM in Virtualbox not destroying correctly. To resolve this issue:
 * Open Virtualbox
 * Try to find the concerning VM
-* Select VM -> Right click -> Select Remove
+* Select VM -> Right click -> Select Remove  
 ![image](uploads/ab8d2bcba0ec831542f703eefec03140/image.png)
-* Select *Delete all files*
+* Select **_Delete all files_**  
 ![image](uploads/a2460723c575aae2c86925306788603d/image.png)
-* Select *Virtual Media Manager*
+* Select **_Virtual Media Manager_**  
 ![image](uploads/e2fbc348ecc16fff0653a0fb993e4345/image.png)
-* Delete any suspicious vdi entries or entries with errors
-* Close Virtualbox
-* Attempt `vagrant up` again and check the results. 
+* Delete any suspicious vdi entries or entries with errors  
+* Close Virtualbox  
+* Attempt `vagrant up` again and verify the results. 
