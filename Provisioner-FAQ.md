@@ -3,7 +3,7 @@
 https://docs.google.com/document/d/1LXOYYpbFCAOMQCiWpltEqI3Zr-5OVMI-5LGgK7BqyNA/edit?ts=5d031b12#heading=h.1ui14hyuzs9n  
  
 
-### *Q.* Error `ModuleNotFoundError: No module named 's3iamcli'` while creating iam account 
+### *Issue.* Error `ModuleNotFoundError: No module named 's3iamcli'` while creating iam account 
 
 ```
 [root@ees-node1 ees-prvsnr]# s3iamcli CreateAccount -n cloud -e cloud@seagate.com
@@ -46,7 +46,7 @@ lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3
 -rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m
 
 ```
-### *Q.* Error `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)` while CreateAccount
+### *Issue.* Error `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)` while CreateAccount
 
 ```
 [root@ees-node1 .sgs3iamcli]# s3iamcli createaccount -n s3user1 -e s3user1@seagate.com
@@ -73,3 +73,18 @@ backend s3-auth
 ```
 systemctl restart haprxoy
 ```
+
+### *Issue.* Vagrant doesn't rsync OR Files on VM not in sync with files on host after `vagrant up` or `vagrant rsync`
+### Solution 
+The issue lies with VM in Virtualbox not destroying correctly. To resolve this issue:
+* Open Virtualbox
+* Try to find the concerning VM
+* Select VM -> Right click -> Select Remove
+![image](uploads/ab8d2bcba0ec831542f703eefec03140/image.png)
+* Select *Delete all files*
+![image](uploads/a2460723c575aae2c86925306788603d/image.png)
+* Select *Virtual Media Manager*
+![image](uploads/e2fbc348ecc16fff0653a0fb993e4345/image.png)
+* Delete any suspicious vdi entries or entries with errors
+* Close Virtualbox
+* Attempt `vagrant up` again and check the results. 
