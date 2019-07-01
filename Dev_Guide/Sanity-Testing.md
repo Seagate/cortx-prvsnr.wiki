@@ -17,6 +17,12 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > $ `cd /opt/seagate/sspl/test`  
 > $ `/opt/seagate/sspl/sspl_init`   
 > $ `./run_tests.sh`  
+## NOTE :-  It will ask for installing lettuce.
+> $ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+> $ python get-pip.py
+> $ pip install lettuce
+> $ yum install httpd
+
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
 
