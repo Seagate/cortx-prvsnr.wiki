@@ -17,7 +17,9 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > $ `cd /opt/seagate/sspl/test`  
 > $ `/opt/seagate/sspl/sspl_init`   
 > $ `./run_tests.sh`  
-## NOTE :-  It will ask for installing lettuce.
+  
+## NOTE :-  It will ask for installing lettuce.  
+
 > $ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 > $ python get-pip.py
 > $ pip install lettuce
