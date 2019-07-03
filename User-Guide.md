@@ -24,10 +24,8 @@ $ cd /opt/seagate/ees-prvsnr
 If you don't have vagrant installed on your system, follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant_Setup): 
 
 
-# Create the required cluster configuration (for all components) using pillar data
-
+# Create the required cluster configuration (for all components) using deploy.py script
  
-
 **Update the pillar data**
 
 Use <ees-prvsnr>/utils/deploy.py script to update the component wise user configurable data
@@ -48,9 +46,7 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
                  [--show-haproxy-file-format]
 
 ```
-"-i" argument is for the interactive mode. If used, the script will prompt for all configuration parameters to be entered manually one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components.
-
- 
+"-i" argument is for the interactive mode. If used, the script will prompt for all configurable parameters one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components. 
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
