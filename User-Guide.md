@@ -42,15 +42,20 @@ eos_release:
 Replace *<release_tag>* with the required release tag e.g. *ees1.0.0-PI.1-sprint1*
 
 ## Apply Component States
-Execute Salt formulae for component states:
+NOTE: For non-vagrant setup only. For vagrant, vagrant up executes the highstate.
+Execute Salt formulae for component states:  
 $ `salt-call state.highstate`
+This setups the components in below order and bootstraps the cluster:
+* components.system
+* components.sspl
+* components.mero
+* components.halon
+* components.s3server
+* components.post_setup  [Bootstraps the cluster]  
 
 ## Bootstrap the cluster
-
-**Note**: As part of vagrant up all the EOS components will be installed and configured on the node.
-```
-$ hctl mero bootstrap
-```  
+<s>As part of vagrant up all the EOS components will be installed and configured on the node.</s>
+Included as part of highstate.  
 
 # Teardown the installed EOS components
 **Execute the following command(s) to tearsown the eos components:**  
