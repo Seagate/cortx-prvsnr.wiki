@@ -1,5 +1,8 @@
 [[_TOC_]]
 
+Before proceeding with Server setup refer to:  
+* [Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User_Guide/Vagrant_Setup)
+* [SaltStack Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack-Setup)
 
 # Prepare the config files
 ## Prepare Base cluster config
