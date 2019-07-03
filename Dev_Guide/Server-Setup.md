@@ -4,7 +4,7 @@ Before proceeding with Server setup refer to:
 * [Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User_Guide/Vagrant_Setup)
 * [SaltStack Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack-Setup)
 
-# Prepare the config files
+# Preparing config files
 ## Prepare Base cluster config
 Populate the system config file with relevant values for both candidate nodes in EES server pair:  
 $ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
