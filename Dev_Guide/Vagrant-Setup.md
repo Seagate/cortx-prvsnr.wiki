@@ -21,10 +21,16 @@ Create
 
 ## Start VagrantBox
 The ees setup comes with Vagrantfile configured to create a 2 node Vagrant setup. However, due to [limitation with iterations in Vagrantfile](https://www.vagrantup.com/docs/vagrantfile/tips.html), each node needs to be initialized independently:  
-`vagrant up ees-node1`  
-`vagrant up ees-node2`  
-`vagrant ssh ees-node1`  
-`vagrant ssh ees-node2`
+$ `vagrant up ees-node1`  
+$ `vagrant up ees-node2`  
+To connect to node console over ssh:  
+$ `vagrant ssh ees-node1`  
+$ `vagrant ssh ees-node2`  
+
+For setting up S3Client VM node  
+$ `vagrant up s3client`  
+To connect to node console over ssh:  
+$ `vagrant ssh s3client`  
 
 ## Synchronize code
 To synchronize code in git repo on host (`~/projects/ees-prvsnr`) and `/opt/seagate/eesprvsnr`:  
