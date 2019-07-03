@@ -19,19 +19,19 @@ s3client:
 ```  
 **OR**
 Run script to set the s3client config  
-$ `cd /opt/seagate/ees-prvsnr`
-$ `python3 ./utils/deploy.py --show-s3client-file-format`
-$ `python3 ./utils/deploy.py --s3client-file <yaml_file_generated_based_on_output_above>`
+$ `cd /opt/seagate/ees-prvsnr`  
+$ `python3 ./utils/deploy.py --show-s3client-file-format`  
+$ `python3 ./utils/deploy.py --s3client-file <yaml_file_generated_based_on_output_above>`  
 
-## Set target release version to be installed
+## Set target release version to be installed  
 $ `cat <ees-prvsnr source>/pillar/components/release.sls`  
 ```
 eos_release:
     target_build: ees1.0.0-PI.1-sprint2
 ```  
-**OR**
+**OR**  
 Run script to set the release tag:  
-$ `python <ees-prvsnr source>/utils/deploy.py --release ees1.0.0-PI.1-sprint2`
+$ `python <ees-prvsnr source>/utils/deploy.py --release ees1.0.0-PI.1-sprint2`  
 
 # Setup S3Client
 Execute Salt formula to setup:  
@@ -40,3 +40,25 @@ This implicitly installs:
 * S3IAMCLI
 * S3Cmd
 * AWSCLI
+
+To uninstall:  
+$ `salt-call state.apply components.s3client.teardown`
+
+## Independent Setup
+### S3Cmd
+To setup:  
+$ `salt-call state.apply components.s3client.s3cmd`
+To teardown:  
+$ `salt-call state.apply components.s3client.s3cmd.teardown`
+
+### AWSCli
+To setup:  
+$ `salt-call state.apply components.s3client.awscli`
+To teardown:  
+$ `salt-call state.apply components.s3client.awscli.teardown`
+
+# Setup COSBench
+To setup:  
+$ `salt-call state.apply components.performance_testing.cosbench`
+To teardown:  
+$ `salt-call state.apply components.performance_testing.cosbench.teardown`
