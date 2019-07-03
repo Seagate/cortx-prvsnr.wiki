@@ -21,10 +21,13 @@ Change to ees-prvsnr source directory
 $ cd /opt/seagate/ees-prvsnr
 ```
 
-# Provision the single node VM with target EOS release.
+# Feed the required cluster configuration (all components) using pillar data
+
+ 
 If you don't have vagrant installed on your system, follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant_Setup): 
 
 **Update the pillar data**
+
 Use deploy.py script to update the component wise user configurable data
 The usage for deploy.py is:
 ```
@@ -42,6 +45,7 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
 
 
 ```
+# Provision the single node VM with target EOS release.
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
