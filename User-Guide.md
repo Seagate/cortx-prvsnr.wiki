@@ -60,7 +60,7 @@ Included as part of highstate.
 # Teardown the installed EOS components
 **Execute the following command(s) to tearsown the eos components:**  
 ```
-$ salt-call state.apply teardown
+$ salt-call state.apply components.teardown
 ```  
 
 **OR** each component individually  
