@@ -26,6 +26,12 @@ If you don't have vagrant installed on your system, follow [this guide](http://g
 
 # Generate the required cluster configuration using deploy.py script
  
+Provisioner uses Salt Pillar data for user configurable parameters for all the components.
+Component wise pillar data is kept at: `<ees-prvsnr>/pillar/components/*.sls`
+
+
+To modify the pillar data deploy.py script interface is provided as directly modifying the pillar data at above location is not recommended.
+ 
 **Update the pillar data**
 
 Use <ees-prvsnr>/utils/deploy.py script to update the component wise user configurable data
@@ -46,7 +52,7 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
                  [--show-haproxy-file-format]
 
 ```
-"-i" argument is for the interactive mode. If used, the script will prompt for all configurable parameters one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components. 
+'-i' argument is for the interactive mode. If used, the script will prompt for all configurable parameters one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components. 
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
