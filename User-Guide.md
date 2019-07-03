@@ -24,11 +24,30 @@ $ cd /opt/seagate/ees-prvsnr
 # Provision the single node VM with target EOS release.
 If you don't have vagrant installed on your system, follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant_Setup): 
 
+**Update the pillar data**
+Use deploy.py script to update the component wise user configurable data
+The usage for deploy.py is:
+```
+usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
+
+                 [--show-release-file-format] [--cluster-file CLUSTER_FILE]
+
+                 [--show-cluster-file-format] [--sspl-file SSPL_FILE]
+
+                 [--show-sspl-file-format] [--eoscore-file EOSCORE_FILE]
+
+                 [--show-eoscore-file-format] [--haproxy-file HAPROXY_FILE]
+
+                 [--show-haproxy-file-format]
+
+
+```
+
 **Provide the target EOS release version (CI release build on Jenkins)**
 
-If your host os has the python installed on it run following command to update the target EOS release version
+If your host os has the python3 installed on it run following command to update the target EOS release version
 ```
-$ python ./utils/deploy.py --release <release_tag>
+$ /usr/bin/python3 ./utils/deploy.py --release <release_tag>
 ```
 
 If your host OS doesn't have the Python installed, update following pillar file with target EOS release version.
