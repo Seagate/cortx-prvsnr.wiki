@@ -50,18 +50,21 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
 ```
 "-i" argument is for the interactive mode. If used, the script will prompt for all configuration parameters to be entered manually one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components.
 
-For providing the target release version, '--release' argument can be used at CLI as shown below:  
+ 
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
-If your host os has the python3 installed on it run following command to update the target EOS release version
+For providing the target release version, '--release' argument can be used at CLI as shown below: 
+
 ```
-$ /usr/bin/python3 ./utils/deploy.py --release <release_tag>
+$ /usr/bin/python3 ./utils/deploy.py --release ees1.0.0-PI.1-sprint2
 ```
+This will update the release pillar data to set target release version to ees1.0.0-PI.1-sprint2
 
 For rest of the components, if interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. To create such file the format can be known by using '--show-<component>-file-format' option can be used.
 e.g.
 To see the file format to be created for 'cluster' pillar configuration
+
 
 ```
 $ /usr/bin/python3 ./utils/deploy.py --show-cluster-file-format 
