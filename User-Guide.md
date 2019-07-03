@@ -21,15 +21,19 @@ Change to ees-prvsnr source directory
 $ cd /opt/seagate/ees-prvsnr
 ```
 
-# Feed the required cluster configuration (all components) using pillar data
+If you don't have vagrant installed on your system, follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant_Setup): 
+
+
+# Create the required cluster configuration (for all components) using pillar data
 
  
-If you don't have vagrant installed on your system, follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant_Setup): 
 
 **Update the pillar data**
 
-Use deploy.py script to update the component wise user configurable data
+Use <ees-prvsnr>/utils/deploy.py script to update the component wise user configurable data
+
 The usage for deploy.py is:
+
 ```
 usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
 
@@ -43,9 +47,10 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
 
                  [--show-haproxy-file-format]
 
-
 ```
-# Provision the single node VM with target EOS release.
+"-i" argument is for the interactive mode. If used, the script will prompt for all configuration parameters to be entered manually one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components.
+
+For providing the target release version, '--release' argument can be used at CLI as shown below:  
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
@@ -54,15 +59,25 @@ If your host os has the python3 installed on it run following command to update 
 $ /usr/bin/python3 ./utils/deploy.py --release <release_tag>
 ```
 
-If your host OS doesn't have the Python installed, update following pillar file with target EOS release version.
+For rest of the components, if interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. To create such file the format can be known by using '--show-<component>-file-format' option can be used.
+e.g.
+To see the file format to be created for 'cluster' pillar configuration
 
 ```
-$ cat ./pillar/components/release.sls 
-eos_release:
-    target_build: <release_tag>
-```
+$ /usr/bin/python3 ./utils/deploy.py --show-cluster-file-format 
+[vagrant@ees-node1 utils]$ python36 ./deploy.py  --show-cluster-file-format
+{'facts': {'node_1': {'fqdn': 'ees-node1', 'primary': True, 'mgmt_if': 'mgmt0', 'data_if': 'data0', 'metadata_device': '/dev/sdb', 'data_device_1': '/dev/sdc', 'gateway_ip': '10.230.160.1'}, 'node_2': {'fqdn': 'ees-node2', 'primary': False, 'mgmt_if': 'mgmt0', 'data_if': 'data0', 'metadata_device': '/dev/sdb', 'data_device_1': '/dev/sdc', 'gateway_ip': '10.230.160.1'}}}
 
-Replace *<release_tag>* with the required release tag e.g. *ees1.0.0-PI.1-sprint1*
+```
+To update the metadata_device from /dev/sdb to /dev/sdd, create a yaml file in above format
+`$ /usr/bin/python3 ./utils/deploy.py --show-cluster-file-format > /tmp/cluster.yaml'
+Open the file and change /dev/sdb to /dev/sdd & run the command again with updated file as an input:
+
+`$ /usr/bin/python3 ./utils/deploy.py --cluster-file /tmp/cluster.yaml`
+
+The pillar file for cluster configuration will be updated. The pillar file is located at `<ees-prvsnr src>/pillar/components/cluster.sls`
+
+Similarly for other components, the yaml file can be created and fed to the deploy.py script to generate the pillar data for that particular component.
 
 ## Apply Component States
 NOTE: For non-vagrant setup only. For vagrant, vagrant up executes the highstate.
