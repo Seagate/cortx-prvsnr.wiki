@@ -24,7 +24,7 @@ $ cd /opt/seagate/ees-prvsnr
 If you don't have vagrant installed on your system, follow [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant_Setup): 
 
 
-# Create the required cluster configuration (for all components) using deploy.py script
+# Generate the required cluster configuration using deploy.py script
  
 **Update the pillar data**
 
