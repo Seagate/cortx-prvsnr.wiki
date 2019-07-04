@@ -89,11 +89,13 @@ The pillar file for cluster configuration will be updated. The pillar file is lo
 
 Similarly for other components, the yaml file can be created and fed to the deploy.py script to generate the pillar data for that particular component.
 
-# Provision the Cluster
+# Provision & bootstrap the Cluster
 ### Apply Component States
-NOTE: For non-vagrant setup only. For vagrant, vagrant up executes the highstate.
+NOTE: For non-vagrant setup only. For vagrant, the `vagrant up` command executes the highstate and provisions the cluster.
+
 Execute Salt formulae for component states:  
 $ `salt-call state.highstate`
+
 This setups the components in below order and bootstraps the cluster:
 * components.system
 * components.sspl
@@ -102,9 +104,6 @@ This setups the components in below order and bootstraps the cluster:
 * components.s3server
 * components.post_setup  [Bootstraps the cluster]  
 
-## Bootstrap the cluster
-<s>As part of vagrant up all the EOS components will be installed and configured on the node.</s>
-Included as part of highstate.  
 
 # Teardown the installed EOS components
 **Execute the following command(s) to tearsown the eos components:**  
@@ -114,8 +113,8 @@ $ salt-call state.apply components.teardown
 
 **OR** each component individually  
 ```
-$ salt-call state.apply components.s3server.teardown
 $ salt-call state.apply components.halon.teardown
+$ salt-call state.apply components.s3server.teardown
 $ salt-call state.apply components.mero.teardown
 $ salt-call state.apply components.sspl.teardown
 $ salt-call state.apply components.system.teardown
