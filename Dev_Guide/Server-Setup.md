@@ -5,64 +5,7 @@ Before proceeding with Server setup refer to:
 * [SaltStack Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack-Setup)
 
 # Preparing config files
-## Prepare Base cluster config
-Populate the system config file with relevant values for both candidate nodes in EES server pair:  
-$ `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls`  
-
-    facts:
-        node_1:
-            fqdn: <node FQDN> (e.g. ees-node1.mero.colo.seagate.com)
-            mgmt_if: <Management interface name> (e.g. mgmt0)
-            data_if: <Data interface name> (e.g. data0)
-            # Metadata drive
-            metadata_device: <Metadata device> (e.g. /dev/sdb)
-            # Data device
-            data_device_1:  <Data device> (e.g. /dev/sdc)
-            gateway_ip: <Gateway IP Address>
-        node_2:
-            fqdn: <node FQDN> (e.g. ees-node2.mero.colo.seagate.com)
-            mgmt_if: <Management interface name> (e.g. mgmt0)
-            data_if: <Data interface name> (e.g. data0)
-            # Metadata device
-            metadata_device:  <Metadata device> (e.g. /dev/sdb)
-            # Data drive
-            data_device_1:  <Data device> (e.g. /dev/sdc)
-            gateway_ip: <Gateway IP Address>
-
-## Set target release version to be installed
-$ `cat <ees-prvsnr source>/pillar/components/release.sls`
-
-       eos_release:
-            target_build: sprint16
-
-**OR**
-
-Run script to set the release tag:
-
-$ `python <ees-prvsnr source>/utils/deploy.py --release eos1-sprint16`
-
-## Set haproxy configuration parameters
-$ `cat <ees-prvsnr source>/pillar/components/haproxy.sls` 
-
-    haproxy:
-        nbproc: 4
-        frontend:
-            s3server:
-                ssl_enabled: true
-            s3authserver:
-                ssl_enabled: true
-        backend:
-            s3server:
-                ssl_enabled: false
-            s3authserver:
-                ssl_enabled: true
-
-## Set sspl configuration parameters
-$ `cat <ees-prvsnr source>/pillar/components/sspl.sls`
-
-    sspl:
-        role: gw
-
+Follow the steps mentioned [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide#generate-the-required-cluster-configuration-using-deploypy-script)
 
 # Provisioning EOS Components
 ## Provision entire system at once
