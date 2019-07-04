@@ -34,9 +34,9 @@ To configure the components the deploy.py script interface is provided as direct
  
 **Update the pillar data (user configurable parameters)**
 
-Use /opt/seagate/ees-prvsnr/utils/deploy.py script to update the component wise user configurable data
+Use `/opt/seagate/ees-prvsnr/utils/deploy.py` script to update the component wise user configurable data
 
-The usage for deploy.py is:
+The usage for `deploy.py` is:
 
 ```
 usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
