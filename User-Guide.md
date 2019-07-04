@@ -52,6 +52,9 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
                  [--show-haproxy-file-format]
 
 ```
+
+**Interactive mode**
+
 '-i' argument is for the interactive mode. If used, the script will prompt for all configurable parameters one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components. 
 
 **Provide the target EOS release version (CI release build on Jenkins)**
@@ -62,6 +65,8 @@ For providing the target release version, '--release' argument can be used at CL
 $ /usr/bin/python3 ./utils/deploy.py --release ees1.0.0-PI.1-sprint2
 ```
 This will update the release pillar data to set target release version to ees1.0.0-PI.1-sprint2
+
+**Configure the components using yaml file as input**
 
 For rest of the components, if interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. To create such file the format can be known by using '--show-<component>-file-format' option can be used.
 e.g.
@@ -84,7 +89,8 @@ The pillar file for cluster configuration will be updated. The pillar file is lo
 
 Similarly for other components, the yaml file can be created and fed to the deploy.py script to generate the pillar data for that particular component.
 
-## Apply Component States
+# Provision the Cluster
+### Apply Component States
 NOTE: For non-vagrant setup only. For vagrant, vagrant up executes the highstate.
 Execute Salt formulae for component states:  
 $ `salt-call state.highstate`
