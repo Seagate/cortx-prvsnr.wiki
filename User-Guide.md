@@ -26,15 +26,15 @@ If you don't have vagrant installed on your system, follow [this guide](http://g
 
 # Generate the required cluster configuration using deploy.py script
  
-Provisioner uses Salt Pillar data for user configurable parameters for all the components.
-Component wise pillar data is kept at: `<ees-prvsnr>/pillar/components/*.sls`
+Provisioner uses Salt Pillar data to set the user configurable parameters for all components.
+Component wise pillar data is kept in salt state files at: `/opt/seagate/ees-prvsnr/pillar/components/*.sls`
 
 
-To modify the pillar data deploy.py script interface is provided as directly modifying the pillar data at above location is not recommended.
+To configure the components the deploy.py script interface is provided as directly modifying the pillar data at above location is not recommended.
  
-**Update the pillar data**
+**Update the pillar data (user configurable parameters)**
 
-Use <ees-prvsnr>/utils/deploy.py script to update the component wise user configurable data
+Use /opt/seagate/ees-prvsnr/utils/deploy.py script to update the component wise user configurable data
 
 The usage for deploy.py is:
 
