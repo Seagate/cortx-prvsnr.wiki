@@ -31,7 +31,7 @@ Component wise pillar data is kept in salt state files at: `/opt/seagate/ees-prv
 
 To configure the components the deploy.py script interface is provided as directly modifying the pillar data at above location is not recommended.
  
-**Update the pillar data (user configurable parameters)**
+###Update the pillar data (user configurable parameters)**
 
 Use `/opt/seagate/ees-prvsnr/utils/deploy.py` script to update the component wise user configurable data
 
@@ -52,7 +52,7 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
 
 ```
 
-**Interactive mode**
+###Interactive mode**
 
 '-i' argument is for the interactive mode. If used, the script will prompt for all configurable parameters one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components. 
 
@@ -65,7 +65,7 @@ $ /usr/bin/python3 ./utils/deploy.py --release ees1.0.0-PI.1-sprint2
 ```
 This will update the release pillar data to set target release version to ees1.0.0-PI.1-sprint2
 
-**Configure the components using yaml file as input**
+###Configure the components using yaml file as input**
 
 For rest of the components, if interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. To create such file the format can be known by using '--show-<component>-file-format' option can be used.
 e.g.
