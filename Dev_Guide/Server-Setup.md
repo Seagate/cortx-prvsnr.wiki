@@ -16,6 +16,8 @@ Check the cluster status
 
 $ `watch -d hctl mero status`  
 
+_NOTE: An unknown issue is causing HAProxy service to fail post bootstrap. Ensure the service is running, else start the service using command `systemctl start haproxy`._
+
 Ensure all the services are in **online** state.
 EOS Single node cluster is now ready to use.
 
