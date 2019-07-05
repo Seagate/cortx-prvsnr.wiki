@@ -97,7 +97,7 @@ $ `Enter Ldap password :    ldapadmin`
 * Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey  
 $ `vim ~/.s3cfg`  
 
-  $ 3iamcli createaccountloginprofile -n cloud --password abc  
+  $ s3iamcli createaccountloginprofile -n cloud --password abc  
 
   $ s3iamcli getaccountloginprofile -n cloud  
  
