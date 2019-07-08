@@ -136,16 +136,13 @@ $ `s3cmd -c /root/.s3cfg rb s3://seagate`
 * Create account login profile  
   $ `s3iamcli createaccountloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg`  
 
-* Get account login profile
-
+* Get account login profile  
   $ `s3iamcli getaccountloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg` 
 
 * Create user login profile   
-
   $ `s3iamcli createuserloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg`  
 
 * Get user login profile  
-
   $ `s3iamcli getuserloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg`   
   
 > Note: If you want to Reset `s3server` component use the command given below:  
