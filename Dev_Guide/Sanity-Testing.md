@@ -133,7 +133,7 @@ $ `s3cmd -c /root/.s3cfg del s3://seagate/hello.txt`
 * Remove bucket  
 $ `s3cmd -c /root/.s3cfg rb s3://seagate`  
 
-$ `s3iamcli createaccountloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg`    
+  $ `s3iamcli createaccountloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg`    
 
   $ `s3iamcli getaccountloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg`    
 
