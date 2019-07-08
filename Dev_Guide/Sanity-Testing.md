@@ -122,8 +122,8 @@ $ `s3cmd -c /root/.s3cfg get s3://seagate/hello.txt`
 _download: 's3://seagate/hello.txt' -> './hello.txt'  [1 of 1]
 13 of 13   100% in    0s   171.11 B/s  done_  
  
-$ `cat hello.txt`  
-_Hello World!_
+  $ `cat hello.txt`  
+    _Hello World!_
 	
 * List Objects in the Buckets  
 $ `s3cmd -c /root/.s3cfg ls s3://seagate/`  
