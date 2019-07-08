@@ -113,7 +113,7 @@ $ `s3cmd -c /root/.s3cfg ls`
 $ `cat > hello.txt`  
 _Hello World!_  
 
-$ `s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
+  $ `s3cmd -c /root/.s3cfg put hello.txt s3://seagate`  
 _upload: 'hello.txt' -> 's3://seagate/hello.txt'  [1 of 1]
 13 of 13   100% in    0s   116.78 B/s  done_  
  	
