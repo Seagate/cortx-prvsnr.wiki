@@ -90,13 +90,12 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 * Create S3 IAM Account  
  $ `s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
 
-* Create an account   
+*  Account Password     
 $ `Enter Ldap User Id :   sgiamadmin`  
 $ `Enter Ldap password :    ldapadmin`   
 
 * Create User  
-
-s3iamcli CreateUser -n macbook -e macbook@seagate.com  
+ $ `s3iamcli CreateUser -n macbook -e macbook@seagate.com`    
 
 * Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey  
 $ `vim ~/.s3cfg`  
