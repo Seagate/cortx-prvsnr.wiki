@@ -90,20 +90,25 @@ Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
 * Create S3 IAM Account  
  $ `s3iamcli CreateAccount -n cloud -e cloud@seagate.com`
 
-* Create S3 User Account  
+* Create an account   
 $ `Enter Ldap User Id :   sgiamadmin`  
 $ `Enter Ldap password :    ldapadmin`   
+
+* Create User  
+
+s3iamcli CreateUser -n macbook -e macbook@seagate.com  
 
 * Replace the old AccessKeyId & SecretKey with generated new AccessKeyId & SecretKey  
 $ `vim ~/.s3cfg`  
 
-  $ s3iamcli createaccountloginprofile -n cloud --password abc  
+  $ s3iamcli createaccountloginprofile -n cloud --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg  
 
-  $ s3iamcli getaccountloginprofile -n cloud  
- 
-  $ s3iamcli createuserloginprofile -n cloud --password abc  
+  $ s3iamcli getaccountloginprofile -n macbook --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg  
 
-  $ s3iamcli getuserloginprofile -n cloud  
+  $  s3iamcli createuserloginprofile -n macbook --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg  
+
+  $ s3iamcli getuserloginprofile -n macbook --password abc --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg  
+
  	
 * List all accounts information  
 $ `s3iamcli ListAccounts`  
