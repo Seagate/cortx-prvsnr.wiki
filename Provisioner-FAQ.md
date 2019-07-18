@@ -87,4 +87,7 @@ The issue lies with VM in Virtualbox not destroying correctly. To resolve this i
 ![image](uploads/e2fbc348ecc16fff0653a0fb993e4345/image.png)
 * Delete any suspicious vdi entries or entries with errors  
 * Close Virtualbox  
-* Attempt `vagrant up` again and verify the results. 
+* Attempt `vagrant up` again and verify the results.  
+
+## **Issue.** Error SSPL 
+vim /opt/seagate/sspl/test/mock-system.py
