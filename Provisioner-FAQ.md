@@ -90,4 +90,4 @@ The issue lies with VM in Virtualbox not destroying correctly. To resolve this i
 * Attempt `vagrant up` again and verify the results.  
 
 ## **Issue.** Error SSPL 
-vim /opt/seagate/sspl/test/mock-system.py
+  $ vim /opt/seagate/sspl/test/mock-system.py
