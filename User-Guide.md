@@ -90,7 +90,10 @@ Similarly for other components, the yaml file can be created and fed to the depl
 
 # Provision & bootstrap the Cluster
 ### Apply Component States
-NOTE: For non-vagrant setup only. For vagrant, the `vagrant up` command executes the highstate and provisions the cluster.
+NOTE: For non-vagrant setup only. For vagrant, the `vagrant up` command executes the highstate and provisions the cluster.  
+
+Run This command before running `salt-call state.highstate`  
+$ `salt-call saltutil.clear_cache`
 
 Execute Salt formulae for component states:  
 $ `salt-call state.highstate`
