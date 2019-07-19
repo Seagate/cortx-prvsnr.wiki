@@ -38,17 +38,31 @@ Use `/opt/seagate/ees-prvsnr/utils/deploy.py` script to update the component wis
 The usage for `deploy.py` is:
 
 ```
-usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
+[root@ees-node1 ees-prvsnr]# ./utils/deploy.py --help
+usage: deploy.py [-h] [-i]
+                 {all,cluster,eoscore,haproxy,release,s3client,s3server,sspl}
+                 ...
 
-                 [--show-release-file-format] [--cluster-file CLUSTER_FILE]
+Provisioner script for single node
 
-                 [--show-cluster-file-format] [--sspl-file SSPL_FILE]
+positional arguments:
+  {all,cluster,eoscore,haproxy,release,s3client,s3server,sspl}
+                        Specifies component for which the static provisioning
+                        data is to be updated.
+    all                 Iterate over all modules.
+    cluster             modify provisioning data for cluster config.
+    eoscore             modify provisioning data for eoscore config.
+    haproxy             modify provisioning data for haproxy config.
+    release             modify provisioning data for release config.
+    s3client            modify provisioning data for s3client config.
+    s3server            modify provisioning data for s3server config.
+    sspl                modify provisioning data for sspl config.
 
-                 [--show-sspl-file-format] [--eoscore-file EOSCORE_FILE]
-
-                 [--show-eoscore-file-format] [--haproxy-file HAPROXY_FILE]
-
-                 [--show-haproxy-file-format]
+optional arguments:
+  -h, --help            show this help message and exit
+  -i, --interactive     interactive mode, overrides the command line
+                        arguments.
+[root@ees-node1 ees-prvsnr]# 
 
 ```
 
@@ -58,23 +72,23 @@ usage: deploy.py [-h] [-i] [--release RELEASE] [--release-file RELEASE_FILE]
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
-For providing the target release version, '--release' argument can be used at CLI as shown below: 
+For providing the target release version, use `release` module of deploy.py script, the '--release' argument of `release` module can be used at CLI as shown below: 
 
 ```
-$ /usr/bin/python3 ./utils/deploy.py --release ees1.0.0-PI.1-sprint2
+$ /usr/bin/python3 ./utils/deploy.py release --release ees1.0.0-PI.1-sprint2
 ```
 This will update the release pillar data to set target release version to ees1.0.0-PI.1-sprint2
 
 ### Configure the components using yaml file as input
 
-For rest of the components, if interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. To create such file the format can be known by using '--show-<component>-file-format' option can be used.
+For rest of the components, if interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. To create such file the format can be known by using '--show-<component>-file-format' option to the specific module can be used.
 e.g.
 To see the file format to be created for 'cluster' pillar configuration
 
 
 ```
-$ /usr/bin/python3 ./utils/deploy.py --show-cluster-file-format 
-[vagrant@ees-node1 utils]$ python36 ./deploy.py  --show-cluster-file-format
+$ /usr/bin/python3 ./utils/deploy.py cluster --show-cluster-file-format 
+[vagrant@ees-node1 utils]$ python36 ./deploy.py  cluster --show-cluster-file-format
 {'facts': {'node_1': {'fqdn': 'ees-node1', 'primary': True, 'mgmt_if': 'mgmt0', 'data_if': 'data0', 'metadata_device': '/dev/sdb', 'data_device_1': '/dev/sdc', 'gateway_ip': '10.230.160.1'}, 'node_2': {'fqdn': 'ees-node2', 'primary': False, 'mgmt_if': 'mgmt0', 'data_if': 'data0', 'metadata_device': '/dev/sdb', 'data_device_1': '/dev/sdc', 'gateway_ip': '10.230.160.1'}}}
 
 ```
@@ -82,7 +96,7 @@ To update the metadata_device from /dev/sdb to /dev/sdd, create a yaml file in a
 `$ /usr/bin/python3 ./utils/deploy.py --show-cluster-file-format > /tmp/cluster.yaml'
 Open the file and change /dev/sdb to /dev/sdd & run the command again with updated file as an input:
 
-`$ /usr/bin/python3 ./utils/deploy.py --cluster-file /tmp/cluster.yaml`
+`$ /usr/bin/python3 ./utils/deploy.py cluster --cluster-file /tmp/cluster.yaml`
 
 The pillar file for cluster configuration will be updated. The pillar file is located at `<ees-prvsnr src>/pillar/components/cluster.sls`
 
