@@ -24,7 +24,27 @@ If you don't have vagrant installed on your system, follow [this guide](http://g
 
 
 # Generate the required cluster configuration using deploy.py script
- 
+
+NOTE: deploy.py uses python3.6 and pyYaml version needed is 5.1 and above. 
+Use following commands to upgrade the pyYaml version:
+### Update pyYaml to 5.1.1 version
+```
+[root@ees-node1 ~]# yum install python36-pip
+[root@ees-node1 ~]# pip3 install pyyaml --upgrade
+```
+
+Check the yaml version:
+```
+[root@ees-node1 ~]# python3
+Python 3.6.8 (default, Apr 25 2019, 21:02:35) 
+[GCC 4.8.5 20150623 (Red Hat 4.8.5-36)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import yaml
+>>> yaml.__version__
+'5.1.1'
+>>> exit()
+```
+
 Provisioner uses Salt Pillar data to set the user configurable parameters for all components.
 Component wise pillar data is kept in salt state files at: `/opt/seagate/ees-prvsnr/pillar/components/*.sls`
 
