@@ -90,6 +90,34 @@ optional arguments:
 
 '-i' argument is for the interactive mode. If used, the script will prompt for all configurable parameters one by one. The entered data will be stored as a pillar data and provisioner will use it to configure the actual components. 
 
+e.g. To update s3server pillar data using interactive mode:
+```
+[root@ees-node1 ees-prvsnr]# ./utils/deploy.py -i s3server
+
+Accepting interactive inputs for pillar/s3server.sls. Press any key to continue...
+Reuse the port for s3server? (true/false)(False): 
+Enter the bind address for ipv4 (0.0.0.0): 
+Enter the bind address for ipv6 (None): 
+Enter bind port for s3server (8081): 
+Enter the endpoint for s3 (s3.seagate.com): 
+Enter the regional endpoints for s3 (['s3-us-west-2.seagate.com', 's3-us.seagate.com', 's3-europe.seagate.com', 's3-asia.seagate.com']): 
+Enter the read ahead multiple (1): 
+Do you want to enable ssl for s3 server (true/false)? (False): true
+Do you want to enable performance stats for s3 server (0/1)? (0): 1
+Enter the logging mode for s3 server (DEBUG, INFO, WARN, ERROR, FATAL) (DEBUG): INFO
+Do you want to enable buffering during logging? (False): 
+Do you want to enable ssl for s3 auth server? (True): False
+Enter ip address for s3 auth server (for ipv6 use following format: ipv6:::1)(ipv4:127.0.0.1): 
+Enter the port for s3 auth server to be used for https requests (9086): 9086
+Do you want to enable the Stats feature (true/false)? (False): false
+Enter Statsd server IP address: (127.0.0.1): 
+Enter Statsd server IP port (8125): 
+Provide the path of the yaml input file for White list of Stats metrics to be published to the backend (/opt/seagate/s3/conf/s3stats-whitelist.yaml): 
+Do you want to configure Clovis parameters? 'no' will set the defaults. (yes/no): 
+Do you want to configure libevent parameters? 'no' will set the defaults. (yes/no): 
+[root@ees-node1 ees-prvsnr]#
+```
+
 **Provide the target EOS release version (CI release build on Jenkins)**
 
 For providing the target release version, use `release` module of deploy.py script, the '--release' argument of `release` module can be used at CLI as shown below: 
@@ -101,7 +129,23 @@ This will update the release pillar data to set target release version to ees1.0
 
 ### Configure the components using yaml file as input
 
-For rest of the components, if interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. To create such file the format can be known by using '--show-<component>-file-format' option to the specific module can be used.
+If interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. 
+See the component wise help to know the options available : 
+
+```
+[vagrant@ees-node1 ees-prvsnr]$ ./utils/deploy.py cluster --help
+usage: deploy.py cluster [-h] [--cluster-file CLUSTER_FILE]
+                         [--show-cluster-file-format]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --cluster-file CLUSTER_FILE
+                        Yaml file with cluster configs
+  --show-cluster-file-format
+                        Display Yaml file format for cluster configs
+[vagrant@ees-node1 ees-prvsnr]$
+```
+So, to the yaml file format for the specific component the '--show-<component>-file-format' option can be used.
 e.g.
 To see the file format to be created for 'cluster' pillar configuration
 
@@ -142,7 +186,7 @@ This setups the components in below order and bootstraps the cluster:
 
 
 # Teardown the installed EOS components
-**Execute the following command(s) to tearsown the eos components:**  
+**Execute the following command(s) to tear down the eos components:**  
 ```
 $ salt-call state.apply components.teardown
 ```  
