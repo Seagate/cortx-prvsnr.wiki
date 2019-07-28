@@ -151,9 +151,24 @@ To see the file format to be created for 'cluster' pillar configuration
 
 
 ```
-$ /usr/bin/python3 ./utils/deploy.py cluster --show-cluster-file-format 
 [vagrant@ees-node1 utils]$ python36 ./deploy.py  cluster --show-cluster-file-format
-{'facts': {'node_1': {'fqdn': 'ees-node1', 'primary': True, 'mgmt_if': 'mgmt0', 'data_if': 'data0', 'metadata_device': '/dev/sdb', 'data_device_1': '/dev/sdc', 'gateway_ip': '10.230.160.1'}, 'node_2': {'fqdn': 'ees-node2', 'primary': False, 'mgmt_if': 'mgmt0', 'data_if': 'data0', 'metadata_device': '/dev/sdb', 'data_device_1': '/dev/sdc', 'gateway_ip': '10.230.160.1'}}}
+facts:
+    node_1:
+        data_device_1: /dev/sdc
+        data_if: data0
+        fqdn: ees-node1
+        gateway_ip: 10.230.160.1
+        metadata_device: /dev/sdb
+        mgmt_if: mgmt0
+        primary: true
+    node_2:
+        data_device_1: /dev/sdc
+        data_if: data0
+        fqdn: ees-node2
+        gateway_ip: 10.230.160.1
+        metadata_device: /dev/sdb
+        mgmt_if: mgmt0
+        primary: false
 
 ```
 To update the metadata_device from /dev/sdb to /dev/sdd, create a yaml file in above format
