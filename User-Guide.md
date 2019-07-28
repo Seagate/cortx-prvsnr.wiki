@@ -145,7 +145,7 @@ optional arguments:
                         Display Yaml file format for cluster configs
 [vagrant@ees-node1 ees-prvsnr]$
 ```
-So, to the yaml file format for the specific component the '--show-<component>-file-format' option can be used.
+So, to the yaml file format for the specific component the '--show-component-file-format' option can be used.
 e.g.
 To see the file format to be created for 'cluster' pillar configuration
 
