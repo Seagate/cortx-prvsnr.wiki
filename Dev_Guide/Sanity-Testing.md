@@ -22,8 +22,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 
 > $ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py  
 > $ python get-pip.py  
-> $ pip install lettuce  
-> $ yum install httpd  
+> $ pip install lettuce   
 
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
