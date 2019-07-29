@@ -89,3 +89,7 @@ The issue lies with VM in Virtualbox not destroying correctly. To resolve this i
 * Close Virtualbox  
 * Attempt `vagrant up` again and verify the results.  
 
+## **Issue.** s3server is not getting online while Bootstrap.
+### Solution
+* vim /opt/seagate/s3/config/s3config.yaml  
+  change the "S3_REUSEPORT: true" as "True" . 
