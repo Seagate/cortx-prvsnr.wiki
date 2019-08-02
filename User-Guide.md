@@ -194,7 +194,7 @@ $ `salt-call state.highstate`
 This setups the components in below order and bootstraps the cluster:
 * components.system
 * components.sspl
-* components.mero
+* components.eoscore  
 * components.halon
 * components.s3server
 * components.post_setup  [Bootstraps the cluster]  
@@ -210,7 +210,7 @@ $ salt-call state.apply components.teardown
 ```
 $ salt-call state.apply components.halon.teardown
 $ salt-call state.apply components.s3server.teardown
-$ salt-call state.apply components.mero.teardown
+$ salt-call state.apply components.eoscore.teardown
 $ salt-call state.apply components.sspl.teardown
 $ salt-call state.apply components.system.teardown
 ```  
@@ -231,7 +231,7 @@ $ hctl mero bootstrap
 ```
 $ salt-call state.apply components.system
 $ salt-call state.apply components.sspl
-$ salt-call state.apply components.mero
+$ salt-call state.apply components.eoscore  
 $ salt-call state.apply components.halon
 $ salt-call state.apply components.s3server
 ```
