@@ -182,8 +182,8 @@ Similarly for other components, the yaml file can be created and fed to the depl
 ### Apply Component States
 NOTE: For non-vagrant setup only. For vagrant, the `vagrant up` command executes the highstate and provisions the cluster.  
 
-Run This command before running `salt-call state.highstate`  
-$ `salt-call saltutil.clear_cache`
+~~Run This command before running `salt-call state.highstate`~~  
+~~$ `salt-call saltutil.clear_cache`~~  
 
 Execute Salt formulae for component states:  
 $ `salt-call state.highstate`
@@ -194,7 +194,10 @@ This setups the components in below order and bootstraps the cluster:
 * components.eoscore  
 * components.halon
 * components.s3server
-* components.post_setup  [Bootstraps the cluster]  
+* ~~components.post_setup  [Bootstraps the cluster]~~  
+
+### Bootstrap the Cluster
+$ `salt-call state.apply components.post_setup`
 
 
 # Teardown the installed EOS components
@@ -218,7 +221,7 @@ $ salt-call state.apply components.system.teardown
 ```
 $ python ./utils/deploy.py --release ees1.0.0-PI.1-sprint1
 $ salt-call state.highstate
-$ hctl mero bootstrap
+$ salt-call state.apply components.post_setup  
 ```  
 **OR**  
 
@@ -231,4 +234,5 @@ $ salt-call state.apply components.sspl
 $ salt-call state.apply components.eoscore  
 $ salt-call state.apply components.halon
 $ salt-call state.apply components.s3server
+$ salt-call state.apply components.post_setup  
 ```
