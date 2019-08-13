@@ -93,8 +93,8 @@ facts:
         gateway_ip: 10.237.128.1
 
 Step 7.
-Generate the required cluster configuration using deploy.py script
-NOTE: deploy.py uses python3.6 and pyYaml version needed is 5.1 and above.
+Generate the required cluster configuration using configure-eos.py script
+NOTE: configure-eos.py uses python3.6 and pyYaml version needed is 5.1 and above.
 Use following commands to upgrade the pyYaml version:
 
 Update pyYaml to 5.1.1 version
@@ -110,7 +110,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 '5.1.1'
 >>> exit()
 
-[root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/deploy.py release --release ees1.0.0-PI.1-sprint4
+[root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
 
 Step 8.
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/release.sls
