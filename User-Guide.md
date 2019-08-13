@@ -23,9 +23,9 @@ Change to ees-prvsnr source directory
 If you don't have vagrant installed on your system, follow this guide: [Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant-Setup) 
 
 
-# Generate the required cluster configuration using deploy.py script
+# Generate the required cluster configuration using configure-eos.py script
 
-~~NOTE: deploy.py uses python3.6 and pyYaml version needed is 5.1 and above.  
+~~NOTE: configure-eos.py uses python3.6 and pyYaml version needed is 5.1 and above.  
 Use following commands to upgrade the pyYaml version:~~  
 ~~### Update pyYaml to 5.1.1 version~~
 
@@ -46,17 +46,17 @@ Provisioner uses Salt Pillar data to set the user configurable parameters for al
 Component wise pillar data is kept in salt state files at: `/opt/seagate/ees-prvsnr/pillar/components/*.sls`
 
 
-To configure the components the deploy.py script interface is provided as directly modifying the pillar data at above location is not recommended.
+To configure the components the configure-eos.py script interface is provided as directly modifying the pillar data at above location is not recommended.
  
 ### Update the pillar data (user configurable parameters)
 
-Use `/opt/seagate/ees-prvsnr/utils/deploy.py` script to update the component wise user configurable data
+Use `/opt/seagate/ees-prvsnr/utils/configure-eos.py` script to update the component wise user configurable data
 
-The usage for `deploy.py` is:
+The usage for `configure-eos.py` is:
 
 ```
-[root@ees-node1 ees-prvsnr]# ./utils/deploy.py --help
-usage: deploy.py [-h] [-i]
+[root@ees-node1 ees-prvsnr]# ./utils/configure-eos.py --help
+usage: configure-eos.py [-h] [-i]
                  {all,cluster,eoscore,haproxy,release,s3client,s3server,sspl}
                  ...
 
@@ -89,7 +89,7 @@ optional arguments:
 
 e.g. To update s3server pillar data using interactive mode:
 ```
-[root@ees-node1 ees-prvsnr]# ./utils/deploy.py -i s3server
+[root@ees-node1 ees-prvsnr]# ./utils/configure-eos.py -i s3server
 
 Accepting interactive inputs for pillar/s3server.sls. Press any key to continue...
 Reuse the port for s3server? (true/false)(False): 
@@ -117,21 +117,21 @@ Do you want to configure libevent parameters? 'no' will set the defaults. (yes/n
 
 **Provide the target EOS release version (CI release build on Jenkins)**
 
-For providing the target release version, use `release` module of deploy.py script, the '--release' argument of `release` module can be used at CLI as shown below: 
+For providing the target release version, use `release` module of configure-eos.py script, the '--release' argument of `release` module can be used at CLI as shown below: 
 
 ```
-$ /usr/bin/python3 ./utils/deploy.py release --release ees1.0.0-PI.1-sprint2
+$ /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint2
 ```
 This will update the release pillar data to set target release version to ees1.0.0-PI.1-sprint2
 
 ### Configure the components using yaml file as input
 
-If interactive mode is not preferred the pre populated yaml file can be provided as input to the deploy script. 
+If interactive mode is not preferred the pre populated yaml file can be provided as input to the configure-eos script. 
 See the component wise help to know the options available : 
 
 ```
-[vagrant@ees-node1 ees-prvsnr]$ ./utils/deploy.py cluster --help
-usage: deploy.py cluster [-h] [--cluster-file CLUSTER_FILE]
+[vagrant@ees-node1 ees-prvsnr]$ ./utils/configure-eos.py cluster --help
+usage: configure-eos.py cluster [-h] [--cluster-file CLUSTER_FILE]
                          [--show-cluster-file-format]
 
 optional arguments:
@@ -148,7 +148,7 @@ To see the file format to be created for 'cluster' pillar configuration
 
 
 ```
-[vagrant@ees-node1 utils]$ python36 ./deploy.py  cluster --show-cluster-file-format
+[vagrant@ees-node1 utils]$ python36 ./configure-eos.py  cluster --show-cluster-file-format
 facts:
     node_1:
         data_device_1: /dev/sdc
@@ -169,14 +169,14 @@ facts:
 
 ```
 To update the metadata_device from /dev/sdb to /dev/sdd, create a yaml file in above format
-`$ /usr/bin/python3 ./utils/deploy.py --show-cluster-file-format > /tmp/cluster.yaml'
+`$ /usr/bin/python3 ./utils/configure-eos.py --show-cluster-file-format > /tmp/cluster.yaml'
 Open the file and change /dev/sdb to /dev/sdd & run the command again with updated file as an input:
 
-`$ /usr/bin/python3 ./utils/deploy.py cluster --cluster-file /tmp/cluster.yaml`
+`$ /usr/bin/python3 ./utils/configure-eos.py cluster --cluster-file /tmp/cluster.yaml`
 
 The pillar file for cluster configuration will be updated. The pillar file is located at `<ees-prvsnr src>/pillar/components/cluster.sls`
 
-Similarly for other components, the yaml file can be created and fed to the deploy.py script to generate the pillar data for that particular component.
+Similarly for other components, the yaml file can be created and fed to the configure-eos.py script to generate the pillar data for that particular component.
 
 # Provision & bootstrap the Cluster
 ### Apply Component States
@@ -219,7 +219,7 @@ $ salt-call state.apply components.system.teardown
 **To install all the EOS components from specific CI build release**  
 
 ```
-$ python ./utils/deploy.py --release ees1.0.0-PI.1-sprint1
+$ python ./utils/configure-eos.py --release ees1.0.0-PI.1-sprint1
 $ salt-call state.highstate
 $ salt-call state.apply components.post_setup  
 ```  
