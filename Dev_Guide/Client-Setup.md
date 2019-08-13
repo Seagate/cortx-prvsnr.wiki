@@ -20,8 +20,8 @@ s3client:
 **OR**
 Run script to set the s3client config  
 $ `cd /opt/seagate/ees-prvsnr`  
-$ `python3 ./utils/deploy.py --show-s3client-file-format`  
-$ `python3 ./utils/deploy.py --s3client-file <yaml_file_generated_based_on_output_above>`  
+$ `python3 ./utils/configure-eos.py --show-s3client-file-format`  
+$ `python3 ./utils/configure-eos.py --s3client-file <yaml_file_generated_based_on_output_above>`  
 
 ## Set target release version to be installed  
 $ `cat <ees-prvsnr source>/pillar/components/release.sls`  
@@ -31,7 +31,7 @@ eos_release:
 ```  
 **OR**  
 Run script to set the release tag:  
-$ `python <ees-prvsnr source>/utils/deploy.py --release ees1.0.0-PI.1-sprint2`  
+$ `python <ees-prvsnr source>/utils/configure-eos.py --release ees1.0.0-PI.1-sprint2`  
 
 # Setup S3Client
 Execute Salt formula to setup:  
