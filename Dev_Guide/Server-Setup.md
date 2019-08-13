@@ -4,8 +4,8 @@ Before proceeding with Server setup refer to:
 * [Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User_Guide/Vagrant_Setup)
 * [SaltStack Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack-Setup)
 
-# Generate the required cluster configuration using deploy.py script
-Follow the steps mentioned [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide#generate-the-required-cluster-configuration-using-deploypy-script)
+# Generate the required cluster configuration using configure-eos.py script
+Follow the steps mentioned [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide#generate-the-required-cluster-configuration-using-configure-eos.py-script)
 
 # Provisioning EOS Components
 ## Provision entire system at once
