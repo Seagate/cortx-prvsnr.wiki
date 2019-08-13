@@ -3,6 +3,8 @@ OVA is kept at- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/ima
 Download OVA for VMware version.
 
 Note- When we create new VM please Edit VM and update settings to 4VCPU and 8GB RAM. 
+
+
 Step 2. Edit /etc/hosts and add below entries
 [root@ees-node1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
@@ -15,9 +17,11 @@ Step 2. Edit /etc/hosts and add below entries
 10.237.128.101  s3.seagate.com sts.seagate.com iam.seagate.com ees-node1
 #172.19.10.102 ees-node2-data
 
+
 Step 3. Run below command to check default gateway.
 #[root@ees-node1 ees-prvsnr]# ip route | grep default
 default via 10.237.128.1 dev ens33
+
 
 step 4. Git clone by running below command.
 #[root@ees-node1 ]# cd /opt/seagate
@@ -56,6 +60,7 @@ c. Access GitLab- http://gitlab.mero.colo.seagate.com and navigate to Settings->
 d. Copy SSH key generated in step b and click on 'ADD key'.
 
 e. Now Step no.4 should be work successfully.
+
 
 step 5. Git checkout.
 [root@ees-node1 ~]# cd ees-prvsnr/
@@ -116,6 +121,8 @@ Step 9.  Run command  :    $ salt-call saltutil.clear_cache
 output: 
  local:
     True
+
+
 Step 10. Run Command :  #  salt-call state.highstate
 Summary for local
 --------------
@@ -124,6 +131,8 @@ Failed:      0
 --------------
 Total states run:     101
 Total run time:   626.307 s
+
+
 
 Step 11. 
 #hctl mero status
@@ -166,6 +175,9 @@ Hosts:
 Step 12: Install s3iamcli, aws client and s3cmd client
 #salt-call state.apply components.s3client
 Note: currently s3iamcli createacccount fails due to python dependency
+
+
+
 Step 13.  Python linking to run s3iamcli commands
 ------------------------------------------------
 cd /bin
@@ -174,9 +186,13 @@ rm  /bin/python3
 ln -s /bin/python3.4 /bin/python3
 
 PS :: Python version linking is a workaround .
+
+
 Step 14 : Restart below services
 # systemctl restart s3authserver
 # systemctl restart haproxy
+
+
 
 Step 15 : Run -  s3iamcli  createaccount   
 #   s3iamcli createaccount -n s3user -e s3user@seagate.com
