@@ -36,7 +36,7 @@ To connect to node console over ssh:
 $ `vagrant ssh s3client`  
 
 ## Synchronize code
-To synchronize code in git repo on host (`~/projects/ees-prvsnr`) and `/opt/seagate/eesprvsnr`:  
+To synchronize code in git repo on host (`~/projects/ees-prvsnr`) and `/opt/seagate/ees-prvsnr`:  
 `vagrant rsync`
 
 ## Destroy Vagrantbox
