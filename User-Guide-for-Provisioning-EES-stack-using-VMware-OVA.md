@@ -1,0 +1,183 @@
+Step 1. Deploy OVA and create VM on ESXi.
+OVA is kept at- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
+Download OVA for VMware version.
+
+Note- When we create new VM please Edit VM and update settings to 4VCPU and 8GB RAM. 
+Step 2. Edit /etc/hosts and add below entries
+[root@ees-node1 ees-prvsnr]# cat /etc/hosts
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+
+# Cluster
+#172.16.10.101 ees-node1
+#172.16.10.102 ees-node2
+10.237.128.101  ees-node1
+10.237.128.101  s3.seagate.com sts.seagate.com iam.seagate.com ees-node1
+#172.19.10.102 ees-node2-data
+
+Step 3. Run below command to check default gateway.
+#[root@ees-node1 ees-prvsnr]# ip route | grep default
+default via 10.237.128.1 dev ens33
+
+step 4. Git clone by running below command.
+#[root@ees-node1 ]# cd /opt/seagate
+#[root@ees-node1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
+
+Note:If you are facing issue of ssh connection issue; then please follow below process to generate SSH key.
+a. Run command #ssh-keygen and generate SSH key.
+[root@ees-node1 ~]# ssh-keygen
+Generating public/private rsa key pair.
+Enter file in which to save the key (/root/.ssh/id_rsa): aditya
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in aditya.
+Your public key has been saved in aditya.pub.
+The key fingerprint is:
+SHA256:4VsS3jouCPpdnxI5LrADKUDtCOEPV8u4V1oCLD5sx/8 root@ees-node1
+The key's randomart image is:
++---[RSA 2048]----+
+|..o. .           |
+|oo o= .          |
+|=o=o + oo        |
+|.*++. =o +       |
+|o.oo.o .S o      |
+|+ o ..+  =       |
+|.o + ooo+        |
+|. o.o.+E o       |
+| ..... o+        |
++----[SHA256]-----+
+
+b. Run command below and copy public key.
+[root@ees-node1 .ssh]# cat id_rsa.pub
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQznmqnvdq2yV6fIXkp266nO7yCLjFNbgKslxBuX75vuTzBxzXE+nDfcPVj39EuaH04ciuP+HqHUtpuAuvGUzI+X+xuzuhLw/o3VqKtAKzHUfeMcN/+QWT7XTmA+HSkHxFKJEvhWCLTiL0nLhC1s6BJfmp+anxc0DQpcUIFck2jMQYrXdyKaGGeRQmBm8ftmtQYfi4bjLZ70hhkcnQYug5rct6brQ+E1EO9zdelvin2yu/OWFj6mFap2J/HH5dZETVovGewpn3i+3AJm3XGZIUz++XJuOQ4XRU0LwAXu6GzUz0Z root@ees-node1
+
+c. Access GitLab- http://gitlab.mero.colo.seagate.com and navigate to Settings-> SSH keys.
+
+d. Copy SSH key generated in step b and click on 'ADD key'.
+
+e. Now Step no.4 should be work successfully.
+
+step 5. Git checkout.
+[root@ees-node1 ~]# cd ees-prvsnr/
+#[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
+Switched to a new branch 'ees1.0.0-PI.1-sprint4'
+
+
+Step 6. Edit cluster.sls file and update gateway.
+#[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
+facts:
+    node_1:
+        fqdn: ees-node1
+        primary: yes
+        mgmt_if: ens33
+        data_if: ens33
+        # Metadata device
+        metadata_device: /dev/sdb
+        # Data drive
+        data_device_1: /dev/sdc
+        gateway_ip: 10.237.128.1
+    node_2:
+        fqdn: ees-node1
+        primary: no
+        mgmt_if: ens33
+        data_if: ens33
+        # Metadata device
+        metadata_device: /dev/sdb
+        # Data drive
+        data_device_1: /dev/sdc
+        gateway_ip: 10.237.128.1
+
+Step 7.
+Generate the required cluster configuration using deploy.py script
+NOTE: deploy.py uses python3.6 and pyYaml version needed is 5.1 and above.
+Use following commands to upgrade the pyYaml version:
+
+Update pyYaml to 5.1.1 version
+[root@ees-node1 ~]# yum install -y python36-pip
+[root@ees-node1 ~]# pip3 install pyyaml --upgrade
+Check the yaml version:
+[root@ees-node1 ~]# python3
+Python 3.6.8 (default, Apr 25 2019, 21:02:35) 
+[GCC 4.8.5 20150623 (Red Hat 4.8.5-36)] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import yaml
+>>> yaml.__version__
+'5.1.1'
+>>> exit()
+
+[root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/deploy.py release --release ees1.0.0-PI.1-sprint4
+
+Step 8.
+#[root@ees-node1 ees-prvsnr]# cat pillar/components/release.sls
+eos_release:
+  target_build: ees1.0.0-PI.1-sprint4
+
+Step 9.  Run command  :    $ salt-call saltutil.clear_cache
+output: 
+ local:
+    True
+Step 10. Run Command :  #  salt-call state.highstate
+Summary for local
+--------------
+Succeeded: 101 (changed=93)
+Failed:      0
+--------------
+Total states run:     101
+Total run time:   626.307 s
+
+Step 11. 
+#hctl mero status
+Cluster disposition: ONLINE
+  cluster info:
+    SNS pool:   0x6f00000000000001:0x20 "default"
+    DIX pool:   0x6f00000000000001:0x2d
+    profile:    0x7000000000000001:0x35
+    Filesystem stats:
+      Total space:    1,073,741,824
+      Free space:     1,073,741,824
+      Total segments:   537,888,064
+      Free segments:    537,750,200
+
+Hosts:
+  [   online] 0x6e00000000000001:0x6    ees-node1
+  [   online] 0x7200000000000001:0xa      172.19.10.101@tcp:12345:34:101 halon (RC)
+  [   online] 0x7300000000000001:0xb        CST_HA
+  [   online] 0x7300000000000001:0xc        CST_RMS
+  [   online] 0x7200000000000001:0xd      172.19.10.101@tcp:12345:44:101 confd
+  [   online] 0x7300000000000001:0xe        CST_CONFD
+  [   online] 0x7300000000000001:0xf        CST_RMS (principal)
+  [   online] 0x7200000000000001:0x10     172.19.10.101@tcp:12345:41:401 ioservice
+  [   online] 0x7300000000000001:0x11       CST_RMS
+  [   online] 0x7300000000000001:0x12       CST_IOS
+  [   online] 0x7300000000000001:0x13       CST_SNS_REP
+  [   online] 0x7300000000000001:0x14       CST_SNS_REB
+  [   online] 0x7300000000000001:0x15       CST_ADDB2
+  [   online] 0x7300000000000001:0x16       CST_CAS
+  [   online] 0x7300000000000001:0x17       CST_ISCS
+  [   online] 0x7200000000000001:0x18     172.19.10.101@tcp:12345:41:303 s3server
+  [   online] 0x7300000000000001:0x19       CST_RMS
+  [   online] 0x7200000000000001:0x1a     172.19.10.101@tcp:12345:41:304 s3server
+  [   online] 0x7300000000000001:0x1b       CST_RMS
+  [   online] 0x7200000000000001:0x1c     172.19.10.101@tcp:12345:41:305 s3server
+  [   online] 0x7300000000000001:0x1d       CST_RMS
+  [   online] 0x7200000000000001:0x1e     172.19.10.101@tcp:12345:41:306 s3server
+  [   online] 0x7300000000000001:0x1f       CST_RMS
+
+Step 12: Install s3iamcli, aws client and s3cmd client
+#salt-call state.apply components.s3client
+Note: currently s3iamcli createacccount fails due to python dependency
+Step 13.  Python linking to run s3iamcli commands
+------------------------------------------------
+cd /bin
+ll pyth*
+rm  /bin/python3
+ln -s /bin/python3.4 /bin/python3
+
+PS :: Python version linking is a workaround .
+Step 14 : Restart below services
+# systemctl restart s3authserver
+# systemctl restart haproxy
+
+Step 15 : Run -  s3iamcli  createaccount   
+#   s3iamcli createaccount -n s3user -e s3user@seagate.com
+Step 16 : Add access key and secret key in AWS and S3cmd config files to run s3 commands.
