@@ -1,9 +1,11 @@
 **Step 1.** Deploy OVA and create VM on ESXi.
+
 OVA is kept at- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
+
 Download OVA for VMware version.
 Note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html to understand how to deploy VM on ESXi host using OVA.
 
-Note- 
+**Note-** 
 1. After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM as below.
 ![image](uploads/78c17f03e477fe0ecd36d40b34bf0b06/image.png)
 
@@ -23,13 +25,13 @@ Note-
 #172.19.10.102 ees-node2-data
 ```
 
-Step 3. Run below command to check default gateway.
+**Step 3.** Run below command to check default gateway.
 ```
 #[root@ees-node1 ees-prvsnr]# ip route | grep default
 default via 10.237.128.1 dev ens33
 ```
 
-step 4. Git clone by running below command.
+**Step 4.** Git clone by running below command.
 ```
 #[root@ees-node1 ]# cd /opt/seagate
 #[root@ees-node1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
@@ -72,14 +74,14 @@ d. Copy SSH key generated in step b and click on 'ADD key'.
 e. Now Step no.4 should be work successfully.
 
 
-**step 5.** Git checkout - switch required branch or build tag
+**Step 5.** Git checkout - switch required branch or build tag
 ```
 [root@ees-node1 ~]# cd ees-prvsnr/
 #[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
 
-Step 6. Edit cluster.sls file and update gateway.
+**Step 6.** Edit cluster.sls file and update gateway.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
 facts:
@@ -104,7 +106,7 @@ facts:
         data_device_1: /dev/sdc
         gateway_ip: 10.237.128.1
 ```
-Step 7.
+**Step 7:**
 Generate the required cluster configuration using configure-eos.py script
 NOTE: configure-eos.py uses python3.6 and pyYaml version needed is 5.1 and above.
 Use following commands to upgrade the pyYaml version:
@@ -127,13 +129,13 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 [root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
 ```
-Step 8.
+**Step 8.** Verify release.sls is updated with build tag
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/release.sls
 eos_release:
   target_build: ees1.0.0-PI.1-sprint4
 ```
-Step 9.  Run command  :
+**Step 9.**  Run command  
 ``` 
 $ salt-call saltutil.clear_cache
 ```
@@ -143,7 +145,7 @@ output:
     True
 ```
 
-Step 10. Run Command : 
+**Step 10**. Run Command 
 ```
  #  salt-call state.highstate
 ```
@@ -159,7 +161,7 @@ Total run time:   626.307 s
 ```
 
 
-Step 11. 
+**Step 11.** Check cluster status
 ```
 #hctl mero status
 ```
@@ -205,10 +207,10 @@ Step 12: Install s3iamcli, aws client and s3cmd client
 ```
 #salt-call state.apply components.s3client
 ```
-**Note: **currently s3iamcli createacccount fails due to python dependency
+**Note:** currently s3iamcli createacccount fails due to python dependency
 
 
-Step 13.  Python linking to run s3iamcli commands
+**Step 13.**  Python linking to run s3iamcli commands
 ------------------------------------------------
 ```
 cd /bin
@@ -219,14 +221,14 @@ ln -s /bin/python3.4 /bin/python3
 PS :: Python version linking is a workaround .
 
 
-Step 14 : Restart below services
+**Step 14** : Restart below services
 ```
 # systemctl restart s3authserver
 # systemctl restart haproxy
 ```
 
 
-Step 15 : Run -  s3iamcli  createaccount   
+**Step 15** : Run -  s3iamcli  createaccount   
 ```
 #   s3iamcli createaccount -n s3user -e s3user@seagate.com
 ````
