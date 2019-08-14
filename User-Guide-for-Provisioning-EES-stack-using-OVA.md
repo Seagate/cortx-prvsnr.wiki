@@ -19,6 +19,7 @@ After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM a
 
 # Modify /etc/hosts entries in Deployed VM.
 Power ON VM and Login using putty with default credentials. i.e. root/seagate
+Note- Provide IP of your VM 
 ```
 [root@ees-node1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
