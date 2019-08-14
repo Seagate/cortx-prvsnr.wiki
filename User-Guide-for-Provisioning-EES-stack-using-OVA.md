@@ -42,6 +42,7 @@ default via 10.237.128.1 dev ens33
 # Git clone latest Repo
 ```
 #[root@ees-node1 ]# cd /opt/seagate
+#rm -rf ees-prvsnr
 #[root@ees-node1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 ```
 Note:If you are facing below issue, then please follow below process to generate SSH key.
@@ -100,11 +101,7 @@ For tagged builds:
 [root@ees-node1 ~]# cd ees-prvsnr/
 #[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
-```
-For non tagged builds (Intermediate builds)- e.g master/1198
-```
-[root@ees-node1 ees-prvsnr]# git checkout -b 1198
-```
+
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
@@ -138,7 +135,7 @@ Use following commands to upgrade the pyYaml version:
 Update pyYaml to 5.1.1 version
 ```
 [root@ees-node1 ~]# yum install -y python36-pip
-[root@ees-node1 ~]# pip3 install pyyaml --upgrade
+
 ```
 Check the yaml version:
 ```
