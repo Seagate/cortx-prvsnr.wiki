@@ -134,7 +134,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 [root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
 ```
-# Verify release.sls for Build tag.
+# Verify release.sls for Build tag and running salt-call highstate.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/release.sls
 eos_release:
@@ -242,4 +242,5 @@ PS :: Python version linking is a workaround .
 
 # Known issues and FAQ
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Provisioner-FAQ
-Note: Please refer release notes shared by DEV team with every released build to QA.
+
+Note: Please refer release notes shared by DEV team for known issues.
