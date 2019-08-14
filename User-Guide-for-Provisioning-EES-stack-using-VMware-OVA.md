@@ -140,7 +140,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 eos_release:
   target_build: ees1.0.0-PI.1-sprint4
 ```
-# Clear cache of VM  
+### Clear cache of VM  
 ``` 
 $ salt-call saltutil.clear_cache
 ```
@@ -150,7 +150,7 @@ output:
     True
 ```
 
-# Run salt-call highstate
+### Run salt-call highstate
 ```
  #  salt-call state.highstate
 ```
@@ -166,7 +166,7 @@ Total run time:   626.307 s
 ```
 
 
-# Check cluster status
+### Check cluster status
 ```
 #hctl mero status
 ```
@@ -216,7 +216,7 @@ Hosts:
 **Note:** currently s3iamcli createacccount fails due to python dependency
 
 
-# Python linking to run s3iamcli commands
+### Python linking to run s3iamcli commands
 
 ```
 cd /bin
@@ -227,15 +227,19 @@ ln -s /bin/python3.4 /bin/python3
 PS :: Python version linking is a workaround .
 
 
-# Restart of services
+### Restart of services
 ```
 # systemctl restart s3authserver
 # systemctl restart haproxy
 ```
 
 
-# S3 account creation using s3iamcli    
+### S3 account creation using s3iamcli    
 ```
 #   s3iamcli createaccount -n s3user -e s3user@seagate.com
 ````
-# Modify AWS and S3cfg configs with access key and secret key.
+### Modify AWS and S3cfg configs with access key and secret key.
+
+# Known issues and FAQ
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Provisioner-FAQ
+Note: Please refer release notes shared by DEV team with every released build to QA.
