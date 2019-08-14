@@ -80,12 +80,16 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQz
 
 
 # Git checkout - switch required branch or build tag
+For tagged builds:
 ```
 [root@ees-node1 ~]# cd ees-prvsnr/
 #[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
-
+For non tagged builds (Intermediate builds)- e.g master/1198
+```
+[root@ees-node1 ees-prvsnr]# git checkout -b 1198
+```
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
