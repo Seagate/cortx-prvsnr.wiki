@@ -19,6 +19,7 @@ After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM a
 
 # Modify /etc/hosts entries in Deployed VM.
 Power ON VM and Login using putty with default credentials. i.e. root/seagate
+
 Note- Provide IP of your VM 
 ```
 [root@ees-node1 ees-prvsnr]# cat /etc/hosts
@@ -101,10 +102,9 @@ For tagged builds:
 [root@ees-node1 ~]# cd ees-prvsnr/
 #[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
-
+```
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
-
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
 facts:
     node_1:
@@ -191,7 +191,10 @@ Failed:      0
 Total states run:     101
 Total run time:   626.307 s
 ```
-
+### Bootstrap the Cluster
+```
+$ salt-call state.apply components.post_setup
+``` 
 
 ### Check cluster status
 ```
@@ -252,7 +255,6 @@ rm  /bin/python3
 ln -s /bin/python3.4 /bin/python3
 ```
 PS :: Python version linking is a workaround .
-
 
 ### Restart of services
 ```
