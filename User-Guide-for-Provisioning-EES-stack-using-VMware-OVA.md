@@ -1,15 +1,15 @@
-Step 1. Deploy OVA and create VM on ESXi.
+**Step 1.** Deploy OVA and create VM on ESXi.
 OVA is kept at- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
 Download OVA for VMware version.
-note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html to understand how to deploy VM on ESXi host using OVA.
+Note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html to understand how to deploy VM on ESXi host using OVA.
 
 Note- 
 1. After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM as below.
 ![image](uploads/78c17f03e477fe0ecd36d40b34bf0b06/image.png)
 
-2. 
 
-Step 2. Edit /etc/hosts and add below entries
+
+**Step 2.** Edit /etc/hosts and add below entries
 ```
 [root@ees-node1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
@@ -35,6 +35,7 @@ step 4. Git clone by running below command.
 #[root@ees-node1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 ```
 Note:If you are facing issue of ssh connection issue; then please follow below process to generate SSH key.
+
 a. Run command #ssh-keygen and generate SSH key.
 ```
 [root@ees-node1 ~]# ssh-keygen
@@ -71,7 +72,7 @@ d. Copy SSH key generated in step b and click on 'ADD key'.
 e. Now Step no.4 should be work successfully.
 
 
-step 5. Git checkout.
+**step 5.** Git checkout - switch required branch or build tag
 ```
 [root@ees-node1 ~]# cd ees-prvsnr/
 #[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
@@ -201,9 +202,10 @@ Hosts:
   [   online] 0x7300000000000001:0x1f       CST_RMS
 ```
 Step 12: Install s3iamcli, aws client and s3cmd client
+```
 #salt-call state.apply components.s3client
-Note: currently s3iamcli createacccount fails due to python dependency
-
+```
+**Note: **currently s3iamcli createacccount fails due to python dependency
 
 
 Step 13.  Python linking to run s3iamcli commands
