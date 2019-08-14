@@ -136,14 +136,23 @@ Type "help", "copyright", "credits" or "license" for more information.
 '5.1.1'
 >>> exit()
 ```
+For tagged build:
 ```
 [root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
 ```
+
 # Verify release.sls for Build tag and running salt-call highstate.
+For tagged builds:
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/release.sls
 eos_release:
   target_build: ees1.0.0-PI.1-sprint4
+```
+For non tagged builds : e.g master/1198
+```
+[root@ees-node1 ees-prvsnr]# cat /opt/seagate/ees-prvsnr/pillar/components/release.sls 
+eos_release:
+    target_build: ../master/1198
 ```
 ### Clear cache of VM  
 ``` 
