@@ -44,7 +44,7 @@ default via 10.237.128.1 dev ens33
 #[root@ees-node1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 ```
 Note:If you are facing below issue, then please follow below process to generate SSH key.
-[root@ees-node1 opt]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
+```[root@ees-node1 opt]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 Cloning into 'ees-prvsnr'...
 The authenticity of host '[gitlab.mero.colo.seagate.com]:6022 ([10.230.167.155]:6022)' can't be established.
 ECDSA key fingerprint is SHA256:Ljse9brJ+qWzUVZu3lFBH1lZb46+Zui2b6ctzBSyZeU.
@@ -56,6 +56,7 @@ fatal: Could not read from remote repository.
 
 Please make sure you have the correct access rights
 and the repository exists.
+```
 
 ### ssh-keygen and generate SSH key.
 ```
