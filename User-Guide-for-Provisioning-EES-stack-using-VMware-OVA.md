@@ -3,6 +3,7 @@
 OVA is kept at- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
 
 Download OVA for VMware version.
+
 Note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html to understand how to deploy VM on ESXi host using OVA.
 
 **Note-** 
@@ -108,7 +109,9 @@ facts:
 ```
 **Step 7:**
 Generate the required cluster configuration using configure-eos.py script
+
 NOTE: configure-eos.py uses python3.6 and pyYaml version needed is 5.1 and above.
+
 Use following commands to upgrade the pyYaml version:
 Update pyYaml to 5.1.1 version
 ```
@@ -232,4 +235,4 @@ PS :: Python version linking is a workaround .
 ```
 #   s3iamcli createaccount -n s3user -e s3user@seagate.com
 ````
-Step 16 : Add access key and secret key in AWS and S3cmd config files to run s3 commands.
+**Step 16 **: Add access key and secret key in AWS and S3cmd config files to run s3 commands.
