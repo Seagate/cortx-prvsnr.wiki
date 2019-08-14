@@ -74,6 +74,7 @@ The key's randomart image is:
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQznmqnvdq2yV6fIXkp266nO7yCLjFNbgKslxBuX75vuTzBxzXE+nDfcPVj39EuaH04ciuP+HqHUtpuAuvGUzI+X+xuzuhLw/o3VqKtAKzHUfeMcN/+QWT7XTmA+HSkHxFKJEvhWCLTiL0nLhC1s6BJfmp+anxc0DQpcUIFck2jMQYrXdyKaGGeRQmBm8ftmtQYfi4bjLZ70hhkcnQYug5rct6brQ+E1EO9zdelvin2yu/OWFj6mFap2J/HH5dZETVovGewpn3i+3AJm3XGZIUz++XJuOQ4XRU0LwAXu6GzUz0Z root@ees-node1
 ```
 ### Access GitLab- http://gitlab.mero.colo.seagate.com and navigate to Settings-> SSH keys.
+![image](uploads/9c5031085324055a32dbe2e7e05b1130/image.png)
 
 ### Copy SSH key generated and click on 'ADD key'.
 
