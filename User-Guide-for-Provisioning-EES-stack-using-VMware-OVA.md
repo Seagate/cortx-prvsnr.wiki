@@ -28,7 +28,7 @@ Note
 #172.19.10.102 ees-node2-data
 ```
 
-**Step 3.** Run below command to check default gateway.
+# Run below command to check default gateway.
 ```
 #[root@ees-node1 ees-prvsnr]# ip route | grep default
 default via 10.237.128.1 dev ens33
