@@ -1,6 +1,6 @@
 [[_TOC_]]
 
-# Deploy OVA and create VM on ESXi.
+# Deploy OVA and create VM on ESXi host.
 
 Download latest OVA from- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
 
@@ -17,7 +17,7 @@ After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM a
 
 
 
-# Edit /etc/hosts and add below entries
+# Modify /etc/hosts entries in Deployed VM.
 ```
 [root@ees-node1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
@@ -31,20 +31,20 @@ After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM a
 #172.19.10.102 ees-node2-data
 ```
 
-# Run below command to check default gateway.
+# Verify default gateway for VM.
 ```
 #[root@ees-node1 ees-prvsnr]# ip route | grep default
 default via 10.237.128.1 dev ens33
 ```
 
-**Step 4.** Git clone by running below command.
+# Git clone latest Repo
 ```
 #[root@ees-node1 ]# cd /opt/seagate
 #[root@ees-node1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 ```
 Note:If you are facing issue of ssh connection issue; then please follow below process to generate SSH key.
 
-a. Run command #ssh-keygen and generate SSH key.
+### ssh-keygen and generate SSH key.
 ```
 [root@ees-node1 ~]# ssh-keygen
 Generating public/private rsa key pair.
@@ -68,26 +68,24 @@ The key's randomart image is:
 | ..... o+        |
 +----[SHA256]-----+
 ```
-b. Run command below and copy public key.
+### copy public key and add into GitLAB.
 ```
 [root@ees-node1 .ssh]# cat id_rsa.pub
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQznmqnvdq2yV6fIXkp266nO7yCLjFNbgKslxBuX75vuTzBxzXE+nDfcPVj39EuaH04ciuP+HqHUtpuAuvGUzI+X+xuzuhLw/o3VqKtAKzHUfeMcN/+QWT7XTmA+HSkHxFKJEvhWCLTiL0nLhC1s6BJfmp+anxc0DQpcUIFck2jMQYrXdyKaGGeRQmBm8ftmtQYfi4bjLZ70hhkcnQYug5rct6brQ+E1EO9zdelvin2yu/OWFj6mFap2J/HH5dZETVovGewpn3i+3AJm3XGZIUz++XJuOQ4XRU0LwAXu6GzUz0Z root@ees-node1
 ```
-c. Access GitLab- http://gitlab.mero.colo.seagate.com and navigate to Settings-> SSH keys.
+### Access GitLab- http://gitlab.mero.colo.seagate.com and navigate to Settings-> SSH keys.
 
-d. Copy SSH key generated in step b and click on 'ADD key'.
-
-e. Now Step no.4 should be work successfully.
+### Copy SSH key generated in step b and click on 'ADD key'.
 
 
-**Step 5.** Git checkout - switch required branch or build tag
+# Git checkout - switch required branch or build tag
 ```
 [root@ees-node1 ~]# cd ees-prvsnr/
 #[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
 
-**Step 6.** Edit cluster.sls file and update gateway.
+# Edit cluster.sls file and update gateway, Preferred dta and Mgmt interface.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
 facts:
@@ -112,10 +110,9 @@ facts:
         data_device_1: /dev/sdc
         gateway_ip: 10.237.128.1
 ```
-**Step 7:**
-Generate the required cluster configuration using configure-eos.py script
+# Generate the required cluster configuration using configure-eos.py script
 
-NOTE: configure-eos.py uses python3.6 and pyYaml version needed is 5.1 and above.
+### configure-eos.py uses python3.6 and pyYaml version needed is 5.1 and above.
 
 Use following commands to upgrade the pyYaml version:
 Update pyYaml to 5.1.1 version
@@ -143,7 +140,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 eos_release:
   target_build: ees1.0.0-PI.1-sprint4
 ```
-**Step 9.**  Run command  
+# Clear cache of VM  
 ``` 
 $ salt-call saltutil.clear_cache
 ```
@@ -153,7 +150,7 @@ output:
     True
 ```
 
-**Step 10**. Run Command 
+# Running salt-call highstate
 ```
  #  salt-call state.highstate
 ```
@@ -169,7 +166,7 @@ Total run time:   626.307 s
 ```
 
 
-**Step 11.** Check cluster status
+# Check cluster status
 ```
 #hctl mero status
 ```
