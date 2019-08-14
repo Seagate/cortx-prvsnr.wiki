@@ -75,7 +75,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQz
 ```
 ### Access GitLab- http://gitlab.mero.colo.seagate.com and navigate to Settings-> SSH keys.
 
-### Copy SSH key generated in step b and click on 'ADD key'.
+### Copy SSH key generated and click on 'ADD key'.
 
 
 # Git checkout - switch required branch or build tag
@@ -85,7 +85,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQz
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
 
-# Edit cluster.sls file and update gateway, Preferred dta and Mgmt interface.
+# Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
 facts:
@@ -134,7 +134,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 [root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
 ```
-**Step 8.** Verify release.sls is updated with build tag
+# Verify release.sls for Build tag.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/release.sls
 eos_release:
@@ -150,7 +150,7 @@ output:
     True
 ```
 
-# Running salt-call highstate
+# Run salt-call highstate
 ```
  #  salt-call state.highstate
 ```
@@ -208,14 +208,15 @@ Hosts:
   [   online] 0x7200000000000001:0x1e     172.19.10.101@tcp:12345:41:306 s3server
   [   online] 0x7300000000000001:0x1f       CST_RMS
 ```
-Step 12: Install s3iamcli, aws client and s3cmd client
+
+# Install s3iamcli, aws client and s3cmd client
 ```
 #salt-call state.apply components.s3client
 ```
 **Note:** currently s3iamcli createacccount fails due to python dependency
 
 
-Python linking to run s3iamcli commands
+# Python linking to run s3iamcli commands
 
 ```
 cd /bin
@@ -226,15 +227,15 @@ ln -s /bin/python3.4 /bin/python3
 PS :: Python version linking is a workaround .
 
 
-**Step 14** : Restart below services
+# Restart of services
 ```
 # systemctl restart s3authserver
 # systemctl restart haproxy
 ```
 
 
-**Step 15** : Run -  s3iamcli  createaccount   
+# S3 account creation using s3iamcli    
 ```
 #   s3iamcli createaccount -n s3user -e s3user@seagate.com
 ````
-**Step 16 **: Add access key and secret key in AWS and S3cmd config files to run s3 commands.
+# Modify AWS and S3cfg configs with access key and secret key.
