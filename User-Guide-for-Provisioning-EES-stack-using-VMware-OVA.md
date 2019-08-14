@@ -12,7 +12,7 @@ Note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsph
 After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM as below.
 ![image](uploads/78c17f03e477fe0ecd36d40b34bf0b06/image.png)
 
-### Increase Data and MetaData as required.
+### Increase Data and MetaData disk as required.
 ![image](uploads/bce2af327ccbd60bd180b62172557ea8/image.png)
 
 
