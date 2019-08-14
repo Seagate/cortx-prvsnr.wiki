@@ -1,8 +1,10 @@
 Step 1. Deploy OVA and create VM on ESXi.
 OVA is kept at- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
 Download OVA for VMware version.
+note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html to understand how to deploy VM on ESXi host using OVA.
 
-Note- When we create new VM please Edit VM and update settings to 4VCPU and 8GB RAM. 
+Note- After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM as below.
+![image](uploads/78c17f03e477fe0ecd36d40b34bf0b06/image.png)
 
 
 Step 2. Edit /etc/hosts and add below entries
