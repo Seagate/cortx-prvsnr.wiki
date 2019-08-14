@@ -104,6 +104,7 @@ Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
+
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
 facts:
     node_1:
