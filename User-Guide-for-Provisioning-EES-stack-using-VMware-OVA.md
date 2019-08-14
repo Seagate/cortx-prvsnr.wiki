@@ -1,4 +1,6 @@
-**Step 1.** Deploy OVA and create VM on ESXi.
+[[_TOC_]]
+
+# Deploy OVA and create VM on ESXi.
 
 OVA is kept at- http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/
 
@@ -6,13 +8,13 @@ Download OVA for VMware version.
 
 Note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html to understand how to deploy VM on ESXi host using OVA.
 
-**Note-** 
+Note
 1. After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM as below.
 ![image](uploads/78c17f03e477fe0ecd36d40b34bf0b06/image.png)
 
 
 
-**Step 2.** Edit /etc/hosts and add below entries
+# Edit /etc/hosts and add below entries
 ```
 [root@ees-node1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
@@ -213,8 +215,8 @@ Step 12: Install s3iamcli, aws client and s3cmd client
 **Note:** currently s3iamcli createacccount fails due to python dependency
 
 
-**Step 13.**  Python linking to run s3iamcli commands
-------------------------------------------------
+Python linking to run s3iamcli commands
+
 ```
 cd /bin
 ll pyth*
