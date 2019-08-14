@@ -190,11 +190,22 @@ $ `salt-call state.highstate`
 
 This setups the components in below order and bootstraps the cluster:
 * components.system
+$ `$ salt-call state.apply components.system`
+
 * components.sspl
+$ `$ salt-call state.apply components.sspl`
+
 * components.eoscore  
+$ `$ salt-call state.apply components.eoscore`
+
 * components.halon
+$ `$ salt-call state.apply components.halon`
+
 * components.s3server
+$ `$ salt-call state.apply components.s3server`
+
 * ~~components.post_setup  [Bootstraps the cluster]~~  
+$ ~~`$ salt-call state.apply components.post)setup`~~
 
 ### Bootstrap the Cluster
 $ `salt-call state.apply components.post_setup`
@@ -214,25 +225,3 @@ $ salt-call state.apply components.eoscore.teardown
 $ salt-call state.apply components.sspl.teardown
 $ salt-call state.apply components.system.teardown
 ```  
-
-# Install the EOS components with different target release on the vagrant VM
-**To install all the EOS components from specific CI build release**  
-
-```
-$ python ./utils/configure-eos.py --release ees1.0.0-PI.1-sprint1
-$ salt-call state.highstate
-$ salt-call state.apply components.post_setup  
-```  
-**OR**  
-
-**You can also install the specific component**.  
-
-**Note**: Following is the recommended sequence as per the dependencies. 
-```
-$ salt-call state.apply components.system
-$ salt-call state.apply components.sspl
-$ salt-call state.apply components.eoscore  
-$ salt-call state.apply components.halon
-$ salt-call state.apply components.s3server
-$ salt-call state.apply components.post_setup  
-```
