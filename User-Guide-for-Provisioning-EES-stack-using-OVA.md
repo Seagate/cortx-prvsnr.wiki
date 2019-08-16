@@ -106,27 +106,56 @@ Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
 #[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
-facts:
-    node_1:
-        fqdn: ees-node1
-        primary: yes
-        mgmt_if: ens33
-        data_if: ens33
-        # Metadata device
-        metadata_device: /dev/sdb
-        # Data drive
-        data_device_1: /dev/sdc
-        gateway_ip: 10.237.128.1
-    node_2:
-        fqdn: ees-node1
-        primary: no
-        mgmt_if: ens33
-        data_if: ens33
-        # Metadata device
-        metadata_device: /dev/sdb
-        # Data drive
-        data_device_1: /dev/sdc
-        gateway_ip: 10.237.128.1
+cluster:
+  type: single        # single/ees/ecs
+  node_list:
+    - eosnode-1
+    - eosnode-2
+  eosnode-1:
+    fqdn: eosnode-1
+    is_primary: true
+    network:
+      mgmt_if:                        # Management network interfaces for bonding
+        - mgmt0
+        # - ifcfg-enp0s8
+      data_if:                        # Management network interfaces for bonding
+        - data0
+        # - ifcfg-enp0s9
+      gateway_ip: 10.230.160.1
+    storage:
+      metadata_device:                # Device for /var/mero and possibly SWAP
+        - /dev/sdb
+      data_devices:                   # Data device/LUN from storage enclosure
+        - /dev/sdc
+  eosnode-2:
+    fqdn: eosnode-2
+    is_primary: false
+    network:
+      mgmt_if:                        # Management network interfaces for bonding
+        - mgmt0
+        # - ifcfg-enp0s8
+      data_if:                        # Management network interfaces for bonding
+        - data0
+        # - ifcfg-enp0s9
+      gateway_ip: 10.230.160.1
+    storage:
+      metadata_device:                # Device for /var/mero and possibly SWAP
+        - /dev/sdb
+      data_devices:                   # Data device/LUN from storage enclosure
+        - /dev/sdc
+  storage_enclosure:
+    - id: storage_node_1                  # equivalent to fqdn for server node
+      type: 5U84                          # Type of enclosure. E.g. 5U84/PODS
+      controller:
+        type: gallium                   # Type of controller on storage node. E.g. gallium/indium/sati
+        mc:
+          - ip:
+            port:
+          - ip:
+            port:
+        user:
+        password:
+
 ```
 # Generate the required cluster configuration using configure-eos.py script
 
