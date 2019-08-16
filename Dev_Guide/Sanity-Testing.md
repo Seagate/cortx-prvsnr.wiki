@@ -14,7 +14,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * NOTE: You can check installed RPM'S with this commands `rpm -qa |grep` **Your rpm name**
 >
 > * Runs these commands (Execution of sspl sanity test suite)  
-> $ `yum install -y sspl-test`
+> $ `yum install -y sspl-test`  
 > $ `cd /opt/seagate/sspl/test`  
 > $ `/opt/seagate/sspl/sspl_init`   
 > $ `./run_tests.sh`  
