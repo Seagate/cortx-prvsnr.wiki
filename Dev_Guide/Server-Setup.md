@@ -69,6 +69,43 @@ $ `hctl mero bootstrap`
 
 Check status  
 $ `watch -d hctl mero status`
+```
+Cluster disposition: ONLINE
+  cluster info:
+    SNS pool:   0x6f00000000000001:0x20 "default"
+    DIX pool:   0x6f00000000000001:0x2d
+    profile:    0x7000000000000001:0x35
+    Filesystem stats:
+      Total space:    1,073,741,824
+      Free space:     1,073,741,824
+      Total segments:   537,888,064
+      Free segments:    537,750,200
+
+Hosts:
+  [   online] 0x6e00000000000001:0x6    ees-node1
+  [   online] 0x7200000000000001:0xa      172.19.10.101@tcp:12345:34:101 halon (RC)
+  [   online] 0x7300000000000001:0xb        CST_HA
+  [   online] 0x7300000000000001:0xc        CST_RMS
+  [   online] 0x7200000000000001:0xd      172.19.10.101@tcp:12345:44:101 confd
+  [   online] 0x7300000000000001:0xe        CST_CONFD
+  [   online] 0x7300000000000001:0xf        CST_RMS (principal)
+  [   online] 0x7200000000000001:0x10     172.19.10.101@tcp:12345:41:401 ioservice
+  [   online] 0x7300000000000001:0x11       CST_RMS
+  [   online] 0x7300000000000001:0x12       CST_IOS
+  [   online] 0x7300000000000001:0x13       CST_SNS_REP
+  [   online] 0x7300000000000001:0x14       CST_SNS_REB
+  [   online] 0x7300000000000001:0x15       CST_ADDB2
+  [   online] 0x7300000000000001:0x16       CST_CAS
+  [   online] 0x7300000000000001:0x17       CST_ISCS
+  [   online] 0x7200000000000001:0x18     172.19.10.101@tcp:12345:41:303 s3server
+  [   online] 0x7300000000000001:0x19       CST_RMS
+  [   online] 0x7200000000000001:0x1a     172.19.10.101@tcp:12345:41:304 s3server
+  [   online] 0x7300000000000001:0x1b       CST_RMS
+  [   online] 0x7200000000000001:0x1c     172.19.10.101@tcp:12345:41:305 s3server
+  [   online] 0x7300000000000001:0x1d       CST_RMS
+  [   online] 0x7200000000000001:0x1e     172.19.10.101@tcp:12345:41:306 s3server
+  [   online] 0x7300000000000001:0x1f       CST_RMS
+```
 
 **Ensure all the services are in **online** state.**
 **EOS Single node cluster is now ready to use.**
