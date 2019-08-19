@@ -24,32 +24,33 @@ Power ON VM and Login using putty with default credentials. i.e. root/seagate
 
 Note- Provide IP of your VM 
 ```
-[root@ees-node1 ees-prvsnr]# cat /etc/hosts
+[root@eosnode-1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
 
 # Cluster
-#172.16.10.101 ees-node1
-#172.16.10.102 ees-node2
-10.237.128.101  ees-node1
-10.237.128.101  s3.seagate.com sts.seagate.com iam.seagate.com ees-node1
-#172.19.10.102 ees-node2-data
+#172.16.10.101 eosnode-1
+#172.16.10.102 eosnode-2
+10.237.128.101 eosnode-1
+10.237.128.101 s3.seagate.com sts.seagate.com iam.seagate.com eosnode-1
+#172.19.10.102 eosnode-1-data
 ```
 
 # Verify default gateway for VM.
 ```
-#[root@ees-node1 ees-prvsnr]# ip route | grep default
+#[root@eosnode-1 ees-prvsnr]# ip route | grep default
 default via 10.237.128.1 dev ens33
 ```
-
+If not present, add using command:
+$ `route add default gw 10.237.128.1 dev ens33`
 # Git clone latest Repo
 ```
-#[root@ees-node1 ]# cd /opt/seagate
-#rm -rf ees-prvsnr
-#[root@ees-node1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
+#[root@eosnode-1 ]# cd /opt/seagate  
+#rm -rf ees-prvsnr  
+#[root@eosnode-1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git  
 ```
 Note:If you are facing below issue, then please follow below process to generate SSH key.
-```[root@ees-node1 opt]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
+```[root@eosnode-1 opt]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 Cloning into 'ees-prvsnr'...
 The authenticity of host '[gitlab.mero.colo.seagate.com]:6022 ([10.230.167.155]:6022)' can't be established.
 ECDSA key fingerprint is SHA256:Ljse9brJ+qWzUVZu3lFBH1lZb46+Zui2b6ctzBSyZeU.
@@ -65,7 +66,7 @@ and the repository exists.
 
 ### ssh-keygen and generate SSH key.
 ```
-[root@ees-node1 ~]# ssh-keygen
+[root@eosnode-1 ~]# ssh-keygen
 Generating public/private rsa key pair.
 Enter file in which to save the key (/root/.ssh/id_rsa): aditya
 Enter passphrase (empty for no passphrase):
@@ -73,7 +74,7 @@ Enter same passphrase again:
 Your identification has been saved in aditya.
 Your public key has been saved in aditya.pub.
 The key fingerprint is:
-SHA256:4VsS3jouCPpdnxI5LrADKUDtCOEPV8u4V1oCLD5sx/8 root@ees-node1
+SHA256:4VsS3jouCPpdnxI5LrADKUDtCOEPV8u4V1oCLD5sx/8 root@eosnode-1
 The key's randomart image is:
 +---[RSA 2048]----+
 |..o. .           |
@@ -89,8 +90,8 @@ The key's randomart image is:
 ```
 ### copy public key and add into GitLAB.
 ```
-[root@ees-node1 .ssh]# cat id_rsa.pub
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQznmqnvdq2yV6fIXkp266nO7yCLjFNbgKslxBuX75vuTzBxzXE+nDfcPVj39EuaH04ciuP+HqHUtpuAuvGUzI+X+xuzuhLw/o3VqKtAKzHUfeMcN/+QWT7XTmA+HSkHxFKJEvhWCLTiL0nLhC1s6BJfmp+anxc0DQpcUIFck2jMQYrXdyKaGGeRQmBm8ftmtQYfi4bjLZ70hhkcnQYug5rct6brQ+E1EO9zdelvin2yu/OWFj6mFap2J/HH5dZETVovGewpn3i+3AJm3XGZIUz++XJuOQ4XRU0LwAXu6GzUz0Z root@ees-node1
+[root@eosnode-1 .ssh]# cat id_rsa.pub
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQznmqnvdq2yV6fIXkp266nO7yCLjFNbgKslxBuX75vuTzBxzXE+nDfcPVj39EuaH04ciuP+HqHUtpuAuvGUzI+X+xuzuhLw/o3VqKtAKzHUfeMcN/+QWT7XTmA+HSkHxFKJEvhWCLTiL0nLhC1s6BJfmp+anxc0DQpcUIFck2jMQYrXdyKaGGeRQmBm8ftmtQYfi4bjLZ70hhkcnQYug5rct6brQ+E1EO9zdelvin2yu/OWFj6mFap2J/HH5dZETVovGewpn3i+3AJm3XGZIUz++XJuOQ4XRU0LwAXu6GzUz0Z root@eosnode-1
 ```
 ### Access GitLab- http://gitlab.mero.colo.seagate.com and navigate to Settings-> SSH keys.
 ![image](uploads/9c5031085324055a32dbe2e7e05b1130/image.png)
@@ -101,13 +102,13 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQz
 # Git checkout - switch required branch or build tag
 For tagged builds:
 ```
-[root@ees-node1 ~]# cd ees-prvsnr/
-#[root@ees-node1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
+[root@eosnode-1 ~]# cd ees-prvsnr/
+#[root@eosnode-1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
-#[root@ees-node1 ees-prvsnr]# cat pillar/components/cluster.sls
+#[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
 cluster:
   type: single        # single/ees/ecs
   node_list:
@@ -162,20 +163,20 @@ cluster:
 # Generate the required cluster configuration using configure-eos.py script
 For tagged build:
 ```
-[root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
+[root@eosnode-1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
 ```
 
 # Verify release.sls for Build tag and running salt-call highstate.
 For tagged builds:
 ```
-#[root@ees-node1 ees-prvsnr]# cat pillar/components/release.sls
+#[root@eosnode-1 ees-prvsnr]# cat pillar/components/release.sls
 eos_release:
   target_build: ees1.0.0-PI.1-sprint4
 ```
 
 For non tagged builds : e.g master/1198
 ```
-[root@ees-node1 ees-prvsnr]# cat /opt/seagate/ees-prvsnr/pillar/components/release.sls 
+[root@eosnode-1 ees-prvsnr]# cat /opt/seagate/ees-prvsnr/pillar/components/release.sls 
 eos_release:
     target_build: ../master/1198
 ```
@@ -200,7 +201,7 @@ Total run time:   626.307 s
 ### Bootstrap the Cluster
 ```
 $ salt-call state.apply components.post_setup
-[root@ees-node1 ~]# salt-call state.apply components.post_setup
+[root@eosnode-1 ~]# salt-call state.apply components.post_setup
 local:
 ----------
           ID: Ensure halond running
@@ -235,7 +236,7 @@ local:
                   Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:18: This is HA.Satellite
               stdout:
                   # Starting services
-                  # Services for "ees-node1"
+                  # Services for "eosnode-1"
                   Trying to start decision-log
                   Trying to start sspl
 ----------
@@ -278,7 +279,7 @@ Cluster disposition: ONLINE
       Free segments:    537,750,200
 
 Hosts:
-  [   online] 0x6e00000000000001:0x6    ees-node1
+  [   online] 0x6e00000000000001:0x6    eosnode-1
   [   online] 0x7200000000000001:0xa      172.19.10.101@tcp:12345:34:101 halon (RC)
   [   online] 0x7300000000000001:0xb        CST_HA
   [   online] 0x7300000000000001:0xc        CST_RMS
