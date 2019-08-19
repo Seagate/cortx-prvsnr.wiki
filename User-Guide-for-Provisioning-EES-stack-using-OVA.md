@@ -8,7 +8,7 @@ Download OVA for VMware version.
 
 Note- Please refer https://docs.vmware.com/en/VMware-vSphere/6.7/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html to understand how to deploy VM on ESXi host using OVA.
 
-Login to ESXi host in web browser https://ip of the host/ui/#/login using correct credentials. 
+Login to ESXi host in web browser https://10.237.134.204/ui/#/login using correct credentials. 
 
 ### Update VM CPU and RAM
 After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM as below.
