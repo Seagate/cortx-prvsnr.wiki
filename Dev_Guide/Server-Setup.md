@@ -82,7 +82,7 @@ Cluster disposition: ONLINE
       Free segments:    537,750,200
 
 Hosts:
-  [   online] 0x6e00000000000001:0x6    ees-node1
+  [   online] 0x6e00000000000001:0x6    eosnode-1
   [   online] 0x7200000000000001:0xa      172.19.10.101@tcp:12345:34:101 halon (RC)
   [   online] 0x7300000000000001:0xb        CST_HA
   [   online] 0x7300000000000001:0xc        CST_RMS
