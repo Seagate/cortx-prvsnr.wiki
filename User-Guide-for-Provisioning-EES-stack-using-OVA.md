@@ -18,8 +18,8 @@ After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM a
 ![image](uploads/bce2af327ccbd60bd180b62172557ea8/image.png)
 
 
-
-# Modify /etc/hosts entries in Deployed VM.
+# Modify/Check VM
+## Modify /etc/hosts entries in Deployed VM.
 Power ON VM and Login using putty with default credentials. i.e. root/seagate
 
 Note- Provide IP of your VM 
@@ -36,14 +36,28 @@ Note- Provide IP of your VM
 #172.19.10.102 eosnode-1-data
 ```
 
-# Verify default gateway for VM.
+## Verify default gateway for VM.
 ```
 #[root@eosnode-1 ees-prvsnr]# ip route | grep default
 default via 10.237.128.1 dev ens33
 ```
 If not present, add using command:
 $ `route add default gw 10.237.128.1 dev ens33`
-# Git clone latest Repo
+
+## Check hostname
+Check if the hostname matches the hostname in command:  
+$ `hostname -f`
+If the hostname doesn't match the expected one, modify it using command:  
+$ `hostnamectl set-hostname <fqdn>`  
+E.g.  
+$ `hostnamectl set-hostname eosnode-1.mero.colo.seagate.com`
+
+## Check Minion_id
+Check the `/etc/salt/minion_id` file for the SaltStack Minion ID.
+This should be the same as one of the entries in **node_list** under `/opt/seagate/ees-prvsnr/pillar/components/cluster.sls`.
+If the entry is found missing, update the file `/etc/salt/minion_id` with relevant minion ID.  
+
+## Git clone latest Repo
 ```
 #[root@eosnode-1 ]# cd /opt/seagate  
 #rm -rf ees-prvsnr  
@@ -110,11 +124,11 @@ Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
 #[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
 cluster:
-  type: single        # single/ees/ecs
+  type: single                        # single/ees/ecs
   node_list:
-    - eosnode-1
+    - eosnode-1                       # Minion ID for server node 1
     - eosnode-2
-  eosnode-1:
+  eosnode-1:                          # Minion ID for node being provisioned
     fqdn: eosnode-1
     is_primary: true
     network:
