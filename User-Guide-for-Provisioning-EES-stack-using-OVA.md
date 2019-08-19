@@ -160,26 +160,6 @@ cluster:
 
 ```
 # Generate the required cluster configuration using configure-eos.py script
-
-### configure-eos.py uses python3.6 and pyYaml version needed is 5.1 and above.
-
-Use following commands to upgrade the pyYaml version:
-Update pyYaml to 5.1.1 version
-```
-[root@ees-node1 ~]# yum install -y python36-pip
-
-```
-Check the yaml version:
-```
-[root@ees-node1 ~]# python3
-Python 3.6.8 (default, Apr 25 2019, 21:02:35) 
-[GCC 4.8.5 20150623 (Red Hat 4.8.5-36)] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import yaml
->>> yaml.__version__
-'5.1.1'
->>> exit()
-```
 For tagged build:
 ```
 [root@ees-node1 ees-prvsnr]# /usr/bin/python3 ./utils/configure-eos.py release --release ees1.0.0-PI.1-sprint4
@@ -192,21 +172,16 @@ For tagged builds:
 eos_release:
   target_build: ees1.0.0-PI.1-sprint4
 ```
+
 For non tagged builds : e.g master/1198
 ```
 [root@ees-node1 ees-prvsnr]# cat /opt/seagate/ees-prvsnr/pillar/components/release.sls 
 eos_release:
     target_build: ../master/1198
 ```
-### Clear cache of VM  
-``` 
-$ salt-call saltutil.clear_cache
-```
-output:
-``` 
- local:
-    True
-```
+
+~~### Clear cache of VM~~  
+~~`$ salt-call saltutil.clear_cache`~~  
 
 ### Run salt-call highstate
 ```
