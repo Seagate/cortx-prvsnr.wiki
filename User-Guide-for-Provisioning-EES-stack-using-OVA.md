@@ -333,6 +333,9 @@ PS :: Python version linking is a workaround .
 ````
 ### Modify AWS and S3cfg configs with access key and secret key.
 
+### S3 sanity test
+# Please find s3 sanity test at http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Sanity-Testing#s3-sanity-testing
+
 # Known issues and FAQ
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Provisioner-FAQ
 
