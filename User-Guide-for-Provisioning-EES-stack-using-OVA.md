@@ -200,6 +200,64 @@ Total run time:   626.307 s
 ### Bootstrap the Cluster
 ```
 $ salt-call state.apply components.post_setup
+[root@ees-node1 ~]# salt-call state.apply components.post_setup
+local:
+----------
+          ID: Ensure halond running
+    Function: service.running
+        Name: halond
+      Result: True
+     Comment: The service halond is already running
+     Started: 17:03:28.916054
+    Duration: 46.739 ms
+     Changes:
+----------
+          ID: Bootstrap mero
+    Function: cmd.run
+        Name: hctl mero bootstrap
+      Result: True
+     Comment: Command "hctl mero bootstrap" run
+     Started: 17:03:28.966235
+    Duration: 15599.363 ms
+     Changes:
+              ----------
+              pid:
+                  18234
+              retcode:
+                  0
+              stderr:
+                  Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:8: Cluster command requested but no known EQ; trying specified nids anyway
+                  Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:8: This is HA.TrackingStation
+                  Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:9: Ignition on nid://10.237.129.78:33248:0 using [nid://10.237.129.78:9070:0] tracking stations.
+                  Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:9: Waiting for [nid://10.237.129.78:9070:0] to spawn and [] to complete startRS
+                  Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:9: Waiting for [] to spawn and [pid://10.237.129.78:9070:0:48] to complete startRS
+                  Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:9: New tracking station ignited: nid://10.237.129.78:33248:0
+                  Fri Aug 16 11:33:29 UTC 2019 pid://10.237.129.78:33248:0:18: This is HA.Satellite
+              stdout:
+                  # Starting services
+                  # Services for "ees-node1"
+                  Trying to start decision-log
+                  Trying to start sspl
+----------
+          ID: Restart HAProxy
+    Function: service.running
+        Name: haproxy
+      Result: True
+     Comment: Service restarted
+     Started: 17:03:44.606398
+    Duration: 65.844 ms
+     Changes:
+              ----------
+              haproxy:
+                  True
+
+Summary for local
+------------
+Succeeded: 3 (changed=2)
+Failed:    0
+------------
+Total states run:     3
+Total run time:  15.712 s
 ``` 
 
 ### Check cluster status
