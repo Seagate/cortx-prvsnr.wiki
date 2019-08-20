@@ -117,6 +117,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC30TKicE7kxb5z7aZStagCHZnURuk08ynSjk4W9HQz
 For tagged builds:
 ```
 [root@eosnode-1 ~]# cd ees-prvsnr/
+#[root@eosnode-1 ees-prvsnr]# git fetch origin --prune
 #[root@eosnode-1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
 Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
