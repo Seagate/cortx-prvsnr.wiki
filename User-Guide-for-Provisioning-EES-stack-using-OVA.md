@@ -56,7 +56,12 @@ $ `hostnamectl set-hostname eosnode-1.mero.colo.seagate.com`
 Check the `/etc/salt/minion_id` file for the SaltStack Minion ID.
 This should be the same as one of the entries in **node_list** under `/opt/seagate/ees-prvsnr/pillar/components/cluster.sls`.
 If the entry is found missing, update the file `/etc/salt/minion_id` with relevant minion ID.  
-
+e.g  For single node cluster 
+```
+[root@eosnode-1 /]# cat /etc/salt/minion_id
+eosnode-1
+[root@eosnode-1 /]#
+```
 ## Git clone latest Repo
 ```
 #[root@eosnode-1 ]# cd /opt/seagate  
