@@ -212,11 +212,12 @@ Output:
 ```
 Summary for local
 --------------
-Succeeded: 101 (changed=93)
+Succeeded: 121 (unchanged=2, changed=109)
 Failed:      0
 --------------
-Total states run:     101
-Total run time:   626.307 s
+Total states run:     121
+Total run time:   789.798 s
+
 ```
 ### Bootstrap the Cluster
 ```
