@@ -1,11 +1,11 @@
-Clone the ees-prvsnr repo
+**Clone the ees-prvsnr repo**
 ```
 $ mkdir -p /opt/seagate
 $ cd /opt/seagate
 $ git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 ```
 
-Generate rpm packaging for EOS provisioner
+**Generate rpm packaging for EOS provisioner**
 
 * **RPM package for Provisioner CLI -**
 
@@ -67,3 +67,18 @@ cli  files  pillar  srv  utils
 ```
 
 Then to install the ees stack we would be changing the file path in `/etc/salt/minion`.
+
+```
+pillar_roots:
+  base:
+    - /opt/seagate/eos-prvsnr/pillar
+```
+
+```
+file_roots:
+  base:
+    - /opt/seagate/eos-prvsnr/srv
+```
+
+Then to setup EES stack - 
+`salt-call state.highstate` followed by `salt-call state.apply components.post_setup`
