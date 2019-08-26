@@ -13,8 +13,9 @@ Run the shell script to generate the rpm for provisioner cli
 `[root@eosnode-1 ees-prvsnr]# ./cli/buildrpm.sh`
 
 The Provisioner CLI rpm will be generated at - `/root/rpmbuild`
-To install the cli  rpm -
-`[root@eosnode-1 rpmbuild]# rpm -i RPMS/x86_64/eos-prvsnr-cli-1.0.0-1_git355a5d1_el7.x86_64.rpm     `
+
+To install the cli rpm -
+`[root@eosnode-1 ~]# rpm -i RPMS/x86_64/eos-prvsnr-cli-1.0.0-1_git355a5d1_el7.x86_64.rpm     `
 
 After installation eos-prvsnr folder is created inside `/opt/seagate`
 
@@ -40,15 +41,25 @@ bootstrap-eos  configure-eos  deploy-eos  destroy-eos  setup-provisioner  start-
 ```
 
 * **RPM package for ees-prvsnr -**  
+Run these commands - 
+```
+[root@eosnode-1 ~]# yum install -y salt-ssh
+[root@eosnode-1 ~]# yum install -y salt-syndic
+[root@eosnode-1 ~]# yum install -y salt-master
+```
+
+
 Run the shell script to generate the rpm for ees-prvsnr
 `[root@eosnode-1 ees-prvsnr]# ./rpms/buildrpm.sh`
 
+
 The ees-prvsnr rpm will be generated at - `/root/rpmbuild`
+
 To install the rpm -
 
-`[root@eosnode-1 rpmbuild]# rpm -i eos-prvsnr-1.0.0-1_git355a5d1_el7.x86_64.rpm`
+`[root@eosnode-1 ~]# rpm -i eos-prvsnr-1.0.0-1_git355a5d1_el7.x86_64.rpm`
 
-After installation eos-prvsnr folder is created inside `/opt/seagate`
+After installation `eos-prvsnr` folder is created inside `/opt/seagate`
 
 Verify that the files are present as mentioned in the `%files` at `ees-prvsnr/rpms/eos-prvsnr.spec` file - 
 
@@ -56,6 +67,7 @@ Verify that the files are present as mentioned in the `%files` at `ees-prvsnr/rp
 [root@eosnode-1 ~]# ls /opt/seagate/eos-prvsnr/
 cli  files  pillar  srv  utils
 ```
+
 ```
 %files
 # %config(noreplace) /opt/seagate/eos-prvsnr/%{name}.yaml
