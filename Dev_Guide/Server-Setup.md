@@ -36,7 +36,7 @@ $ `salt-call state.apply components.sspl`
 ### Mero Setup  
 Follow these steps to Setup Mero:  
 
-$ `salt-call state.apply components.mero`  
+$ `salt-call state.apply components.eoscore`  
 
 * Installing Mero Rpm Video.  
   * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
