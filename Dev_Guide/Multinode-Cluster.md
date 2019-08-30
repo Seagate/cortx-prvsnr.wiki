@@ -14,6 +14,7 @@ $ sh /opt/seagate/ees-prvsnr/files/scripts/setup/bootstrap.sh
 ```
 # Check unregistered minions  
 $ salt-key -L
+$ salt-key -d ees-node1  # If present
 $ salt-key -A -y
 ```  
 4. Update Cluster.sls file (On primary only, but update entries for all nodes)  
