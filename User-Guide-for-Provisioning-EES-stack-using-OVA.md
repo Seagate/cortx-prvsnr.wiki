@@ -206,7 +206,7 @@ eos_release:
 
 ### Run salt-call highstate
 ```
- #  salt-call state.highstate
+ #  salt-call--local state.highstate
 ```
 Output:
 ```
