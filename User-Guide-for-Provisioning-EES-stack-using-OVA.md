@@ -204,6 +204,13 @@ eos_release:
 ~~### Clear cache of VM~~  
 ~~`$ salt-call saltutil.clear_cache`~~  
 
+~~### Need to change `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls` file.  
+```
+If you are using single node use '  type: single                         # single/ees/ecs . 
+or 
+If you are using 2 -nods use   type: ees                         # single/ees/ecs  .
+```
+
 ### Run salt-call highstate
 ```
  #  salt-call --local state.highstate
