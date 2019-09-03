@@ -23,7 +23,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 
 > $ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py  
 > $ python get-pip.py  
-> $ pip install lettuce 
+> $ pip install lettuce   
 > $ pip install Flask  
 > Change the port number to 8090 from 80 in `/etc/sspl.conf` in [STORAGE_ENCLOSURE] section.      
 
