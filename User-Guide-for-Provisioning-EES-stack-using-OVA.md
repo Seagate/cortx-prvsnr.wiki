@@ -202,7 +202,7 @@ eos_release:
 ```
 
 ~~### Clear cache of VM~~  
-~~`$ salt-call saltutil.clear_cache`~~  
+~~`$ salt-call --local saltutil.clear_cache`~~  
 
 ### Need to change `vim /opt/seagate/ees-prvsnr/pillar/components/cluster.sls` file.  
 ```
@@ -229,7 +229,7 @@ Total run time:   789.798 s
 ### Bootstrap the Cluster
 ```
 $ salt-call state.apply components.post_setup
-[root@eosnode-1 ~]# salt-call state.apply components.post_setup
+[root@eosnode-1 ~]# salt-call --local state.apply components.post_setup
 local:
 ----------
           ID: Ensure halond running
@@ -334,7 +334,7 @@ Hosts:
 
 # Install s3iamcli, aws client and s3cmd client
 ```
-#salt-call state.apply components.s3client
+#salt-call --local state.apply components.s3client
 ```
 **Note:** currently s3iamcli createacccount fails due to python dependency
 
