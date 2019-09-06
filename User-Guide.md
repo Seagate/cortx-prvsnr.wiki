@@ -186,42 +186,42 @@ NOTE: For non-vagrant setup only. For vagrant, the `vagrant up` command executes
 ~~$ `salt-call saltutil.clear_cache`~~  
 
 Execute Salt formulae for component states:  
-$ `salt-call state.highstate`
+$ `salt-call --local state.highstate`
 
 This setups the components in below order and bootstraps the cluster:
 * components.system
-$ `$ salt-call state.apply components.system`
+$ `$ salt-call --local state.apply components.system`
 
 * components.sspl
-$ `$ salt-call state.apply components.sspl`
+$ `$ salt-call --local state.apply components.sspl`
 
 * components.eoscore  
-$ `$ salt-call state.apply components.eoscore`
+$ `$ salt-call --local state.apply components.eoscore`
 
 * components.halon
-$ `$ salt-call state.apply components.halon`
+$ `$ salt-call --local state.apply components.halon`
 
 * components.s3server
-$ `$ salt-call state.apply components.s3server`
+$ `$ salt-call --local state.apply components.s3server`
 
 * ~~components.post_setup  [Bootstraps the cluster]~~  
-$ ~~`$ salt-call state.apply components.post)setup`~~
+$ ~~`$ salt-call --local state.apply components.post)setup`~~
 
 ### Bootstrap the Cluster
-$ `salt-call state.apply components.post_setup`
+$ `salt-call --local state.apply components.post_setup`
 
 
 # Teardown the installed EOS components
 **Execute the following command(s) to tear down the eos components:**  
 ```
-$ salt-call state.apply components.teardown
+$ salt-call --local state.apply components.teardown
 ```  
 
 **OR** each component individually  
 ```
-$ salt-call state.apply components.s3server.teardown  
-$ salt-call state.apply components.halon.teardown  
-$ salt-call state.apply components.eoscore.teardown
-$ salt-call state.apply components.sspl.teardown
-$ salt-call state.apply components.system.teardown
+$ salt-call --local state.apply components.s3server.teardown  
+$ salt-call --local state.apply components.halon.teardown  
+$ salt-call --local state.apply components.eoscore.teardown
+$ salt-call --local state.apply components.sspl.teardown
+$ salt-call --local state.apply components.system.teardown
 ```  
