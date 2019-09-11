@@ -228,7 +228,7 @@ Total run time:   789.798 s
 ```
 ### Bootstrap the Cluster
 ```
-$ salt-call state.apply components.post_setup
+$ salt-call --local state.apply components.post_setup
 [root@eosnode-1 ~]# salt-call --local state.apply components.post_setup
 local:
 ----------
