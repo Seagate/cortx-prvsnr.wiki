@@ -9,7 +9,7 @@ This page describes set-up of a basic EES configuration.
 
   ISO is available at  http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/7.5.1804.isos/
 
-## Modify /etc/hosts entries in Deployed VM.
+## Modify /etc/hosts entries on Hardware node
 ```
 [root@eosnode-1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
@@ -28,10 +28,21 @@ $ `hostnamectl set-hostname <fqdn>`
 E.g.  
 $ `hostnamectl set-hostname eosnode-1.mero.colo.seagate.com`
 
-## Verify default gateway for VM.
+## Git clone latest Repo
+```
+#[root@eosnode-1 ]# cd /opt/seagate  
+#rm -rf ees-prvsnr  
+#[root@eosnode-1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git  
+```
+## Change to required branch
+```
+# git checkout -B ees1.0.0-PI.2-sprint6 tags/ees1.0.0-PI.2-sprint6
+```
+
+## Verify default gateway
 ```
 #[root@eosnode-1 ees-prvsnr]# ip route | grep default
-default via 10.237.128.1 dev ens33
+default via 10.237.64.1 dev eno1
 ```
 If not present, add using command:
 $ `route add default gw 10.237.128.1 dev ens33`
@@ -92,12 +103,6 @@ e.g  For single node cluster
 [root@eosnode-1 /]# cat /etc/salt/minion_id
 eosnode-1
 [root@eosnode-1 /]#
-```
-## Git clone latest Repo
-```
-#[root@eosnode-1 ]# cd /opt/seagate  
-#rm -rf ees-prvsnr  
-#[root@eosnode-1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
 ```
 ## Setup Repo prior running salt commands
 ```
