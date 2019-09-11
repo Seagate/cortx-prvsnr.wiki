@@ -1,7 +1,7 @@
 [[_TOC_]]
 
 # Introduction
-This page describes set-up of a basic EES configuration.
+This page describes set-up of a basic EES configuration on Hardware.
 
 # Steps for single node installation on hardware
 
