@@ -19,8 +19,7 @@
 
    Here is the sample cluster.sls for the two node cluster
    
-
-    ```
+   ```
    [root@qb08n1-m06-vm7 ees-prvsnr]# cat pillar/components/cluster.sls
    cluster:
      type: ees                      # single/ees/ecs
@@ -64,10 +63,12 @@
            port: 80
          user: user
          password: 'passwd'
-    ```
+   ```
+
 **6. Update target release in /opt/seagate/ees-prvsnr/pillar/components/release.sls**
 
    e.g. To install eos with PI-2 Sprint 6 build provide the value of target_build as follows:
+   
    ```
    # cat pillar/components/release.sls
    eos_release:
