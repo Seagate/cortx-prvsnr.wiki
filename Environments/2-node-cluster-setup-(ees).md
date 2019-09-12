@@ -1,21 +1,46 @@
 
 **1. Prepare 2 nodes with Centos7.5.1804 image.**
 
-**2. Ensure the ssh passwordless login can be done from either node.**
+  Refer [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide-for-Provisioning-EES-stack-using-OVA#deploy-ova-and-create-vm-on-esxi-host)
+
+
+**2. Ensure the ssh passwordless login is setup amongst the two nodes.**
 
 **3. Checkout the provisioner (ees-prvsnr) repository under /opt/seagate/**
+  
+Refer [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide/Provisioner#clone-or-download-the-latest-ees-prvsnr-git-repository)
 
 **4. run bootstrap.sh script to install salt.**
 
-**5. Go to /opt/seagate/ees-prvsnr/pillar/components/cluster.sls and make following changes:**
+**5. Update the minion id of both nodes:**
+
+      for each node check the file /etc/salt/minion_id
+      update it with the respective host name.
+
+**6. Go to /opt/seagate/ees-prvsnr/pillar/components/cluster.sls and make following changes:**
 
    1. Update cluster type to ees.
-   2. Update network interface names for management interface as well as data interface.
+   2. update node_list with minion ids set in step 5 above.
    3. Update fqdn of the nodes.
-   4. update gateway ip address.
+   4. Update network interface names for management interface as well as data interface.
+   5. update gateway ip address.
+
+      Check default gateway using following command:
+
+      ```
+      # ip route | grep default
+      default via 10.230.160.1 dev mgmt0
+      ```
+
+      If default gateway is not present, add using command:
+      
+      ```
+      # route add default gw 10.230.160.1 dev mgmt0
+      ```
+
    5. Provide data and metadata devices.
    6. For 2 node cluster one node has to be primary, so set primary to True for the node of your choice.
-   6. Ignore the storage part if you are not using the storage controller.
+   7. Ignore the storage part if you are not using the storage controller.
 
    Here is the sample cluster.sls for the two node cluster
    
@@ -65,7 +90,7 @@
          password: 'passwd'
    ```
 
-**6. Update target release in /opt/seagate/ees-prvsnr/pillar/components/release.sls**
+**7. Update target release in /opt/seagate/ees-prvsnr/pillar/components/release.sls**
 
    e.g. To install eos with PI-2 Sprint 6 build provide the value of target_build as follows:
    
@@ -75,11 +100,11 @@
      target_build: ees1.0.0-PI.2-sprint6
 
    ```
-**7. Deploy eos packages from primary node:**
+**8. Deploy eos packages from primary node:**
 
    Log in to primary node and run:
    salt <primary node fqdn> state.highstate
-   e.g. for nodes mentioned in cluster.sls in step 5 above, node qb08n1-m06-vm7 is primary, so run:
+   e.g. for nodes mentioned in cluster.sls in step 6 above, node qb08n1-m06-vm7 is primary, so run:
    ```
    salt qb08n1-m06-vm7 state.highstate
    ```
@@ -91,7 +116,7 @@
  
    At this stage all of the eos packages are deployed on both the nodes and necessary services are started.
 
-**8. Bootstrap the cluster:**
+**9. Bootstrap the cluster:**
 
    Log in to the primary node:
    ```
@@ -101,7 +126,7 @@
    salt <primary node fqdn> state.apply components.post_setup
    ```
    Do note the sequence here, post_setup is run on second node first and then on the first node.
-   e.g. For nodes mentioned in cluster.sls in step 5 above, run:
+   e.g. For nodes mentioned in cluster.sls in step 6 above, run:
    ```
    salt qb21n4-m05-vm6 state.apply components.post_setup
    ```
@@ -117,7 +142,7 @@
    See the output carefully and ensure the cluster desposition is shown as `ONLINE` and all the services are listed as 
    `online`
 
-**9. Setup up s3 client**
+**10. Setup up s3 client**
 
    Once all the services are online you can start installation of s3 client.
    Please follow this guide for [s3client setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Client-Setup) 
