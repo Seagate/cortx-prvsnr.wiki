@@ -8,11 +8,12 @@
 
 Installs EOS stack and configures eos services either on remote host or locally.
 
-By default performs singlenode (masterless) SaltStack configuration. Use '--cluster' to switch to cluster mode. Note: in cluster mode the host is expected to be a salt master.
+By default performs singlenode (masterless) SaltStack configuration. Use `--cluster` to switch to cluster mode.
+**Note**: in cluster mode the host is expected to be a salt master.
 
-Please, use `--help` for more details regarding options
+## Usage Examples
 
-## Examples
+Please, use `--help` for more details regarding possible options.
 
 Install EOS stack locally for single node
 
