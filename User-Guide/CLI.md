@@ -47,4 +47,10 @@ $ deploy-eos --sudo -F ./ssh_config -r eosnode-1
 
 
 # bootsrap-eos
-`TODO`
+
+Initializes EOS services either on remote host or locally.
+
+By default performs singlenode (masterless) SaltStack configuration. Use `--cluster` to switch to cluster mode.
+**Note**: in cluster mode the host is expected to be a salt master.
+
+As it has similar cli API as [deploy-eos](#deploy-eos) please refer to the latter for usage examples.
