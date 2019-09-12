@@ -16,23 +16,33 @@ Please, use `--help` for more details regarding options
 
 Install EOS stack locally for single node
 
-```bash
+```shell
 $ deploy-eos
 ```
 
 Install EOS stack locally for cluster (local host is supposed to be a primary)
 
-```bash
+```shell
 $ deploy-eos -c
 ```
 
 Install EOS stack remotely for single node with IP `1.2.3.4` and user `root`:
 
-```bash
+```shell
 $ deploy-eos -r root@1.2.3.4
 ```
 
+If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
 
+```shell
+$ deploy-eos -F ./ssh_config -r eosnode-1
+```
+
+It is also possible to use `sudo` for remote or local installation commands:
+
+```shell
+$ deploy-eos --sudo -F ./ssh_config -r eosnode-1
+```
 
 
 # bootsrap-eos
