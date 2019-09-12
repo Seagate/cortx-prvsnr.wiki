@@ -1,8 +1,14 @@
-1. Prepare 2 nodes with Centos7.5.1804 image.
-2. Ensure the ssh passwordless login can be done from either node.
-3. Checkout the provisioner (ees-prvsnr) repository under /opt/seagate/
-4. run bootstrap.sh script to install salt.
-5. Go to /opt/seagate/ees-prvsnr/pillar/components/cluster.sls and make following changes:
+
+**1. Prepare 2 nodes with Centos7.5.1804 image.**
+
+**2. Ensure the ssh passwordless login can be done from either node.**
+
+**3. Checkout the provisioner (ees-prvsnr) repository under /opt/seagate/**
+
+**4. run bootstrap.sh script to install salt.**
+
+**5. Go to /opt/seagate/ees-prvsnr/pillar/components/cluster.sls and make following changes:**
+
    1. Update cluster type to ees.
    2. Update network interface names for management interface as well as data interface.
    3. Update fqdn of the nodes.
@@ -59,7 +65,8 @@
          user: user
          password: 'passwd'
     ```
-6. Update target release in /opt/seagate/ees-prvsnr/pillar/components/release.sls
+**6. Update target release in /opt/seagate/ees-prvsnr/pillar/components/release.sls**
+
    e.g. To install eos with PI-2 Sprint 6 build provide the value of target_build as follows:
    ```
    # cat pillar/components/release.sls
@@ -67,7 +74,8 @@
      target_build: ees1.0.0-PI.2-sprint6
 
    ```
-7. Deploy eos packages from primary node:
+**7. Deploy eos packages from primary node:**
+
    Log in to primary node and run:
    salt <primary node fqdn> state.highstate
    e.g. for nodes mentioned in cluster.sls in step 5 above, node qb08n1-m06-vm7 is primary, so run:
@@ -82,7 +90,8 @@
  
    At this stage all of the eos packages are deployed on both the nodes and necessary services are started.
 
-8. Bootstrap the cluster:
+**8. Bootstrap the cluster:**
+
    Log in to the primary node:
    ```
    salt <second node fqdn> state.apply components.post_setup
@@ -107,6 +116,7 @@
    See the output carefully and ensure the cluster desposition is shown as `ONLINE` and all the services are listed as 
    `online`
 
-9 Setup up s3 client
-  Once all the services are online you can start installation of s3 client.
-  Please follow this guide for [s3client setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Client-Setup) 
+**9. Setup up s3 client**
+
+   Once all the services are online you can start installation of s3 client.
+   Please follow this guide for [s3client setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Client-Setup) 
