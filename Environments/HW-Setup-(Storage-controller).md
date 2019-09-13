@@ -1,3 +1,3 @@
 
 # Introduction
-This page describes set-up of a basic EES configuration.
+This page describes setting up of the Gallium based storage controller.
