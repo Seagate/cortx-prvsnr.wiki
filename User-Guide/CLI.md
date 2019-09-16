@@ -3,7 +3,32 @@
 # setup-provisioner
 `TODO`
 # configure-eos
-`TODO`
+Configures eos services either on remote host or locally for a component among {cluster,eoscore,haproxy,release,s3client,s3server,sspl}
+
+## Usage Examples
+
+Please, use `--help` for more details regarding possible options.
+
+Shows file for the specified component locally.
+```shell
+$ configure-eos component --show-file-format
+```
+
+Shows file for the specified component remotely.
+```shell
+$ configure-eos component --show-file-format --remote user@IP
+```
+
+Updates the pillar file for the specified component locally with the filepath specified.
+```shell
+$ configure-eos component --file file_path
+```
+
+Updates the pillar file for the specified component remotely with the filepath specified.
+```shell
+$ configure-eos component --file file_path --remote user@IP
+```
+
 # deploy-eos
 
 Installs EOS stack and configures eos services either on remote host or locally.
