@@ -60,13 +60,14 @@ cluster:
     is_primary: true
     network:
       mgmt_if: eno1                # Management network interfaces for bonding
-      data_if: eno1                # Management network interfaces for bonding
+      data_if: enp24s0f0                # Management network interfaces for bonding
       gateway_ip: 10.237.64.1
     storage:
       metadata_device:              # Device for /var/mero and possibly SWAP
-        - /dev/sdb
+        - /dev/disk/by-id/scsi-3600c0ff0004425648d647b5d01000000
       data_devices:                 # Data device/LUN from storage enclosure
-        - /dev/sdc
+        - /dev/disk/by-id/scsi-3600c0ff0004425642e647b5d01000000
+
   # eosnode-2:                        # minion ID for node-2. Should match one from node_list above.
   #   fqdn: eosnode-2
   #   is_primary: false
@@ -85,14 +86,13 @@ cluster:
     controller:
       type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
       primary_mc:
-        ip: 10.237.129.189
+        ip: 10.237.67.58
         port: 80
       secondary_mc:
-        ip: 10.237.129.189
+        ip: 10.237.67.59
         port: 80
       user: manage
       password: Seagate123$
-
 ```
 ## Check Minion_id
 Check the `/etc/salt/minion_id` file for the SaltStack Minion ID.
