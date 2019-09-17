@@ -3,7 +3,11 @@ https://docs.google.com/document/d/1LXOYYpbFCAOMQCiWpltEqI3Zr-5OVMI-5LGgK7BqyNA/
 
 [[_TOC_]]
  
-# Frequently Asked Questions  
+# Dos and Don'ts
+
+# Frequently Asked Questions
+
+# Known Issues/Workarounds  
 ## **Issue.** Error `ModuleNotFoundError: No module named 's3iamcli'` while creating iam account 
 
 ```
