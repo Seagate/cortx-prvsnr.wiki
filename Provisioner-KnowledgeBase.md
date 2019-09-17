@@ -5,9 +5,9 @@ https://docs.google.com/document/d/1LXOYYpbFCAOMQCiWpltEqI3Zr-5OVMI-5LGgK7BqyNA/
  
 # Dos and Don'ts
 ## Dos
-* Before you begin with provisioning ensure you have had a good review of files that are expected to be changed:
-  * [ ]  `/opt/seagate/eos-prvsnr/pillar/components/release.sls`
-  * [ ]  `/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
+* Before you begin with provisioning ensure you have had a good review of files that are expected to be changed:  
+  * [ ]  `/opt/seagate/eos-prvsnr/pillar/components/release.sls`  
+  * [ ]  `/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
 These files require customization for every node for node and release specific details. Such customization cannot be skipped.
 
 ## Dont's
