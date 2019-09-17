@@ -25,7 +25,8 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > $ python get-pip.py  
 > $ pip install lettuce   
 > $ pip install Flask  
-> Change the port number to 8090 from 80 in `/etc/sspl.conf` in [STORAGE_ENCLOSURE] section.      
+> Change the port number to 8090 from 80 in `/etc/sspl.conf` in [STORAGE_ENCLOSURE] section.  
+`sed -i 's/controller_port=80/controller_port=8090/g' /etc/sspl.conf`      
 
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
