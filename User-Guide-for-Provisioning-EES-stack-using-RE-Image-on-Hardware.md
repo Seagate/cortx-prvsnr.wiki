@@ -107,11 +107,11 @@ eosnode-1
 ## Setup Repo prior running salt commands
 ```
   yum clean all
-  yum update
+ ### yum update           -> NOT REQUIRED TO RUN
   cd /opt/seagate/ees-prvsnr/
   /usr/bin/sh ./files/scripts/setup/bootstrap.sh
   salt-key -L
-  less /etc/salt/minion_id
+  cat /etc/salt/minion_id        -> make sure host entry in this file
   salt-key -A -y
   salt 'eosnode-1' test.ping
 ```
