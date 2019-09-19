@@ -143,7 +143,7 @@ cluster:
   salt 'eosnode-1' state.apply components.post_setup
   watch -d hctl mero status
 ```
-## Haproxy found in Failed state
+## Haproxy found in Failed state - EOS-1805
 run below commands
 ```
 setsebool -P haproxy_connect_any=1
