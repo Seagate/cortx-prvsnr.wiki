@@ -47,6 +47,9 @@ If not present, add using command:
 $ `route add default gw 10.237.128.1 dev ens33`
 
 ## Configure Mellanox switch interface
+**Prerequisite:** 
+
+Port connected Server Node are configured as 2x50G on switch and they are online and interfaces on server are in UP state.
 
 ## Assign Private IP to Mellanox interface
 ```
@@ -77,6 +80,14 @@ ONBOOT=yes
 ```
 
 ## Update cluster.sls
+**Prerequisite :** 
+Volumes created on storage and mapped to Server Node. 
+
+Install device-mapper-multipath and Run mutltipath-ll to list device.
+(https://www.thegeekdiary.com/how-to-install-and-configure-device-mapper-multipath-in-centos-rhel-67/)
+
+Provide data and metadata volume paths in format of `/dev/disk/by-id/scsi-3600c0...`
+
 #[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
 ```
 cluster:
