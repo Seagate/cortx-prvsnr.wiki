@@ -38,7 +38,6 @@ $ `hostnamectl set-hostname eosnode-1.mero.colo.seagate.com`
 ```
 # git checkout -B ees1.0.0-PI.2-sprint6 tags/ees1.0.0-PI.2-sprint6
 ```
-
 ## Verify default gateway
 ```
 #[root@eosnode-1 ees-prvsnr]# ip route | grep default
@@ -46,6 +45,36 @@ default via 10.237.64.1 dev eno1
 ```
 If not present, add using command:
 $ `route add default gw 10.237.128.1 dev ens33`
+
+## Configure Mellanox switch interface
+
+## Assign Private IP to Mellanox interface
+```
+$  ip addr add 192.168.60.5 dev enp24s0f0
+```
+## Update ifcfg-\<interface\> file.
+```
+[root@eosnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp24s0f0
+TYPE=Ethernet
+PROXY_METHOD=none
+BROWSER_ONLY=no
+**BOOTPROTO=static**
+DEFROUTE=yes
+IPV4_FAILURE_FATAL=no
+**IPADDR=192.168.50.5
+NETMASK=255.255.255.0
+GATEWAY=192.168.50.1**
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_FAILURE_FATAL=no
+IPV6_ADDR_GEN_MODE=stable-privacy
+NAME=enp24s0f0
+UUID=cbaa3349-ee27-4c1e-a8f9-57aa6af90afe
+DEVICE=enp24s0f0
+**ONBOOT=yes**
+[root@eosnode-1 ~]#
+```
 
 ## Update cluster.sls
 #[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
@@ -97,7 +126,6 @@ cluster:
 ## Setup Repo prior running salt commands
 ```
   yum clean all
- ### yum update           -> NOT REQUIRED TO RUN
   cd /opt/seagate/ees-prvsnr/
   /usr/bin/sh ./files/scripts/setup/bootstrap.sh
   salt-key -L
