@@ -86,7 +86,10 @@ Volumes created on storage and mapped to Server Node.
 Install device-mapper-multipath and Run mutltipath-ll to list device.
 (https://www.thegeekdiary.com/how-to-install-and-configure-device-mapper-multipath-in-centos-rhel-67/)
 
-Provide data and metadata volume paths in format of `/dev/disk/by-id/scsi-3600c0...`
+Provide data and metadata volume paths in format of `/dev/disk/by-id/dm-name-mpath*`
+
+Make sure that Data and Metadata list in Cluster.sls should have same size disks (not mixed sizes)
+e.g Meta Devices lit having all disks of size 50T and Data list with all disks having 100T
 
 #[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
 ```
@@ -104,9 +107,13 @@ cluster:
       gateway_ip: 10.237.64.1
     storage:
       metadata_device:              # Device for /var/mero and possibly SWAP
-        - /dev/disk/by-id/scsi-3600c0ff0004425648d647b5d01000000
+        - /dev/disk/by-id/dm-name-mpathb
+        - /dev/disk/by-id/dm-name-mpathc
       data_devices:                 # Data device/LUN from storage enclosure
-        - /dev/disk/by-id/scsi-3600c0ff0004425642e647b5d01000000
+        - /dev/disk/by-id/dm-name-mpatha
+        - /dev/disk/by-id/dm-name-mpathd
+        - /dev/disk/by-id/dm-name-mpathe
+        - /dev/disk/by-id/dm-name-mpathf
 
   # eosnode-2:                        # minion ID for node-2. Should match one from node_list above.
   #   fqdn: eosnode-2
