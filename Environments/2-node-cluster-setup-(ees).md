@@ -39,6 +39,10 @@ Refer [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsn
       ```
 
    5. Provide data and metadata devices.
+      
+      Provide data and metadata volume paths in format of `/dev/disk/by-id/dm-name-mpath*`.
+
+      Make sure that Data and Metadata list in Cluster.sls should have same size disks (not mixed sizes)
    6. For 2 node cluster one node has to be primary, so set primary to True for the node of your choice.
    7. Ignore the storage part if you are not using the storage controller.
 
