@@ -89,6 +89,7 @@ Install device-mapper-multipath and Run mutltipath-ll to list device.
 Provide data and metadata volume paths in format of `/dev/disk/by-id/dm-name-mpath*`
 
 Make sure that Data and Metadata list in Cluster.sls should have same size disks (not mixed sizes)
+
 e.g Meta Devices lit having all disks of size 50T and Data list with all disks having 100T
 
 #[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
