@@ -92,6 +92,8 @@ Make sure that Data and Metadata list in Cluster.sls should have same size disks
 
 e.g Meta Devices lit having all disks of size 50T and Data list with all disks having 100T
 
+Refer EOS-1833 for more information on this.
+
 #[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
 ```
 cluster:
