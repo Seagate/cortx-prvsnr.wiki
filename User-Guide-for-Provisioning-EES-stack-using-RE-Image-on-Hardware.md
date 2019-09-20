@@ -86,9 +86,9 @@ Volumes created on storage and mapped to Server Node.
 Install device-mapper-multipath and Run mutltipath-ll to list device.
 (https://www.thegeekdiary.com/how-to-install-and-configure-device-mapper-multipath-in-centos-rhel-67/)
 
-Provide data and metadata volume paths in format of `/dev/disk/by-id/dm-name-mpath*`
+**Provide data and metadata volume paths in format of** `/dev/disk/by-id/dm-name-mpath*`
 
-Make sure that Data and Metadata list in Cluster.sls should have same size disks (not mixed sizes)
+**Each list (metadata devices, data devices) should have storage devices with the same size within the list**
 
 e.g Meta Devices lit having all disks of size 50T and Data list with all disks having 100T
 
