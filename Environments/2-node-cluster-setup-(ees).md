@@ -85,13 +85,14 @@ Refer [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsn
        controller:
          type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
          primary_mc:
-           ip: 127.0.0.1
-           port: 80
+              ip: 10.237.129.189
+              port: 80
          secondary_mc:
-           ip: 127.0.0.1
-           port: 80
-         user: user
-         password: 'passwd'
+              ip: 10.237.129.189
+              port: 80
+      user: manage
+      password: Seagate123$
+       
    ```
 
 **7. Update target release in /opt/seagate/ees-prvsnr/pillar/components/release.sls**
