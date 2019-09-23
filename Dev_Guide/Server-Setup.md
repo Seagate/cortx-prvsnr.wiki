@@ -126,7 +126,7 @@ $ `salt-call state.apply components.halon.teardown`
 
 $ `salt-call state.apply components.s3server.teardown`
 
-$ `salt-call state.apply components.mero.teardown`
+$ `salt-call state.apply components.eoscore.teardown`
 
 $ `salt-call state.apply components.sspl.teardown`
 
