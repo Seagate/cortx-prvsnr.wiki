@@ -26,7 +26,7 @@ To install individual EOS components one by one, follow these steps:
 
 ### Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
-$ `salt-call state.apply components.system`  
+$ `salt-call --local state.apply components.system`  
 This should setup the basic yum repos.
 
 ### SSPL Setup  
