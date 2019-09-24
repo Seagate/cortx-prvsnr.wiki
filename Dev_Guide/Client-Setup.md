@@ -42,23 +42,23 @@ This implicitly installs:
 * AWSCLI
 
 To uninstall:  
-$ `salt-call state.apply components.s3client.teardown`
+$ `salt-call --local state.apply components.s3client.teardown`
 
 ## Independent Setup
 ### S3Cmd
 To setup:  
-$ `salt-call state.apply components.s3client.s3cmd`
+$ `salt-call --local state.apply components.s3client.s3cmd`
 To teardown:  
-$ `salt-call state.apply components.s3client.s3cmd.teardown`
+$ `salt-call --local state.apply components.s3client.s3cmd.teardown`
 
 ### AWSCli
 To setup:  
-$ `salt-call state.apply components.s3client.awscli`
+$ `salt-call --local state.apply components.s3client.awscli`
 To teardown:  
-$ `salt-call state.apply components.s3client.awscli.teardown`
+$ `salt-call --local state.apply components.s3client.awscli.teardown`
 
 # Setup COSBench
 To setup:  
-$ `salt-call state.apply components.performance_testing.cosbench`
+$ `salt-call --local state.apply components.performance_testing.cosbench`
 To teardown:  
-$ `salt-call state.apply components.performance_testing.cosbench.teardown`
+$ `salt-call --local state.apply components.performance_testing.cosbench.teardown`
