@@ -29,6 +29,18 @@ Updates the pillar file for the specified component remotely with the filepath s
 $ configure-eos component --file file_path --remote user@IP
 ```
 
+If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
+
+```shell
+$ configure-eos component --show-file-format -F ./ssh_config -r eosnode-1
+```
+
+It is also possible to use `sudo` for remote or local installation commands:
+
+```shell
+$ configure-eos component --show-file-format --sudo -F ./ssh_config -r eosnode-1
+```
+
 # deploy-eos
 
 Installs EOS stack and configures eos services either on remote host or locally.
