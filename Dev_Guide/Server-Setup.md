@@ -116,18 +116,18 @@ This could be achieved either for entire system or for each component individual
 
 # Teardown all components at once
 To teardown all components i.e. entire system at once, execute  
-$ `salt-call state.apply components.teardown`
+$ `salt-call --local state.apply components.teardown`
 
 ## Teardown the installed EOS components individually
 
 **Execute the following command(s) to tear down the eos components one by one:**  
 
-$ `salt-call state.apply components.halon.teardown`
+$ `salt-call --local state.apply components.halon.teardown`
 
-$ `salt-call state.apply components.s3server.teardown`
+$ `salt-call --local state.apply components.s3server.teardown`
 
-$ `salt-call state.apply components.eoscore.teardown`
+$ `salt-call --local state.apply components.eoscore.teardown`
 
-$ `salt-call state.apply components.sspl.teardown`
+$ `salt-call --local state.apply components.sspl.teardown`
 
-$ `salt-call state.apply components.system.teardown`
+$ `salt-call --local state.apply components.system.teardown`
