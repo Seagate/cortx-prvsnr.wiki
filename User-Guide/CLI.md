@@ -79,3 +79,82 @@ By default performs singlenode (masterless) SaltStack configuration. Use `--clus
 **Note**: in cluster mode the host is expected to be a salt master.
 
 As it has similar cli API as [deploy-eos](#deploy-eos) please refer to the latter for usage examples.
+
+
+# start-eos
+
+starts all services for each component in EOS stack or restarts (if `--restart` flag specified) along with mero cluster either on remote host or locally.
+
+
+## Usage Examples
+
+Please, use `--help` for more details regarding possible options.
+
+starts all services locally for single node
+
+```shell
+$ start-eos
+```
+
+Restarts all services locally for single node
+
+```shell
+$ start-eos --restart 
+```
+
+starts all services locally for remote node
+
+```shell
+$ start-eos --remote root@ip
+```
+
+Restarts all services locally for remote node
+
+```shell
+$ start-eos --restart --remote root@ip
+```
+
+If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
+
+```shell
+$ start-eos -F ./ssh_config -r eosnode-1
+```
+
+It is also possible to use `sudo` for remote or local installation commands:
+
+```shell
+$ start-eos --sudo -F ./ssh_config -r eosnode-1
+```
+
+# stop-eos
+
+stops all services for each component in EOS stack along with mero cluster either on remote host or locally.
+
+
+## Usage Examples
+
+Please, use `--help` for more details regarding possible options.
+
+stops all services locally for single node
+
+```shell
+$ stop-eos
+```
+
+stops all services locally for remote node
+
+```shell
+$ stop-eos --remote root@ip
+```
+
+If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
+
+```shell
+$ stop-eos -F ./ssh_config -r eosnode-1
+```
+
+It is also possible to use `sudo` for remote or local installation commands:
+
+```shell
+$ stop-eos --sudo -F ./ssh_config -r eosnode-1
+```
