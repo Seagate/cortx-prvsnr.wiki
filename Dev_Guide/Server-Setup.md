@@ -10,7 +10,7 @@ Follow the steps mentioned [here](http://gitlab.mero.colo.seagate.com/eos/provis
 # Provisioning EOS Components
 ## Provision entire system at once
 
-$ `salt-call state.highstate`  
+$ `salt-call  --local state.highstate`  
 
 Check the cluster status
 
@@ -31,12 +31,12 @@ This should setup the basic yum repos.
 
 ### SSPL Setup  
 
-$ `salt-call state.apply components.sspl`  
+$ `salt-call --local state.apply components.sspl`  
 
 ### Mero Setup  
 Follow these steps to Setup Mero:  
 
-$ `salt-call state.apply components.eoscore`  
+$ `salt-call --local state.apply components.eoscore`  
 
 * Installing Mero Rpm Video.  
   * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
@@ -45,7 +45,7 @@ $ `salt-call state.apply components.eoscore`
 
 Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
 
-$ `salt-call state.apply components.halon`  
+$ `salt-call --local state.apply components.halon`  
 
 
 ### S3Server Setup  
@@ -59,7 +59,7 @@ $ `salt-call state.apply components.s3server.build_ssl_cert_rpms`
 $ `scp root@<node1>:/opt/seagate/stx-s3-*.rpm /opt/seagate`  
 
 \# To be executed independently on each node  
-$ `salt-call state.apply components.s3server`  
+$ `salt-call --local state.apply components.s3server`  
 
 ### Bootstrap the Cluster
 At this point the cluster is ready for bootstrap.  
