@@ -1,5 +1,16 @@
 [[_TOC_]]
 
+# Using SaltStack
+Provisioning has 3 possible modes of operation that were tried out before arriving on the final approach:
+
+*  Masterless: Salt formulae would be executed on each minion independently in absence of Salt master (using salt-call --local). This had lower overhead and worked fine with single node configuration.  
+With multi-node configuration, the setup still was workable, however, the source of Salt formulae (ees-prvsnr repo) required replication on each node. Also, assigning role to each node independently becomes challenging.  
+
+*  Master-Minion: Primary EES node is elected as Salt master and minions installed on primary and non-primary nodes are connected to the master. This configuration allows better source code management, centralized control and possibility to remotely trigger execution using delegation (salt-syndic).  
+
+*  SSH: This is a fallback mechanism and although similar to master-minion setup, requires each node to be configured in roster file.  
+
+
 # High Level
 The provisioner code is broken down into 3 essential parts:
 *  State files (./srv)
@@ -10,7 +21,7 @@ The provisioner code is broken down into 3 essential parts:
 These are the Salt state formulae. They are categorized into components and sub-components under `./src/components`.
 Each EOS component represents a folder. There are other components which are either common (covered under `./srv/components/misc` and `./srv/components/ha`) and system level configurations (covered under `./srv/components/system`)
 Sub-components are sub-directories under `./srv/components/<component>`
-As of writing the components directory looks like:
+As of writing the components directory looks like:  
 ├───srv  
 │   ├───components  
 │   │   ├───csm  
@@ -36,4 +47,15 @@ As of writing the components directory looks like:
 │   │       ├───logrotate  
 │   │       ├───ntp  
 │   │       └───storage  
+
+Each component directory would consist of:  
+A sls (Salt state) file or directory with collection of state files each addressing execution steps in entirety (attempting to following single responsibility principle).
+*  **init**: This is default entry-point for Salt states. It includes list of execution files that should be called in required order.  
+*  **prepare**: Steps that are required as pre-requisite to the component setup  
+*  **install**: Installation of component and its requisite packages. It is expected that the component package to include all the required dependencies. However, in absence of component package's ability to have all requisites installed, provisioner would address such installation from this file/directory.  
+*  **config**: Any configurations required for base (factory/field) setup of the component shall be covered in this file/directory. In ideal world, this would be a simple call to component provided ***init*** file. This would also allow for correcting any deviations caused by user over-rides.  
+*  **start**: Start component services
+*  **stop**: Stop component services
+*  **housekeeping**: Any expected clean-up activities for junk files created during setup and if required, during operation phase.  
+*  **sanity_check**: This is a crucial stage as its outcome would determine and confirm the healthy state of the component in operation (post setup).  
 
