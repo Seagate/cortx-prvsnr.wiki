@@ -1,6 +1,7 @@
+# Table of Contents
 [[_TOC_]]
 
-# Using SaltStack
+# Using SaltStack <sup>[[TOC]](#table-of-contents)</sup>  
 Provisioning has 3 possible modes of operation that were tried out before arriving on the final approach:
 
 *  Masterless: Salt formulae would be executed on each minion independently in absence of Salt master (using salt-call --local). This had lower overhead and worked fine with single node configuration.  
@@ -11,13 +12,13 @@ With multi-node configuration, the setup still was workable, however, the source
 *  SSH: This is a fallback mechanism and although similar to master-minion setup, requires each node to be configured in roster file.  
 
 
-# High Level
+# High Level <sup>[[TOC]](#table-of-contents)</sup>  
 The provisioner code is broken down into 3 essential parts:
 *  State files (./srv)
 *  Static configuration data (./pillar)
 *  Command Line Interface (./cli)
 
-## State Files
+## State Files <sup>[[TOC]](#table-of-contents)</sup>  
 These are the Salt state formulae. They are categorized into components and sub-components under `./src/components`.
 Each EOS component represents a folder. There are other components which are either common (covered under `./srv/components/misc` and `./srv/components/ha`) and system level configurations (covered under `./srv/components/system`)
 Sub-components are sub-directories under `./srv/components/<component>`
@@ -59,3 +60,15 @@ A sls (Salt state) file or directory with collection of state files each address
 *  **housekeeping**: Any expected clean-up activities for junk files created during setup and if required, during operation phase.  
 *  **sanity_check**: This is a crucial stage as its outcome would determine and confirm the healthy state of the component in operation (post setup).  
 
+## Static Configuration Data <sup>[[TOC]](#table-of-contents)</sup>  
+Pillar is an interface for Salt designed to offer global values that can be distributed to minions. [Ref.](https://docs.saltstack.com/en/latest/topics/pillar/)
+
+For EOS and supported components the pillar data is maintained under:
+*  Repo path: `./pillar/components`
+*  Installed path: `/opt/seagate/eos-prvsnr/pillar/components`
+
+It's recommended that the Pillar data should be updated using configure-eos cli, although currently it's possible to update these files manually.
+
+## Command Line Interface [CLI] <sup>[[TOC]](#table-of-contents)</sup>  
+These are set of helper scripts that support initial setup of Saltstack, configuration info, start/stop component services.  
+More detailed information is available at: [CLI](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide/CLI)
