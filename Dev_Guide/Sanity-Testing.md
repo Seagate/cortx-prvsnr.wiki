@@ -16,7 +16,11 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * Runs these commands (Execution of sspl sanity test suite)  
 > $ `yum install -y sspl-test`  
 > $ `cd /opt/seagate/sspl/test`  
-> $ `/opt/seagate/sspl/sspl_init`     
+> $ `/opt/seagate/sspl/sspl_init`  
+> Change the port number to 8090 from 80 in `/etc/sspl.conf` in [STORAGE_ENCLOSURE] section.  
+`sed -i 's/controller_port=80/controller_port=8090/g' /etc/sspl.conf`   
+> $ cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf   
+> $ `sudo rm -rf /var/sspl/orig-data/`         
 > $ `./run_tests.sh`  
   
 ### Note :-  It will ask for installing lettuce.  
@@ -25,10 +29,6 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > $ pip install -U pip  
 > $ pip install lettuce   
 > $ pip install Flask  
-> Change the port number to 8090 from 80 in `/etc/sspl.conf` in [STORAGE_ENCLOSURE] section.  
-`sed -i 's/controller_port=80/controller_port=8090/g' /etc/sspl.conf`   
-> $ cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf   
-> $ `sudo rm -rf /var/sspl/orig-data/`    
 
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
