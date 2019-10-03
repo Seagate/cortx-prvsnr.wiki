@@ -123,8 +123,8 @@ For tagged builds:
 ```
 [root@eosnode-1 ~]# cd ees-prvsnr/
 #[root@eosnode-1 ees-prvsnr]# git fetch origin --prune
-#[root@eosnode-1 ees-prvsnr]# git checkout -B ees1.0.0-PI.1-sprint4 tags/ees1.0.0-PI.1-sprint4
-Switched to a new branch 'ees1.0.0-PI.1-sprint4'
+#[root@eosnode-1 ees-prvsnr]# git checkout -B ees1.0.0-PI.2-sprint8 tags/ees1.0.0-PI.2-sprint8
+Switched to a new branch 'ees1.0.0-PI.2-sprint8'
 ```
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
