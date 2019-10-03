@@ -128,56 +128,54 @@ Switched to a new branch 'ees1.0.0-PI.1-sprint4'
 ```
 # Edit cluster.sls file and update gateway, Preferred data and Mgmt interface.
 ```
-#[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
+[root@eosnode-1 ~]# cat /opt/seagate/ees-prvsnr/pillar/components/cluster.sls
 cluster:
-  type: single                        # single/ees/ecs
-  node_list:
-    - eosnode-1                       # Minion ID for server node 1
-    - eosnode-2
-  eosnode-1:                          # Minion ID for node being provisioned
+  type: single                      # single/ees/ecs
+  node_list:                        # List of nodes to be managed as part of this cluster
+    - eosnode-1                     # minion ID for node-1
+    # - eosnode-2                     # minion ID for node-2
+  eosnode-1:                        # minion ID for node-1. Should match one from node_list above.
     fqdn: eosnode-1
     is_primary: true
     network:
-      mgmt_if:                        # Management network interfaces for bonding
-        - mgmt0
-        # - ifcfg-enp0s8
-      data_if:                        # Management network interfaces for bonding
-        - data0
-        # - ifcfg-enp0s9
-      gateway_ip: 10.230.160.1
+      mgmt_if: ens33                # Management network interfaces for bonding
+      data_if: ens33                # Management network interfaces for bonding
+      gateway_ip: 10.237.128.1
     storage:
-      metadata_device:                # Device for /var/mero and possibly SWAP
-        - /dev/sdb
-      data_devices:                   # Data device/LUN from storage enclosure
+      metadata_device:              # Device for /var/mero and possibly SWAP
+        - dev/sdb
+        #- /dev/disk/by-path/pci-0000:00:16.0-sas-phy0-lun-0
+      data_devices:                 # Data device/LUN from storage enclosure
         - /dev/sdc
-  eosnode-2:
+        #- /dev/disk/by-path/pci-0000:00:16.0-sas-phy1-lun-0
+  eosnode-2:                        # minion ID for node-2. Should match one from node_list above.
     fqdn: eosnode-2
     is_primary: false
     network:
-      mgmt_if:                        # Management network interfaces for bonding
-        - mgmt0
-        # - ifcfg-enp0s8
-      data_if:                        # Management network interfaces for bonding
-        - data0
-        # - ifcfg-enp0s9
-      gateway_ip: 10.230.160.1
+      mgmt_if: mgmt0                # Management network interfaces for bonding
+      data_if: data0                # Management network interfaces for bonding
+      gateway_ip: 10.0.2.2
     storage:
-      metadata_device:                # Device for /var/mero and possibly SWAP
-        - /dev/sdb
-      data_devices:                   # Data device/LUN from storage enclosure
-        - /dev/sdc
+      metadata_device:              # Device for /var/mero and possibly SWAP
+        - /dev/disk/by-path/pci-0000:00:16.0-sas-phy0-lun-0
+        # - dev/sdb
+      data_devices:                 # Data device/LUN from storage enclosure
+        - /dev/disk/by-path/pci-0000:00:16.0-sas-phy1-lun-0
+        # - /dev/sdc
   storage_enclosure:
-    - id: storage_node_1                  # equivalent to fqdn for server node
-      type: 5U84                          # Type of enclosure. E.g. 5U84/PODS
-      controller:
-        type: gallium                   # Type of controller on storage node. E.g. gallium/indium/sati
-        mc:
-          - ip:
-            port:
-          - ip:
-            port:
-        user:
-        password:
+    id: storage_node_1            # equivalent to fqdn for server node
+    type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
+    controller:
+      type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
+      primary_mc:
+        ip: 10.237.129.189
+        port: 80
+      secondary_mc:
+        ip: 10.237.129.189
+        port: 80
+      user: manage
+      password: Seagate123$
+
 
 ```
 # Generate the required cluster configuration using configure-eos.py script
@@ -295,26 +293,27 @@ Total run time:  15.712 s
 ```
 Output:
 ```
+[root@eosnode-1 ~]# hctl mero status
 Cluster disposition: ONLINE
   cluster info:
-    SNS pool:   0x6f00000000000001:0x20 "default"
-    DIX pool:   0x6f00000000000001:0x2d
-    profile:    0x7000000000000001:0x35
+    SNS pool:   0x6f00000000000001:0x28 "default"
+    DIX pool:   0x6f00000000000001:0x35
+    profile:    0x7000000000000001:0x3d
     Filesystem stats:
-      Total space:    1,073,741,824
-      Free space:     1,073,741,824
-      Total segments:   537,888,064
-      Free segments:    537,750,200
+      Total space:    10,737,418,240
+      Free space:     10,737,418,240
+      Total segments:    537,888,064
+      Free segments:     537,732,152
 
 Hosts:
   [   online] 0x6e00000000000001:0x6    eosnode-1
-  [   online] 0x7200000000000001:0xa      172.19.10.101@tcp:12345:34:101 halon (RC)
+  [   online] 0x7200000000000001:0xa      10.237.129.150@tcp:12345:34:101 halon (RC)
   [   online] 0x7300000000000001:0xb        CST_HA
   [   online] 0x7300000000000001:0xc        CST_RMS
-  [   online] 0x7200000000000001:0xd      172.19.10.101@tcp:12345:44:101 confd
+  [   online] 0x7200000000000001:0xd      10.237.129.150@tcp:12345:44:101 confd
   [   online] 0x7300000000000001:0xe        CST_CONFD
   [   online] 0x7300000000000001:0xf        CST_RMS (principal)
-  [   online] 0x7200000000000001:0x10     172.19.10.101@tcp:12345:41:401 ioservice
+  [   online] 0x7200000000000001:0x10     10.237.129.150@tcp:12345:41:401 ioservice
   [   online] 0x7300000000000001:0x11       CST_RMS
   [   online] 0x7300000000000001:0x12       CST_IOS
   [   online] 0x7300000000000001:0x13       CST_SNS_REP
@@ -322,14 +321,23 @@ Hosts:
   [   online] 0x7300000000000001:0x15       CST_ADDB2
   [   online] 0x7300000000000001:0x16       CST_CAS
   [   online] 0x7300000000000001:0x17       CST_ISCS
-  [   online] 0x7200000000000001:0x18     172.19.10.101@tcp:12345:41:303 s3server
-  [   online] 0x7300000000000001:0x19       CST_RMS
-  [   online] 0x7200000000000001:0x1a     172.19.10.101@tcp:12345:41:304 s3server
-  [   online] 0x7300000000000001:0x1b       CST_RMS
-  [   online] 0x7200000000000001:0x1c     172.19.10.101@tcp:12345:41:305 s3server
-  [   online] 0x7300000000000001:0x1d       CST_RMS
-  [   online] 0x7200000000000001:0x1e     172.19.10.101@tcp:12345:41:306 s3server
-  [   online] 0x7300000000000001:0x1f       CST_RMS
+  [      N/A] 0x7200000000000001:0x18     10.237.129.150@tcp:12345:41:302 clovis-app
+  [      N/A] 0x7300000000000001:0x19       CST_RMS
+  [      N/A] 0x7200000000000001:0x1a     10.237.129.150@tcp:12345:41:303 clovis-app
+  [      N/A] 0x7300000000000001:0x1b       CST_RMS
+  [      N/A] 0x7200000000000001:0x1c     10.237.129.150@tcp:12345:41:304 clovis-app
+  [      N/A] 0x7300000000000001:0x1d       CST_RMS
+  [      N/A] 0x7200000000000001:0x1e     10.237.129.150@tcp:12345:41:305 clovis-app
+  [      N/A] 0x7300000000000001:0x1f       CST_RMS
+  [   online] 0x7200000000000001:0x20     10.237.129.150@tcp:12345:41:306 s3server
+  [   online] 0x7300000000000001:0x21       CST_RMS
+  [   online] 0x7200000000000001:0x22     10.237.129.150@tcp:12345:41:307 s3server
+  [   online] 0x7300000000000001:0x23       CST_RMS
+  [   online] 0x7200000000000001:0x24     10.237.129.150@tcp:12345:41:308 s3server
+  [   online] 0x7300000000000001:0x25       CST_RMS
+  [   online] 0x7200000000000001:0x26     10.237.129.150@tcp:12345:41:309 s3server
+  [   online] 0x7300000000000001:0x27       CST_RMS
+[root@eosnode-1 ~]#
 ```
 
 # Install s3iamcli, aws client and s3cmd client
