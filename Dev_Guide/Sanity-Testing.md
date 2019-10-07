@@ -61,7 +61,7 @@ WORKLOAD_SPEC:               # Workload specification section
       WORKLOAD_TYPE: 1       # Index(0), IO(1)
       WORKLOAD_SEED: tstamp  # SEED to the random number generator
       OPCODE: 3              # CREATE(0), DELETE(1), READ(2), WRITE(3)
-      CLOIVS_IOSIZE: 4k      # Total Size of IO to perform per object
+      CLOVIS_IOSIZE: 4k      # Total Size of IO to perform per object
       BLOCK_SIZE: 4k         # In N+K conf set to (N * UNIT_SIZE) for max perf
       BLOCKS_PER_OP: 1       # Number of blocks per Clovis operation
       MAX_NR_OPS: 1          # Max concurrent operations per thread
