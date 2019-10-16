@@ -8,12 +8,12 @@ The objective shall be to
 [[_TOC_]]
 
 # Environments
-## Dev Setup
+## Dev/QA Setup
 For environment specific details please refer to:
 http://gitlab.mero.colo.seagate.com/eos/provisioner/eos-prvsnr/wikis/Dev-Setup
 
-## Factory Setup
+## 2 Node Cluster Setup
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Environments/2-node-cluster-setup-(ees)
 
-## Lab Setup
-
-## QA Setup
+## HW Setup
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Environments/HW-Setup-(Storage-controller)
