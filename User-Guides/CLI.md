@@ -41,7 +41,7 @@ If you have to deal with a remote host or even with a set of remote hosts you wi
 For that case you can use `-F`/`--ssh-config` option along with `-r`/`--remote` to specify a remote host spec, e.g.:
 
 ```shell
-$ setup-provisioner -F ./ssh_config -r eosnode-1
+$ setup-provisioner -r eosnode-1 -F ./ssh_config
 ```
 
 where `./ssh_config` might look like:
@@ -89,7 +89,7 @@ For now that makes sense only for `gitlab` and if missed the latest tagged versi
 Configure cluster with a master on eosnode-1
 
 ```shell
-$ setup-provisioner -r eosnode-1 -F ./ssh_config --salt-master=<EOSNODE-1-IP>
+$ setup-provisioner -r eosnode-1 --salt-master=<EOSNODE-1-IP> -F ./ssh_config 
 ```
 
 ### configure-eos
@@ -224,7 +224,7 @@ Restart all services for a cluster with remote host as eosnode-1
 
 
 ```shell
-$ start-eos --remote eosnode-1 -F ./ssh_config --restart
+$ start-eos --remote eosnode-1 --restart -F ./ssh_config
 ```
 
 ### stop-eos
@@ -312,7 +312,7 @@ Host eosnode-2
     IdentitiesOnly yes
 ```
 
-1. `setup-provisioner -F ./ssh_config --salt-master <HOST>` (where `HOST` is IP / domain name of the primary node reachable from the slave one)
+1. `setup-provisioner --salt-master <HOST> -F ./ssh_config` (where `HOST` is IP / domain name of the primary node reachable from the slave one)
 2. `configure-eos -p cluster >./cluster.sls`
 3. ... edit `./cluster.sls` manually ...
 4. `configure-eos -f ./cluster.sls cluster`
