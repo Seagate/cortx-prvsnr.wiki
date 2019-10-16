@@ -156,12 +156,17 @@ cluster:
 ```
 ## Install components step by step
 ```
-  salt 'eosnode-1' state.apply components.system
-  salt 'eosnode-1' state.apply components.sspl
-  salt 'eosnode-1' state.apply components.eoscore
-  salt 'eosnode-1' state.apply components.halon
-  salt 'eosnode-1' state.apply components.s3server
-  salt 'eosnode-1' state.apply components.post_setup
+  # Execute these commands only on eosndoe-1
+  salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
+  # For 2 node cluster, also run it separately on eosnode-2
+  salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms
+  
+  salt '*' state.apply components.system
+  salt '*' state.apply components.sspl
+  salt '*' state.apply components.eoscore
+  salt '*' state.apply components.halon
+  salt '*' state.apply components.s3server
+  salt '*' state.apply components.post_setup
   watch -d hctl mero status
 ```
 ## Haproxy found in Failed state - EOS-1805
