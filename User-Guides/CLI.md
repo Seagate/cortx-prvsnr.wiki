@@ -1,172 +1,351 @@
+<section>
+  <h1>Table Of Contents:</h1>
+</section>
+
 [[_TOC_]]
 
-# setup-provisioner
-`TODO`
-# configure-eos
-Configures eos services either on remote host or locally for a component among {cluster,eoscore,haproxy,release,s3client,s3server,sspl}
+# The Provisioner Setup Scripts
 
-## Usage Examples
+This folder includes scripts that simplify provisioning of the EOS stack providing a set of CLI utils:
 
-Please, use `--help` for more details regarding possible options.
+- [src](src) folder consists of shell scripts that automate initial environment installation, salt configuration and salt formulas appliance
 
-Shows file for the specified component locally.
+## Shell Scripts
+
+Each script prints help with details regarding its usage, please use `-h`/`--help` for that.
+
+The scripts might be applied to either remote or local hosts and have some prerequisites regarding the hosts state.
+It means they should be called in the following predefined order:
+1. `setup-provisioner`: installs and configures SaltStack, installs provisioner repo and setup SaltStack master-minion connections
+2. `configure-eos`: adjusts pillars for provisioner components
+3. `deploy-eos`: installs EOS stack using Salt
+4. `bootstrap-eos`: initializes EOS services
+5. `start-eos`: starts/restarts EOS services
+6. `stop-eos`: stops EOS services
+
+### Common Options
+
+Besides help options each script might be called using any of the following options:
+
+  - `-n`/`--dry-run`: do not actually perform any changes (_not fully supported for now_)
+  - `-r`/`--remote`: specifies the hostspec of the remote host. When passed the script performs its commands against remote host instead of the local one.
+  - `-S`/`--singlenode`: turns on single mode installation. Makes sense not for all scripts.
+  - `-F`/`--ssh-config`: allows to specify an alternative path to ssh configuration file which is likely makes sense in case of remote host configuration.
+  - `-s`/`--sudo`: tells the script to use `sudo` (_not enough tested yet_).
+  - `-v`/`--verbose`: tells the script to be more verbose.
+
+#### Remote hosts configuration
+
+If you have to deal with a remote host or even with a set of remote hosts you will likely want to prepare a ssh configuration file. The file might include hosts specification along with paths to private ssh keys, ssh connection parameters etc.
+
+For that case you can use `-F`/`--ssh-config` option along with `-r`/`--remote` to specify a remote host spec, e.g.:
+
 ```shell
-$ configure-eos component --show-file-format
+$ setup-provisioner -F ./ssh_config -r eosnode-1
 ```
 
-Shows file for the specified component remotely.
-```shell
-$ configure-eos component --show-file-format --remote user@IP
+where `./ssh_config` might look like:
+
+```
+Host eosnode-1
+    HostName <EOSNODE-1-HOSTNAME-OR-IP-1>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile <PATH-TO-SSH-KEY>
+    IdentitiesOnly yes
+
+Host eosnode-2
+    HostName <EOSNODE-2-HOSTNAME-OR-IP>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile <PATH-TO-SSH-KEY>
+    IdentitiesOnly yes
 ```
 
-Updates the pillar file for the specified component locally with the filepath specified.
+### setup-provisioner
+
+Installs the provisioner repository along with SaltStack on the hosts with bare OS installed, configures salt master/minion connections and makes some additional preliminary configuration.
+
+Besides [general](#common-options) set of options it expects the following ones:
+
+- `--eosnode-2=[user@]hostname`: sets host pecification of the eosnode-2. If missed default one is assumed: `eosnode-2`.
+- `--repo-src={local|gitlab|rpm}`: configures the source of the provisioner repository to use during installation:
+  - `local` to install current working copy of the repository on on the host;
+  - `gitlab` to install from GitLab by provided version (see below);
+  - `rpm` to install from using rpm package.
+- `--salt-master=HOSTNAME` the hostname/IP to use to configure salt minions connections to master. By default it is not set which means that default will be set (which is `eosnode-1`).
+
+Also the script expects one optional positional argument to specify a version of the provisioner repository to install.
+For now that makes sense only for `gitlab` and if missed the latest tagged version would be installed.
+
+#### Prerequisites
+
+1. (remote installation) ssh is configured (ssh server is running, keys are set)
+
+#### Examples
+
+Configure cluster with a master on eosnode-1
+
 ```shell
-$ configure-eos component --file file_path
+$ setup-provisioner -r eosnode-1 -F ./ssh_config --salt-master=<EOSNODE-1-IP>
 ```
 
-Updates the pillar file for the specified component remotely with the filepath specified.
+### configure-eos
+
+Configures eos services either on remote host or locally for a specified configuration component.
+
+Usually the only component that need additional configuration are `cluster` and `release`.
+
+Accepts the following custom options:
+
+- `-f`/`--file`: specifies path to file with updated pillar data for the component.
+- `-p`/`--show-file-format`: a flag to just show current pillar data for the component and exit.
+
+
+The only positional argument (which is expected and required) is the component name (e.g. `release`, `cluster`, `sspl` ...).
+
+#### Prerequisites
+
+1. (remote installation) ssh is configured (ssh server is running, keys are set)
+2. provisioner repo is installed
+
+#### Examples
+
+Show configuration file skeleton for the cluster component against locally installed provisioner
+
 ```shell
-$ configure-eos component --file file_path --remote user@IP
+$ configure-eos cluster --show-file-format
 ```
 
-If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
+Show configuration file skeleton for the cluster component against remotely installed provisioner
 
 ```shell
-$ configure-eos component --show-file-format -F ./ssh_config -r eosnode-1
+$ configure-eos cluster --show-file-format --remote user@host
 ```
 
-It is also possible to use `sudo` for remote or local installation commands:
+Update the pillar for the release component remotely using specified file as a source
 
 ```shell
-$ configure-eos component --show-file-format --sudo -F ./ssh_config -r eosnode-1
+$ configure-eos release --file ./release.sls --remote user@host
 ```
 
-# deploy-eos
+### deploy-eos
 
-Installs EOS stack and configures eos services either on remote host or locally.
+Installs EOS stack and configures eos services either on remote host or locally by calling salt apply command for the components.
 
-By default performs singlenode (masterless) SaltStack configuration. Use `--cluster` to switch to cluster mode.
-**Note**: in cluster mode the host is expected to be a salt master.
+No specific options or positional arguments are expected by the script.
 
-## Usage Examples
+#### Prerequisites
 
-Please, use `--help` for more details regarding possible options.
+1. (remote installation) ssh is configured (ssh server is running, keys are set)
+2. provisioner repo is installed
+3. SaltStack is installed
+4. salt master-minion connections are configured
+5. networks are configured
+6. cluster and release pillars are adjusted
 
-Install EOS stack locally for single node
+#### Examples
+
+Install EOS stack for a cluster with a local host as eosnode-1
 
 ```shell
 $ deploy-eos
 ```
 
-Install EOS stack locally for cluster (local host is supposed to be a primary)
+Install EOS stack for a cluster with a remote host as eosnode-1
 
 ```shell
-$ deploy-eos -c
+$ deploy-eos -r eosnode-1 -F ./ssh_config
 ```
 
-Install EOS stack remotely for single node with IP `1.2.3.4` and user `root`:
+Install EOS stack for a single node with a remote host as eosnode-1
 
 ```shell
-$ deploy-eos -r root@1.2.3.4
+$ deploy-eos -r eosnode-1 -F ./ssh_config --singlenode
 ```
 
-If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
-
-```shell
-$ deploy-eos -F ./ssh_config -r eosnode-1
-```
-
-It is also possible to use `sudo` for remote or local installation commands:
-
-```shell
-$ deploy-eos --sudo -F ./ssh_config -r eosnode-1
-```
-
-
-# bootsrap-eos
+### bootsrap-eos
 
 Initializes EOS services either on remote host or locally.
-
-By default performs singlenode (masterless) SaltStack configuration. Use `--cluster` to switch to cluster mode.
-**Note**: in cluster mode the host is expected to be a salt master.
 
 As it has similar cli API as [deploy-eos](#deploy-eos) please refer to the latter for usage examples.
 
 
-# start-eos
+#### Prerequisites
 
-starts all services for each component in EOS stack or restarts (if `--restart` flag specified) along with mero cluster either on remote host or locally.
+1. (remote installation) ssh is configured (ssh server is running, keys are set)
+2. provisioner repo is installed
+3. SaltStack is installed
+4. salt master-minion connections are configured
+5. networks are configured
+6. cluster and release pillars are adjusted
+7. EOS Stack is installed
 
 
-## Usage Examples
+### start-eos
 
-Please, use `--help` for more details regarding possible options.
+Starts all EOS services either on remote host or locally.
 
-starts all services locally for single node
+Restart EOS services if `--restart` flag is explicitly specified.
+
+As of now the script performs the same operations for cluster and single node installations.
+But that might be changed in future.
+
+
+#### Prerequisites
+
+1. (remote installation) ssh is configured (ssh server is running, keys are set)
+2. provisioner repo is installed
+3. SaltStack is installed
+4. salt master-minion connections are configured
+5. networks are configured
+6. cluster and release pillars are adjusted
+7. EOS Stack is installed
+8. EOS Stack is bootstrapped
+
+
+#### Examples
+
+Start all services for a cluster with local host as eosnode-1
 
 ```shell
 $ start-eos
 ```
 
-Restarts all services locally for single node
+Start all services for a cluster with remote host as eosnode-1
 
 ```shell
-$ start-eos --restart 
+$ start-eos --remote eosnode-1 -F ./ssh_config
 ```
 
-starts all services locally for remote node
+Restart all services for a cluster with remote host as eosnode-1
+
 
 ```shell
-$ start-eos --remote root@ip
+$ start-eos --remote eosnode-1 -F ./ssh_config --restart
 ```
 
-Restarts all services locally for remote node
+### stop-eos
 
-```shell
-$ start-eos --restart --remote root@ip
-```
+Stop all EOS services either on remote host or locally.
 
-If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
+No specific options or positional arguments are expected by the script.
 
-```shell
-$ start-eos -F ./ssh_config -r eosnode-1
-```
+As of now the script perform the same operations for cluster and single node installations.
+But that might be changed in future.
 
-It is also possible to use `sudo` for remote or local installation commands:
+#### Examples
 
-```shell
-$ start-eos --sudo -F ./ssh_config -r eosnode-1
-```
-
-# stop-eos
-
-stops all services for each component in EOS stack along with mero cluster either on remote host or locally.
-
-
-## Usage Examples
-
-Please, use `--help` for more details regarding possible options.
-
-stops all services locally for single node
+Stop all services for a cluster with local host as eosnode-1
 
 ```shell
 $ stop-eos
 ```
 
-stops all services locally for remote node
+Stop all services for a cluster with remote host as eosnode-1
 
 ```shell
-$ stop-eos --remote root@ip
+$ stop-eos --remote eosnode-1 -F ./ssh_config
 ```
 
-If you have to deal with a set of hosts, ssh keys and any other ssh parameters it's more convenient to use ssh config file. Either put parameters to `~/.ssh/config` or use custom ssh config file, e.g. `./ssh_config`:
+### End-to-End Examples
 
-```shell
-$ stop-eos -F ./ssh_config -r eosnode-1
+#### Singlenode local installation
+
+**Note**: requires to be run under `root` user.
+
+1. `setup-provisioner -S`
+2. `configure-eos -p cluster >./cluster.sls`
+3. ... edit `cluster.sls` manually ...
+4. `configure-eos -f ./cluster.sls cluster`
+5. `configure-eos -p release >./release.sls`
+6. ... edit `release.sls` manually ...
+7. `configure-eos -f ./release.sls release`
+8. `deploy-eos -S`
+9. `bootstrap-eos -S`
+10. `start-eos -S`
+
+#### Singlenode remote installation
+
+Remote installation requires ssh configuration:
+- ssh keypair should be created (e.g. `ssh-keygen -t rsa -b 4096 -o -a 100 -C "your_email@example.com" -f ./id_rsa.eos`)
+- public key should be added for the `root`'s user (`/root/.ssh/authorized_keys`) on a remote host
+- local ssh-configuration file should be prepared
+
+**Note**: `root` user is not required on a local system.
+
+Example of a ssh-config file:
+
+```
+Host eosnode-1
+    HostName <ip/domain-name>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile ./id_rsa.eos
+    IdentitiesOnly yes
 ```
 
-It is also possible to use `sudo` for remote or local installation commands:
+Steps are exactly the same with the only difference: all scripts calls should include options `-r eosnode-1 -F ./ssh_config`. Where `./ssh_config` is a path to the prepared ssh configuration file and `eosnode-1` is an ID of the host described in that file.
 
-```shell
-$ stop-eos --sudo -F ./ssh_config -r eosnode-1
+#### Cluster local installation
+
+**Note 1**: since primary node is a localhost the following requires to be run under `root` user.
+
+**Note 2**: Cluster installation for both local and remote modes requires ssh configuration since even for a local installation slave node is supposed to be a remote host. At the same time:
+- configuation is required only for the slave node
+- only `setup-provisioner` should be supplied with the configuration file. Other scripts will perform local operations only.
+
+Please refer to [Singlenode remote installation](#singlenode-remote-installation) regarding the details.
+
+Example of a ssh-config file:
+
+```
+Host eosnode-2
+    HostName <ip/domain-name>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile ./id_rsa.eos
+    IdentitiesOnly yes
+```
+
+1. `setup-provisioner -F ./ssh_config --salt-master <HOST>` (where `HOST` is IP / domain name of the primary node reachable from the slave one)
+2. `configure-eos -p cluster >./cluster.sls`
+3. ... edit `./cluster.sls` manually ...
+4. `configure-eos -f ./cluster.sls cluster`
+5. `configure-eos -p release >./release.sls`
+6. ... edit `./release.sls` manually ...
+7. `configure-eos -f ./release.sls release`
+8. `deploy-eos`
+9. `bootstrap-eos`
+10. `start-eos`
+
+
+#### Cluster remote installation
+
+**Note**. The differences with the [local cluster installation](#cluster-local-installation) are:
+- ssh config file should include specifications for both primary and slave node
+- all scripts require remote connections specification (e.g. `-r eosnode-1 -F ./ssh_config`)
+
+Example of a ssh-config file:
+
+```
+Host eosnode-1
+    HostName <ip1/domain-name1>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile ./id_rsa.eos
+    IdentitiesOnly yes
+
+Host eosnode-2
+    HostName <ip2/domain-name2>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile ./id_rsa.eos
+    IdentitiesOnly yes
 ```
