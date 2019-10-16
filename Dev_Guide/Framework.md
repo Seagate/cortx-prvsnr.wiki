@@ -1,4 +1,7 @@
-# Table of Contents
+<section>
+  <h1>Table Of Contents:</h1>
+</section>
+
 [[_TOC_]]
 
 # Using SaltStack <sup>[[TOC]](#table-of-contents)</sup>  
