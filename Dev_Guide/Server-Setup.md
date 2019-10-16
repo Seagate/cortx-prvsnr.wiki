@@ -1,11 +1,34 @@
 [[_TOC_]]
 
-Before proceeding with Server setup refer to:  
-* ~~[Vagrant Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User_Guide/Vagrant_Setup)~~
-* [SaltStack Setup](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/SaltStack-Setup)
+# Provisioner supported platforms
+There are currently 3 platforms being used to test the Provisioner:
+*  Hardware
+*  Vagrant
+*  VMWare ESXi
+
+## Hardware
+Setup eos-prvsnr using the cli rpm from:
+*  Latest [eos-prvsnr-cli.rpm](http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/eos-prvsnr-cli-1.0.0-85_git4d9b70a_el7.x86_64.rpm)  
+**OR**  
+*  Appropriate sprint tag. E.g. http://ci-storage.mero.colo.seagate.com/releases/eos/ees1.0.0-PI.<PI_number>-sprint<sprint_number>/
+
+Once the CLI rpm is installed, follow the [CLI Guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI)
+
+> NOTE: If you are the adventurous kind and wish to take things into your own hand, try:
+> http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/User-Guide-for-Provisioning-EES-stack-using-RE-ISO-on-Hardware
+
+## Vagrant
+To setup Vagrant environment refer: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Vagrant-Setup
+
+## VMWare ESXi
+If you are executing eos-provisioner on ESXi, kindly consider: [User-Guide-for-Provisioning-EES-stack-using-OVA](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/User-Guide-for-Provisioning-EES-stack-using-OVA)
 
 # Generate the required cluster configuration using configure-eos.py script
-Follow the steps mentioned [here](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide#generate-the-required-cluster-configuration-using-configure-eos.py-script)
+Follow the steps mentioned for  
+[CLI](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI#configure-eos)  
+**OR**  
+~~[Legacy way](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/Provisioner#configure-the-components-using-yaml-file-as-input)~~
+
 
 # Provisioning EOS Components
 ## Provision entire system at once
