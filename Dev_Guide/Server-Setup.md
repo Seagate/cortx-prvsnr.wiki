@@ -33,7 +33,7 @@ Follow the steps mentioned for
 # Provisioning EOS Components
 ## Provision entire system at once
 
-$ `salt-call  --local state.highstate`  
+$ `salt '*' state.highstate`  
 
 Check the cluster status
 
@@ -49,17 +49,17 @@ To install individual EOS components one by one, follow these steps:
 
 ### Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
-$ `salt-call --local state.apply components.system`  
+$ `salt '*' state.apply components.system`  
 This should setup the basic yum repos.
 
 ### SSPL Setup  
 
-$ `salt-call --local state.apply components.sspl`  
+$ `salt '*' state.apply components.sspl`  
 
 ### Mero Setup  
 Follow these steps to Setup Mero:  
 
-$ `salt-call --local state.apply components.eoscore`  
+$ `salt '*' state.apply components.eoscore`  
 
 * Installing Mero Rpm Video.  
   * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
@@ -68,7 +68,7 @@ $ `salt-call --local state.apply components.eoscore`
 
 Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
 
-$ `salt-call --local state.apply components.halon`  
+$ `salt '*' state.apply components.halon`  
 
 
 ### S3Server Setup  
@@ -76,13 +76,13 @@ $ `salt-call --local state.apply components.halon`
 Execute following steps:  
 
 \# Generate SSL certs. To be executed on only one of the nodes (primary node).  
+$ `salt 'eosnode-1' state.apply components.s3server.build_ssl_cert_rpms`  
 
-$ `salt-call state.apply components.s3server.build_ssl_cert_rpms`  
 \# For Secondary node, copy certs from primary node  
-$ `scp root@<node1>:/opt/seagate/stx-s3-*.rpm /opt/seagate`  
+$ `salt 'eosnode-2' state.apply components.s3server.build_ssl_cert_rpms`  
 
 \# To be executed independently on each node  
-$ `salt-call --local state.apply components.s3server`  
+$ `salt '*' state.apply components.s3server`  
 
 ### Bootstrap the Cluster
 At this point the cluster is ready for bootstrap.  
@@ -139,18 +139,18 @@ This could be achieved either for entire system or for each component individual
 
 # Teardown all components at once
 To teardown all components i.e. entire system at once, execute  
-$ `salt-call --local state.apply components.teardown`
+$ `salt '*' state.apply components.teardown`
 
 ## Teardown the installed EOS components individually
 
 **Execute the following command(s) to tear down the eos components one by one:**  
 
-$ `salt-call --local state.apply components.halon.teardown`
+$ `salt '*' state.apply components.halon.teardown`
 
-$ `salt-call --local state.apply components.s3server.teardown`
+$ `salt '*' state.apply components.s3server.teardown`
 
-$ `salt-call --local state.apply components.eoscore.teardown`
+$ `salt '*' state.apply components.eoscore.teardown`
 
-$ `salt-call --local state.apply components.sspl.teardown`
+$ `salt '*' state.apply components.sspl.teardown`
 
-$ `salt-call --local state.apply components.system.teardown`
+$ `salt '*' state.apply components.system.teardown`
