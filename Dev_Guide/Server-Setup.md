@@ -47,6 +47,20 @@ EOS Single node cluster is now ready to use.
 ## Provision individual EOS components individually
 To install individual EOS components one by one, follow these steps:
 
+### SaltStack Setup
+On primary node, install `salt-master` and `salt-minion`
+On non-primary node, stall `salt-minion` only.
+
+NOTE: It is recommended to install **eos-prvsnr-cli** from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/  
+E.g. `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/eos-prvsnr-cli-1.0.0-87_git4da24c1_el7.x86_64.rpm`
+
+Use setup provisioner script from the CLI suite:
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/blob/master/cli/README.md#shell-scripts
+
+### Configure Cluster Information
+Cluster information is stored in Salt pillar file cluster.sls.
+Use [configure-eos](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/blob/master/cli/README.md#shell-scripts) to update the cluster information in the pillar file.
+
 ### Platform Setup  
 To execute the basic pre-requisites to installation of EOS components, run:  
 $ `salt '*' state.apply components.system`  
