@@ -24,8 +24,8 @@ Create
 
 ## Start VagrantBox
 The ees setup comes with Vagrantfile configured to create a 2 node Vagrant setup. However, due to [limitation with iterations in Vagrantfile](https://www.vagrantup.com/docs/vagrantfile/tips.html), each node needs to be initialized independently:  
-$ `vagrant up eosnode-1`  
-$ `vagrant up eosnode-2`  
+$ `vagrant up eosnode-1 eosnode-2`  
+
 To connect to node console over ssh:  
 $ `vagrant ssh eosnode-1`  
 $ `vagrant ssh eosnode-2`  
@@ -41,7 +41,7 @@ To synchronize code in git repo on host (`~/projects/ees-prvsnr`) and `/opt/seag
 
 ## Destroy Vagrantbox
 To cleanup Vagrant setup with deletion of all created boxes and supported virtual hardware:  
-`vagrant destroy -f`
+`vagrant destroy -f eosnode-1 eosnode-2`
 
 ## Vagrant Videos
 https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
