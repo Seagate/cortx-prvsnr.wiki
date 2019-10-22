@@ -15,7 +15,7 @@ http://utils-stream.sw.lcd.colo.seagate.com/utility/
 
 Follow the steps as shown in the screen shots below:
 
-
+![Screen_Shot_2019-10-22_at_7.41.30_PM](uploads/98a0f2a947452f2e15d4c52b58114156/Screen_Shot_2019-10-22_at_7.41.30_PM.png)
 
 To install the license
 
