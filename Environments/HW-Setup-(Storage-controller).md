@@ -33,7 +33,7 @@ This will enable the licenses for these features.
 
 ![Screen_Shot_2019-10-22_at_7.42.11_PM](uploads/a1a41c61cb8c977cf2f4273f090106b7/Screen_Shot_2019-10-22_at_7.42.11_PM.png)
 
-Click on the "generate certificate" option
+Click on the "get certificate" option
 
 ![Screen_Shot_2019-10-22_at_7.42.56_PM](uploads/42f11b5b1ff4b381d1ebcd4ec23590d0/Screen_Shot_2019-10-22_at_7.42.56_PM.png)
 
@@ -61,13 +61,16 @@ Go to "System" tab, click on the "Action" button and select "System Settings"
 ![Screen_Shot_2019-10-22_at_7.59.46_PM](uploads/da6500a93c4f221c2ca2057418c48b9f/Screen_Shot_2019-10-22_at_7.59.46_PM.png)
 
 Go to "Install License" section
-![Screen_Shot_2019-10-22_at_8.01.54_PM](uploads/f9820d1b59f644c6471b2faf9d8de969/Screen_Shot_2019-10-22_at_8.01.54_PM.png)
+![Screen_Shot_2019-10-22_at_8.00.08_PM](uploads/9525fc60a9eb86a88ff11bd5178e7737/Screen_Shot_2019-10-22_at_8.00.08_PM.png)
 
 Ensure you have clicked on the "Permanent License" option.
 To select the license, click on "choose file" option and select the certificate file downloaded earlier
 ![Screen_Shot_2019-10-22_at_8.00.08_PM](uploads/000499f06d4bc1de576e79d31c2cc084/Screen_Shot_2019-10-22_at_8.00.08_PM.png)
 
-Select apply
+Select the certificate file:
+![Screen_Shot_2019-10-22_at_8.01.54_PM](uploads/3d66187ba239aceaeda3ac3d602c8bad/Screen_Shot_2019-10-22_at_8.01.54_PM.png)
+
+Click on "apply"
 
 ![Screen_Shot_2019-10-22_at_8.02.05_PM](uploads/1cb8762f1a37e0a889d9c8266aa86600/Screen_Shot_2019-10-22_at_8.02.05_PM.png)
 
