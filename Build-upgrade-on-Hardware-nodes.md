@@ -72,33 +72,35 @@ It involves -
 
 2. Update cluster.sls / copy from the temp location kept while uninstalling the stack
 
-3. follow below steps for component installation
+3. Update release tag in release.sls to latest build
 
-  for single node setup
-  ```
-  salt 'eosnode-1' state.apply components.system
-  salt 'eosnode-1' state.apply components.sspl
-  salt 'eosnode-1' state.apply components.eoscore
-  salt 'eosnode-1' state.apply components.halon
-  salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
-  salt 'eosnode-1' state.apply components.s3server
-  salt 'eosnode-1' state.apply components.post_setup
-  ```
+4. Follow below steps for component installation
 
-  For dual node :
+   For single node setup
+   ```
+   salt 'eosnode-1' state.apply components.system
+   salt 'eosnode-1' state.apply components.sspl
+   salt 'eosnode-1' state.apply components.eoscore
+   salt 'eosnode-1' state.apply components.halon
+   salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
+   salt 'eosnode-1' state.apply components.s3server
+   salt 'eosnode-1' state.apply components.post_setup
+   ```
 
-  ```
-  salt '*' state.apply components.system.storage
-  salt '*' state.apply components.system
-  salt '*' state.apply components.sspl  
-  salt '*' state.apply components.eoscore
-  salt '*' state.apply components.halon
-  salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
-  salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms
-  salt 'eosnode-*' state.apply components.s3server
-  salt 'eosnode-1' state.apply components.post_setup
-```
+    For dual node :
+    
+    ```
+    salt '*' state.apply components.system.storage
+    salt '*' state.apply components.system
+    salt '*' state.apply components.sspl  
+    salt '*' state.apply components.eoscore
+    salt '*' state.apply components.halon
+    salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
+    salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms
+    salt 'eosnode-*' state.apply components.s3server
+    salt 'eosnode-1' state.apply components.post_setup
+    ```
 
-4. Check mero cluster status
+5. Check mero cluster status
 
-`hctl mero status`
+   `hctl mero status`
