@@ -43,7 +43,7 @@ Step 1 : **Uninstall Existing build**
    salt 'eosnode-1' state.apply components.sspl.teardown
    salt 'eosnode-1' state.apply components.system.teardown
 
-   ```
+    ```
     For dual node setup 
    
     On Primary Node, Check if Client (key) entry is also added using `salt-key -L`, If its added, reject it
@@ -150,12 +150,12 @@ Step 2 : **Install New Build**
    eosnode-2
    ```
 3.  Download latest build and switch to required build branch tag.
-   ```
+    ```
     cd /opt/seagate/
     rm -rf ees-prvsnr/
     git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
     git checkout -B ees1.0.0-PI.3-sprint9 tags/ees1.0.0-PI.3-sprint9
-   ``` 
+    ``` 
 4.  modify s3client.sls  - update fqdn and ip paramaters, for other default values are fine.
     ```
     [root@eesclient components]# cat s3client.sls
