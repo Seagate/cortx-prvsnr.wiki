@@ -1,10 +1,11 @@
 **Follow below steps for manually upgrading the build on Hardware setups**
-
 It involves -
 *   Uninstall of existing build (teardown of all components)
 *   Install new build ( Same process as we perform on OVA VM setups)
 
-**Uninstall Existing build**
+**EES Node Upgrade**
+
+Step 1 : **Uninstall Existing build**
 
 1. Stop mero cluster
 
@@ -44,7 +45,33 @@ It involves -
 
    ```
     For dual node setup 
+   
+    On Primary Node, Check if Client (key) entry is also added using `salt-key -L`, If its added, reject it
 
+    Check Client key
+
+     ```
+     [root@eosnode-1 ees-prvsnr]# salt-key
+      Accepted Keys:
+      eesclient
+      eosnode-1
+      eosnode-2
+      Denied Keys:
+      Unaccepted Keys:
+      Rejected Keys:
+      [root@eosnode-1 ees-prvsnr]#
+      ```
+      Reject Client key 
+      ```
+      [root@eosnode-1 ees-prvsnr]# salt-key  -r eesclient --include-accepted
+      The following keys are going to be rejected:
+      Accepted Keys:
+      eesclient
+      Proceed? [n/Y] y
+      Key for minion eesclient rejected.
+      [root@eosnode-1 ees-prvsnr]#
+      ```
+   Run below commands on Primary Node
    ```
    salt '*' state.apply components.s3client.teardown
    salt '*' state.apply components.s3server.teardown
@@ -62,7 +89,7 @@ It involves -
 
 7. Remove /opt/segate/ees-prvsnr directory
 
-**Install New Build**
+Step 2 : **Install New Build**
 
 1. Copy latest build at /opt/seagate/ location
   ```
@@ -104,3 +131,45 @@ It involves -
 5. Check mero cluster status
 
    `hctl mero status`
+
+**Upgrade Client**
+    
+1. Uninstall Client 
+    `salt-call state.apply components.s3client.teardown`
+2. Add key on Primary for Client 
+   ```
+   [root@eosnode-1 components]# salt-key -A -y --include-rejected
+   The following keys are going to be accepted:
+   Rejected Keys:
+   eesclient
+   Key for minion eesclient accepted.
+   [root@eosnode-1 components]# salt-key -L
+   Accepted Keys:
+   eesclient
+   eosnode-1
+   eosnode-2
+   ```
+3.  Download latest build and switch to required build branch tag.
+   ```
+    cd /opt/seagate/
+    rm -rf ees-prvsnr/
+    git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
+    git checkout -B ees1.0.0-PI.3-sprint9 tags/ees1.0.0-PI.3-sprint9
+   ``` 
+4.  modify s3client.sls  - update fqdn and ip paramaters, for other default values are fine.
+    ```
+    [root@eesclient components]# cat s3client.sls
+    s3client:
+       s3server:
+         fqdn: eosnode-1-data
+         ip: 10.237.66.38        # Optional if FQDN is under DNS
+    access_key: 2lB1wnQKSw2gehG68SzHwA
+    secret_key: Z/xFyapiUnfUBGAXsK+DdJbrQEEyyTie5+uOylO0
+    region: US
+    output: text      # json/text/table
+    s3endpoint: s3.seagate.com
+    ```
+5. Install s3 client
+    Run ` salt-call state.apply components.s3client `
+6. Update /root/.s3cfg  and /root/.aws/credentials files with correct Access and Secret key from above command output 
+7. Run create bucket, list bucket commands to verify client operations.
