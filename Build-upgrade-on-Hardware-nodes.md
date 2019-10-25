@@ -136,7 +136,7 @@ Step 2 : **Install New Build**
     
 1. Uninstall Client 
     `salt-call state.apply components.s3client.teardown`
-2. Add key on Primary for Client 
+2. Add Client key on Primary Node 
    ```
    [root@eosnode-1 components]# salt-key -A -y --include-rejected
    The following keys are going to be accepted:
