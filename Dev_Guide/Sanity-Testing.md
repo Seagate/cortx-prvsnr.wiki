@@ -16,10 +16,10 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * Runs these commands (Execution of sspl sanity test suite)  
 > $ `yum install -y sspl-test`  
 > $ `cd /opt/seagate/sspl/test`  
-> $ `/opt/seagate/sspl/sspl_init`  
 > $ `cp /opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`  
 > Change the port number to 8090 from 80 in `/etc/sspl.conf` in [STORAGE_ENCLOSURE] section.  
 `sed -i 's/controller_port=80/controller_port=8090/g' /etc/sspl.conf`   
+> $ `/opt/seagate/sspl/sspl_init`  
 > $ `sudo rm -rf /var/sspl/orig-data/`        
 > $ `./run_tests.sh`  
   
