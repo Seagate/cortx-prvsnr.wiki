@@ -187,9 +187,6 @@ $ `$ salt-call --local state.apply components.halon`
 * components.s3server
 $ `$ salt-call --local state.apply components.s3server`
 
-* ~~components.post_setup  [Bootstraps the cluster]~~  
-$ ~~`$ salt-call --local state.apply components.post)setup`~~
-
 ### Bootstrap the Cluster
 $ `salt-call --local state.apply components.post_setup`
 
