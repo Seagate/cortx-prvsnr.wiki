@@ -42,8 +42,8 @@ $ `hctl mero status`
 CrateConfig_Sections: [MERO_CONFIG, WORKLOAD_SPEC]
 
 MERO_CONFIG:
-   MERO_LOCAL_ADDR: 172.28.128.6@tcp:12345:41:302  
-   MERO_HA_ADDR: 172.28.128.6@tcp:12345:34:101
+   MERO_LOCAL_ADDR: 172.19.10.101@tcp:12345:41:302  
+   MERO_HA_ADDR: 172.19.10.101@tcp:12345:34:101
    CLOVIS_PROF: <0x7000000000000001:0x6d>  # Profile
    LAYOUT_ID: 1                     # Defines the UNIT_SIZE
    IS_OOSTORE: 1                    # Is oostore-mode?
