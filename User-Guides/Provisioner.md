@@ -132,24 +132,47 @@ To see the file format to be created for 'cluster' pillar configuration
 
 ```
 [vagrant@ees-node1 utils]$ python36 ./configure-eos.py  cluster --show-cluster-file-format
-facts:
-    node_1:
-        data_device_1: /dev/sdc
-        data_if: data0
-        fqdn: ees-node1
-        gateway_ip: 10.230.160.1
-        metadata_device: /dev/sdb
-        mgmt_if: mgmt0
-        primary: true
-    node_2:
-        data_device_1: /dev/sdc
-        data_if: data0
-        fqdn: ees-node2
-        gateway_ip: 10.230.160.1
-        metadata_device: /dev/sdb
-        mgmt_if: mgmt0
-        primary: false
-
+cluster:
+    node_list:
+      - eosnode-1
+    type: single
+    eosnode-1:
+        fqdn: eosnode-1
+        is_primary: true
+        network:
+            data_if: data0
+            gateway_ip: 10.0.2.2
+            mgmt_if: mgmt0
+        storage:
+            data_devices:
+            - /dev/sdc
+            metadata_device:
+            - /dev/sdb
+    eosnode-2:
+        fqdn: eosnode-2
+        is_primary: false
+        network:
+            data_if: data0
+            gateway_ip: 10.0.2.2
+            mgmt_if: mgmt0
+        storage:
+            data_devices:
+            - /dev/sdc
+            metadata_device:
+            - /dev/sdb
+    storage_enclosure:
+        controller:
+            password: passwd
+            primary_mc:
+                ip: 127.0.0.1
+                port: 80
+            secondary_mc:
+                ip: 127.0.0.1
+                port: 80
+            type: gallium
+            user: user
+        id: storage_node_1
+        type: 5U84
 ```
 To update the metadata_device from /dev/sdb to /dev/sdd, create a yaml file in above format
 `$ /usr/bin/python3 ./utils/configure-eos.py --show-cluster-file-format > /tmp/cluster.yaml'
@@ -169,39 +192,43 @@ NOTE: For non-vagrant setup only. For vagrant, the `vagrant up` command executes
 ~~$ `salt-call saltutil.clear_cache`~~  
 
 Execute Salt formulae for component states:  
-$ `salt-call --local state.highstate`
+$ `salt '*' state.highstate`
 
 This setups the components in below order and bootstraps the cluster:
-* components.system
-$ `$ salt-call --local state.apply components.system`
+* components.system  
+$ `$ salt '*' state.apply components.system`
 
-* components.sspl
-$ `$ salt-call --local state.apply components.sspl`
+* components.misc.build_ssl_cert_rpms  
+$ `$ salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms`  
+$ `$ salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms`  
+
+* components.sspl  
+$ `$ salt '*' state.apply components.sspl`
 
 * components.eoscore  
-$ `$ salt-call --local state.apply components.eoscore`
+$ `$ salt '*' state.apply components.eoscore`
 
-* components.halon
-$ `$ salt-call --local state.apply components.halon`
+* components.halon  
+$ `$ salt '*' state.apply components.halon`
 
-* components.s3server
-$ `$ salt-call --local state.apply components.s3server`
+* components.s3server  
+$ `$ salt '*' state.apply components.s3server`
 
 ### Bootstrap the Cluster
-$ `salt-call --local state.apply components.post_setup`
+$ `salt '*' state.apply components.post_setup`  
 
 
 # Teardown the installed EOS components
 **Execute the following command(s) to tear down the eos components:**  
 ```
-$ salt-call --local state.apply components.teardown
+$ salt '*' state.apply components.teardown
 ```  
 
 **OR** each component individually  
 ```
-$ salt-call --local state.apply components.s3server.teardown  
-$ salt-call --local state.apply components.halon.teardown  
-$ salt-call --local state.apply components.eoscore.teardown
-$ salt-call --local state.apply components.sspl.teardown
-$ salt-call --local state.apply components.system.teardown
+$ salt '*' state.apply components.s3server.teardown  
+$ salt '*' state.apply components.halon.teardown  
+$ salt '*' state.apply components.eoscore.teardown
+$ salt '*' state.apply components.sspl.teardown
+$ salt '*' state.apply components.system.teardown
 ```  
