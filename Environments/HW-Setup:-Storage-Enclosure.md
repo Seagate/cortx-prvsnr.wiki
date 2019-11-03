@@ -1,10 +1,31 @@
+[[_TOC_]]
 
-### Introduction
+# Introduction
 This page describes setting up of the Gallium based storage controller.
 
-### Installing Licenses
+## Stages
+Following stages summarize the setup of a Storage Enclosure
+1.  Identify the IPs of the **Storage Controllers** on the required **Storage Enclosure**. These are required for remotely connecting to these controllers for further configuration. [IP's could be obtained only using a serial cable and LAB or site admin team has to be involved].
+1.  Login to Web Browser Interface (WBI) using credentials provided and check for:  
+    * [ ]  SAS port health on **Home** tab  
+    * [ ]  On the **Systems** tab check all components are healthy and there are no reported errors or warnings  
+1.  Installing licenses. Refer [Installing Licenses](#Installing Licenses) section below.  
+    NOTE: Typically an end user would never be required to execute this step.
+1.  Create **Disk Groups**  
+    1.  On the **Pools** tab, click **Action** and select **Add Disk Group**  
+    1.  Ensure type **Virtual** and Data Protection **ADAPT**  
+1.  Create **Volumes**  
+    1.  On the **Volumes** tab, click **Action** and select **Create Virtual Volumes**  
+1.  Map Volumes to the Initiators
+    1.  On the **Mapping** tab, click **Action** and select **Map**  
+    1. Map volume(s) to the initiator(s)  
+
+For setup details refer to: [Setting up using Web UI](#Setting up using Web UI)
+
+# Installing Licenses
 To use all the features of the storage controller like - creating virtual pools, copying volumes, snapshots, replication etc the appropriate license needs to be installed.
-### Obtaining the license
+
+## Obtaining the license
 The license need to be generated. For generating the license following things are required:
 * Serial number of the expander
 * The version of the Gallium controller - e.g. G265/G260 etc
@@ -77,10 +98,10 @@ Click on "apply"
 This will install the license.
 
 
-### Setting up using Web UI
+# Setting up using Web UI
 
 Please refer to the folowing guide:
 https://docs.google.com/document/d/1opC6jlu07PWLTAMw6QBWslmH_QNTdjAehNGsRDAwIN8
 
 
-### Setting up using CLI
+# Setting up using CLI
