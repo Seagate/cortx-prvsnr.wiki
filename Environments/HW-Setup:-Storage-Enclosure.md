@@ -9,7 +9,7 @@ Following stages summarize the setup of a Storage Enclosure
 1.  Login to Web Browser Interface (WBI) using credentials provided and check for:  
     * [ ]  SAS port health on **Home** tab  
     * [ ]  On the **Systems** tab check all components are healthy and there are no reported errors or warnings  
-1.  Installing licenses. Refer [Installing Licenses](#Installing Licenses) section below.  
+1.  Installing licenses. Refer [Installing Licenses](#installing-licenses) section below.  
     NOTE: Typically an end user would never be required to execute this step.
 1.  Create **Disk Groups**  
     1.  On the **Pools** tab, click **Action** and select **Add Disk Group**  
@@ -20,7 +20,7 @@ Following stages summarize the setup of a Storage Enclosure
     1.  On the **Mapping** tab, click **Action** and select **Map**  
     1. Map volume(s) to the initiator(s)  
 
-For setup details refer to: [Setting up using Web UI](#Setting up using Web UI)
+For setup details refer to: [Setting up using Web UI](#setting-up-using-web-ui)
 
 # Installing Licenses
 To use all the features of the storage controller like - creating virtual pools, copying volumes, snapshots, replication etc the appropriate license needs to be installed.
