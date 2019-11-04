@@ -16,7 +16,7 @@ Following stages summarize the setup of a Storage Enclosure
     1.  Ensure type **Virtual** and Data Protection **ADAPT**  
 1.  Create **Volumes**  
     1.  On the **Volumes** tab, click **Action** and select **Create Virtual Volumes**  
-1.  Map Volumes to the Initiators
+1.  **Map Volumes** to the **Initiators**
     1.  On the **Mapping** tab, click **Action** and select **Map**  
     1. Map volume(s) to the initiator(s)  
 
