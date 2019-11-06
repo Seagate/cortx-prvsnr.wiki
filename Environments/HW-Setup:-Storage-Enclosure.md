@@ -25,11 +25,22 @@ For setup details refer to: [Setting up using Web UI](#setting-up-using-web-ui)
 # Installing Licenses
 To use all the features of the storage controller like - creating virtual pools, copying volumes, snapshots, replication etc the appropriate license needs to be installed.
 
-## Obtaining the license
-The license need to be generated. For generating the license following things are required:
-* Serial number of the expander
-* The version of the Gallium controller - e.g. G265/G260 etc
-* The features to be enabled
+## Obtaining the license prerequisites
+For generating the license following things are required:
+### Serial number of the expander
+To obtain the serial number of the expander log in to the wbi of the controller.
+Once logged in, go to the systems tab, select Rear tab and hover the mouse over the enclosure section, the details of the enclosure is displayed in the pop up box, look for the "Midplane Serial" in the enclosure details as highlighted in the black rectangle in the screenshot below.
+![Screen_Shot_2019-11-06_at_7.02.00_PM](uploads/256cf3a7efa5e15b5023e6f0e004169a/Screen_Shot_2019-11-06_at_7.02.00_PM.png)
+Note down the last 6 alphabets of the Midplace Serial number.
+ 
+### The version of the Gallium controller - e.g. G265/G260 etc
+The version will be displayed at the top center of the wbi of the controller typically it starts with GN26*** or GT26*** etc. just use the first 4 letters like G265 in this case.
+
+### The features to be enabled
+The feature list needs to be specified, for G265 version, enter following string sans double quotes:
+"snapshots 512 volume-copy 1 vss 1 vds 1 rsr 1 split-mirror 1 virtualization 1"
+
+## Obtaining the license file
 
 Once you have these information hande, go to the following portal (It's Seagate internal)
 http://utils-stream.sw.lcd.colo.seagate.com/utility/
