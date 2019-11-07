@@ -42,7 +42,7 @@ The feature list needs to be specified, for G265 version, enter following string
 
 ## Obtaining the license file
 
-Once you have these information hande, go to the following portal (It's Seagate internal)
+Once you have these information, go to the following portal (It's Seagate internal)
 http://utils-stream.sw.lcd.colo.seagate.com/utility/
 
 Follow the steps as shown in the screen shots below:
