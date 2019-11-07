@@ -33,6 +33,8 @@ Follow the steps mentioned for
 # Provisioning EOS Components
 ## Provision entire system at once
 
+$`salt-key -A -y`  
+
 $ `salt '*' state.highstate`  
 
 Check the cluster status
@@ -49,7 +51,7 @@ To install individual EOS components one by one, follow these steps:
 
 ### SaltStack Setup
 On primary node, install `salt-master` and `salt-minion`
-On non-primary node, stall `salt-minion` only.
+On non-primary node, stall `salt-minion` only.  
 
 NOTE: It is recommended to install **eos-prvsnr-cli** from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/  
 E.g. `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/eos-prvsnr-cli-1.0.0-87_git4da24c1_el7.x86_64.rpm`
