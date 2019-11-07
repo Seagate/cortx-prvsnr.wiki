@@ -57,13 +57,13 @@ Select "Generate Certificates" option
 ![Screen_Shot_2019-10-22_at_7.42.06_PM](uploads/aee14cc6a3f0abaab6dab19db779103a/Screen_Shot_2019-10-22_at_7.42.06_PM.png)
 
 Select the Codelevel (the version of the Gallium controller) e.g. G265
-![Screen_Shot_2019-10-22_at_7.42.52_PM](uploads/4c31c696501bee08a60c5d6e2f2f2493/Screen_Shot_2019-10-22_at_7.42.52_PM.png)
+![Screen_Shot_2019-10-22_at_7.42.11_PM](uploads/a1a41c61cb8c977cf2f4273f090106b7/Screen_Shot_2019-10-22_at_7.42.11_PM.png)
+
 
 Enter the last 6 digits of the Serial number of the expander, select OEM as Dothill and provide the arguments as:
 "snapshots 512 volume-copy 1 vss 1 vds 1 rsr 1 split-mirror 1 virtualization 1"
 This will enable the licenses for these features.
-
-![Screen_Shot_2019-10-22_at_7.42.11_PM](uploads/a1a41c61cb8c977cf2f4273f090106b7/Screen_Shot_2019-10-22_at_7.42.11_PM.png)
+![Screen_Shot_2019-10-22_at_7.42.52_PM](uploads/4c31c696501bee08a60c5d6e2f2f2493/Screen_Shot_2019-10-22_at_7.42.52_PM.png)
 
 Click on the "get certificate" option
 
