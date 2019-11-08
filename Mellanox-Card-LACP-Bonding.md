@@ -2,18 +2,19 @@
 
 # Install MLNX_OFED Driver on EOS Nodes
 
-Download required driver ISO/tgz file from https://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers&ssn=d55jukunuqkrtqe20jtnvlt4f2
+**Download required driver ISO/tgz file from**
+ https://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers&ssn=d55jukunuqkrtqe20jtnvlt4f2
 
 ![image](uploads/8fcb75f92d3405d59ff175a8a659fc56/image.png)
 
-Mount ISO or Extract tgz file on EOS nodes
+**Mount ISO or Extract tgz file on EOS nodes**
 ```
 [root@eosnode-1 iso]# mount | grep iso
 /MLNX_OFED_LINUX-4.7-1.0.0.1-rhel7.5-x86_64.iso on /mnt/iso type iso9660 (ro,relatime)
 [root@eosnode-1 iso]# cd /mnt/iso
 [root@eosnode-1 iso]#
 ```
-Run script - mlnxofedinstall   
+**Run script - mlnxofedinstall**   
 ```
 [root@eosnode-1 iso]# ./mlnxofedinstall
 Logs dir: /tmp/MLNX_OFED_LINUX.8290.logs
@@ -25,7 +26,9 @@ Run:
 yum install gtk2 atk cairo gcc-gfortran tcsh lsof tcl tk
 [root@eosnode-1 iso]#
 ```
-It may fail due to some package dependencies. Install them using `yum install`
+It may fail due to some package dependencies. 
+
+**Install them using `yum install`**
 
 `yum install gtk2 atk cairo gcc-gfortran tcsh lsof tcl tk`
 
@@ -256,18 +259,18 @@ To load the new driver, run:
 /etc/init.d/openibd restart
 [root@eosnode-1 iso]#
 ```
-Restart the driver 
+**Restart the driver** 
 ```
 [root@eosnode-1 iso]# /etc/init.d/openibd restart
 Unloading HCA driver:                                      [  OK  ]
 Loading HCA driver and Access Layer:                       [  OK  ]
 [root@eosnode-1 iso]#
 ```
-Reboot the host if firmware update is done as part of driver installation
+**Reboot the host if firmware update is done as part of driver installation**
 ```
 [root@eosnode-1 iso]# reboot
 ```
-Check the ports’ mode is **Ethernet**, See the parameter  `link_layer`
+**Check the ports’ mode is **Ethernet****, See the parameter  `link_layer`
 ```
 [root@eosnode-1 ~]#  ibv_devinfo
 hca_id: mlx5_1
