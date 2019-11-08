@@ -91,7 +91,7 @@ Step 1 : **Uninstall Existing build**
 
 Step 2 : **Install New Build**
 
-1. Copy latest build at /opt/seagate/ location
+1. Copy latest build at /opt/seagate/ location or use provisioner RPMs for installation
   ```
   git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
   git checkout -B ees1.0.0-PI.3-sprint9 tags/ees1.0.0-PI.3-sprint9
