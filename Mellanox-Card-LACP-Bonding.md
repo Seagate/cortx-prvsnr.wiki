@@ -321,4 +321,36 @@ hca_id: mlx5_0
                         link_layer:             Ethernet
 [root@eosnode-1 ~]#
 ```
+Run commands - `mst start` and `mst status -v`
+```
+[root@eosnode-1 ~]# mst start
+Starting MST (Mellanox Software Tools) driver set
+Loading MST PCI module - Success
+Loading MST PCI configuration module - Success
+Create devices
+-W- Missing "lsusb" command, skipping MTUSB devices detection
+Unloading MST PCI module (unused) - Success
+```
+```
+[root@eosnode-1 ~]# mst status -v
+MST modules:
+------------
+    MST PCI module is not loaded
+    MST PCI configuration module loaded
+PCI devices:
+------------
+DEVICE_TYPE             MST                           PCI       RDMA            NET                       NUMA
+ConnectX5(rev:0)        /dev/mst/mt4119_pciconf0.1    18:00.1   mlx5_1          net-enp24s0f1             0  
 
+ConnectX5(rev:0)        /dev/mst/mt4119_pciconf0      18:00.0   mlx5_0          net-enp24s0f0             0  
+
+[root@eosnode-1 ~]#
+
+```
+Run the ibdev2netdev utility to see all the associations between the Ethernet devices and the IB devices/ports.
+```
+[root@eosnode-1 ~]#  ibdev2netdev
+mlx5_0 port 1 ==> enp24s0f0 (Up)
+mlx5_1 port 1 ==> enp24s0f1 (Up)
+[root@eosnode-1 ~]#
+```
