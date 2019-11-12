@@ -117,7 +117,7 @@ Step 2 : **Install New Build**
     For dual node :
     
     ```
-    salt '*' state.apply components.system.storage
+    
     salt '*' state.apply components.system
     salt '*' state.apply components.sspl  
     salt '*' state.apply components.eoscore
