@@ -1,4 +1,10 @@
+[[_TOC_]]
 
+# Reference video
+https://drive.google.com/file/d/1Qjjl4u5CEu40Y515Wmm6ehd0vsRDQ7wb/view?ts=5d9abb6f
+
+
+# Setup Steps
 **1. Prepare 2 nodes with Centos7.5.1804 image.**
 
   Refer [this guide](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide-for-Provisioning-EES-stack-using-OVA#deploy-ova-and-create-vm-on-esxi-host)
