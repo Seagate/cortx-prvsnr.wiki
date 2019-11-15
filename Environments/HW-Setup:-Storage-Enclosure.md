@@ -114,5 +114,6 @@ This will install the license.
 Please refer to the folowing guide:
 https://docs.google.com/document/d/1opC6jlu07PWLTAMw6QBWslmH_QNTdjAehNGsRDAwIN8
 
+Video: https://drive.google.com/file/d/1IvglJ5o9ypYFIun2lXMEi29_XY7hIlqJ/view
 
 # Setting up using CLI
