@@ -10,14 +10,14 @@ LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that al
 
 ![image](uploads/252e11aeacd0e5098404c85df3897daf/image.png)
 
-**Server1 :** eosnode-1 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.3
+**Server1 :** eosnode-1 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.3, **Bondname:** bond0
 
-**Server2 :** eosnode-2 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.2
+**Server2 :** eosnode-2 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.2, **Bondname:** bond0
 
 **LACP bonds at host level**
 1. On both the hosts create following interface files. ( Bond IPs should different )
 
-**Bond interface:** bond0
+   **Bond interface:** bond0
 ```
 [root@eosnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-bond0
 DEVICE=bond0
@@ -58,10 +58,27 @@ BOOTPROTO=none
 NM_CONTROLLED=no
 [root@eosnode-1 ~]#
 ```
-3. Restart network services
-4. Login to Mellanox Switch using ssh 
+3. Run below commands
+```
+ip link add bond0 type bond
+ip link set bond0 type bond miimon 100 mode 4
+ip link set enp24s0f0 down
+ip link set enp24s0f0 master bond0
+ip link set enp24s0f1 down
+ip link set enp24s0f1 master bond0
+ip link set bond0 up
+ip add show
+``` 
 
-5. Run command to see bond example `net example bond`
+4. Restart network services using - `systemctl restart network`
+
+5. Check IPs get assigned to bond interfaces on both nodes using `ip a s` command. IPs won't ping each other since we haven't configured bridge for these bond interfaces to communicate.
+
+# Bridge with VLAN configuration at Switch 
+
+1. Login to Mellanox Switch using ssh 
+
+2. Run command to see bond example `net example bond`
 
 
 
