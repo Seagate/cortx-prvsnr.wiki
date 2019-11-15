@@ -33,8 +33,10 @@ Once logged in, go to the systems tab, select Rear tab and hover the mouse over 
 ![Screen_Shot_2019-11-06_at_7.02.00_PM](uploads/256cf3a7efa5e15b5023e6f0e004169a/Screen_Shot_2019-11-06_at_7.02.00_PM.png)
 Note down the last 6 alphabets of the Midplace Serial number.
  
-### The version of the Gallium controller - e.g. G265/G260 etc
-The version will be displayed at the top center of the wbi of the controller typically it starts with GN26*** or GT26*** etc. just use the first 4 letters like G265 in this case.
+### Licensing Serial number & Licensing Version number
+~~The version will be displayed at the top center of the wbi of the controller typically it starts with GN26*** or GT26*** etc. just use the first 4 letters like G265 in this case.~~
+Go to **System Settings** => **Install License** tab and note the values circled in red:
+![image](uploads/4e4c7936be8d3717227f3c638c4995e8/image.png)
 
 ### The features to be enabled
 The feature list needs to be specified, for G265 version, enter following string sans double quotes:
