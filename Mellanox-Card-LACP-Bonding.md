@@ -6,6 +6,64 @@ MLAG (Multi-Chassis LAG), is a type of Link Aggregation Group with constituent p
 # LACP Bonding
 LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that allows to combine multiple Ethernet links into a single logical link between two networked devices.
 
+**Scenario :** Consider below topology for LACP bonding on hosts and bridge configuration on Switch  ( Single Switch Usecase)
+
+![image](uploads/252e11aeacd0e5098404c85df3897daf/image.png)
+
+**Server1 :** eosnode-1 , **Bond IP:** 100.1.1.3
+
+**Server2 :** eosnode-2 , **Bond IP:** 100.1.1.2
+
+**LACP bonds at host level**
+1. On both the hosts create following interface files. ( Bond IPs should different )
+
+**Bond interface:** bond0
+```
+[root@eosnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-bond0
+DEVICE=bond0
+NAME=bond0
+TYPE=Ethernet
+BONDING_MASTER=yes
+IPADDR=100.1.1.3       # the other server should have different IP on the same subnet
+NETMASK=255.255.255.0
+BOOTPROTO=static
+ONBOOT=yes
+NM_CONTROLLED=no
+BONDING_OPTS="mode=4 miimon=100 lacp_rate=1"
+[root@eosnode-1 ~]#
+```
+**Interface 1:** enp24s0f0
+```
+[root@eosnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp24s0f0
+DEVICE=enp24s0f0
+TYPE=Ethernet
+NAME=enp24s0f0
+ONBOOT=yes
+MASTER=bond0
+SLAVE=yes
+BOOTPROTO=none
+NM_CONTROLLED=no
+[root@eosnode-1 ~]#
+```
+**Interface 2:** enp24s0f1
+```
+[root@eosnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp24s0f1
+DEVICE=enp24s0f1
+TYPE=Ethernet
+NAME=enp24s0f1
+ONBOOT=yes
+MASTER=bond0
+SLAVE=yes
+BOOTPROTO=none
+NM_CONTROLLED=no
+[root@eosnode-1 ~]#
+```
+1. Login to Mellanox Switch using ssh 
+
+2. Run command to see bond example `net example bond`
+
+
+
 # Install MLNX_OFED Driver on EOS Nodes
 
 **Download required driver ISO/tgz file from**
