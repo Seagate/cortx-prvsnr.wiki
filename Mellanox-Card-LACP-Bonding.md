@@ -10,9 +10,9 @@ LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that al
 
 ![image](uploads/252e11aeacd0e5098404c85df3897daf/image.png)
 
-**Server1 :** eosnode-1 , **Bond IP:** 100.1.1.3
+**Server1 :** eosnode-1 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.3
 
-**Server2 :** eosnode-2 , **Bond IP:** 100.1.1.2
+**Server2 :** eosnode-2 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.2
 
 **LACP bonds at host level**
 1. On both the hosts create following interface files. ( Bond IPs should different )
@@ -58,9 +58,10 @@ BOOTPROTO=none
 NM_CONTROLLED=no
 [root@eosnode-1 ~]#
 ```
-1. Login to Mellanox Switch using ssh 
+3. Restart network services
+4. Login to Mellanox Switch using ssh 
 
-2. Run command to see bond example `net example bond`
+5. Run command to see bond example `net example bond`
 
 
 
