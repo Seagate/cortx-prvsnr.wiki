@@ -1,6 +1,10 @@
 [[_TOC_]]
 # MLAG Configuration
+
+MLAG (Multi-Chassis LAG), is a type of Link Aggregation Group with constituent ports that terminate on two separate switches and thus provide switch-level redundancy
+
 # LACP Bonding
+LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that allows to combine multiple Ethernet links into a single logical link between two networked devices.
 
 # Install MLNX_OFED Driver on EOS Nodes
 
