@@ -104,7 +104,7 @@ $ `salt '*' state.apply components.s3server`
 At this point the cluster is ready for bootstrap.  
 
 Execute command:  
-$ `hctl mero bootstrap`  
+$ `salt '*' state.apply components.post_setup`  
 
 Check status  
 $ `watch -d hctl mero status`
