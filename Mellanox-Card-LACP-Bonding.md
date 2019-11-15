@@ -10,9 +10,9 @@ LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that al
 
 ![image](uploads/252e11aeacd0e5098404c85df3897daf/image.png)
 
-**Server1 :** eosnode-1 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.3, **Bondname:** bond0
+**Server1 :** eosnode-1 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.3, **Bondname:** bond0, **Switch Port:** swp2 (2x50Gbe)
 
-**Server2 :** eosnode-2 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.2, **Bondname:** bond0
+**Server2 :** eosnode-2 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.2, **Bondname:** bond0, **Switch Port:** swp3 (2x50Gbe)
 
 **LACP bonds at host level**
 1. On both the hosts create following interface files. ( Bond IPs should different )
@@ -72,14 +72,72 @@ ip add show
 
 4. Restart network services using - `systemctl restart network`
 
-5. Check IPs get assigned to bond interfaces on both nodes using `ip a s` command. IPs won't ping each other since we haven't configured bridge for these bond interfaces to communicate.
+5. Check if IPs get assigned to bond interfaces on both nodes using `ip a s` command. IPs won't ping each other since we haven't configured bridge for these bond interfaces to communicate.
 
-# Bridge with VLAN configuration at Switch 
+# Configure Bridge with VLAN on Switch 
 
 1. Login to Mellanox Switch using ssh 
 
-2. Run command to see bond example `net example bond`
+2. Run command to see bond example `net example bond` to understand how create bonds.
 
+3. Run below commands sequentially
+```
+net add bond eos-node-1 bond slaves swp2s0,swp2s1
+net add bond eos-node-2 bond slaves swp3s0,swp3s1
+net pending
+net commit
+```
+4. Check bond members using `net show interface bondmems`
+```
+cumulus@cumulus:~$ net show interface bondmems
+    Name    Speed   MTU  Mode     Summary
+--  ------  -----  ----  -------  ----------------------
+UP  swp2s0  50G    1500  LACP-UP  Master: eos-node-1(UP)
+UP  swp2s1  50G    1500  LACP-UP  Master: eos-node-1(UP)
+UP  swp3s0  50G    1500  LACP-UP  Master: eos-node-2(UP)
+UP  swp3s1  50G    1500  LACP-UP  Master: eos-node-2(UP)
+
+cumulus@cumulus:~$
+
+```
+5. Add above created bond members into VLAN with same ID 
+```
+net add bond eos-node-1 bridge access 1
+net add bond eos-node-2 bridge access 1
+net pending
+net commit
+```
+6. Check bridge and VLAN using `net show bridge macs` and `net show bridge vlan`
+```
+cumulus@cumulus:~$ net show bridge macs
+
+VLAN      Master  Interface   MAC                TunnelDest  State      Flags  LastSeen
+--------  ------  ----------  -----------------  ----------  ---------  -----  ----------------
+untagged  bridge  eos-node-1  b8:59:9f:6e:96:5d              permanent         2 days, 08:48:23
+untagged  bridge  eos-node-2  b8:59:9f:6e:96:50              permanent         2 days, 08:48:23
+cumulus@cumulus:~$
+```
+VLAN ID should be same for bond interface at hosts to communicate.
+```
+cumulus@cumulus:~$ net show bridge vlan
+
+Interface   VLAN  Flags
+----------  ----  ---------------------
+eos-node-1     1  PVID, Egress Untagged
+eos-node-2     1  PVID, Egress Untagged
+
+cumulus@cumulus:~$
+
+```
+7. On hosts(eosnodes), ping bond interfaces. They should be able to ping each other
+```
+[root@eosnode-2 ~]# ping -I 100.1.1.3 100.1.1.2
+PING 100.1.1.2 (100.1.1.2) from 100.1.1.3 : 56(84) bytes of data.
+64 bytes from 100.1.1.2: icmp_seq=1 ttl=64 time=0.269 ms
+64 bytes from 100.1.1.2: icmp_seq=2 ttl=64 time=0.160 ms
+64 bytes from 100.1.1.2: icmp_seq=3 ttl=64 time=0.126 ms
+64 bytes from 100.1.1.2: icmp_seq=4 ttl=64 time=0.121 ms
+```
 
 
 # Install MLNX_OFED Driver on EOS Nodes
