@@ -354,3 +354,21 @@ mlx5_0 port 1 ==> enp24s0f0 (Up)
 mlx5_1 port 1 ==> enp24s0f1 (Up)
 [root@eosnode-1 ~]#
 ```
+
+# Reference links
+
+**Cumulus Linux User Guide **
+
+https://img-en.fs.com/file/user_manual/cumulus-linux-user-guide.pdf
+
+**How To Install iperf and Test Mellanox Adapters Performance**
+
+https://community.mellanox.com/s/article/howto-install-iperf-and-test-mellanox-adapters-performance
+
+**Performance Tuning for Mellanox adapters**
+
+hhttps://community.mellanox.com/s/article/performance-tuning-for-mellanox-adapters
+
+**Lossless RoCE configuration for Mellanox switches**
+
+https://community.mellanox.com/s/article/lossless-roce-configuration-for-spectrum-based-cumulus-switches-in-dscp-based-qos-mode--ver--3-6-x
