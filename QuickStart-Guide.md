@@ -1,0 +1,86 @@
+# CLI
+1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
+1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/. E.g.  
+    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/eos-prvsnr-cli-1.0.0-154_giteaa0489_el7.x86_64.rpm`
+1.  Change directory to **/opt/seagate/eos-prvsnr/cli**  
+    $ `cd /opt/seagate/eos-prvsnr/cli`
+1. Execute setup-provisioner script  
+    *  For single node  
+    $ `sh ./setup-provisioner -S`
+    *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
+    $ `sh ./setup-provisioner -F <path to ssh_config_file>`
+1. [ ] Check minion config file for master entry on primary node  
+    $ 'vi /etc/salt/minion'
+
+1. Check file **minion_id** on Master (primary node)
+    $ `cat /etc/salt/minion_id`
+    *  [ ] For primary node it should be **eosnode-1**
+    _NOTE: This file should be pre-set by the setup-prvsnr script
+1. Check and start following services if not already started:  
+    *  $ `systemctl status salt-master`
+    *  $ `systemctl status salt-minion`  
+  _To start the services_  
+    *  $ `systemctl start salt-master`
+    *  $ `systemctl start salt-minion`
+1. Update cluster.sls file (config pillar file for Salt provisioner)
+    *  Read the file
+    $ `sh /opt/seagate/eos-prvsnr/cli/configure-eos cluster --show-file-format >cluster.sls`  
+    
+    $`vim cluster.sls`  
+    Modify the following contents of the file:
+    ```
+    fqdn: <primary node fqdn>
+    network:
+        gateway_ip: 10.0.2.2
+        data_if: <NIC for Management Interface>
+        mgmt_if: <NIC for Data Interface>
+    storage:
+        data_devices:
+        - <Data device 1 path>
+        - <Data device 2 path>
+        - <Data device n path>
+        metadata_device:
+        - <Metadata device path>
+
+    storage_enclosure:
+      controller:
+        user: user
+        password: passwd
+        primary_mc:
+          ip: 127.0.0.1
+          port: 8090
+        secondary_mc:
+          ip: 127.0.0.1
+          port: 8090
+    ```
+    _NOTE: Values above should be based on target primary node and leave any other values intact_  
+    
+    Write back the configuration to the system  
+    ```
+    $ sh /opt/seagate/eos-prvsnr/cli/configure-eos cluster --file ./cluster.sls  
+    eos-demo-0113.mero.colo.seagate.com:  
+      True
+    ```  
+1. Deploy Cluster
+
+
+# References
+  ## SSH Config File
+  Sample file:   
+  ```
+  Host eosnode-1
+    HostName <EOSNODE-1-HOSTNAME-OR-IP-1>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile <PATH-TO-SSH-KEY>
+    IdentitiesOnly yes
+
+  Host eosnode-2
+    HostName <EOSNODE-2-HOSTNAME-OR-IP>
+    User root
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    IdentityFile <PATH-TO-SSH-KEY>
+    IdentitiesOnly yes
+  ```
