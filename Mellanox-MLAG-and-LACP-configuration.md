@@ -3,6 +3,145 @@
 
 Multi-Chassis Link Aggregation (MLAG) enables a server or switch with a two-port bond, such as a link aggregation group/LAG, EtherChannel, port group or trunk, to connect those ports to different switches and operate as if they are connected to a single, logical switch. This provides greater redundancy and greater system throughput.
 
+**Scenario :** Dual Switch with MLAG and LACP (50Gbe Fanout)
+
+![image](uploads/4804c2ed904202796d78837db47dcd45/image.png)
+
+Example for above scenario:
+
+**Switch1** : 10.237.66.70 ,  **Ports:** swp15s1,swp16s1 **Role:** Primary    -->    (**Note :** Ports split into 2x50 due to cable is 100Gbe splitter  cable)
+
+**Switch2** : 10.237.66.189,  **Ports:** swp15,swp16, **Role:** Secondary
+
+**Server1 :** eosnode-1 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.3, **Bondname:** bond0, **Switch Port:** swp2 (2x50Gbe)
+
+**Server2 :** eosnode-2 , **Interfaces :** enp24s0f0, enp24s0f1 , **Bond IP:** 100.1.1.2, **Bondname:** bond0, **Switch Port:** swp3 (2x50Gbe)
+
+**1. Prerequisite :**
+1. Connect Dual cables between two switches for Inter Switch Link (ISL) e.g between ports Swp15 and Swp16 of both Switches
+2. If 100Gbe cable is being used for ISL, there is no need to split it. If 100Gbe splitter cable is used then need to split into 2x50Gbe on Primary Switch since other end has 50Gbe)
+3. Make sure ports are UP using command ` ip -br link show`
+
+**2. MLAG Configuration :**
+ 1. **Switch 1 configuration**
+
+Run below commands on Switch1  (**Note:** MAC ID in example below can be used for all similar setups, its nothing do with physical MAC of Switch)
+```
+net add clag peer sys-mac 44:38:39:FF:01:01 interface swp15s1,swp16s1 primary backup-ip 10.237.66.189
+net add vlan 100-200
+net add clag port bond bond-eosnode-1 interface swp1s0 clag-id 2
+net add clag port bond bond-eosnode-2 interface swp1s1 clag-id 3
+net add bond bond-eosnode-1 bridge access 100
+net add bond bond-eosnode-2 bridge access 100
+```
+  2. **Switch 2 configuration**
+
+Run below commands on Switch2
+```
+net add clag peer sys-mac 44:38:39:FF:01:01 interface swp15-16 secondary backup-ip 10.237.66.70
+net add vlan 100-200
+net add clag port bond bond-eosnode-1 interface swp1s0 clag-id 2
+net add clag port bond bond-eosnode-2 interface swp1s1 clag-id 3
+net add bond bond-eosnode-1 bridge access 100
+net add bond bond-eosnode-2 bridge access 100
+```
+**3. Verify Status** 
+
+  **Switch 1 :** (You can run below commands on any of the switch)
+
+Check status of peerlink by running command `net show clag` and  `net show interface` to check interfaces
+```
+cumulus@cumulus:~$ net show clag
+The peer is alive
+     Our Priority, ID, and Role: 1000 b8:59:9f:6e:8c:f9 primary
+    Peer Priority, ID, and Role: 2000 b8:59:9f:6e:8d:fc secondary
+          Peer Interface and IP: peerlink.4094 169.254.1.2
+                      Backup IP: 10.237.66.189 (active)
+                     System MAC: 44:38:39:ff:01:01
+
+CLAG Interfaces
+Our Interface      Peer Interface     CLAG Id   Conflicts              Proto-Down Reason
+----------------   ----------------   -------   --------------------   -----------------
+  bond-eosnode-2   -                  3         -                      -    
+  bond-eosnode-1   -                  2         -                      -    
+cumulus@cumulus:~$
+
+```
+```
+cumulus@cumulus:~$ net show interface
+State  Name            Spd   MTU    Mode        LLDP                                              Summary
+-----  --------------  ----  -----  ----------  ------------------------------------------------  --------------------------
+UP     lo              N/A   65536  Loopback                                                      IP: 127.0.0.1/8
+       lo                                                                                         IP: ::1/128
+UP     eth0            1G    1500   Mgmt        PUNPLNETS0011_ACC_CSSLAB (GigabitEthernet1/0/10)  IP: 10.237.66.70/22(DHCP)
+UP     swp1s0          50G   1500   BondMember                                                    Master: bond-eosnode-1(DN)
+UP     swp1s1          50G   1500   BondMember                                                    Master: bond-eosnode-2(DN)
+DN     swp15s0         N/A   1500   Default
+UP     swp15s1         50G   1500   BondMember  cumulus (swp15)                                   Master: peerlink(UP)
+DN     swp16s0         N/A   1500   Default
+UP     swp16s1         50G   1500   BondMember  cumulus (swp16)                                   Master: peerlink(UP)
+DN     bond-eosnode-1  N/A   1500   802.3ad                                                       Master: bridge(UP)
+       bond-eosnode-1                                                                             Bond Members: swp1s0(UP)
+DN     bond-eosnode-2  N/A   1500   802.3ad                                                       Master: bridge(UP)
+       bond-eosnode-2                                                                             Bond Members: swp1s1(UP)
+UP     bridge          N/A   1500   Bridge/L2
+UP     peerlink        100G  1500   802.3ad                                                       Master: bridge(UP)
+       peerlink                                                                                   Bond Members: swp15s1(UP)
+       peerlink                                                                                   Bond Members: swp16s1(UP)
+UP     peerlink.4094   100G  1500   SubInt/L3                                                     IP: 169.254.1.1/30
+
+cumulus@cumulus:~$
+```
+Until this point, Peer link is UP and BondMembers state is DN since we haven't configured LACP bonds at Servers connected to these switches
+
+**4. LACP bonding at server ports**
+
+   Follow below section for LACP bonding. Make sure private IPs assigned to bonds are able to ping each other.
+
+**5. Verify status of MLAG after LACP bonds are created at servers**
+
+   Run `net show clag` and  `net show interface` again to check status after LACP bonds are created.
+   ```
+   cumulus@cumulus:~$ net show clag
+The peer is alive
+     Our Priority, ID, and Role: 1000 b8:59:9f:6e:8c:f9 primary
+    Peer Priority, ID, and Role: 2000 b8:59:9f:6e:8d:fc secondary
+          Peer Interface and IP: peerlink.4094 169.254.1.2
+                      Backup IP: 10.237.66.189 (active)
+                     System MAC: 44:38:39:ff:01:01
+
+CLAG Interfaces
+Our Interface      Peer Interface     CLAG Id   Conflicts              Proto-Down Reason
+----------------   ----------------   -------   --------------------   -----------------
+  bond-eosnode-2   bond-eosnode-2     3         -                      -
+  bond-eosnode-1   bond-eosnode-1     2         -                      -
+cumulus@cumulus:~$
+   ```
+   Check interfaces :
+   ```
+   cumulus@cumulus:~$ net show interface
+State  Name            Spd   MTU    Mode        LLDP                                              Summary
+-----  --------------  ----  -----  ----------  ------------------------------------------------  --------------------------
+UP     lo              N/A   65536  Loopback                                                      IP: 127.0.0.1/8
+       lo                                                                                         IP: ::1/128
+UP     eth0            1G    1500   Mgmt        PUNPLNETS0011_ACC_CSSLAB (GigabitEthernet1/0/10)  IP: 10.237.66.70/22(DHCP)
+UP     swp1s0          50G   1500   BondMember                                                    Master: bond-eosnode-1(UP)
+UP     swp1s1          50G   1500   BondMember                                                    Master: bond-eosnode-2(UP)
+DN     swp15s0         N/A   1500   Default
+UP     swp15s1         50G   1500   BondMember  cumulus (swp15)                                   Master: peerlink(UP)
+DN     swp16s0         N/A   1500   Default
+UP     swp16s1         50G   1500   BondMember  cumulus (swp16)                                   Master: peerlink(UP)
+UP     bond-eosnode-1  50G   1500   802.3ad                                                       Master: bridge(UP)
+       bond-eosnode-1                                                                             Bond Members: swp1s0(UP)
+UP     bond-eosnode-2  50G   1500   802.3ad                                                       Master: bridge(UP)
+       bond-eosnode-2                                                                             Bond Members: swp1s1(UP)
+UP     bridge          N/A   1500   Bridge/L2
+UP     peerlink        100G  1500   802.3ad                                                       Master: bridge(UP)
+       peerlink                                                                                   Bond Members: swp15s1(UP)
+       peerlink                                                                                   Bond Members: swp16s1(UP)
+UP     peerlink.4094   100G  1500   SubInt/L3                                                     IP: 169.254.1.1/30
+   ```
+
 # LACP Bonding
 LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that allows to combine multiple Ethernet links into a single logical link between two networked devices.
 
