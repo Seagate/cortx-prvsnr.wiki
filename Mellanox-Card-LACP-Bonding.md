@@ -1,7 +1,7 @@
 [[_TOC_]]
 # MLAG Configuration
 
-MLAG (Multi-Chassis LAG), is a type of Link Aggregation Group with constituent ports that terminate on two separate switches and thus provide switch-level redundancy
+Multi-Chassis Link Aggregation (MLAG) enables a server or switch with a two-port bond, such as a link aggregation group/LAG, EtherChannel, port group or trunk, to connect those ports to different switches and operate as if they are connected to a single, logical switch. This provides greater redundancy and greater system throughput.
 
 # LACP Bonding
 LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that allows to combine multiple Ethernet links into a single logical link between two networked devices.
