@@ -100,7 +100,9 @@ Until this point, Peer link is UP and BondMembers state is DN since we haven't c
 
 **4. LACP bonding at server ports**
 
-   Follow below section for LACP bonding. Make sure private IPs assigned to bonds are able to ping each other.
+ Follow below section- **LACP bonding** for creating LACP bonds. Make sure private IPs assigned to bonds are able to ping each other.
+   
+ Do not follow **Configure Bridge with VLAN on Switch** section for MLAG, It is only applicable for single Switch configuration
 
 **5. Verify status of MLAG after LACP bonds are created at servers**
 
