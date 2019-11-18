@@ -33,6 +33,8 @@ net add clag port bond bond-eosnode-1 interface swp1s0 clag-id 2
 net add clag port bond bond-eosnode-2 interface swp1s1 clag-id 3
 net add bond bond-eosnode-1 bridge access 100
 net add bond bond-eosnode-2 bridge access 100
+net pending
+net commit
 ```
   2. **Switch 2 configuration**
 
@@ -44,6 +46,8 @@ net add clag port bond bond-eosnode-1 interface swp1s0 clag-id 2
 net add clag port bond bond-eosnode-2 interface swp1s1 clag-id 3
 net add bond bond-eosnode-1 bridge access 100
 net add bond bond-eosnode-2 bridge access 100
+net pending
+net commit
 ```
 **3. Verify Status** 
 
@@ -496,7 +500,7 @@ mlx5_1 port 1 ==> enp24s0f1 (Up)
 
 # Reference links
 
-**Cumulus Linux User Guide **
+**Cumulus Linux User Guide**
 
 https://img-en.fs.com/file/user_manual/cumulus-linux-user-guide.pdf
 
