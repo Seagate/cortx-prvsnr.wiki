@@ -176,8 +176,8 @@ prepare all common HW specific things for the base level as described before
 use runtime adjustment for running machines by direct VBoxManage calls if need some isolated changes per machine which are light enough (e.g. creation of medium and attaching them to some controller should work fast)
 use some temporary layer of active VBox machine to apply initial solution if we need some general env adjustment on an non-base level (valuable for a set of upper levels) and it is quite expensive (e.g. CPU and time bound) to apply that during the runtime
 *  packer can build docker as well
-*  packer operates the term "provisioner" for the configuration engines that applies changes to the environment. e.g. shell, salt, ansible and [many others|https://www.packer.io/docs/provisioners/index.html]. It is builder engine (docker, vagrant, virtualbox) agnostic. Thus we can use the same scripts for all providers
-
+*  packer operates the term "provisioner" for the configuration engines that applies changes to the environment. e.g. shell, salt, ansible and [many others|https://www.packer.io/docs/provisioners/index.html]. It is builder engine (docker, vagrant, virtualbox) agnostic. Thus we can use the same scripts for all providers   
+ 
 ## Vargant
 **NOTE**: `vagrant snapshop push/pop [--no-start] [--no-delete]` may provide a good way for the fast env reset if a machine is used by a sequence of isolated tests
 
@@ -192,4 +192,20 @@ use some temporary layer of active VBox machine to apply initial solution if we 
 ### Issues and solutions/workarounds:
 *  packer/vagrant can't connect to machine since vagrant inserted randomly generated secure key: do not allow vagrant to insert that key and insert the one which we manage ourselves (related parameters: config.ssh.insert_key = false and config.ssh.private_key_path)
 *  seems packer vagrant builder ignores ssh_private_key_file parameter (or may be I missed something) thus for cases when we set up custom secure key (instead of insecure one) in the source box we can workaround that by creation of vagrantfile template that would be packaged with the box, related parameters: output_vagrantfile and vagrantfile_template
-*  packer for virtualbox-vm builder can't connect since can't get the right connection port: the reason might be in ssh_skip_nat_mapping options - if it's set to true than packer will require to set current ssh forwarded port on a localhost using ssh-port
+*  packer for virtualbox-vm builder can't connect since can't get the right connection port: the reason might be in ssh_skip_nat_mapping options - if it's set to true than packer will require to set current ssh forwarded port on a localhost using ssh-port  
+
+# Components  
+## Check Logs  
+`SSPL`  
+$ journalctl -xefu sspl-ll.service  
+
+`S3server`  
+$ var/log/seagate/s3/s3server.INFO  
+
+`MERO`
+$ tail -f /var/log/halon.decision.log
+
+`Note:` Check `m0reportbug`  
+$ m0reportbug -b  
+
+ 
