@@ -11,12 +11,12 @@
     $ `sh ./setup-provisioner -S`
     *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
     $ `sh ./setup-provisioner -F <path to ssh_config_file>`
-1. [ ] Check minion config file for master entry on primary node  
+1. Check minion config file for master entry on primary node  
     $ 'vi /etc/salt/minion'
 
 1. Check file **minion_id** on Master (primary node)
     $ `cat /etc/salt/minion_id`
-    *  [ ] For primary node it should be **eosnode-1**
+    *  For primary node it should be **eosnode-1**
     _NOTE: This file should be pre-set by the setup-prvsnr script
 1. Check and start following services if not already started:  
     *  $ `systemctl status salt-master`
@@ -67,20 +67,20 @@
 
 # Manual Setup
 ## Pre-setup Checklist
-1.  [ ] Install and setup Git on the target node
-1.  [ ] Point to the supported YUM repos.  
+1.  Install and setup Git on the target node
+1.  Point to the supported YUM repos.  
     *Ref: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master/files/etc/yum.repos.d*
     **NOTE: Any repos not mentioned at above location should be removed.**
-1.  [ ] Update hostname:  
+1.  Update hostname:  
     $ `hostnamectl set-hostname <hostname>`
-1.  [ ] Install SaltStack:
+1.  Install SaltStack:
     $ `yum install -y salt-master salt-minion`  
-1.  [ ] Setup minion_id  
+1.  Setup minion_id  
     $ `vim /etc/salt/minion_id`
     ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count. E.g. eosnode-2 for second node and so on.*  
-1.  [ ] Register node into salt-master
+1.  Register node into salt-master
     $ `salt-key -A -y`
-1.  [ ] Install multipath
+1.  Install multipath
     $ `yum install -y device-mapper-multipath`
 1.  Identify and register list of storage SCSI devices with Provisioner  
     1.  Select device list for eosnode-1 (use command below to identify the nodes):  
