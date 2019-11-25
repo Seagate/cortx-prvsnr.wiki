@@ -205,7 +205,7 @@ $ var/log/seagate/s3/s3server.INFO
 `MERO`  
 $ tail -f /var/log/halon.decision.log
 
-`Note:` Check m0reportbug    
+`Note:` Find m0reportbug      
 $ m0reportbug -b  
 
  
