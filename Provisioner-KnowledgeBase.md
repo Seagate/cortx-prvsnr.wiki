@@ -202,10 +202,10 @@ $ journalctl -xefu sspl-ll.service
 `S3server`  
 $ var/log/seagate/s3/s3server.INFO  
 
-`MERO`
+`MERO`  
 $ tail -f /var/log/halon.decision.log
 
-`Note:` Check `m0reportbug`  
+`Note:` Check m0reportbug    
 $ m0reportbug -b  
 
  
