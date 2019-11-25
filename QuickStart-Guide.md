@@ -81,9 +81,12 @@
 1.  Restart Salt Minion:
     $ `systemctl restart salt-minion`
 1.  Register node into salt-master
+    $ `salt-key -L`
     $ `salt-key -A -y`
-1.  Install multipath
-    $ `yum install -y device-mapper-multipath`
+1.  Install multipath and configure
+    $ `yum install -y device-mapper-multipath`  
+    $ `mpathconf --enable --user_friendly_names y`
+    $ `service multipathd restart`
 1.  Identify and register list of storage SCSI devices with Provisioner  
     1.  Select device list for eosnode-1 (use command below to identify the nodes):  
         $ `multipath -ll|grep mpath`  
