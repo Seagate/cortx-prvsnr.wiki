@@ -78,6 +78,8 @@
 1.  Setup minion_id  
     $ `vim /etc/salt/minion_id`
     ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count. E.g. eosnode-2 for second node and so on.*  
+1.  Restart Salt Minion:
+    $ `systemctl restart salt-minion`
 1.  Register node into salt-master
     $ `salt-key -A -y`
 1.  Install multipath
