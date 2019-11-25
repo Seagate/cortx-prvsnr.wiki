@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # CLI
 1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
 1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/. E.g.  
@@ -63,6 +65,42 @@
     ```  
 1. Deploy Cluster
 
+# Manual Setup
+## Pre-setup Checklist
+1.  [ ] Install and setup Git on the target node
+1.  [ ] Point to the supported YUM repos.  
+    *Ref: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master/files/etc/yum.repos.d*
+    **NOTE: Any repos not mentioned at above location should be removed.**
+1.  [ ] Update hostname:  
+    $ `hostnamectl set-hostname <hostname>`
+1.  [ ] Install SaltStack:
+    $ `yum install -y salt-master salt-minion`  
+1.  [ ] Setup minion_id  
+    $ `vim /etc/salt/minion_id`
+    ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count. E.g. eosnode-2 for second node and so on.*  
+1.  [ ] Register node into salt-master
+    $ `salt-key -A -y`
+1.  [ ] Install multipath
+    $ `yum install -y device-mapper-multipath`
+1.  Identify and register list of storage SCSI devices with Provisioner  
+    1.  Select device list for eosnode-1 (use command below to identify the nodes):  
+        $ `multipath -ll|grep mpath`  
+        Sample:  
+        ```
+        storage:
+          metadata_device:              # Device for /var/mero and possibly SWAP
+            - /dev/disk/by-id/dm-name-mpathaa
+          data_devices:                 # Data device/LUN from storage enclosure
+            - /dev/disk/by-id/dm-name-mpathab
+            - /dev/disk/by-id/dm-name-mpathac
+            - /dev/disk/by-id/dm-name-mpathad
+            - /dev/disk/by-id/dm-name-mpathae
+            - /dev/disk/by-id/dm-name-mpathaf
+            - /dev/disk/by-id/dm-name-mpathag
+            - /dev/disk/by-id/dm-name-mpathah
+         ```
+    1.  Repeat for other nodes  
+    1.  Update /opt/seagate/eos-prvsnr/cluster.sls
 
 # References
   ## SSH Config File
