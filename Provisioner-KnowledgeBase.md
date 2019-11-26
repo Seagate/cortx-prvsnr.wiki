@@ -208,4 +208,8 @@ $ tail -f /var/log/halon.decision.log
 `Note:` Find m0reportbug      
 $ m0reportbug -b  
 
+If `hctl mero bootstrap` is not getting Online  
+$ sudo journalctl -b0  
+
+
  
