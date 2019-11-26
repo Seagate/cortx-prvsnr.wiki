@@ -7,6 +7,8 @@ The objective shall be to
 *  To maintain modularity/granularity of stages in Provisioning, so as to help enhancements, maintainability and training with minimal collateral impacts
 *  To act as single source of truth, reducing confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
+# QuickStart Guide
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide
 
 # Environments
 ## Dev/QA Setup
