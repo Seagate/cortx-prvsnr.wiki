@@ -126,30 +126,30 @@
     1.  Update /opt/seagate/eos-prvsnr/cluster.sls
 
 ## Use Salt to Provision EOS Components
-1. Setup System
+1. Setup System  
     $ `salt '*' state.apply components.system`
-1. Setup Storage
+1. Setup Storage  
     $ `salt '*' state.apply components.system.storage`
-1. Setup SSPL
+1. Setup SSPL  
     $ `salt '*' state.apply components.sspl`
-1. Setup EOS Core
+1. Setup EOS Core  
     $ `salt '*' state.apply components.eoscore`
-1. Setup Halon
+1. Setup Halon  
     $ `salt '*' state.apply components.halon`
-1. Build SSL certs rpm package for S3server
+1. Build SSL certs rpm package for S3server  
     $ `salt '*' state.apply components.misc.build_ssl_cert_rpms`
-1. Setup HAProxy
+1. Setup HAProxy  
     $ `salt '*' state.apply components.ha.haproxy`
-1. Setup OpenLDAP
+1. Setup OpenLDAP  
     $ `salt '*' state.apply components.misc.openldap`
-1. Setup S3Server
+1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`
-1. Bootstrap cluster
-    $ `salt '*' state.apply components.post_setup`
-1. Check cluster status
-    $ `hctl mero status`
-1. Setup CSM
+1. Setup CSM  
     $ `salt '*' state.apply components.csm`
+1. Bootstrap cluster  
+    $ `salt '*' state.apply components.post_setup`
+1. Check cluster status  
+    $ `hctl mero status`
 
 The setup is now ready. To validate the setup please refer to [Sanity Tests](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Sanity-Testing) page.
 
