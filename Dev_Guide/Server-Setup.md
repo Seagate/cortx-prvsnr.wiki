@@ -37,7 +37,7 @@ $`salt-key -A -y`
 
 $ `salt '*' state.highstate`  
 
-Check the cluster status
+Check the cluster status  
 
 $ `watch -d hctl mero status`  
 
@@ -69,7 +69,6 @@ $ `salt '*' state.apply components.system`
 This should setup the basic yum repos.
 
 ### SSPL Setup  
-
 $ `salt '*' state.apply components.sspl`  
 
 ### Mero Setup  
@@ -80,29 +79,32 @@ $ `salt '*' state.apply components.eoscore`
 * Installing Mero Rpm Video.  
   * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC  
 
-### Halon Setup  
-
+### Halon Setup   
 Follow these steps to Setup Halon (Mero setup is a pre-requisite for this step):  
-
 $ `salt '*' state.apply components.halon`  
 
-
 ### S3Server Setup  
-
 Execute following steps:  
-
 \# Generate SSL certs. To be executed on only one of the nodes (primary node).  
 $ `salt 'eosnode-1' state.apply components.s3server.build_ssl_cert_rpms`  
 
 \# For Secondary node, copy certs from primary node  
 $ `salt 'eosnode-2' state.apply components.s3server.build_ssl_cert_rpms`  
 
+\# Setup HAProxy  
+$ `salt '*' state.apply components.ha.haproxy`
+
+\# Setup OpenLDAP  
+$ `salt '*' state.apply components.misc.openldap`
+
 \# To be executed independently on each node  
 $ `salt '*' state.apply components.s3server`  
 
+### Setup CSM  
+$ `salt '*' state.apply components.csm`
+
 ### Bootstrap the Cluster
 At this point the cluster is ready for bootstrap.  
-
 Execute command:  
 $ `salt '*' state.apply components.post_setup`  
 
@@ -162,6 +164,10 @@ $ `salt '*' state.apply components.teardown`
 **Execute the following command(s) to tear down the eos components one by one:**  
 
 $ `salt '*' state.apply components.halon.teardown`
+
+$ `salt '*' state.apply components.haproxy.teardown`
+
+$ `salt '*' state.apply components.openldap.teardown`
 
 $ `salt '*' state.apply components.s3server.teardown`
 
