@@ -138,6 +138,10 @@
     $ `salt '*' state.apply components.halon`
 1. Build SSL certs rpm package for S3server
     $ `salt '*' state.apply components.misc.build_ssl_cert_rpms`
+1. Setup HAProxy
+    $ `salt '*' state.apply components.ha.haproxy`
+1. Setup OpenLDAP
+    $ `salt '*' state.apply components.misc.openldap`
 1. Setup S3Server
     $ `salt '*' state.apply components.s3server`
 1. Bootstrap cluster
