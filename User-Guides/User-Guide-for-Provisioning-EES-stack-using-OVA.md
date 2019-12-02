@@ -340,9 +340,9 @@ Hosts:
 [root@eosnode-1 ~]#
 ```
 
-# Install s3iamcli, aws client and s3cmd client
+# Install s3iamcli, aws client and s3cmd clients
 ```
-#salt-call --local state.apply components.s3client
+#salt-call --local state.apply components.s3clients  
 ```
 **Note:** currently s3iamcli createacccount fails due to python dependency
 
