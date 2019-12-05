@@ -20,7 +20,7 @@ After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM a
 
 # Modify/Check VM
 ## Modify /etc/hosts entries in Deployed VM.
-Power ON VM and Login using putty with default credentials. i.e. root/seagate
+~Power ON VM and Login using putty with default credentials. i.e. root/seagate~
 
 Note- Provide IP of your VM 
 ```
