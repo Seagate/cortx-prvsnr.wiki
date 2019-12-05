@@ -19,22 +19,37 @@ After creating new VM, please Edit VM and update settings to 4VCPU and 8GB RAM a
 
 
 # Modify/Check VM
-Making any changes in `/etc/hosts` is not encouraged anymore.
+**Making any changes in `/etc/hosts` is not encouraged anymore.**
 
 ~~## Modify /etc/hosts entries in Deployed VM.~~
-~~Power ON VM and Login using putty with default credentials. i.e. root/seagate~~
+~~Power ON VM and Login using putty with default credentials. i.e. root/seagate~~ . 
 
-~~Note- Provide IP of your VM~~ 
+~~Note- Provide IP of your VM~~
+
 ~~`[root@eosnode-1 ees-prvsnr]# cat /etc/hosts`~~
-~~`127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4`~~
-~~`::1         localhost localhost.localdomain localhost6 localhost6.localdomain6`~~
 
-~~`# Cluster`~~
-~~`#172.16.10.101 eosnode-1`~~
-~~`#172.16.10.102 eosnode-2`~~
-~~`10.237.128.101 eosnode-1`~~
-~~`10.237.128.101 s3.seagate.com sts.seagate.com iam.seagate.com eosnode-1`~~
-~~`#172.19.10.102 eosnode-1-data`~~
+ 
+~~`127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4`~~ . 
+
+
+~~`::1         localhost localhost.localdomain localhost6 localhost6.localdomain6`~~ . 
+
+~~`# Cluster`~~ . 
+
+
+~~`#172.16.10.101 eosnode-1`~~ . 
+
+
+~~`#172.16.10.102 eosnode-2`~~ . 
+
+
+~~`10.237.128.101 eosnode-1`~~ . 
+
+
+~~`10.237.128.101 s3.seagate.com sts.seagate.com iam.seagate.com eosnode-1`~~ . 
+
+
+~~`#172.19.10.102 eosnode-1-data`~~ . 
 
 ## Verify default gateway for VM.
 ```
