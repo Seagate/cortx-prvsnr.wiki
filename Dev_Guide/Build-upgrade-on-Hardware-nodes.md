@@ -100,6 +100,14 @@ Step 2 : **Install New Build**
 *  Makes sure that `firewalld` is disabled on both the nodes.
 
 1. Copy/clone latest build at /opt/seagate/ location or use provisioner RPMs for installation. (on both the nodes in case of Dual node setup)
+
+  Provisioning RPM installation 
+  ```
+  yum install  http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/190/eos-prvsnr-cli-1.0.0-190_gitb725b60_el7.x86_64.rpm
+  ```
+  **OR**
+
+  Git Clone provisioner repo
   ```
   git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
   git checkout -B ees1.0.0-PI.3-sprint9 tags/ees1.0.0-PI.3-sprint9
