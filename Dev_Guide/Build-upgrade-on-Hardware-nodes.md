@@ -184,6 +184,6 @@ In case it remains in `failed` state, Stop the service and reboot both the nodes
     s3endpoint: s3.seagate.com
     ```
 5. Install s3 client
-    Run ` salt-call state.apply components.s3client `
+    Run ` salt-call state.apply components.s3clients `
 6. Update /root/.s3cfg  and /root/.aws/credentials files with correct Access and Secret key from above command output 
 7. Run create bucket, list bucket commands to verify client operations.
