@@ -103,7 +103,17 @@ Step 2 : **Install New Build**
 
   Provisioning RPM installation 
   ```
+  cd /opt/seagate/
   yum install  http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/190/eos-prvsnr-cli-1.0.0-190_gitb725b60_el7.x86_64.rpm
+  
+  cd /opt/seagate/eos-prvsnr/cli
+
+  For single node
+  $ sh ./setup-provisioner -S
+
+  For dual node (Needs appropriate changes to ssh_config file)
+  $ sh ./setup-provisioner -F <path to ssh_config_file>
+
   ```
   **OR**
 
