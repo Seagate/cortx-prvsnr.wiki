@@ -87,24 +87,34 @@
     $ `shutdown -r now`
 1.  Install and setup Git on the target node
 1.  Point to the supported YUM repos.  
-    *Ref: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master/files/etc/yum.repos.d*
-    **NOTE: Any repos not mentioned at above location should be removed.**
+    *Ref: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master/files/etc/yum.repos.d*  
+    **NOTE: Any repos not mentioned at above location should be removed.**  
+1.  Clean yum database  
+    $ `yum clean all`  
+    $ `rm -rf /var/cache/yum`  
+    ***Note**: You might be required to downgrade a few packages (like glibc and dependencies), in case there are setup issues.*
 1.  Update hostname:  
     $ `hostnamectl set-hostname <hostname>`
 1.  Install SaltStack:
     $ `yum install -y salt-master salt-minion`  
 1.  Setup minion_id  
-    $ `vim /etc/salt/minion_id`
+    $ `vim /etc/salt/minion_id`  
     ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count. E.g. eosnode-2 for second node and so on.*  
-1.  Restart Salt Minion:
-    $ `systemctl restart salt-minion`
-1.  Register node into salt-master
-    $ `salt-key -L`
-    $ `salt-key -A -y`
-1.  Install multipath and configure
+1.  Set salt-master fqdn in `/etc/salt/minion`
+    ```
+    # Set the location of the salt master server. If the master server cannot be
+    # resolved, then the minion will fail to start.
+    master: eosnode-1                   # <== Change this value to match salt-master fqdn
+    ```
+1.  Restart Salt Minion:  
+    $ `systemctl restart salt-minion`  
+1.  Register node into salt-master  
+    $ `salt-key -L`  
+    $ `salt-key -A -y`  
+1.  Install multipath and configure  
     $ `yum install -y device-mapper-multipath`  
-    $ `mpathconf --enable --user_friendly_names y`
-    $ `service multipathd restart`
+    $ `mpathconf --enable --user_friendly_names y`  
+    $ `systemctlctl restart multipathd`  
 1.  Identify and register list of storage SCSI devices with Provisioner  
     1.  Select device list for eosnode-1 (use command below to identify the nodes):  
         $ `multipath -ll|grep mpath`  
@@ -121,13 +131,13 @@
             - /dev/disk/by-id/dm-name-mpathaf
             - /dev/disk/by-id/dm-name-mpathag
             - /dev/disk/by-id/dm-name-mpathah
-         ```
+         ```  
     1.  Repeat for other nodes  
-    1.  Update /opt/seagate/eos-prvsnr/cluster.sls
+    1.  Update /opt/seagate/eos-prvsnr/cluster.sls  
 
 ## Use Salt to Provision EOS Components
 1. Setup System  
-    $ `salt '*' state.apply components.system`
+    $ `salt '*' state.apply components.system`  
 1. Setup Storage  
     $ `salt '*' state.apply components.system.storage`
 1. Setup SSPL  
