@@ -114,7 +114,7 @@
 1.  Install multipath and configure  
     $ `yum install -y device-mapper-multipath`  
     $ `mpathconf --enable --user_friendly_names y`  
-    $ `systemctlctl restart multipathd`  
+    $ `systemctl restart multipathd`  
 1.  Identify and register list of storage SCSI devices with Provisioner  
     1.  Select device list for eosnode-1 (use command below to identify the nodes):  
         $ `multipath -ll|grep mpath`  
