@@ -38,6 +38,8 @@ Step 1 : **Uninstall Existing build**
    ```
    salt 'eosnode-1' state.apply components.s3client.teardown
    salt 'eosnode-1' state.apply components.s3server.teardown
+   salt 'eosnode-1' state.apply components.ha.haproxy.teardown
+   salt 'eosnode-1' state.apply components.misc.openldap.teardown
    salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms.teardown
    salt 'eosnode-1' state.apply components.halon.teardown
    salt 'eosnode-1' state.apply components.eoscore.teardown
@@ -76,6 +78,8 @@ Step 1 : **Uninstall Existing build**
    ```
    salt '*' state.apply components.s3client.teardown
    salt '*' state.apply components.s3server.teardown
+   salt '*' state.apply components.ha.haproxy.teardown
+   salt '*' state.apply components.misc.openldap.teardown
    salt '*' state.apply components.misc.build_ssl_cert_rpms.teardown
    salt '*' state.apply components.halon.teardown
    salt '*' state.apply components.eoscore.teardown
@@ -136,6 +140,8 @@ Step 2 : **Install New Build**
    salt 'eosnode-1' state.apply components.eoscore
    salt 'eosnode-1' state.apply components.halon
    salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
+   salt 'eosnode-1' state.apply components.ha.haproxy
+   salt 'eosnode-1' state.apply components.misc.openldap
    salt 'eosnode-1' state.apply components.s3server
    salt 'eosnode-1' state.apply components.post_setup
    ```
@@ -143,14 +149,15 @@ Step 2 : **Install New Build**
     For dual node :
     
     ```
-    
     salt '*' state.apply components.system
     salt '*' state.apply components.sspl  
     salt '*' state.apply components.eoscore
     salt '*' state.apply components.halon
     salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
     salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms
-    salt 'eosnode-*' state.apply components.s3server
+    salt '*' state.apply components.ha.haproxy
+    salt '*' state.apply components.misc.openldap
+    salt '*' state.apply components.s3server
     ```
    **Note:** Make sure `lnet` service is up and running using `systemctl status lnet`. Start manually if not started automatically. 
 In case it remains in `failed` state, Stop the service and reboot both the nodes. It should be up after reboot.
