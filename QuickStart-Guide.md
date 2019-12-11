@@ -4,7 +4,11 @@
 1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
 1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/eos-prvsnr-cli-1.0.0-154_giteaa0489_el7.x86_64.rpm`
-1.  Change directory to **/opt/seagate/eos-prvsnr/cli**  
+1. Make all the repos to point to seagate mirrors of Centos repos
+
+
+    $ `cp /opt/seagate/eos-prvsnr/files/etc/yum.repos.d/* /etc/yum.repos.d` 
+1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
 1. Execute setup-provisioner script  
     *  For single node  
