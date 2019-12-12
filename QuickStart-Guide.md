@@ -161,10 +161,10 @@
     $ `salt '*' state.apply components.misc.openldap`
 1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`
-1. Setup CSM  
-    $ `salt '*' state.apply components.csm`
 1. Bootstrap cluster  
     $ `salt '*' state.apply components.post_setup`
+1. Setup CSM  
+    $ `salt '*' state.apply components.csm`
 1. Check cluster status  
     $ `hctl mero status`
 
