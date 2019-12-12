@@ -99,12 +99,15 @@
     ***Note**: You might be required to downgrade a few packages (like glibc and dependencies), in case there are setup issues.*
 1.  Update hostname:  
     $ `hostnamectl set-hostname <hostname>`
-1.  Install SaltStack:
+1.  Rescan SAS HBA:  
+    $ `rescan-scsi-bus.sh`
+1.  Install SaltStack:  
     $ `yum install -y salt-master salt-minion`  
 1.  Setup minion_id  
     $ `vim /etc/salt/minion_id`  
-    ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count. E.g. eosnode-2 for second node and so on.*  
-1.  Set salt-master fqdn in `/etc/salt/minion`
+    ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count.  
+    E.g. eosnode-2 for second node and so on.*  
+1.  Set salt-master fqdn in `/etc/salt/minion`  
     ```
     # Set the location of the salt master server. If the master server cannot be
     # resolved, then the minion will fail to start.
