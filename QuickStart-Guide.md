@@ -140,7 +140,8 @@
             - /dev/disk/by-id/dm-name-mpathah
          ```  
     1.  Repeat for other nodes  
-    1.  Update /opt/seagate/eos-prvsnr/cluster.sls  
+    1.  Update **/opt/seagate/eos-prvsnr/cluster.sls**  
+    1.  Update **/opt/seagate/eos-prvsnr/release.sls**  
 
 ## Use Salt to Provision EOS Components
 1. Setup System  
