@@ -145,7 +145,7 @@ Step 2 : **Install New Build**
    salt 'eosnode-1' state.apply components.s3server
    salt 'eosnode-1' state.apply components.post_setup
    ```
-
+   Note: If you face multilib version error while installing SSPL, refer bottom section to resolve the issue.
     For dual node :
     
     ```
@@ -212,3 +212,24 @@ In case it remains in `failed` state, Stop the service and reboot both the nodes
     Run ` salt-call state.apply components.s3clients `
 6. Update /root/.s3cfg  and /root/.aws/credentials files with correct Access and Secret key from above command output 
 7. Run create bucket, list bucket commands to verify client operations.
+
+** Multilib version error while installing SSPL**
+Follow below steps to resolve this.
+```
+yum history rollback 1
+yum install http://ci-storage.mero.colo.seagate.com/releases/eos/integration/419/eos-prvsnr-cli-1.0.0-191_gitb725b60_el7.x86_64.rpm
+cd /etc/yum.repos.d/
+mv  saltstack.repo sspl.repo sspl_uploads.repo /tmp/
+cd eos-prvsnr/
+./setup-provisioner  -S
+update cluster.sls and release.sls 
+salt-call state.apply components.system
+salt-call state.apply components.sspl
+salt 'eosnode-1' state.apply components.halon
+salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
+salt 'eosnode-1' state.apply components.ha.haproxy
+salt 'eosnode-1' state.apply components.misc.openldap
+salt 'eosnode-1' state.apply components.s3server
+salt 'eosnode-1' state.apply components.post_setup
+hctl mero status
+```
