@@ -1,19 +1,5 @@
 [[_TOC_]]  
- 
-`Check if the bug is known to avoid duplication`  
   
-`Issue Summary`  
-  
-`Issue Description`  
-  
-`Environment`  
-  
-`Log files`    
-
-`Recreation:`    
-
- 
- 
 ## Check if the bug is known to avoid duplication
 Search for existing issue in JIRA.  
 Do a text search of symptoms, something like, Error log messages or some critical content of stack, etc.  
