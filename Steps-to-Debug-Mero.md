@@ -28,10 +28,10 @@ State useful facts which you think will be useful for dev to debug issue.
 Provide details, to minimize developer requests.   
 Be very precise.  
 Provide your TC console output.  
-Check if there is crash found if yes attach the backtrace here.  
-Goto /var/crash  
-Attach the gdb to your core [> gdb core_name ].  
-Collect the backtrace[ enter bt in gdb prompt ]  
+### Check if there is crash found if yes attach the backtrace here.  
+1. Goto /var/crash  
+2. Attach the gdb to your core [> gdb core_name ]  
+3. Collect the backtrace[ enter bt in gdb prompt ]  
 
 ## Environment
 Mention the configuration in issue details.  
