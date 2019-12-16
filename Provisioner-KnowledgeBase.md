@@ -203,7 +203,7 @@ $ journalctl -xefu sspl-ll.service
 $ var/log/seagate/s3/s3server.INFO  
 
 `Debug MERO`  
-$ tail -f /var/log/halon.decision.log  
+ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Steps-to-Debug-Mero
 
 `Note:` Find m0reportbug      
 $ m0reportbug -b  
