@@ -16,7 +16,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * Runs these commands (Execution of sspl sanity test suite)  
 > $ `yum install -y sspl-test`  
 > $ `cd /opt/seagate/sspl/test`  
-> $ `cp /opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`     
+> $ `cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`     
 > $ `/opt/seagate/sspl/sspl_init`  
 > $ `sudo rm -rf /var/sspl/orig-data/`        
 > $ `./run_tests.sh`  
