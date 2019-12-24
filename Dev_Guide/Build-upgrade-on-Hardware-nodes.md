@@ -105,10 +105,9 @@ Step 2 : **Install New Build**
 
 
 follow steps from quick start guide for new build
-[](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide)
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide
 
-
-
+OR Use below steps
 
 1. Copy/clone latest build at /opt/seagate/ location or use provisioner RPMs for installation. (on both the nodes in case of Dual node setup)
 
