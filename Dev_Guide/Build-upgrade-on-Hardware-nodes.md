@@ -104,7 +104,8 @@ Step 2 : **Install New Build**
 *  Makes sure that `firewalld` is disabled on both the nodes.
 
 
-follow steps from quick start guide for new build
+Follow steps from quick start guide for new build
+
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide
 
 OR Use below steps
