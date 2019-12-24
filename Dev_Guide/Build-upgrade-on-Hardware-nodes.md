@@ -103,12 +103,19 @@ Step 2 : **Install New Build**
 *  Passwordless SSH configured on both the nodes
 *  Makes sure that `firewalld` is disabled on both the nodes.
 
+
+follow steps from quick start guide for new build
+[](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide)
+
+
+
+
 1. Copy/clone latest build at /opt/seagate/ location or use provisioner RPMs for installation. (on both the nodes in case of Dual node setup)
 
   Provisioning RPM installation 
   ```
   cd /opt/seagate/
-  yum install  http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/190/eos-prvsnr-cli-1.0.0-190_gitb725b60_el7.x86_64.rpm
+ yum install http://ci-storage.mero.colo.seagate.com/releases/eos/ees1.0.0-PI.4-sprint12/eos-prvsnr-1.0.0-202_git9b1f15a_el7.x86_64.rpm
   
   cd /opt/seagate/eos-prvsnr/cli
 
@@ -119,14 +126,6 @@ Step 2 : **Install New Build**
   $ sh ./setup-provisioner -F <path to ssh_config_file>
 
   ```
-  **OR**
-
-  Git Clone provisioner repo
-  ```
-  git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
-  git checkout -B ees1.0.0-PI.3-sprint9 tags/ees1.0.0-PI.3-sprint9
-  ```
-
 2. Update cluster.sls / copy from the temp location kept while uninstalling the stack on Primary node.
 
 3. Update release tag in release.sls to latest build. (on both the nodes in case of Dual node setup)
