@@ -36,7 +36,7 @@ Step 1 : **Uninstall Existing build**
 
    for single node setup
    ```
-   salt 'eosnode-1' state.apply components.s3client.teardown
+   salt 'eosnode-1' state.apply components.s3clients.teardown
    salt 'eosnode-1' state.apply components.s3server.teardown
    salt 'eosnode-1' state.apply components.ha.haproxy.teardown
    salt 'eosnode-1' state.apply components.misc.openldap.teardown
