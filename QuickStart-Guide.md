@@ -119,14 +119,14 @@
     $ `salt-key -L`  
     $ `salt-key -A -y`  
 1.  Install multipath and configure  
-    #### Primary Node:
+    **Primary Node**  
     1. $ `yum install -y device-mapper-multipath`  
     1. $ `mpathconf --enable`  
     1. $ `systemctl stop multipathd`  
     1. $ `multipath -F`  
     1. $ `systemctl start multipathd`  
     
-    #### Other nodes
+    **Other nodes**  
     1. $ `yum install -y device-mapper-multipath`  
     1. $ `systemctl stop multipathd`  
     1. Copy file `/etc/multipath.conf` and `/etc/multipath/bindings` to other nodes.  
