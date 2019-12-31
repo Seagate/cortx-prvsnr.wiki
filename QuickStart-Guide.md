@@ -119,12 +119,22 @@
     $ `salt-key -L`  
     $ `salt-key -A -y`  
 1.  Install multipath and configure  
-    $ `yum install -y device-mapper-multipath`  
-    $ `mpathconf --enable --user_friendly_names y`  
-    $ `systemctl restart multipathd`  
+    #### Primary Node:
+    1. $ `yum install -y device-mapper-multipath`  
+    1. $ `mpathconf --enable`  
+    1. $ `systemctl stop multipathd`  
+    1. $ `multipath -F`  
+    1. $ `systemctl start multipathd`  
+    
+    #### Other nodes
+    1. $ `yum install -y device-mapper-multipath`  
+    1. $ `systemctl stop multipathd`  
+    1. Copy file `/etc/multipath.conf` and `/etc/multipath/bindings` to other nodes.  
+    1. $ `systemctl start multipathd`  
+
 1.  Identify and register list of storage SCSI devices with Provisioner  
     1.  Select device list for eosnode-1 (use command below to identify the nodes):  
-        $ `multipath -ll|grep mpath`  
+        $ `multipath -ll|grep mpath|sort -k2.2`  
         Sample:  
         ```
         storage:
