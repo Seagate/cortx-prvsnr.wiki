@@ -174,6 +174,7 @@
 1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
 1. Bootstrap cluster  
+    $ `salt 'eosnode-2' state.apply components.post_setup`  
     $ `salt 'eosnode-1' state.apply components.post_setup`  
 1. Setup CSM  
     $ `salt '*' state.apply components.csm`  
