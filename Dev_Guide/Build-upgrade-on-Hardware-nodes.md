@@ -132,7 +132,14 @@ Use below steps
 
 3. Update release tag in release.sls to latest build. (on both the nodes in case of Dual node setup)
 
-4. Follow below steps for component installation
+4. Make sure rsyslog rpm is installed on your system. If not run `yum install rsyslog` to install it.
+   ```
+    [root@eosnode-1 cli]# rpm -qa | grep rsys
+     rsyslog-8.24.0-16.el7.x86_64
+    [root@eosnode-1 cli]#
+   ```
+
+5. Follow below steps for component installation
 
    For single node setup
    ```
