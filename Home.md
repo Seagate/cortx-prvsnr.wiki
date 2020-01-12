@@ -12,8 +12,9 @@ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-
 
 # Environments
 * [Dev/QA Setup](./Environments/Dev-QA-Setup)
+* [Vagrant Setup](./Dev_Guide/Vagrant-Setup)
 * [Dual-Node Cluster Setup](./Environments/2-node-cluster-setup-(ees))
-* [HW Setup](./Environments/HW-Setup:-Storage-Enclosure)
+* [Hardware Setup](./Environments/HW-Setup:-Storage-Enclosure)
 
 # User Guides
 ## Command-line Interface (CLI)
