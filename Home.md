@@ -11,20 +11,13 @@ The objective shall be to
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide
 
 # Environments
-## Dev/QA Setup
-For environment specific details please refer to:
-http://gitlab.mero.colo.seagate.com/eos/provisioner/eos-prvsnr/wikis/Dev-Setup
-
-## 2 Node Cluster Setup
-http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Environments/2-node-cluster-setup-(ees)
-
-## HW Setup
-http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Environments/HW-Setup-(Storage-controller)
+* [Dev/QA Setup](./Environments/Dev-QA-Setup)
+* [Dual-Node Cluster Setup](./Environments/2-node-cluster-setup-(ees))
+* [HW Setup](./Environments/HW-Setup:-Storage-Enclosure)
 
 # User Guides
 ## Command-line Interface (CLI)
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
 
 ## Generic Server Setup Using Salt
-It is a generif user guide, which has information and links to respective setup pages  
-http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Server-Setup
+[Server Setup](./Dev_Guide/Server-Setup) — generic user guide with information and links to respective setup pages.
