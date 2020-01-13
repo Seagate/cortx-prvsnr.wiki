@@ -14,11 +14,10 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * NOTE: You can check installed RPM'S with this commands `rpm -qa |grep` **Your rpm name**
 >
 > * Runs these commands (Execution of sspl sanity test suite)  
-> $ `yum install -y sspl-test`  
-> $ `cd /opt/seagate/sspl/test`  
+> $ `yum install -y sspl-test-ctf`  
+> $ `cd /opt/seagate/sspl/sspl_test`  
 > $ `cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`     
-> $ `/opt/seagate/sspl/sspl_init`  
-> $ `sudo rm -rf /var/sspl/orig-data/`        
+> $ `/opt/seagate/sspl/sspl_init`     
 > $ `./run_tests.sh`  
   
 ### Note :-  It will ask for installing lettuce.  
