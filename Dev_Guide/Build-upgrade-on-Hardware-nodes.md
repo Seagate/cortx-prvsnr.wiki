@@ -158,7 +158,7 @@ Use below steps
     
     ```
     salt '*' state.apply components.system
-    salt '*' state.apply components.system
+    salt '*' state.apply components.system.storage
     salt '*' state.apply components.sspl  
     salt '*' state.apply components.eoscore
     salt '*' state.apply components.halon
