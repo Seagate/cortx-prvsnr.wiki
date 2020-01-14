@@ -143,6 +143,7 @@ Use below steps
    For single node setup
    ```
    salt 'eosnode-1' state.apply components.system
+   salt 'eosnode-1' state.apply components.system.storage               
    salt 'eosnode-1' state.apply components.sspl
    salt 'eosnode-1' state.apply components.eoscore
    salt 'eosnode-1' state.apply components.halon
@@ -156,6 +157,7 @@ Use below steps
     For dual node :
     
     ```
+    salt '*' state.apply components.system
     salt '*' state.apply components.system
     salt '*' state.apply components.sspl  
     salt '*' state.apply components.eoscore
