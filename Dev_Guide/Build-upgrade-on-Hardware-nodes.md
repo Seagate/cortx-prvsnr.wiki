@@ -28,7 +28,6 @@ Example :
        valid_lft forever preferred_lft forever
     inet6 fe80::ee0d:9aff:fec1:5134/64 scope link
        valid_lft forever preferred_lft forever
-
 ```
  
 **EES Node Upgrade**
