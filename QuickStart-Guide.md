@@ -1,10 +1,10 @@
 [[_TOC_]]
 
-# Prerequisite
+# Prerequisites
 
-Make sure network interface used for data has IP assigned to it and its pinging. (Assign private IP if its not assigned)
+1. Make sure network interface used for data has IP assigned to it and its pinging. (Assign private IP if its not assigned)
 
-example:
+Example:
 ```
 4: enp24s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
     link/ether ec:0d:9a:c1:53:64 brd ff:ff:ff:ff:ff:ff
@@ -26,6 +26,11 @@ Example :
        valid_lft forever preferred_lft forever
 
 ```
+2. Make sure the Storage is configured with required number of Disk pools, Volumes and Mapped to server nodes.
+   
+   Refer this document for details -
+   https://docs.google.com/document/d/1opC6jlu07PWLTAMw6QBWslmH_QNTdjAehNGsRDAwIN8/edit#heading=h.j01sdtgq5w0l
+
 # Using CLI Utilities
 1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
 1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/. E.g.  
