@@ -1,5 +1,31 @@
 [[_TOC_]]
 
+# Prerequisite
+
+Make sure network interface used for data has IP assigned to it and its pinging. (Assign private IP if its not assigned)
+
+example:
+```
+4: enp24s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether ec:0d:9a:c1:53:64 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.60.5/24 brd 192.168.60.255 scope global noprefixroute enp24s0f0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::41c6:bf93:741b:cb1d/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+```
+
+If your requirement is to setup bonded interface then refer section for creating bond `LACP bonding` in - http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Mellanox-MLAG-and-LACP-configuration
+
+Example :
+```
+6: bond0: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether ec:0d:9a:c1:51:34 brd ff:ff:ff:ff:ff:ff
+    inet 100.1.1.3/24 brd 100.1.1.255 scope global bond0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::ee0d:9aff:fec1:5134/64 scope link
+       valid_lft forever preferred_lft forever
+
+```
 # Using CLI Utilities
 1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
 1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/. E.g.  
