@@ -151,8 +151,23 @@ Use below steps
 
   For dual node (Needs appropriate changes to ssh_config file)
   $ sh ./setup-provisioner -F <path to ssh_config_file>
-
   ```
+Note : if setup-provisioner is failing with below error   
+  ```
+  failure: repodata/repomd.xml from provisioner: [Errno 256] No more mirrors to try.
+   http://ci-storage.mero.colo.seagate.com/releases/eos/integration/last_successful/repodata/repomd.xml: [Errno 14] HTTP Error 
+  404 - Not Found
+  ```  
+  git clone provisioner and update release.sls as below
+  ```
+  [root@eosnode-1 ~]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git
+
+  [root@eosnode-1 ~]# cat /opt/seagate/ees-prvsnr/pillar/components/release.sls
+    eos_release:
+    target_build: integration/centos-7.5.1804/691
+  [root@eosnode-1 ~]#
+  ```  
+       
 2. Update cluster.sls / copy from the temp location kept while uninstalling the stack on Primary node.
 
 3. Update release tag in release.sls to latest build. (on both the nodes in case of Dual node setup)
