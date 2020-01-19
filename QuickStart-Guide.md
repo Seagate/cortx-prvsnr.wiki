@@ -66,7 +66,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 1. Bootstrap Cluster using script `bootstrap-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
-## CLI Help:  
+## CLI Help   
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
 
 # Manual Setup
