@@ -2,31 +2,7 @@
 
 # Prerequisites
 
-1. Make sure network interface used for data has IP assigned to it and its pinging. (Assign private IP if its not assigned)
-
-Example:
-```
-4: enp24s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
-    link/ether ec:0d:9a:c1:53:64 brd ff:ff:ff:ff:ff:ff
-    inet 192.168.60.5/24 brd 192.168.60.255 scope global noprefixroute enp24s0f0
-       valid_lft forever preferred_lft forever
-    inet6 fe80::41c6:bf93:741b:cb1d/64 scope link noprefixroute
-       valid_lft forever preferred_lft forever
-```
-
-If your requirement is to setup bonded interface then refer section for creating bond `LACP bonding` in - http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Mellanox-MLAG-and-LACP-configuration
-
-Example :
-```
-6: bond0: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
-    link/ether ec:0d:9a:c1:51:34 brd ff:ff:ff:ff:ff:ff
-    inet 100.1.1.3/24 brd 100.1.1.255 scope global bond0
-       valid_lft forever preferred_lft forever
-    inet6 fe80::ee0d:9aff:fec1:5134/64 scope link
-       valid_lft forever preferred_lft forever
-
-```
-2. Make sure the Storage is configured with required number of Disk pools, Volumes and Mapped to server nodes.
+1. Make sure the Storage is configured with required number of Disk pools, Volumes and Mapped to server nodes.
    
    Refer this document for details -
    https://docs.google.com/document/d/1opC6jlu07PWLTAMw6QBWslmH_QNTdjAehNGsRDAwIN8/edit#heading=h.j01sdtgq5w0l
@@ -35,35 +11,28 @@ Example :
 1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
 1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/eos-prvsnr-cli-1.0.0-154_giteaa0489_el7.x86_64.rpm`
-1. Make all the repos to point to seagate mirrors of Centos repos
-
-
-    $ `cp /opt/seagate/eos-prvsnr/files/etc/yum.repos.d/* /etc/yum.repos.d` 
 1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
 1. Execute setup-provisioner script  
     *  For single node  
-    $ `sh ./setup-provisioner -S`
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`
     *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
-    $ `sh ./setup-provisioner -F <path to ssh_config_file>`
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
 1. Check minion config file for master entry on primary node  
     $ 'vi /etc/salt/minion'
-
-1. Check file **minion_id** on Master (primary node)
+1. Check file **minion_id** on Master (primary node)  
     $ `cat /etc/salt/minion_id`
     *  For primary node it should be **eosnode-1**
     _NOTE: This file should be pre-set by the setup-prvsnr script
 1. Check and start following services if not already started:  
-    *  $ `systemctl status salt-master`
+    *  $ `systemctl status salt-master`  
     *  $ `systemctl status salt-minion`  
   _To start the services_  
-    *  $ `systemctl start salt-master`
-    *  $ `systemctl start salt-minion`
-1. Update cluster.sls file (config pillar file for Salt provisioner)
-    *  Read the file
-    $ `sh /opt/seagate/eos-prvsnr/cli/configure-eos cluster --show-file-format >cluster.sls`  
-    
-    $`vim cluster.sls`  
+    *  $ `systemctl start salt-master`  
+    *  $ `systemctl start salt-minion`  
+1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
+    $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
+    **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls` and for single node `/opt/seagate/eos-prvsnr/pillar/components/sample/singlenode.cluster.sls`.  
     Modify the following contents of the file:
     ```
     fqdn: <primary node fqdn>
@@ -78,27 +47,27 @@ Example :
         - <Data device n path>
         metadata_device:
         - <Metadata device path>
-
     storage_enclosure:
       controller:
         user: user
         password: passwd
         primary_mc:
-          ip: 127.0.0.1
-          port: 8090
+          ip: <update to controller#1 IP>
+          port: 80
         secondary_mc:
-          ip: 127.0.0.1
-          port: 8090
+          ip: <update to controller#2 IP>
+          port: 80
     ```
-    _NOTE: Values above should be based on target primary node and leave any other values intact_  
+    _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     
-    Write back the configuration to the system  
-    ```
-    $ sh /opt/seagate/eos-prvsnr/cli/configure-eos cluster --file ./cluster.sls  
-    eos-demo-0113.mero.colo.seagate.com:  
-      True
-    ```  
-1. Deploy Cluster
+1. Deploy Cluster using script `deploy-eos`  
+$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
+
+1. Bootstrap Cluster using script `bootstrap-eos`  
+$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
+
+## CLI Help:  
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
 
 # Manual Setup
 ## Pre-setup Checklist
