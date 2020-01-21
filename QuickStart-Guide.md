@@ -32,7 +32,7 @@
     *  $ `systemctl start salt-minion`  
 1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
-    **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls` and for single node `/opt/seagate/eos-prvsnr/pillar/components/sample/singlenode.cluster.sls`.  
+    **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls` and for single node `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
     Modify the following contents of the file:
     ```
     fqdn: <primary node fqdn>
