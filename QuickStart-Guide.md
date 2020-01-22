@@ -100,6 +100,7 @@ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides
 1.  Update hostname:  
     $ `hostnamectl set-hostname <hostname>`
 1.  Rescan SAS HBA:  
+    $ `yum install sg3_utils -y`  
     $ `rescan-scsi-bus.sh`
 1.  Install SaltStack:  
     $ `yum install -y salt-master salt-minion`  
