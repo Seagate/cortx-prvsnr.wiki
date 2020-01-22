@@ -18,6 +18,8 @@
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`
     *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
+    * Open firewall port for Salt  
+    $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`  
 1. Check minion config file for master entry on primary node  
     $ 'vi /etc/salt/minion'
 1. Check file **minion_id** on Master (primary node)  
