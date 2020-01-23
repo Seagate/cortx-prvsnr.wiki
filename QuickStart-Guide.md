@@ -172,10 +172,10 @@ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides
 1. Setup IO path components
     1. Setup EOS Core  
     $ `salt '*' state.apply components.eoscore`  
-    1. Setup Halon  
-    $ `salt '*' state.apply components.halon`  
     1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
+    1. Setup Halon  
+    $ `salt '*' state.apply components.halon`  
     1. Bootstrap cluster  
     $ `salt 'eosnode-2' state.apply components.post_setup`  
     $ `salt 'eosnode-1' state.apply components.post_setup`  
