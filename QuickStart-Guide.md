@@ -169,6 +169,18 @@ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides
     $ `salt '*' state.apply components.ha.haproxy`  
     1. Setup OpenLDAP  
     $ `salt '*' state.apply components.misc.openldap`  
+    1. Setup Consul
+    $ `salt '*' state.apply components.misc.consul`  
+    1. Setup ElasticSearch
+    $ `salt '*' state.apply components.misc.elasticsearch`  
+    1. Setup Kibana
+    $ `salt '*' state.apply components.misc.kibana`  
+    1. Setup statsd
+    $ `salt '*' state.apply components.misc.statsd`  
+    1. Setup node.js
+    $ `salt '*' state.apply components.misc.nodejs`  
+    1. Setup Corosync-Pacemaker
+    $ `salt '*' state.apply components.ha.corosync-pacemaker`  
 1. Setup IO path components
     1. Setup EOS Core  
     $ `salt '*' state.apply components.eoscore`  
