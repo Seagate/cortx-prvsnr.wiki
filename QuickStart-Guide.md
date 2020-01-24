@@ -14,13 +14,13 @@
 1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
 1. Execute setup-provisioner script  
-    * Check --help option in setup-provisioner for usage information.
+    * Check --help option in setup-provisioner for usage information
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
     *  For single node  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`
     *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
-    * Check if firewall service is started, if not start the service.
+    * Check if firewall service is started, if not start the service
     $ systemctl status firewalld
     $ systemctl start firewalld
     * Open firewall port for Salt  
