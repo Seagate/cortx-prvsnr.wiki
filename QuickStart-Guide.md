@@ -9,15 +9,20 @@
 
 # Using CLI Utilities
 1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
-1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/. E.g.  
-    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/provisioner/last_successful/eos-prvsnr-cli-1.0.0-154_giteaa0489_el7.x86_64.rpm`
+1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
+    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
 1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
 1. Execute setup-provisioner script  
+    * Check --help option in setup-provisioner for usage information.
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
     *  For single node  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`
     *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
+    * Check if firewall service is started, if not start the service.
+    $ systemctl status firewalld
+    $ systemctl start firewalld
     * Open firewall port for Salt  
     $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`  
 1. Check minion config file for master entry on primary node  
