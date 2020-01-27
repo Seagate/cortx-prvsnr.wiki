@@ -9,35 +9,35 @@
 
 # Using CLI Utilities
 1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
-1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
+2. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
-1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
+3. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
-1. Execute setup-provisioner script  
-    * Check --help option in setup-provisioner for usage information
+4. Execute setup-provisioner script  
+    * Check --help option in setup-provisioner for usage information                                                      
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
     *  For single node  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`
     *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
-    * Check if firewall service is started, if not start the service
-    $ systemctl status firewalld
+    * Check if firewall service is started, if not start the service                                               
+    $ systemctl status firewalld                                                                                     
     $ systemctl start firewalld
     * Open firewall port for Salt  
     $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`  
-1. Check minion config file for master entry on primary node  
+5. Check minion config file for master entry on primary node  
     $ 'vi /etc/salt/minion'
-1. Check file **minion_id** on Master (primary node)  
+6. Check file **minion_id** on Master (primary node)  
     $ `cat /etc/salt/minion_id`
     *  For primary node it should be **eosnode-1**
     _NOTE: This file should be pre-set by the setup-prvsnr script
-1. Check and start following services if not already started:  
+7. Check and start following services if not already started:  
     *  $ `systemctl status salt-master`  
     *  $ `systemctl status salt-minion`  
   _To start the services_  
     *  $ `systemctl start salt-master`  
     *  $ `systemctl start salt-minion`  
-1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
+8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls` and for single node `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
     Modify the following contents of the file:
