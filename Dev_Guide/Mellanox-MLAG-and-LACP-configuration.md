@@ -166,15 +166,14 @@ LACP(Link Aggregation Control Protocol) bonding creates Link aggregation that al
 ```
 [root@eosnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-bond0
 DEVICE=bond0
-NAME=bond0
-TYPE=Ethernet
-BONDING_MASTER=yes
-IPADDR=100.1.1.3       # the other server should have different IP on the same subnet
-NETMASK=255.255.255.0
-BOOTPROTO=static
-ONBOOT=yes
-NM_CONTROLLED=no
-BONDING_OPTS="mode=4 miimon=100 lacp_rate=1"
+USERCTL="no"
+TYPE="Bond"
+BOOTPROTO="none"
+ONBOOT="yes"
+IPADDR="100.1.1.3"    # the other server should have different IP on the same subnet
+MTU="9000"
+BONDING_OPTS="mode=4 miimon=100 downdelay=200 updelay=0 lacp_rate=1 ad_select=0 use_carrier=0 "
+NM_CONTROLLED="no"
 [root@eosnode-1 ~]#
 ```
 **Interface 1:** enp24s0f0
@@ -188,6 +187,7 @@ MASTER=bond0
 SLAVE=yes
 BOOTPROTO=none
 NM_CONTROLLED=no
+MTU=9000
 [root@eosnode-1 ~]#
 ```
 **Interface 2:** enp24s0f1
@@ -201,6 +201,7 @@ MASTER=bond0
 SLAVE=yes
 BOOTPROTO=none
 NM_CONTROLLED=no
+MTU=9000
 [root@eosnode-1 ~]#
 ```
 3. Run below commands
