@@ -81,9 +81,9 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
     $ `cd /opt/seagate/eos-prvsnr/cli`
 4. Establish passwordless communication between the nodes                                                      
     Node1:                                                   
-    $ `ssh-keygen`
+    $ `ssh-keygen` 
     $ `ssh-copy-id <node2>`                                                                                 
-5. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file) where <node2>  is  any name that Node1 can  reach (might be an IP, short domain, fqdn                                                             
+5. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file) where <node2>  is  any name that Node1 can reach (might be an IP, short domain, fqdn)                                                            
     Path: /opt/seagate/eos-prvsnr/cli                                                                              
     $ `cat ./ssh_config_file`                                                                                       
       ```                                                                                   
