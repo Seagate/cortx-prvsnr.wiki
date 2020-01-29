@@ -24,7 +24,8 @@
     $ systemctl status firewalld                                                                                     
     $ systemctl start firewalld
     * Open firewall port for Salt  
-    $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`  
+    $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`                                                      
+    $ `firewall-cmd --reload`  
 5. Check minion config file for master entry on primary node  
     $ 'vi /etc/salt/minion'
 6. Check file **minion_id** on Master (primary node)  
@@ -101,10 +102,11 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F ./ssh_config_file -v`
     * Check if firewall service is started, if not start the service                                               
-    $ systemctl status firewalld                                                                                     
-    $ systemctl start firewalld
+    $ `systemctl status firewalld`                                                                                     
+    $ `systemctl start firewalld`
     * Open firewall port for Salt  
-    $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`  
+    $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`                                              
+    $ `firewall-cmd --reload`
 5. Check minion config file for master entry on primary node  
     $ 'vi /etc/salt/minion'
 6. Check file **minion_id** on Master (primary node)  
