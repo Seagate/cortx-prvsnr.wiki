@@ -1,14 +1,14 @@
 [[_TOC_]]
 
-# Prerequisites
+# Storage Enclosure Configuration
 
 1. Make sure the Storage is configured with required number of Disk pools, Volumes and Mapped to server nodes.
    
    Refer this document for details -
    https://docs.google.com/document/d/1opC6jlu07PWLTAMw6QBWslmH_QNTdjAehNGsRDAwIN8/edit#heading=h.j01sdtgq5w0l
 
-# Using CLI Utilities
-1. Identify the Primary node for setup (in case of single node, the node itself is primary)  
+# Single Node Setup (The node itself is primary)
+1. Identify the Primary node for setup  
 2. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
 3. Change directory to **/opt/seagate/eos-prvsnr/cli**  
