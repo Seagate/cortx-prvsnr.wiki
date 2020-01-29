@@ -83,7 +83,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
     Node1:                                                   
     $ `ssh-keygen`
     $ `ssh-copy-id <node2>`                                                                                 
-5. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file)                                                             
+5. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file) where <node2>  is  any name that Node1 can  reach (might be an IP, short domain, fqdn                                                             
     Path: /opt/seagate/eos-prvsnr/cli                                                                              
     $ `cat ./ssh_config_file`                                                                                       
       ```                                                                                   
@@ -95,11 +95,11 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
           IdentityFile /root/.ssh/id_rsa
           IdentitiesOnly yes
       ```
-
+    $ `ssh -F ./ssh_config_file <node2>`
 4. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information                                                      
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F ./ssh_config_file -v`
     * Check if firewall service is started, if not start the service                                               
     $ systemctl status firewalld                                                                                     
     $ systemctl start firewalld
