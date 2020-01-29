@@ -25,7 +25,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > $ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py  
 > $ pip install -U pip  
 > $ pip install lettuce   
-> $ pip install Flask  
+> $ pip3.6 install flask==1.1.1  
 
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
