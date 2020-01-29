@@ -147,4 +147,7 @@ $ `s3cmd -c /root/.s3cfg rb s3://seagate`
   $ `s3iamcli getuserloginprofile -n cloud --password abcdef --access_key 8BizyuGKRviN-1treUgmIg --secret_key SokgBq6sIQv9mF7Yxr7vIYVy8sbcs3PTESShvCAg`   
   
 > Note: If you want to Reset `s3server` component use the command given below:  
-	$ salt-call state.apply components.s3server.teardown
+	$ salt-call state.apply components.s3server.teardown  
+
+### CSM Sanity Testing  
+$ `csm_test -f /opt/seagate/csm/test/test_data/args.yaml -t /opt/seagate/csm/test/plans/sanity.pln`  
