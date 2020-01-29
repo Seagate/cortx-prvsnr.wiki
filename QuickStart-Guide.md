@@ -38,9 +38,13 @@
   _To start the services_  
     *  $ `systemctl start salt-master`  
     *  $ `systemctl start salt-minion`  
-8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
+8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)    
+    * Check which devices are attached                                                                                         
+    $ `lsblk`                                                                                                              
+    * Check ethernet interface                                                                                                              
+    $ `ifconfig -a`
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
-    **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls` and for single node `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
+    **NOTE**: For reference use template for single node `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
     Modify the following contents of the file:
     ```
     fqdn: <primary node fqdn>
@@ -119,9 +123,13 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
   _To start the services_  
     *  $ `systemctl start salt-master`  
     *  $ `systemctl start salt-minion`  
-8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
+8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)                                     
+    * Check which devices are attached                                                                                         
+    $ `lsblk`                                                                                                              
+    * Check ethernet interface                                                                                                              
+    $ `ifconfig -a`  
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
-    **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls` and for single node `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
+    **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls`.  
     Modify the following contents of the file:
     ```
     fqdn: <primary node fqdn>
@@ -146,6 +154,46 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
         secondary_mc:
           ip: <update to controller#2 IP>
           port: 80
+    ```
+     Example:                                                                                                 
+    ```
+    eosnode-1:
+    hostname: eosnode-1
+    is_primary: true
+    network:
+      mgmt_if: eth0                  # Management network interfaces for bonding
+      data_if: eth0                  # Management network interfaces for bonding
+      gateway_ip:                     # No Implementation
+    storage:
+      metadata_device:                # Device for /var/mero and possibly SWAP
+        - /dev/sdb
+      data_devices:                   # Data device/LUN from storage enclosure
+        - /dev/sdc
+    eosnode-2:
+    hostname: eosnode-2
+    is_primary: false
+    network:
+      mgmt_if: eth0                  # Management network interfaces for bonding
+      data_if: eth0                  # Management network interfaces for bonding
+      gateway_ip:                     # No Implementation
+    storage:
+      metadata_device:                # Device for /var/mero and possibly SWAP
+        - /dev/sdb
+      data_devices:                   # Data device/LUN from storage enclosure
+        - /dev/sdc
+    storage_enclosure:
+    id: storage_node_1            # equivalent to fqdn for server node
+    type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
+    controller:
+      type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
+      primary_mc:
+        ip: 127.0.0.1
+        port: 8090
+      secondary_mc:
+        ip: 127.0.0.1
+        port: 8090
+      user: user
+      password: 'passwd'
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     
