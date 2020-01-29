@@ -73,11 +73,92 @@ $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 1. Bootstrap Cluster using script `bootstrap-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
+# Dual Node Setup 
+1. Identify the Primary node for setup  
+2. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
+    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
+3. Change directory to **/opt/seagate/eos-prvsnr/cli**  
+    $ `cd /opt/seagate/eos-prvsnr/cli`
+4. Establish passwordless communication between the nodes                                                      
+    Node1:                                                   
+    $ `ssh-keygen`
+    $ `ssh-copy-id <node2>`                                                                                 
+5. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file)                                                             
+    Path: /opt/seagate/eos-prvsnr/cli                                                                              
+    $ `cat ./ssh_config_file`                                                                                       
+      ```                                                                                   
+       Host eosnode-2                                                                                          
+          HostName <node2>
+          User root
+          UserKnownHostsFile /dev/null
+          StrictHostKeyChecking no
+          IdentityFile /root/.ssh/id_rsa
+          IdentitiesOnly yes
+      ```
+
+4. Execute setup-provisioner script  
+    * Check --help option in setup-provisioner for usage information                                                      
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
+    * Check if firewall service is started, if not start the service                                               
+    $ systemctl status firewalld                                                                                     
+    $ systemctl start firewalld
+    * Open firewall port for Salt  
+    $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`  
+5. Check minion config file for master entry on primary node  
+    $ 'vi /etc/salt/minion'
+6. Check file **minion_id** on Master (primary node)  
+    $ `cat /etc/salt/minion_id`
+    *  For primary node it should be **eosnode-1**
+    _NOTE: This file should be pre-set by the setup-prvsnr script
+7. Check and start following services if not already started:  
+    *  $ `systemctl status salt-master`  
+    *  $ `systemctl status salt-minion`  
+  _To start the services_  
+    *  $ `systemctl start salt-master`  
+    *  $ `systemctl start salt-minion`  
+8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
+    $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
+    **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls` and for single node `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
+    Modify the following contents of the file:
+    ```
+    fqdn: <primary node fqdn>
+    network:
+        gateway_ip: 10.0.2.2
+        data_if: <NIC for Management Interface>
+        mgmt_if: <NIC for Data Interface>
+    storage:
+        data_devices:
+        - <Data device 1 path>
+        - <Data device 2 path>
+        - <Data device n path>
+        metadata_device:
+        - <Metadata device path>
+    storage_enclosure:
+      controller:
+        user: user
+        password: passwd
+        primary_mc:
+          ip: <update to controller#1 IP>
+          port: 80
+        secondary_mc:
+          ip: <update to controller#2 IP>
+          port: 80
+    ```
+    _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
+    
+1. Deploy Cluster using script `deploy-eos`  
+$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
+
+1. Bootstrap Cluster using script `bootstrap-eos`  
+$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
+
+
 ## CLI Help   
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
 
-# Manual Setup
-## Pre-setup Checklist
+ Manual Setup
+ Pre-setup Checklist
 1.  Disable SE Linux:  
     $ `vi /etc/selinux/config`  
     **Set SELINUX=disabled**  
@@ -161,7 +242,7 @@ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides
     1.  Update **/opt/seagate/eos-prvsnr/cluster.sls**  
     1.  Update **/opt/seagate/eos-prvsnr/release.sls**  
 
-## Use Salt to Provision EOS Components
+Use Salt to Provision EOS Components
 1. Setup System  
     $ `salt '*' state.apply components.system`  
 1. Setup Storage  
