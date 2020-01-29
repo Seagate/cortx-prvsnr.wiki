@@ -128,23 +128,3 @@
 
 The setup is now ready. To validate the setup please refer to [Sanity Tests](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Sanity-Testing) page.
 
-# References
-  ## SSH Config File
-  Sample file:   
-  ```
-  Host eosnode-1
-    HostName <EOSNODE-1-HOSTNAME-OR-IP-1>
-    User root
-    UserKnownHostsFile /dev/null
-    StrictHostKeyChecking no
-    IdentityFile <PATH-TO-SSH-KEY>
-    IdentitiesOnly yes
-
-  Host eosnode-2
-    HostName <EOSNODE-2-HOSTNAME-OR-IP>
-    User root
-    UserKnownHostsFile /dev/null
-    StrictHostKeyChecking no
-    IdentityFile <PATH-TO-SSH-KEY>
-    IdentitiesOnly yes
-  ```
