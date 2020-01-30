@@ -17,28 +17,16 @@
     * Check --help option in setup-provisioner for usage information                                                      
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
     *  For single node  
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`
-    *  For dual node (Needs appropriate changes to [ssh_config file](#SSH_Config_File))  
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F <path to ssh_config_file>`
-    * Check if firewall service is started, if not start the service                                               
-    $ systemctl status firewalld                                                                                     
-    $ systemctl start firewalld
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`                                                   
+    Note: if setup_provisioner couldn't establish the master-minion configuration, check if the firewall is    
+          disabled, if so, enable it and open the ports required for salt
+    * Check if firewall service is started, if not start the service                                                
+    $ `systemctl status firewalld`                                                                                     
+    $ `systemctl start firewalld`
     * Open firewall port for Salt  
     $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`                                                      
-    $ `firewall-cmd --reload`  
-5. Check minion config file for master entry on primary node  
-    $ 'vi /etc/salt/minion'
-6. Check file **minion_id** on Master (primary node)  
-    $ `cat /etc/salt/minion_id`
-    *  For primary node it should be **eosnode-1**
-    _NOTE: This file should be pre-set by the setup-prvsnr script
-7. Check and start following services if not already started:  
-    *  $ `systemctl status salt-master`  
-    *  $ `systemctl status salt-minion`  
-  _To start the services_  
-    *  $ `systemctl start salt-master`  
-    *  $ `systemctl start salt-minion`  
-8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)    
+    $ `firewall-cmd --reload`    
+5. Update ***cluster.sls*** file (config pillar file for Salt provisioner)    
     * Check which devices are attached                                                                                         
     $ `lsblk`                                                                                                              
     * Check ethernet interface                                                                                                              
@@ -72,10 +60,10 @@
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     
-1. Deploy Cluster using script `deploy-eos`  
+6. Deploy Cluster using script `deploy-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 
-1. Bootstrap Cluster using script `bootstrap-eos`  
+7. Bootstrap Cluster using script `bootstrap-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
 # Dual Node Setup 
@@ -101,29 +89,25 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
           IdentitiesOnly yes
       ```
     $ `ssh -F ./ssh_config_file <node2>`
-4. Execute setup-provisioner script  
+6. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information                                                      
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F ./ssh_config_file -v`
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F ./ssh_config_file -v`                            
+    Note: if setup_provisioner couldn't establish the master-minion configuration, check if the firewall is    
+          disabled, if so, enable it and open the ports required for salt
     * Check if firewall service is started, if not start the service                                               
     $ `systemctl status firewalld`                                                                                     
     $ `systemctl start firewalld`
     * Open firewall port for Salt  
     $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`                                              
     $ `firewall-cmd --reload`
-5. Check minion config file for master entry on primary node  
+7. Check minion config file for master entry on primary node  
     $ 'vi /etc/salt/minion'
-6. Check file **minion_id** on Master (primary node)  
+8. Check file **minion_id** on Master (primary node)  
     $ `cat /etc/salt/minion_id`
     *  For primary node it should be **eosnode-1**
-    _NOTE: This file should be pre-set by the setup-prvsnr script
-7. Check and start following services if not already started:  
-    *  $ `systemctl status salt-master`  
-    *  $ `systemctl status salt-minion`  
-  _To start the services_  
-    *  $ `systemctl start salt-master`  
-    *  $ `systemctl start salt-minion`  
-8. Update ***cluster.sls*** file (config pillar file for Salt provisioner)                                     
+    _NOTE: This file should be pre-set by the setup-prvsnr script 
+9. Update ***cluster.sls*** file (config pillar file for Salt provisioner)                                     
     * Check which devices are attached                                                                                         
     $ `lsblk`                                                                                                              
     * Check ethernet interface                                                                                                              
@@ -197,10 +181,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     
-1. Deploy Cluster using script `deploy-eos`  
+10. Deploy Cluster using script `deploy-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 
-1. Bootstrap Cluster using script `bootstrap-eos`  
+11. Bootstrap Cluster using script `bootstrap-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
 
