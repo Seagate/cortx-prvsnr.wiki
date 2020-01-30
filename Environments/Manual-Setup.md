@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # Manual Setup
 ## Pre-setup Checklist
 1.  Disable SE Linux:  
