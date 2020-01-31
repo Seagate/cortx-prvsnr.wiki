@@ -14,18 +14,15 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * NOTE: You can check installed RPM'S with this commands `rpm -qa |grep` **Your rpm name**
 >
 > * Runs these commands (Execution of sspl sanity test suite)  
-> $ `yum install -y sspl-test-ctf`  
-> $ `cd /opt/seagate/sspl/sspl_test`  
-> $ `cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`     
-> $ `/opt/seagate/sspl/sspl_init`     
-> $ `./run_tests.sh`  
+> $ `sudo yum install -y sspl`  
+> $ `sudo yum install -y sspl-test`    
+> $ `sudo pip3.6 install flask==1.1.1`       
+> $ `cd /opt/seagate/sspl/`   
+> $ `cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`  
+> $ `/opt/seagate/sspl/sspl_init`  
+> $ `cd sspl_test`  
+> $ `sudo ./run_tests.sh`   
   
-### Note :-  It will ask for installing lettuce.  
-
-> $ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py  
-> $ pip install -U pip  
-> $ pip install lettuce   
-> $ pip3.6 install flask==1.1.1  
 
 >  Note: If you want to Reset `sspl` component use the command given below:  
 	$ salt-call state.apply components.sspl.teardown
