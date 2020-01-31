@@ -118,10 +118,9 @@
     1. Setup Halon  
     $ `salt '*' state.apply components.hare`  
     1. Bootstrap cluster  
-    $ `salt 'eosnode-2' state.apply components.post_setup`  
-    $ `salt 'eosnode-1' state.apply components.post_setup`  
+    $ `salt '*' state.apply components.post_setup`  
     1. Check cluster status  
-    $ `hctl mero status`  
+    $ `hctl status`  
 1. Setup Management Stack
     1. Setup SSPL  
     $ `salt '*' state.apply components.sspl`  
