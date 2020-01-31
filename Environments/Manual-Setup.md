@@ -116,7 +116,7 @@
     1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
     1. Setup Halon  
-    $ `salt '*' state.apply components.halon`  
+    $ `salt '*' state.apply components.hare`  
     1. Bootstrap cluster  
     $ `salt 'eosnode-2' state.apply components.post_setup`  
     $ `salt 'eosnode-1' state.apply components.post_setup`  
