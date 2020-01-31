@@ -18,14 +18,35 @@
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
     *  For single node  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`                                                   
-    Note: if setup_provisioner couldn't establish the master-minion configuration, check if the firewall is    
-          disabled, if so, enable it and open the ports required for salt
-    * Check if firewall service is started, if not start the service                                                
-    $ `systemctl status firewalld`                                                                                     
-    $ `systemctl start firewalld`
-    * Open firewall port for Salt  
-    $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`                                                      
-    $ `firewall-cmd --reload`    
+    
+    4.1. Confirm whether the setup-provisioner has established the master-minion communication successfully:   
+         ```
+           $ salt eosnode-1 test.ping` 
+           eosnode-1:
+              True
+         ```
+         It should return True for eosnode-1. If it didn't follow step 4.2 else jump on to step 5
+  
+    4.2. If setup_provisioner couldn't establish the master-minion configuration   
+         **Check if the firewall is disabled**  
+         $ `systemctl status firewalld`                                                                                        
+         If it is inactive start the firewalld service   
+         $ `systemctl start firewalld`  
+         
+         **Open firewall port for Salt**       
+         $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`   
+         $ `firewall-cmd --reload`  
+         
+         *Restart salt master and minion services*  
+         $ `systemctl restart salt-minion`    
+         $ `systemctl restart salt-master`    
+
+         **Check if the salt master minion configuration is established now**
+         ```
+           $ salt eosnode-1 test.ping` 
+           eosnode-1:
+              True
+         ```
 5. Update ***cluster.sls*** file (config pillar file for Salt provisioner)    
     * Check which devices are attached                                                                                         
     $ `lsblk`                                                                                                              
@@ -105,13 +126,8 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
     * Open firewall port for Salt  
     $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`                                              
     $ `firewall-cmd --reload`
-7. Check minion config file for master entry on primary node  
-    $ 'vi /etc/salt/minion'
-8. Check file **minion_id** on Master (primary node)  
-    $ `cat /etc/salt/minion_id`
-    *  For primary node it should be **eosnode-1**
-    _NOTE: This file should be pre-set by the setup-prvsnr script 
-9. Update ***cluster.sls*** file (config pillar file for Salt provisioner)                                     
+
+7. Update ***cluster.sls*** file (config pillar file for Salt provisioner)                                     
     * Check which devices are attached                                                                                         
     $ `lsblk`                                                                                                              
     * Check ethernet interface                                                                                                              
@@ -185,10 +201,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     
-10. Deploy Cluster using script `deploy-eos`  
+8. Deploy Cluster using script `deploy-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 
-11. Bootstrap Cluster using script `bootstrap-eos`  
+9. Bootstrap Cluster using script `bootstrap-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
 
