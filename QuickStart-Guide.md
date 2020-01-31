@@ -72,10 +72,14 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
 3. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
-4. Establish passwordless communication between the nodes                                                      
-    Node1:                                                   
+4. Establish ssh passwordless communication between the nodes                                                      
+    On node1:                                                   
     $ `ssh-keygen`                                                                                           
     $ `ssh-copy-id <node2>`                                                                                 
+    On node2:                                                   
+    $ `ssh-keygen`                                                                                           
+    $ `ssh-copy-id <node1>`                                                                                 
+
 5. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file) where <node2>  is  any name that Node1 can reach (might be an IP, short domain, fqdn)                                                            
     Path: /opt/seagate/eos-prvsnr/cli                                                                              
     $ `cat ./ssh_config_file`                                                                                       
