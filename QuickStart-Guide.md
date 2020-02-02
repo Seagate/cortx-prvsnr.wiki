@@ -27,29 +27,8 @@
            eosnode-1:
               True
          ```
-         It should return True for eosnode-1 as shown above. If it didn't, follow the step 4.2 below else jump on to step 5
-  
-    4.2. If setup_provisioner couldn't establish the master-minion configuration   
-         **Check if the firewall is disabled**  
-         $ `systemctl status firewalld`                                                                                        
-         If it is inactive start the firewalld service   
-         $ `systemctl start firewalld`  
-         
-         **Open firewall port for Salt**       
-         $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`   
-         $ `firewall-cmd --reload`  
-         
-         *Restart salt master and minion services*  
-         $ `systemctl restart salt-minion`    
-         $ `systemctl restart salt-master`    
-
-         **Check if the salt master minion configuration is established now**
-         ```
-           $ salt eosnode-1 test.ping` 
-           eosnode-1:
-              True
-         ```
-5. Provide the EOS deployment configuration details in ***cluster.sls*** file  
+         It should return True for eosnode-1 as shown above. 
+5. Prepare the EOS deployment configuration file: ***cluster.sls***
     e.g. hostname of eosnode, network interface for mgmt and data channels, disks for EOSCore, storage enclosure details etc.  
     * **Get disks to be used** Check which devices are attached to the system                                                                                        
     $ `lsblk`                 
