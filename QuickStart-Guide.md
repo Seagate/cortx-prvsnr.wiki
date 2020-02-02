@@ -23,20 +23,23 @@
     
     4.1. Confirm whether the setup-provisioner has established the master-minion communication successfully:   
          ```
-           $ salt eosnode-1 test.ping` 
-           eosnode-1:
-              True
-         ```
+           $ salt eosnode-1 test.ping`  
+           eosnode-1:  
+              True  
+         ```  
          It should return True for eosnode-1 as shown above. 
-5. Prepare the EOS deployment configuration file: ***cluster.sls***
+5. Prepare the EOS deployment configuration file: ***cluster.sls***  
     e.g. hostname of eosnode, network interface for mgmt and data channels, disks for EOSCore, storage enclosure details etc.  
     * **Get disks to be used** Check which devices are attached to the system                                                                                        
     $ `lsblk`                 
     **NOTE:** Identify the disks to be used for metadata (/var/mero & SWAP) and for data storage and provide it in the cluster.sls  
     * Check network interfaces                                                                                                              
-    $ `ifconfig -a`
-    **NOTE:** Identify the network interfaces to be used for mgmt and data channels  
-    * Update cluster.sls to provide above details.
+    $ `ifconfig -a`  
+    **NOTES:**
+       1. Identify the network interfaces to be used for mgmt and data channels.  
+       2. If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eno1* for *data0*.  
+       3. If two interfaces are not available a single interface name (e.g. eth0) can also be provided against both *data0* and *mgmt0* options in *cluster.sls*  
+    * Update *cluster.sls* to provide above details.  
     **NOTE:** If above details are not provided correctly the cluster deployment might fail.
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
