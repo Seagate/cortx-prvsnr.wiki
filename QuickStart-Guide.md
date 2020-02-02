@@ -23,7 +23,7 @@
     
     4.1. Confirm whether the setup-provisioner has established the master-minion communication successfully:   
          ```
-           $ salt eosnode-1 test.ping`  
+         $ salt eosnode-1 test.ping  
            eosnode-1:  
               True  
          ```  
