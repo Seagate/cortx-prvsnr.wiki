@@ -21,12 +21,10 @@
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`  
     **NOTE:** Check --help option in setup-provisioner for detailed usage information 
     
-    4.1. Confirm whether the setup-provisioner has established the master-minion communication successfully:   
-         ```
-         $ salt eosnode-1 test.ping  
-           eosnode-1:  
-              True  
-         ```  
+    4.1. Confirm whether the setup-provisioner has established the master-minion communication successfully:     
+         `$ salt eosnode-1 test.ping`  
+         eosnode-1:  
+           True  
          It should return True for eosnode-1 as shown above. 
 5. Prepare the EOS deployment configuration file: ***cluster.sls***  
     e.g. hostname of eosnode, network interface for mgmt and data channels, disks for EOSCore, storage enclosure details etc.  
