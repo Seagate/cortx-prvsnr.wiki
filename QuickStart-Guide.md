@@ -17,10 +17,9 @@
 3. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
 4. Execute setup-provisioner script  
-    * Check --help option in setup-provisioner for usage information                                                      
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`
-    *  For single node  
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`                                                   
+                                                          
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`  
+    **NOTE:** Check --help option in setup-provisioner for detailed usage information 
     
     4.1. Confirm whether the setup-provisioner has established the master-minion communication successfully:   
          ```
@@ -28,7 +27,7 @@
            eosnode-1:
               True
          ```
-         It should return True for eosnode-1. If it didn't follow step 4.2 else jump on to step 5
+         It should return True for eosnode-1 as shown above. If it didn't, follow the step 4.2 below else jump on to step 5
   
     4.2. If setup_provisioner couldn't establish the master-minion configuration   
          **Check if the firewall is disabled**  
@@ -50,16 +49,22 @@
            eosnode-1:
               True
          ```
-5. Update ***cluster.sls*** file (config pillar file for Salt provisioner)    
-    * Check which devices are attached                                                                                         
-    $ `lsblk`                                                                                                              
-    * Check ethernet interface                                                                                                              
+5. Provide the EOS deployment configuration details in ***cluster.sls*** file  
+    e.g. hostname of eosnode, network interface for mgmt and data channels, disks for EOSCore, storage enclosure details etc.  
+    * **Get disks to be used** Check which devices are attached to the system                                                                                        
+    $ `lsblk`                 
+    **NOTE:** Identify the disks to be used for metadata (/var/mero & SWAP) and for data storage and provide it in the cluster.sls  
+    * Check network interfaces                                                                                                              
     $ `ifconfig -a`
+    **NOTE:** Identify the network interfaces to be used for mgmt and data channels  
+    * Update cluster.sls to provide above details.
+    **NOTE:** If above details are not provided correctly the cluster deployment might fail.
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
-    **NOTE**: For reference use template for single node `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
-    Modify the following contents of the file:
+    **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
+    
+    Modify following contents of the file:
     ```
-    fqdn: <primary node fqdn>
+    fqdn: <fqdn of the eos node>
     network:
         gateway_ip: 10.0.2.2
         data_if: <NIC for Management Interface>
