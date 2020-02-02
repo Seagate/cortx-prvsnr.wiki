@@ -42,31 +42,37 @@
     * Update *cluster.sls* to provide above details.  
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
-    
-    Modify following contents of the file:
+    A sample *cluster.sls* for single node EOS deployment might look like this: 
     ```
-    fqdn: <fqdn of the eos node>
-    network:
-        gateway_ip: 10.0.2.2
-        data_if: <NIC for Management Interface>
-        mgmt_if: <NIC for Data Interface>
-    storage:
-        data_devices:
-        - <Data device 1 path>
-        - <Data device 2 path>
-        - <Data device n path>
-        metadata_device:
-        - <Metadata device path>
-    storage_enclosure:
+    cluster:
+      type: ees                           # single/ees/ecs
+      node_list:
+        - eosnode-1
+      eosnode-1:
+      hostname: eosnode-1.mero.colo.seagate.com
+      is_primary: true
+      network:
+        mgmt_if: eth0                  # Management network interfaces for bonding
+        data_if: eth0                  # Management network interfaces for bonding
+        gateway_ip:                     # No Implementation
+      storage:
+        metadata_device:                # Device for /var/mero and possibly SWAP
+          - /dev/sdb
+        data_devices:                   # Data device/LUN from storage enclosure
+          - /dev/sdc
+      storage_enclosure:
+      id: storage_node_1            # equivalent to fqdn for server node
+      type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
       controller:
-        user: user
-        password: passwd
+        type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
         primary_mc:
-          ip: <update to controller#1 IP>
-          port: 80
+          ip: 127.0.0.1
+          port: 8090
         secondary_mc:
-          ip: <update to controller#2 IP>
-          port: 80
+          ip: 127.0.0.1
+          port: 8090
+        user: user
+        password: 'passwd'
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     **NOTE:** If above details are not provided correctly the cluster deployment might fail.  
