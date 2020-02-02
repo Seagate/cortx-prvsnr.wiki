@@ -40,7 +40,6 @@
        2. If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eno1* for *data0*.  
        3. If two interfaces are not available a single interface name (e.g. eth0) can also be provided against both *data0* and *mgmt0* options in *cluster.sls*  
     * Update *cluster.sls* to provide above details.  
-    **NOTE:** If above details are not provided correctly the cluster deployment might fail.
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
     
@@ -70,6 +69,7 @@
           port: 80
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
+    **NOTE:** If above details are not provided correctly the cluster deployment might fail.  
     
 6. Deploy Cluster using script `deploy-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
