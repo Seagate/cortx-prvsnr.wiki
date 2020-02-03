@@ -98,22 +98,22 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1
     $ `salt '*' state.apply components.system.storage`  
 1. Setup 3rd party components  
     1. Build SSL certs rpm package for S3server  
-    $ `salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms`  
-    $ `salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms`  
+    $ `salt 'eosnode-1' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
+    $ `salt 'eosnode-2' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     1. Setup HAProxy  
     $ `salt '*' state.apply components.ha.haproxy`  
     1. Setup OpenLDAP  
-    $ `salt '*' state.apply components.misc.openldap`  
+    $ `salt '*' state.apply components.misc_pkgs.openldap`  
     1. Setup Consul
-    $ `salt '*' state.apply components.misc.consul`  
+    $ `salt '*' state.apply components.misc_pkgs.consul`  
     1. Setup ElasticSearch
-    $ `salt '*' state.apply components.misc.elasticsearch`  
+    $ `salt '*' state.apply components.misc_pkgs.elasticsearch`  
     1. Setup Kibana
-    $ `salt '*' state.apply components.misc.kibana`  
+    $ `salt '*' state.apply components.misc_pkgs.kibana`  
     1. Setup statsd
-    $ `salt '*' state.apply components.misc.statsd`  
+    $ `salt '*' state.apply components.misc_pkgs.statsd`  
     1. Setup node.js
-    $ `salt '*' state.apply components.misc.nodejs`  
+    $ `salt '*' state.apply components.misc_pkgs.nodejs`  
     1. Setup Corosync-Pacemaker
     $ `salt '*' state.apply components.ha.corosync-pacemaker`  
 1. Setup IO path components
