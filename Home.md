@@ -10,10 +10,10 @@ The objective shall be to
 # QuickStart Guide
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide
 
-# Environments
-* [Dev/QA Setup](./Environments/Dev-QA-Setup)
-* [Vagrant Setup](./Dev_Guide/Vagrant-Setup)
-* [Manual Setup](./Environments/Manual-Setup)
-* [Teardown Steps](./Environments/Teardown Steps)
+# Miscellaneous Guides
+* [Dev/QA Setup](./Miscellaneous Guides/Dev-QA-Setup)
+* [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
+* [Manual Setup](./Miscellaneous Guides/Manual-Setup)
+* [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
 
 
