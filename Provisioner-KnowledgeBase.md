@@ -166,6 +166,16 @@ Sep 26 23:27:19 eosnode-1 network[913]: [ OK ]
 Sep 26 23:27:19 eosnode-1 systemd[1]: Started LSB: Bring up/down networking.
 ```
 
+## Multiple kernels causing conflict with Mero installation
+### Solution  
+1.  Find installed kernels  
+`awk -F\' '$1=="menuentry " {print i++ " : " $2}' /etc/grub2.cfg`  
+1.  Check default kernel  
+`grub2-editenv list`  
+1.  Set the default kernel to desired one  
+`grub2-set-default <number against the desired kernel>`  
+1.  Reboot the node
+
 # Learnings
 ## Packer
 ### What has been learnt:
