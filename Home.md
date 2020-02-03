@@ -14,4 +14,6 @@ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-
 * [Dev/QA Setup](./Environments/Dev-QA-Setup)
 * [Vagrant Setup](./Dev_Guide/Vagrant-Setup)
 * [Manual Setup](./Environments/Manual-Setup)
+* [Teardown Steps](./Environments/Teardown Steps)
+
 
