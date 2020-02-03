@@ -47,6 +47,7 @@
     ```
 1.  Restart Salt Minion:  
     $ `systemctl restart salt-minion`  
+    $ `systemctl restart salt-master`    
 1.  Register node into salt-master  
     $ `salt-key -L`  
     $ `salt-key -A -y`  
