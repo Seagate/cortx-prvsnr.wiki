@@ -75,11 +75,11 @@
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     **NOTE:** If above details are not provided correctly the cluster deployment might fail.  
     
-6. Deploy Cluster using script `deploy-eos`  
-$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
+6. Deploy the single node cluster using `deploy-eos` command  
+$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
 
-7. Bootstrap Cluster using script `bootstrap-eos`  
-$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
+7. Bootstrap the cluster using script `bootstrap-eos`  
+$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 
 # Dual Node Setup 
 1. Identify the Primary node for setup  
