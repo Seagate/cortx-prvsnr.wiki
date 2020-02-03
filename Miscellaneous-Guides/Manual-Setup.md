@@ -100,22 +100,25 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1
     1. Build SSL certs rpm package for S3server  
     $ `salt 'eosnode-1' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     $ `salt 'eosnode-2' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
+    1. Setup Corosync-Pacemaker
+    $ `salt '*' state.apply components.ha.corosync-pacemaker`  
     1. Setup HAProxy  
     $ `salt '*' state.apply components.ha.haproxy`  
     1. Setup OpenLDAP  
     $ `salt '*' state.apply components.misc_pkgs.openldap`  
-    1. Setup Consul
+    1. Setup Consul  
     $ `salt '*' state.apply components.misc_pkgs.consul`  
-    1. Setup ElasticSearch
+    1. Setup ElasticSearch  
     $ `salt '*' state.apply components.misc_pkgs.elasticsearch`  
-    1. Setup Kibana
+    1. Setup Kibana  
     $ `salt '*' state.apply components.misc_pkgs.kibana`  
-    1. Setup statsd
-    $ `salt '*' state.apply components.misc_pkgs.statsd`  
-    1. Setup node.js
+    1. Setup node.js  
     $ `salt '*' state.apply components.misc_pkgs.nodejs`  
-    1. Setup Corosync-Pacemaker
-    $ `salt '*' state.apply components.ha.corosync-pacemaker`  
+    1. Setup RabbitMQ
+    $ `salt '*' state.apply components.misc_pkgs.rabbitmq`  
+    1. Setup statsd  
+    $ `salt '*' state.apply components.misc_pkgs.statsd`  
+
 1. Setup IO path components
     1. Setup EOS Core  
     $ `salt '*' state.apply components.eoscore`  
@@ -127,6 +130,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1
     $ `salt '*' state.apply components.post_setup`  
     1. Check cluster status  
     $ `hctl status`  
+
 1. Setup Management Stack
     1. Setup SSPL  
     $ `salt '*' state.apply components.sspl`  
