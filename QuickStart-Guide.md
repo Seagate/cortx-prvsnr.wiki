@@ -32,7 +32,7 @@
     $ `lsblk`                 
     **NOTE:** Identify the disks to be used for metadata (/var/mero & SWAP) and for data storage and provide it in the cluster.sls  
     * Check network interfaces                                                                                                              
-    $ `ifconfig -a`  
+    $ `ip -a`  
     **NOTES:**
        1. Identify the network interfaces to be used for mgmt and data channels.  
        2. If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eno1* for *data0*.  
