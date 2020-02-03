@@ -36,7 +36,7 @@
 1.  Install Provisioner CLI rpm (eos-prvsnr-cli)from from the eos release repo:  
 http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
     e.g.  
-    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908 /provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`  
+    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/259/eos-prvsnr-cli-1.0.0-20_gitb373291_el7.x86_64.rpm`  
     **NOTE:** replace rpm with appropriate rpm file in above command.
 1.  Install SaltStack:  
     $ `yum install -y salt-master salt-minion`  
