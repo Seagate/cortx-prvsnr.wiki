@@ -33,13 +33,22 @@
 1.  Rescan SAS HBA:  
     $ `yum install sg3_utils -y`  
     $ `rescan-scsi-bus.sh`
-1.  Install Provisioner CLI rpm (eos-prvsnr-cli)from from the eos release repo:  
+1.  Install Provisioner CLI rpm (eos-prvsnr-cli) from the eos release repo:  
 http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
     e.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/259/eos-prvsnr-cli-1.0.0-20_gitb373291_el7.x86_64.rpm`  
+1.  Install Provisioner rpm (eos-prvsnr) from the eos release repo:  
+http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
+    e.g. $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/259/eos-prvsnr-1.0.0-20_gitb373291_el7.x86_64.rpm`  
+
     **NOTE:** replace rpm with appropriate rpm file in above command.
 1.  Install SaltStack:  
     $ `yum install -y salt-master salt-minion`  
+1.  Copy Salt config files:  
+```
+$ cp /opt/seagate/eos-prvsnr/files/etc/salt/master /etc/salt/master
+$ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
+```
 1.  Setup minion_id  
     $ `vim /etc/salt/minion_id`  
     ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count.  
