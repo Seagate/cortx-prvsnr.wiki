@@ -78,7 +78,7 @@
 6. Deploy the single node cluster using `deploy-eos` command  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
 
-7. Bootstrap the cluster using script `bootstrap-eos`  
+7. Bootstrap the cluster using `bootstrap-eos` command 
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 
 # Dual Node Setup 
