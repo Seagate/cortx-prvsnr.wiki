@@ -16,27 +16,22 @@ Example -
 ## Basic Utilities:
 
 1. Print a usage message briefly summarizing command-line options
-
-   `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' -h | --help`
+    $ `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' -h | --help`
 	
-
 2. Print brief information about provisioning setup present on storage enclosure	      
-	
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -s | --show-prov`
 
 3. Controller provisioning
 
    Standard - 
-   
    Provision controller on 'host.seagate.com' with standard configuration of 2 linear pools with 8 volumes per pool.
- 
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov [-a | --all]`
 
    Custom -
- 
-   1. Provision controller on 'host.seagate.com' with adapt linear pool dg01, disks range in 0.0-41 and default 8 volumes    
-   
-      `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -t linear -l adapt -m dg01 -d 0.0-41`
+   1. Provision controller on 'host.seagate.com' with adapt linear pool dg01, disks range in 
+      0.0-41 and default 8 volumes    
+      `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -t linear -l 
+      adapt -m dg01 -d 0.0-41`
    
    2. Provision controller on 'host.seagate.com' with raid5 virtual pool a, disks range in 0.42-83 and default 8 volumes
    
