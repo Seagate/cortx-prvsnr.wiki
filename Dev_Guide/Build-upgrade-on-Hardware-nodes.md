@@ -44,13 +44,13 @@ Step 1 : **Uninstall Existing build**
 
    `systemctl start mero-cleanup  `
 
-    halon cleanup
+    halon cleanup  # This step is not required if Hare is installed
 
    `systemctl start halon-cleanup`
 
 3. stop all services one by one
    ```
-   systemctl stop halond
+   systemctl stop halond              # Not required if Hare is installed
    systemctl stop haproxy
    systemctl stop s3authserver
    systemctl stop slapd
