@@ -1,7 +1,7 @@
 [[_TOC_]]
 
 # Storage Enclosure Provisioning
-[How to -  Storage controller configuration](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/How-to-configure-Seagate-Gallium-Stroage-Controller-%3F)
+[Seagate Gallium Storage Controller Configuration](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
 Make sure the storage controller is configured with required number of disk pools, volumes and mapped to server nodes.
 
