@@ -135,7 +135,7 @@ Step 2 :
 
 Follow steps from quick start guide for new build installation.
 
-http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-Guide
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Setup-Guides/QuickStart-Guide
 
 OR 
 
