@@ -1,10 +1,12 @@
-**Follow below steps for manually upgrading the build on Hardware setups**
+[[_TOC_]]
+
+** Follow below steps for manually upgrading the build on Hardware setups **
 
 It involves -
 *   Uninstall of existing build (teardown of all the components)
 *   Install new build ( Same process as we perform on OVA VM setups)
 
-**Prerequisite**:
+# Prerequisite
 
 Make sure network interface used for data has IP assigned to it and its pinging. (Assign private IP if its not assigned)
 
@@ -32,7 +34,8 @@ Example :
  
 **EES Node Upgrade**
 
-Step 1 : **Uninstall Existing build**
+Step1: 
+# Uninstall Existing build (teardown of all the components)
 
 1. Stop mero cluster
 
@@ -121,7 +124,8 @@ Step 1 : **Uninstall Existing build**
 
 8. Make sure `lnet` service is not present on both the hosts. If it's in failed state, Stop the service and reboot the host.
 
-Step 2 : **Install New Build**
+Step 2 : 
+# Install new build ( Same process as we perform on OVA VM setups)
 
 **Prerequisites for Dual node :**
  
