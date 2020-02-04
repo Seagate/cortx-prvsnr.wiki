@@ -18,15 +18,17 @@ Usage -
 ## Basic Utilities:
 
 1. Print a usage message briefly summarizing command-line options
-   
+   ___
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' -h | --help`
 	
-2. Print brief information about provisioning setup present on storage enclosure	      
+2. Print brief information about provisioning setup present on storage enclosure
+   ___	      
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -s | --show-prov`
 
 3. Controller provisioning
-
+   ___
    Standard - 
+   
    Provision controller on 'host.seagate.com' with standard configuration of 2 linear pools with 8 volumes per pool.
    
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov [-a | --all]`
@@ -34,6 +36,7 @@ Usage -
    Custom -
    1. Provision controller on 'host.seagate.com' with adapt linear pool dg01, disks range in 
       0.0-41 and default 8 volumes    
+      
       `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -t linear -l 
       adapt -m dg01 -d 0.0-41`
    
@@ -45,35 +48,35 @@ Usage -
      
       `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -t virtual -l r5 -m b -d 0.0-9 -n 6`
 
-   **Note:** -t,-l,-m,-d flags are necessary while custom controller provisioning.
-
-   Supported Custom Parameters -    
-   * pool-type : linear,virtual
-   * level : r1,r5,r6,r10,r50,adapt
-   * pool-name for virtual pool : a,b 
-   * no of volumes : 1,2,3,4,5,6,7,8
+   >**Note :** -t,-l,-m,-d flags are necessary while custom controller provisioning.
+   >
+   >**Supported Custom Parameters :**    
+   >- pool-type : linear,virtual
+   >- level : r1,r5,r6,r10,r50,adapt
+   >- pool-name for virtual pool : a,b 
+   >- no of volumes : 1,2,3,4,5,6,7,8
   
 
 
 4. Eliminate existing standard/custom provisioning on 'host.seagate.com' controller
- 
+   ___
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov [-c | --cleanup]`
 
 
 5. Eliminate existing standard/custom provisioning on 'host.seagate.com' controller and setup standard provisioning on it
-   
+   ___
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov [-c | --cleanup] [-a | --all]`
    
-   **Note:** You could also use cleanup flag with custom provisioning setup.
+   >**Note :** You could also use cleanup flag with custom provisioning setup.
 
 
 6. Print details about available disks on storage enclosure
-   
+   ___
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' [-s|--show-disks]`
 
 7. Print storage enclosure
  serial number, firmware version
  and license details present on controller 'host.seagate.com'
-
+   ___
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' --show-license` 
      
