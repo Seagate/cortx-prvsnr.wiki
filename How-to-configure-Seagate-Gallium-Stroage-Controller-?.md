@@ -6,11 +6,13 @@ Where,
 - -u : Username of controller
 - -p : Password for mentioned username 
 
-Example -     
+Usage -     
     
-       ./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin'
-			              OR
-       ./controller-cli.sh host -h '192.168.1.1' -u admin -p '!admin'
+```
+./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin'
+			     OR
+./controller-cli.sh host -h '192.168.1.1' -u admin -p '!admin'
+```
 	
 
 ## Basic Utilities:
