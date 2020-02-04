@@ -2,7 +2,7 @@
 Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
 This could be achieved either for entire system or for each component individually.
 
-* [Uninstall Existing build](./Dev_Guide/Build upgrade on Hardware nodes)
+* [Uninstall Existing build](../Dev_Guide/Build upgrade on Hardware nodes)
 # Stop all services
 ```
 hctl shutdown
