@@ -300,11 +300,11 @@ cd eos-prvsnr/
 update cluster.sls and release.sls 
 salt-call state.apply components.system
 salt-call state.apply components.sspl
-salt 'eosnode-1' state.apply components.halon
 salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
 salt 'eosnode-1' state.apply components.ha.haproxy
 salt 'eosnode-1' state.apply components.misc.openldap
 salt 'eosnode-1' state.apply components.s3server
+salt 'eosnode-1' state.apply components.hare
 salt 'eosnode-1' state.apply components.post_setup
-hctl mero status
+hctl status
 ```
