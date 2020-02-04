@@ -16,4 +16,6 @@ http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/QuickStart-
 * [Manual Setup](./Miscellaneous Guides/Manual-Setup)
 * [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
 
+# Deprecated
+
 
