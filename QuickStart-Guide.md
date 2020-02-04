@@ -1,11 +1,9 @@
 [[_TOC_]]
 
-# Storage Enclosure Configuration
+# Storage Enclosure Provisioning
 
-1. Make sure the Storage is configured with required number of Disk pools, Volumes and Mapped to server nodes.
-   
-   Refer this document for details -
-   https://docs.google.com/document/d/1opC6jlu07PWLTAMw6QBWslmH_QNTdjAehNGsRDAwIN8/edit#heading=h.j01sdtgq5w0l
+Make sure the Storage is configured with required number of Disk pools, Volumes and Mapped to server nodes.
+
 
 # Single Node Setup
 1. Install a vanilla OS for Centos 7.7.1908 release & log in to it.
