@@ -109,7 +109,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Build SSL certs rpm package for S3server  
     $ `salt 'eosnode-1' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     $ `salt 'eosnode-2' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
-    1. Setup Corosync-Pacemaker
+    1. Setup Corosync-Pacemaker  
     $ `salt '*' state.apply components.ha.corosync-pacemaker`  
     1. Setup HAProxy  
     $ `salt '*' state.apply components.ha.haproxy`  
@@ -123,7 +123,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt '*' state.apply components.misc_pkgs.kibana`  
     1. Setup node.js  
     $ `salt '*' state.apply components.misc_pkgs.nodejs`  
-    1. Setup RabbitMQ
+    1. Setup RabbitMQ  
     $ `salt '*' state.apply components.misc_pkgs.rabbitmq`  
     1. Setup statsd  
     $ `salt '*' state.apply components.misc_pkgs.statsd`  
@@ -133,13 +133,26 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt '*' state.apply components.eoscore`  
     1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
-    1. Setup Halon  
+    1. Setup Hare  
     $ `salt '*' state.apply components.hare`  
     1. Bootstrap cluster  
     $ `salt '*' state.apply components.post_setup`  
     1. Check cluster status  
-    $ `hctl status`  
-
+    ```
+    $ hctl status  
+     Profile: 0x7000000000000001:0x22
+     Data Pools:
+      0x6f00000000000001:0x23
+      Services:
+          eos-demo-0283.mero.colo.seagate.com  (RC)
+          [started   ] hax                  0x7200000000000001:0x6         10.230.162.160@tcp:12345:1:1  
+          [started   ] confd                0x7200000000000001:0x9         10.230.162.160@tcp:12345:2:1  
+          [started   ] ioservice            0x7200000000000001:0xc         10.230.162.160@tcp:12345:2:2  
+          [started   ] s3server             0x7200000000000001:0x16        10.230.162.160@tcp:12345:3:1  
+          [started   ] s3server             0x7200000000000001:0x19        10.230.162.160@tcp:12345:3:2  
+          [started   ] s3server             0x7200000000000001:0x1c        10.230.162.160@tcp:12345:3:3  
+          [started   ] s3server             0x7200000000000001:0x1f        10.230.162.160@tcp:12345:3:4  
+    ```
 1. Setup Management Stack
     1. Setup SSPL  
     $ `salt '*' state.apply components.sspl`  
