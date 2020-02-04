@@ -46,7 +46,7 @@ Example -
      
       `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -t virtual -l r5 -m b -d 0.0-9 -n 6`
 
-Note: -t,-l,-m,-d flags are necessary while custom controller provisioning.
+**Note:** -t,-l,-m,-d flags are necessary while custom controller provisioning.
 
 Supported Custom Parameters -    
 - pool-type : linear,virtual
@@ -65,7 +65,7 @@ Supported Custom Parameters -
    
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov [-c | --cleanup] [-a | --all]`
    
-   Note: You could also use cleanup flag with custom provisioning setup.
+**Note:** You could also use cleanup flag with custom provisioning setup.
 
 
 6. Print details about available disks on storage enclosure
