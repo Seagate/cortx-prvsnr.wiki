@@ -24,18 +24,30 @@ $ `salt '*' state.apply components.teardown`
 **Execute the following command(s) to tear down the eos components one by one:**  
 ### Remove Management stack
 $ `salt '*' state.apply components.csm.teardown`
+
 $ `salt '*' state.apply components.sspl.teardown`
 ### Remove Data stack
 $ `salt '*' state.apply components.hare.teardown`
+
 $ `salt '*' state.apply components.s3server.teardown`
+
 $ `salt '*' state.apply components.eoscore.teardown`
+
 ### Remove pre-reqs
 $ `salt '*' state.apply components.ha.haproxy.teardown`
+
 $ `salt '*' state.apply components.ha.corosync-pacemaker.teardown`
+
 $ `salt '*' state.apply components.misc_pkgs.openldap.teardown`
+
 $ `salt '*' state.apply components.misc_pkgs.statsd.teardown`
+
 $ `salt '*' state.apply components.misc_pkgs.rabbitmq.teardown`
+
 $ `salt '*' state.apply components.misc_pkgs.nodejs.teardown`
+
 $ `salt '*' state.apply components.misc_pkgs.kibana.teardown`
+
 $ `salt '*' state.apply components.misc_pkgs.elasticsearch.teardown`
+
 $ `salt '*' state.apply components.misc_pkgs.build_ssl_cert_rpms.teardown`
