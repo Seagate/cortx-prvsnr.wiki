@@ -115,8 +115,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt '*' state.apply components.ha.haproxy`  
     1. Setup OpenLDAP  
     $ `salt '*' state.apply components.misc_pkgs.openldap`  
-    1. Setup Consul  
-    $ `salt '*' state.apply components.misc_pkgs.consul`  
+    ~~1. Setup Consul  
+    $ `salt '*' state.apply components.misc_pkgs.consul`~~  
     1. Setup ElasticSearch  
     $ `salt '*' state.apply components.misc_pkgs.elasticsearch`  
     1. Setup Kibana  
