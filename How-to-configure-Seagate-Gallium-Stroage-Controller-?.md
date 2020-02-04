@@ -16,7 +16,8 @@ Example -
 ## Basic Utilities:
 
 1. Print a usage message briefly summarizing command-line options
-    $ `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' -h | --help`
+   
+   `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' -h | --help`
 	
 2. Print brief information about provisioning setup present on storage enclosure	      
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov -s | --show-prov`
@@ -25,6 +26,7 @@ Example -
 
    Standard - 
    Provision controller on 'host.seagate.com' with standard configuration of 2 linear pools with 8 volumes per pool.
+   
    `./controller-cli.sh host -h 'host.seagate.com' -u admin -p '!admin' prov [-a | --all]`
 
    Custom -
