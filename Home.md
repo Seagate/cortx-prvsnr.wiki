@@ -11,6 +11,7 @@ The objective shall be to
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
 * [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
+* [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
 
 # Miscellaneous Guides
