@@ -2,6 +2,18 @@
 Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
 This could be achieved either for entire system or for each component individually.
 
+# Stop all services
+```
+hctl shutdown
+systemctl start mero-cleanup
+systemctl stop haproxy
+systemctl stop s3authserver
+systemctl stop slapd
+systemctl stop lnet  
+systemctl stop mero-kernel
+systemctl stop sspl-ll
+```
+
 # Teardown all components at once
 To teardown all components i.e. entire system at once, execute  
 $ `salt '*' state.apply components.teardown`
