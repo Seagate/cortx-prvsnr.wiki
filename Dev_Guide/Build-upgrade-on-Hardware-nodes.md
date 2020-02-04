@@ -187,11 +187,11 @@ Note : if setup-provisioner is failing with below error
    salt 'eosnode-1' state.apply components.system.storage               
    salt 'eosnode-1' state.apply components.sspl
    salt 'eosnode-1' state.apply components.eoscore
-   salt 'eosnode-1' state.apply components.hare
    salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
    salt 'eosnode-1' state.apply components.ha.haproxy
    salt 'eosnode-1' state.apply components.misc.openldap
    salt 'eosnode-1' state.apply components.s3server
+   salt 'eosnode-1' state.apply components.hare
    salt 'eosnode-1' state.apply components.post_setup
    ```
    Note: If you face multilib version error while installing SSPL, refer bottom section to resolve the issue.
@@ -202,12 +202,12 @@ Note : if setup-provisioner is failing with below error
     salt '*' state.apply components.system.storage
     salt '*' state.apply components.sspl  
     salt '*' state.apply components.eoscore
-    salt '*' state.apply components.hare
     salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
     salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms
     salt '*' state.apply components.ha.haproxy
     salt '*' state.apply components.misc.openldap
     salt '*' state.apply components.s3server
+    salt '*' state.apply components.hare
     ```
    **Note:** Make sure `lnet` service is up and running using `systemctl status lnet`. Start manually if not started automatically. 
 In case it remains in `failed` state, Stop the service and reboot both the nodes. It should be up after reboot.
