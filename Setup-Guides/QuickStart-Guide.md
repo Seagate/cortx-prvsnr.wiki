@@ -8,15 +8,14 @@ Make sure the storage controller is configured with required number of disk pool
 
 # Single Node Setup
 1. Install a vanilla OS for Centos 7.7.1908 release & log in to it.
-2. Install Provisioner CLI rpm (eos-prvsnr-cli)from from the eos release repo:   
+1. Install Provisioner CLI rpm (eos-prvsnr-cli)from from the eos release repo:   
    http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful   
    e.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`  
    **NOTE:** replace rpm with appropriate rpm file in above command.
-3. Change directory to **/opt/seagate/eos-prvsnr/cli**  
+1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
-4. Execute setup-provisioner script  
-                                                          
+1. Execute setup-provisioner script  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`  
     **NOTE:** Check --help option in setup-provisioner for detailed usage information 
     
@@ -25,7 +24,42 @@ Make sure the storage controller is configured with required number of disk pool
          eosnode-1:  
            True  
          It should return True for eosnode-1 as shown above. 
-5. Prepare the EOS deployment configuration file: ***cluster.sls***  
+
+1. Install multipath and configure (if on Hardware)  
+    **On each node**
+    1. $ `yum install -y device-mapper-multipath`
+    1. $ `mpathconf --enable`
+    1. $ `systemctl stop multipathd`
+    1. Update `/etc/multipath.conf` with  
+    ```
+    defaults {
+        polling_interval 10
+        max_fds 8192
+        user_friendly_names yes
+        find_multipaths yes
+    }
+
+    devices {
+        device {
+            vendor "SEAGATE"
+            product "*"
+            path_grouping_policy group_by_prio
+            uid_attribute "ID_SERIAL"
+            prio alua
+            path_selector "service-time 0"
+            path_checker tur
+            hardware_handler "1 alua"
+            failback immediate
+            rr_weight uniform
+            rr_min_io_rq 1
+            no_path_retry 18
+        }
+    }
+    ```
+    1. $ `systemctl start multipathd`
+    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`
+
+1. Prepare the EOS deployment configuration file: ***cluster.sls***  
     e.g. hostname of eosnode, network interface for mgmt and data channels, disks for EOSCore, storage enclosure details etc.  
     * **Get disks to be used** Check which devices are attached to the system                                                                                        
     $ `lsblk`                 
@@ -34,8 +68,8 @@ Make sure the storage controller is configured with required number of disk pool
     $ `ip -a`  
     **NOTES:**
        1. Identify the network interfaces to be used for mgmt and data channels.  
-       2. If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eno1* for *data0*.  
-       3. If two interfaces are not available a single interface name (e.g. eth0) can also be provided against both *data0* and *mgmt0* options in *cluster.sls*  
+       1. If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eno1* for *data0*.  
+       1. If two interfaces are not available a single interface name (e.g. eth0) can also be provided against both *data0* and *mgmt0* options in *cluster.sls*  
     * Update *cluster.sls* to provide above details.  
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
@@ -73,20 +107,20 @@ Make sure the storage controller is configured with required number of disk pool
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     **NOTE:** If above details are not provided correctly the cluster deployment might fail.  
-    
-6. Deploy the single node cluster using `deploy-eos` command  
+
+1. Deploy the single node cluster using `deploy-eos` command  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
 
-7. Bootstrap the cluster using `bootstrap-eos` command 
+1. Bootstrap the cluster using `bootstrap-eos` command 
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 
 # Dual Node Setup 
 1. Identify the Primary node for setup  
-2. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
+1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
-3. Change directory to **/opt/seagate/eos-prvsnr/cli**  
+1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
-4. Establish ssh passwordless communication between the nodes                                                      
+1. Establish ssh passwordless communication between the nodes                                                      
     On node1:                                                   
     $ `ssh-keygen`                                                                                           
     $ `ssh-copy-id <node2>`                                                                                 
@@ -94,7 +128,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     $ `ssh-keygen`                                                                                           
     $ `ssh-copy-id <node1>`                                                                                 
 
-5. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file) where <node2>  is  any name that Node1 can reach (might be an IP, short domain, fqdn)                                                            
+1. Prepare ssh_config_file and ensure that it works for ssh tool (Since you are already on Node1 its specification is not required in the ssh-config file) where <node2>  is  any name that Node1 can reach (might be an IP, short domain, fqdn)                                                            
     Path: /opt/seagate/eos-prvsnr/cli                                                                              
     $ `cat ./ssh_config_file`                                                                                       
       ```                                                                                   
@@ -107,7 +141,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
           IdentitiesOnly yes
       ```
     $ `ssh -F ./ssh_config_file <node2>`
-6. Execute setup-provisioner script  
+1. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information                                                      
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F ./ssh_config_file -v`                            
@@ -119,8 +153,41 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     * Open firewall port for Salt  
     $ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`                                              
     $ `firewall-cmd --reload`
+1. Install multipath and configure (if on Hardware)  
+    **On each node**
+    1. $ `yum install -y device-mapper-multipath`
+    1. $ `mpathconf --enable`
+    1. $ `systemctl stop multipathd`
+    1. Update `/etc/multipath.conf` with  
+    ```
+    defaults {
+        polling_interval 10
+        max_fds 8192
+        user_friendly_names yes
+        find_multipaths yes
+    }
 
-7. Update ***cluster.sls*** file (config pillar file for Salt provisioner)                                     
+    devices {
+        device {
+            vendor "SEAGATE"
+            product "*"
+            path_grouping_policy group_by_prio
+            uid_attribute "ID_SERIAL"
+            prio alua
+            path_selector "service-time 0"
+            path_checker tur
+            hardware_handler "1 alua"
+            failback immediate
+            rr_weight uniform
+            rr_min_io_rq 1
+            no_path_retry 18
+        }
+    }
+    ```
+    1. $ `systemctl start multipathd`
+    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`
+
+1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)                                     
     * Check which devices are attached                                                                                         
     $ `lsblk`                                                                                                              
     * Check ethernet interface                                                                                                              
@@ -194,13 +261,13 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     
-8. Deploy Cluster using script `deploy-eos`  
+1. Deploy Cluster using script `deploy-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 
-9. Bootstrap Cluster using script `bootstrap-eos`  
+1. Bootstrap Cluster using script `bootstrap-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
-10. Check cluster status using command `hctl status`
+1. Check cluster status using command `hctl status`
   ```
   [root@sm20-r22 ~]# hctl status
   Profile: 0x7000000000000001:0x59
