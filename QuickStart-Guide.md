@@ -201,6 +201,31 @@ $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 9. Bootstrap Cluster using script `bootstrap-eos`  
 $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
+10. Check cluster status using command `hctl status`
+  ```
+  [root@sm20-r22 ~]# hctl status
+  Profile: 0x7000000000000001:0x59
+  Data Pools:
+    0x6f00000000000001:0x5a
+  Services:
+    sm20-r22  (RC)
+    [started   ] hax                  0x7200000000000001:0x6         172.19.22.20@o2ib:12345:1:1
+    [started   ] confd                0x7200000000000001:0x9         172.19.22.20@o2ib:12345:2:1
+    [started   ] ioservice            0x7200000000000001:0xc         172.19.22.20@o2ib:12345:2:2
+    [started   ] s3server             0x7200000000000001:0x22        172.19.22.20@o2ib:12345:3:1
+    [started   ] s3server             0x7200000000000001:0x25        172.19.22.20@o2ib:12345:3:2
+    [started   ] s3server             0x7200000000000001:0x28        172.19.22.20@o2ib:12345:3:3
+    [started   ] s3server             0x7200000000000001:0x2b        172.19.22.20@o2ib:12345:3:4
+    sm21-r22
+    [started   ] hax                  0x7200000000000001:0x31        172.19.22.21@o2ib:12345:1:1
+    [started   ] confd                0x7200000000000001:0x34        172.19.22.21@o2ib:12345:2:1
+    [started   ] ioservice            0x7200000000000001:0x37        172.19.22.21@o2ib:12345:2:2
+    [started   ] s3server             0x7200000000000001:0x4d        172.19.22.21@o2ib:12345:3:1
+    [started   ] s3server             0x7200000000000001:0x50        172.19.22.21@o2ib:12345:3:2
+    [started   ] s3server             0x7200000000000001:0x53        172.19.22.21@o2ib:12345:3:3
+    [started   ] s3server             0x7200000000000001:0x56        172.19.22.21@o2ib:12345:3:4
+ ```
+ 
 
 CLI Help   
 http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
