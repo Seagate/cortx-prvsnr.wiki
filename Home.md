@@ -9,8 +9,8 @@ The objective shall be to
 
 # Setup Guides
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
-* [Manual Setup](Setup-Guides/Miscellaneous Guides/Manual-Setup)
-* [Dev/QA Setup](Setup-Guides/Miscellaneous Guides/Dev-QA-Setup)
+* [Manual Setup](Setup-Guides/Manual-Setup)
+* [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
 
 
 # Miscellaneous Guides
