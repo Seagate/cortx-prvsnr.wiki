@@ -36,7 +36,7 @@ Step 1 : **Uninstall Existing build**
 
 1. Stop mero cluster
 
-   `hctl mero stop`
+   `hctl mero stop`     # if Hare is installed:   `hctl shutdown`
 
 2. On both nodes in case of Dual node setup
 
@@ -66,7 +66,7 @@ Step 1 : **Uninstall Existing build**
    salt 'eosnode-1' state.apply components.ha.haproxy.teardown
    salt 'eosnode-1' state.apply components.misc.openldap.teardown
    salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms.teardown
-   salt 'eosnode-1' state.apply components.halon.teardown
+   salt 'eosnode-1' state.apply components.halon.teardown  # if Hare is installed: salt 'eosnode-1' state.apply components.hare.teardown
    salt 'eosnode-1' state.apply components.eoscore.teardown
    salt 'eosnode-1' state.apply components.sspl.teardown
    salt 'eosnode-1' state.apply components.system.teardown
@@ -106,7 +106,7 @@ Step 1 : **Uninstall Existing build**
    salt '*' state.apply components.ha.haproxy.teardown
    salt '*' state.apply components.misc.openldap.teardown
    salt '*' state.apply components.misc.build_ssl_cert_rpms.teardown
-   salt '*' state.apply components.halon.teardown
+   salt '*' state.apply components.halon.teardown      # if Hare is installed: salt '*' state.apply components.hare.teardown 
    salt '*' state.apply components.eoscore.teardown
    salt '*' state.apply components.sspl.teardown
    salt '*' state.apply components.system.teardown
@@ -187,7 +187,7 @@ Note : if setup-provisioner is failing with below error
    salt 'eosnode-1' state.apply components.system.storage               
    salt 'eosnode-1' state.apply components.sspl
    salt 'eosnode-1' state.apply components.eoscore
-   salt 'eosnode-1' state.apply components.halon
+   salt 'eosnode-1' state.apply components.hare
    salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
    salt 'eosnode-1' state.apply components.ha.haproxy
    salt 'eosnode-1' state.apply components.misc.openldap
@@ -202,7 +202,7 @@ Note : if setup-provisioner is failing with below error
     salt '*' state.apply components.system.storage
     salt '*' state.apply components.sspl  
     salt '*' state.apply components.eoscore
-    salt '*' state.apply components.halon
+    salt '*' state.apply components.hare
     salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
     salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms
     salt '*' state.apply components.ha.haproxy
@@ -217,9 +217,34 @@ In case it remains in `failed` state, Stop the service and reboot both the nodes
     salt 'eosnode-1' state.apply components.post_setup
     ```
 
-5. Check mero cluster status
+5. Check cluster status
 
-   `hctl mero status`
+   `hctl status`
+
+
+   ```
+    [root@sm20-r22 ~]# hctl status
+    Profile: 0x7000000000000001:0x59
+    Data Pools:
+    0x6f00000000000001:0x5a
+    Services:
+    sm20-r22  (RC)
+    [started   ] hax                  0x7200000000000001:0x6         172.19.22.20@o2ib:12345:1:1
+    [started   ] confd                0x7200000000000001:0x9         172.19.22.20@o2ib:12345:2:1
+    [started   ] ioservice            0x7200000000000001:0xc         172.19.22.20@o2ib:12345:2:2
+    [started   ] s3server             0x7200000000000001:0x22        172.19.22.20@o2ib:12345:3:1
+    [started   ] s3server             0x7200000000000001:0x25        172.19.22.20@o2ib:12345:3:2
+    [started   ] s3server             0x7200000000000001:0x28        172.19.22.20@o2ib:12345:3:3
+    [started   ] s3server             0x7200000000000001:0x2b        172.19.22.20@o2ib:12345:3:4
+    sm21-r22
+    [started   ] hax                  0x7200000000000001:0x31        172.19.22.21@o2ib:12345:1:1
+    [started   ] confd                0x7200000000000001:0x34        172.19.22.21@o2ib:12345:2:1
+    [started   ] ioservice            0x7200000000000001:0x37        172.19.22.21@o2ib:12345:2:2
+    [started   ] s3server             0x7200000000000001:0x4d        172.19.22.21@o2ib:12345:3:1
+    [started   ] s3server             0x7200000000000001:0x50        172.19.22.21@o2ib:12345:3:2
+    [started   ] s3server             0x7200000000000001:0x53        172.19.22.21@o2ib:12345:3:3
+    [started   ] s3server             0x7200000000000001:0x56        172.19.22.21@o2ib:12345:3:4
+   ```
 
 **Upgrade Client**
     
