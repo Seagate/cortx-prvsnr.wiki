@@ -8,7 +8,7 @@ The objective shall be to
 *  To act as single source of truth, reducing confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
 # QuickStart Guide
-* [QuickStart-Guide](./QuickStart-Guide)
+* [QuickStart](./QuickStart-Guide)
 
 # Miscellaneous Guides
 * [Dev/QA Setup](./Miscellaneous Guides/Dev-QA-Setup)
