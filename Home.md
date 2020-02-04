@@ -7,13 +7,14 @@ The objective shall be to
 *  To maintain modularity/granularity of stages in Provisioning, so as to help enhancements, maintainability and training with minimal collateral impacts
 *  To act as single source of truth, reducing confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
-# QuickStart Guide
+# Setup Guides
 * [QuickStart Guide](./QuickStart-Guide)
+* [Manual Setup](./Miscellaneous Guides/Manual-Setup)
+* [Dev/QA Setup](./Miscellaneous Guides/Dev-QA-Setup)
+
 
 # Miscellaneous Guides
-* [Dev/QA Setup](./Miscellaneous Guides/Dev-QA-Setup)
 * [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
-* [Manual Setup](./Miscellaneous Guides/Manual-Setup)
 * [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
 
 
