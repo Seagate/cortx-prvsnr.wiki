@@ -65,19 +65,41 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
 1.  Register node into salt-master  
     $ `salt-key -L`  
     $ `salt-key -A -y`  
-1.  Install multipath and configure  
-    **Primary Node**  
-    1. $ `yum install -y device-mapper-multipath`  
-    1. $ `mpathconf --enable`  
-    1. $ `systemctl stop multipathd`  
-    1. $ `multipath -F`  
-    1. $ `systemctl start multipathd`  
-    
-    **Other nodes**  
-    1. $ `yum install -y device-mapper-multipath`  
-    1. $ `systemctl stop multipathd`  
-    1. Copy file `/etc/multipath.conf` and `/etc/multipath/bindings` to other nodes.  
-    1. $ `systemctl start multipathd`  
+1. Install multipath and configure (if on Hardware)  
+    **On each node**
+    1. $ `yum install -y device-mapper-multipath`
+    1. $ `mpathconf --enable`
+    1. $ `systemctl stop multipathd`
+    1. Update `/etc/multipath.conf` with  
+    ```
+    defaults {
+        polling_interval 10
+        max_fds 8192
+        user_friendly_names yes
+        find_multipaths yes
+    }
+
+    devices {
+        device {
+            vendor "SEAGATE"
+            product "*"
+            path_grouping_policy group_by_prio
+            uid_attribute "ID_SERIAL"
+            prio alua
+            path_selector "service-time 0"
+            path_checker tur
+            hardware_handler "1 alua"
+            failback immediate
+            rr_weight uniform
+            rr_min_io_rq 1
+            no_path_retry 18
+        }
+    }
+    blacklist {
+    }
+    ```
+    1. $ `systemctl start multipathd`
+    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`  
 
 1.  Identify and register list of storage SCSI devices with Provisioner  
     1.  Select device list for eosnode-1 (use command below to identify the nodes):  
