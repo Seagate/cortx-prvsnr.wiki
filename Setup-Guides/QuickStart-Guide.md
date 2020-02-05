@@ -1,7 +1,7 @@
 [[_TOC_]]
 
 # Prerequisites(selinux disable,centos7.7 OS,Storage Controller)
-* [Prerequisites](../Setup-Guides/Prerequisites)
+* [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
 # Single Node Setup
 1. Install a vanilla OS for Centos 7.7.1908 release & log in to it.
