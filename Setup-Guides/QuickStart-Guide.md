@@ -60,7 +60,7 @@ e.g.
     1. $ `salt "*" service.start multipathd`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`    # For primary node (eosnode-1 storage list)
  
-1.scan SAS HBA:  
+1. Scan SAS HBA:  
     $ `yum install sg3_utils -y`  
     $ `rescan-scsi-bus.sh`
 
@@ -228,7 +228,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`    # For primary node (eosnode-1 storage list)
     1. $ `multipath -ll|grep -B2 prio=10|grep mpath|sort -k2.2`    # For non-primary node (eosnode-2 storage list)
 
-1.scan SAS HBA:  
+1. Scan SAS HBA:  
     $ `yum install sg3_utils -y`  
     $ `rescan-scsi-bus.sh`
 
