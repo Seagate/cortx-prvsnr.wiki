@@ -1,16 +1,18 @@
 [[_TOC_]]
 
-# Prerequisites(selinux disable,centos7.7 OS,Storage Controller)
-* [Prerequisites Steps](../Setup-Guides/Prerequisites)
+# Prerequisites(selinux disable,centos7.7 OS,Storage Controller)  
+*  [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
 # Single Node Setup
 1. Install Provisioner CLI rpm (eos-prvsnr-cli)from from the eos release repo:   
-  http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful   
-  e.g.  
-    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`  
-  **NOTE:** replace rpm with appropriate rpm file in above command.
+http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful   
+e.g.  
+  $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`  
+**NOTE:** replace rpm with appropriate rpm file in above command.
+
 1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`
+
 1. Execute setup-provisioner script  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`  
     **NOTE:** Check --help option in setup-provisioner for detailed usage information 
@@ -105,6 +107,7 @@
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     **NOTE:** If above details are not provided correctly the cluster deployment might fail.  
+
 1. Provide target build for EOS components.  
   By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below   
   ```  
@@ -113,6 +116,7 @@
         target_build: integration/centos-7.7.1908/last_successful  
   ```  
   If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
+
 1. Deploy the single node cluster using `deploy-eos` command  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
 
@@ -121,17 +125,21 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 
 # Dual Node Setup 
 1. Identify the Primary node for setup  
+
 1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
+
 1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`  
+
 1. Establish ssh passwordless communication between the nodes  
-      On node1:  
-      $ `ssh-keygen`  
-      $ `ssh-copy-id <node2>`  
-      On node2:  
-      $ `ssh-keygen`  
-      $ `ssh-copy-id <node1>`  
+    On node1:  
+    $ `ssh-keygen`  
+    $ `ssh-copy-id <node2>`  
+    On node2:  
+    $ `ssh-keygen`  
+    $ `ssh-copy-id <node1>`  
+
 1. Prepare ssh_config_file **on primary node**  
     ssh config file should only mention about the remote nodes.  
     Since we are doing this on primary nodes, **only the details of second node needs to be provided in ssh config file**.  
@@ -141,15 +149,15 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     **NOTE**: For most of the times you just need to update the HostName in this sample file, rest of the things can be kept as is (unless you are very sure about those options).  
     ```
     $ cat ./ssh_config_file  
-    Host eosnode-1                                                                                          
-      HostName <Node1 or IP>
-      User root
-      UserKnownHostsFile /dev/null
-      StrictHostKeyChecking no
-      IdentityFile /root/.ssh/id_rsa
-      IdentitiesOnly yes
+    Host eosnode-1
+        HostName <Node1 or IP>
+        User root
+        UserKnownHostsFile /dev/null
+        StrictHostKeyChecking no
+        IdentityFile /root/.ssh/id_rsa
+        IdentitiesOnly yes
 
-    Host eosnode-2                                                                                          
+    Host eosnode-2
       HostName <Node2 or IP>
       User root
       UserKnownHostsFile /dev/null
@@ -163,7 +171,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     This should work fine without asking any password or yes/no input for key addition.  
 
 1. Execute setup-provisioner script  
-    * Check --help option in setup-provisioner for usage information                                                      
+    * Check --help option in setup-provisioner for usage information  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F ./ssh_config_file -v`                            
     ~~**Note**: if setup_provisioner couldn't establish the master-minion configuration, check if the firewall is    
@@ -174,6 +182,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ~~* Open firewall port for Salt~~    
     ~~$ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`~~  
     ~~$ `firewall-cmd --reload`~~  
+
 1. Install multipath and configure (if on Hardware)  
     **On each node**
     1. $ `yum install -y device-mapper-multipath`
@@ -242,8 +251,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
         secondary_mc:
           ip: <update to controller#2 IP>
           port: 80
-    ```
-Example:                                               
+    ```  
+
+    Example:                                               
+    
     ```
     cluster:
     type: ees                           # single/ees/ecs
@@ -292,20 +303,22 @@ Example:
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
 
 1. Provide target build for EOS components.  
-    By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below   
+    By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below  
+
     ```  
     $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls  
     eos_release:
           target_build: integration/centos-7.7.1908/last_successful  
     ```  
+    
     If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
     **NOTE:** Provide it only on the node1 (primary node)
   
 1. Deploy Cluster using script `deploy-eos`  
-  $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
+    $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
 
 1. Bootstrap Cluster using script `bootstrap-eos`  
-  $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
+    $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
 
 1. Check cluster status using command `hctl status`
     ```
