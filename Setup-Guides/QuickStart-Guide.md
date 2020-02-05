@@ -142,13 +142,14 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 
 1. Prepare ssh_config_file **on primary node**  
     ssh config file should only mention about the remote nodes.  
-    Since we are doing this on primary nodes, **only the details of second node needs to be provided in ssh config file**.  
+    Since we are doing this on primary nodes,
+    **only the details of second node needs to be provided in ssh config file**.  
     
     Here is the sample ssh config file where hostname of node2 is *eosdemo-151.mero.colo.seagate.com*:  
     
     **NOTE**: For most of the times you just need to update the HostName in this sample file, rest of the things can be kept as is (unless you are very sure about those options).  
     ```
-    $ cat ./ssh_config_file  
+    $ cat /opt/seagate/eos-prvsnr/ssh_config  
     Host eosnode-1
         HostName <Node1 or IP>
         User root
@@ -167,7 +168,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ```  
     
     Confirm the ssh_config_file is correct by passing it to ssh command to the second node:      
-    $ `ssh -F ./ssh_config_file eosdemo-151.mero.colo.seagate.com`  
+    $ `ssh -F /opt/seagate/eos-prvsnr/ssh_config eosdemo-151.mero.colo.seagate.com`  
     This should work fine without asking any password or yes/no input for key addition.  
 
 1. Execute setup-provisioner script  
@@ -184,10 +185,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ~~$ `firewall-cmd --reload`~~  
 
 1. Install multipath and configure (if on Hardware)  
-    **On each node**
-    1. $ `yum install -y device-mapper-multipath`
-    1. $ `mpathconf --enable`
-    1. $ `systemctl stop multipathd`
+    **On Primary Node**
+    1. $ `salt "*" pkg.install device-mapper-multipath`
+    1. $ `salt "*" cmd.run "mpathconf --enable"`
+    1. $ `salt "*" service.stop multipathd`
     1. Update `/etc/multipath.conf` with
         ```
         defaults {
@@ -216,6 +217,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
         blacklist {
         }
         ```  
+    1. $ `scp -F /opt/seagate/eos-prvsnr/ssh_config /etc/multipath.conf eosnode-2:/etc/multipath.conf`
     1. $ `systemctl start multipathd`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`
 
