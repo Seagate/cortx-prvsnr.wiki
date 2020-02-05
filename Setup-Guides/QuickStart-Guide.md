@@ -1,10 +1,7 @@
 [[_TOC_]]
 
-# Storage Enclosure Provisioning
-[Seagate Gallium Storage Controller Configuration](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
-
-Make sure the storage controller is configured with required number of disk pools, volumes and mapped to server nodes.
-
+# Prerequisites(selinux disable,centos7.7 OS,Storage Controller)
+* [Prerequisites](../Setup-Guides/Prerequisites)
 
 # Single Node Setup
 1. Install a vanilla OS for Centos 7.7.1908 release & log in to it.
