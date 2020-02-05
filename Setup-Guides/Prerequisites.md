@@ -2,6 +2,10 @@
 
 # Install a vanilla OS for Centos 7.7.1908 release & log in to it                                                      
 Install Centos 7.7.1908 and connect using root user
+# Storage Enclosure Provisioning
+[Seagate Gallium Storage Controller Configuration](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
+
+Make sure the storage controller is configured with required number of disk pools, volumes and mapped to server nodes.
 # Pre-setup Checklist
 1.  Disable SE Linux:  
     $ `vi /etc/selinux/config`  
