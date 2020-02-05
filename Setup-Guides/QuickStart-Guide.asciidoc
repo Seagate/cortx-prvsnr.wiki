@@ -157,11 +157,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
       StrictHostKeyChecking no
       IdentityFile /root/.ssh/id_rsa
       IdentitiesOnly yes
-    ```  
-
+    ```
     Confirm the ssh_config_file is correct by passing it to ssh command to the second node:  
-    $ `ssh -F ./ssh_config_file eosdemo-151.mero.colo.seagate.com`  
-    This should work fine without asking any password or yes/no input for key addition.  
+  $ `ssh -F ./ssh_config_file eosdemo-151.mero.colo.seagate.com`  
+  This should work fine without asking any password or yes/no input for key addition.  
 
 1. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information                                                      
@@ -180,34 +179,34 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     1. $ `yum install -y device-mapper-multipath`
     1. $ `mpathconf --enable`
     1. $ `systemctl stop multipathd`
-    1. Update `/etc/multipath.conf` with  
-    ```
-    defaults {
-        polling_interval 10
-        max_fds 8192
-        user_friendly_names yes
-        find_multipaths yes
-    }
-
-    devices {
-        device {
-            vendor "SEAGATE"
-            product "*"
-            path_grouping_policy group_by_prio
-            uid_attribute "ID_SERIAL"
-            prio alua
-            path_selector "service-time 0"
-            path_checker tur
-            hardware_handler "1 alua"
-            failback immediate
-            rr_weight uniform
-            rr_min_io_rq 1
-            no_path_retry 18
+    1. Update `/etc/multipath.conf` with
+        ```
+        defaults {
+            polling_interval 10
+            max_fds 8192
+            user_friendly_names yes
+            find_multipaths yes
         }
-    }
-    blacklist {
-    }
-    ```
+
+        devices {
+          device {
+              vendor "SEAGATE"
+              product "*"
+              path_grouping_policy group_by_prio
+              uid_attribute "ID_SERIAL"
+              prio alua
+              path_selector "service-time 0"
+              path_checker tur
+              hardware_handler "1 alua"
+              failback immediate
+              rr_weight uniform
+              rr_min_io_rq 1
+              no_path_retry 18
+          }
+        }
+        blacklist {
+        }
+        ```  
     1. $ `systemctl start multipathd`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`
 
@@ -219,70 +218,75 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls`.  
     Modify the following contents of the file:
-    ```
-    fqdn: <primary node fqdn>
-    network:
-        gateway_ip: 10.0.2.2
-        data_if: <NIC for Management Interface>
-        mgmt_if: <NIC for Data Interface>
-    storage:
-        data_devices:
-        - <Data device 1 path>
-        - <Data device 2 path>
-        - <Data device n path>
-        metadata_device:
-        - <Metadata device path>
-    storage_enclosure:
-      controller:
-        user: user
-        password: passwd
-        primary_mc:
-          ip: <update to controller#1 IP>
-          port: 80
-        secondary_mc:
-          ip: <update to controller#2 IP>
-          port: 80
-    ```
-     Example:                                                                                                 
-    ```
-    eosnode-1:
-    hostname: eosnode-1
-    is_primary: true
-    network:
-      mgmt_if: eth0                  # Management network interfaces for bonding
-      data_if: eth0                  # Management network interfaces for bonding
-      gateway_ip:                     # No Implementation
-    storage:
-      metadata_device:                # Device for /var/mero and possibly SWAP
-        - /dev/sdb
-      data_devices:                   # Data device/LUN from storage enclosure
-        - /dev/sdc
-    eosnode-2:
-    hostname: eosnode-2
-    is_primary: false
-    network:
-      mgmt_if: eth0                  # Management network interfaces for bonding
-      data_if: eth0                  # Management network interfaces for bonding
-      gateway_ip:                     # No Implementation
-    storage:
-      metadata_device:                # Device for /var/mero and possibly SWAP
-        - /dev/sdb
-      data_devices:                   # Data device/LUN from storage enclosure
-        - /dev/sdc
-    storage_enclosure:
-    id: storage_node_1            # equivalent to fqdn for server node
-    type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
-    controller:
-      type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
-      primary_mc:
-        ip: 127.0.0.1
-        port: 8090
-      secondary_mc:
-        ip: 127.0.0.1
-        port: 8090
-      user: user
-      password: 'passwd'
-    ```
+      ```
+      fqdn: <primary node fqdn>
+      network:
+          gateway_ip: 10.0.2.2
+          data_if: <NIC for Management Interface>
+          mgmt_if: <NIC for Data Interface>
+      storage:
+          data_devices:
+          - <Data device 1 path>
+          - <Data device 2 path>
+          - <Data device n path>
+          metadata_device:
+          - <Metadata device path>
+      storage_enclosure:
+        controller:
+          user: user
+          password: passwd
+          primary_mc:
+            ip: <update to controller#1 IP>
+            port: 80
+          secondary_mc:
+            ip: <update to controller#2 IP>
+            port: 80
+      ```
+    Example:                                               
+      ```
+      cluster:
+      type: ees                           # single/ees/ecs
+      node_list:
+        - eosnode-1
+        - eosnode-2
+      eosnode-1:
+        hostname: eosnode-1
+        is_primary: true
+        network:
+          mgmt_if: mgmt0                  # Management network interfaces for bonding
+          data_if: data0                  # Management network interfaces for bonding
+          gateway_ip:                     # No Implementation
+        storage:
+          metadata_device:                # Device for /var/mero and possibly SWAP
+            - /dev/sdb
+          data_devices:                   # Data device/LUN from storage enclosure
+            - /dev/sdc
+      eosnode-2:
+        hostname: eosnode-2
+        is_primary: false
+        network:
+          mgmt_if: mgmt0                  # Management network interfaces for bonding
+          data_if: data0                  # Management network interfaces for bonding
+          gateway_ip:                     # No Implementation
+        storage:
+          metadata_device:                # Device for /var/mero and possibly SWAP
+            - /dev/sdb
+          data_devices:                   # Data device/LUN from storage enclosure
+            - /dev/sdc
+      storage_enclosure:
+        id: storage_node_1            # equivalent to fqdn for server node
+        type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
+        controller:
+          type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
+          primary_mc:
+            ip: 127.0.0.1
+            port: 8090
+          secondary_mc:
+            ip: 127.0.0.1
+            port: 8090
+          user: user
+          password: 'passwd'
+      ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
 1. Provide target build for EOS components.  
    By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below   
