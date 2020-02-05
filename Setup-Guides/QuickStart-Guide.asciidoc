@@ -1,4 +1,4 @@
-  [[_TOC_]]
+[[_TOC_]]
 
 # Prerequisites(selinux disable,centos7.7 OS,Storage Controller)
 * [Prerequisites Steps](../Setup-Guides/Prerequisites)
