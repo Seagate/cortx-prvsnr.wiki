@@ -185,6 +185,8 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
             no_path_retry 18
         }
     }
+    blacklist {
+    }
     ```
     1. $ `systemctl start multipathd`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`
