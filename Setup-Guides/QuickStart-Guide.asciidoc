@@ -243,7 +243,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
           ip: <update to controller#2 IP>
           port: 80
     ```
-    Example:                                               
+Example:                                               
     ```
     cluster:
     type: ees                           # single/ees/ecs
