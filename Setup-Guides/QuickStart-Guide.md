@@ -4,7 +4,6 @@
 * [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
 # Single Node Setup
-1. Install a vanilla OS for Centos 7.7.1908 release & log in to it.
 1. Install Provisioner CLI rpm (eos-prvsnr-cli)from from the eos release repo:   
    http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful   
    e.g.  
