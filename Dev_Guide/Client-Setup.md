@@ -35,14 +35,14 @@ $ `python <ees-prvsnr source>/utils/configure-eos.py --release ees1.0.0-PI.1-spr
 
 # Setup S3Client
 Execute Salt formula to setup:  
-$ `salt-call state.apply components.s3client`  
+$ `salt-call state.apply components.s3clients`  
 This implicitly installs:  
 * S3IAMCLI
 * S3Cmd
 * AWSCLI
 
 To uninstall:  
-$ `salt-call --local state.apply components.s3client.teardown`
+$ `salt-call --local state.apply components.s3clients.teardown`
 
 ## Independent Setup
 ### S3Cmd
