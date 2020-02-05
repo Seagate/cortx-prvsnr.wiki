@@ -24,40 +24,45 @@ e.g.
         It should return True for eosnode-1 as shown above. 
 
 1. Install multipath and configure (if on Hardware)  
-    **On each node**
-    1. $ `yum install -y device-mapper-multipath`
-    1. $ `mpathconf --enable`
-    1. $ `systemctl stop multipathd`
-    1. Update `/etc/multipath.conf` with  
-    ```
-    defaults {
-        polling_interval 10
-        max_fds 8192
-        user_friendly_names yes
-        find_multipaths yes
-    }
-
-    devices {
-        device {
-            vendor "SEAGATE"
-            product "*"
-            path_grouping_policy group_by_prio
-            uid_attribute "ID_SERIAL"
-            prio alua
-            path_selector "service-time 0"
-            path_checker tur
-            hardware_handler "1 alua"
-            failback immediate
-            rr_weight uniform
-            rr_min_io_rq 1
-            no_path_retry 18
+    **On Primary Node**
+    1. $ `salt "*" pkg.install device-mapper-multipath`
+    1. $ `salt "*" cmd.run "mpathconf --enable"`
+    1. $ `salt "*" service.stop multipathd`
+    1. Update `/etc/multipath.conf` with
+        ```
+        defaults {
+            polling_interval 10
+            max_fds 8192
+            user_friendly_names yes
+            find_multipaths yes
         }
-    }
-    blacklist {
-    }
-    ```
-    1. $ `systemctl start multipathd`
-    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`
+
+        devices {
+          device {
+              vendor "SEAGATE"
+              product "*"
+              path_grouping_policy group_by_prio
+              uid_attribute "ID_SERIAL"
+              prio alua
+              path_selector "service-time 0"
+              path_checker tur
+              hardware_handler "1 alua"
+              failback immediate
+              rr_weight uniform
+              rr_min_io_rq 1
+              no_path_retry 18
+          }
+        }
+        blacklist {
+        }
+        ```  
+    1. $ `salt "*" cmd.run "multipath -F"`
+    1. $ `salt "*" service.start multipathd`
+    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`    # For primary node (eosnode-1 storage list)
+ 
+1.scan SAS HBA:  
+    $ `yum install sg3_utils -y`  
+    $ `rescan-scsi-bus.sh`
 
 1. Prepare the EOS deployment configuration file: ***cluster.sls***  
     e.g. hostname of eosnode, network interface for mgmt and data channels, disks for EOSCore, storage enclosure details etc.  
@@ -222,6 +227,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     1. $ `salt "*" service.start multipathd`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`    # For primary node (eosnode-1 storage list)
     1. $ `multipath -ll|grep -B2 prio=10|grep mpath|sort -k2.2`    # For non-primary node (eosnode-2 storage list)
+
+1.scan SAS HBA:  
+    $ `yum install sg3_utils -y`  
+    $ `rescan-scsi-bus.sh`
 
 1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
     * Check which devices are attached  
