@@ -137,14 +137,15 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     $ `ssh-keygen`                                                                                           
     $ `ssh-copy-id <node1>`                                                                                 
 
-1. Prepare ssh_config_file **on primary node**
+1. Prepare ssh_config_file **on primary node**  
    ssh config file should only mention about the remote nodes.  
-   Since we are doing this on primary nodes, the details of second node needs to be provided in ssh config file.  
+   Since we are doing this on primary nodes, **only the details of second node needs to be provided in ssh config file**.  
    
-   Here is the sample ssh config file where hostname of node2 is eosdemo-151.mero.colo.seagate.com:  
+   Here is the sample ssh config file where hostname of node2 is *eosdemo-151.mero.colo.seagate.com*:  
+
    **NOTE**: For most of the times you just need to update the HostName in this sample file, rest of the things can be kept as is (unless you are very sure about those options).  
-    $ `cat ./ssh_config_file`                                                                                       
-      ```                                                                                   
+    ```
+    $ cat ./ssh_config_file  
        Host eosnode-2                                                                                          
           HostName eosdemo-151.mero.colo.seagate.com
           User root
@@ -152,10 +153,12 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
           StrictHostKeyChecking no
           IdentityFile /root/.ssh/id_rsa
           IdentitiesOnly yes
-      ```  
-    Confirm the ssh_config_file is correct by passing it to ssh command to the second node:
-    $ `ssh -F ./ssh_config_file eosdemo-151.mero.colo.seagate.com`
-    This should work fine without asking any password or yes/no input for key addition.
+    ```  
+    
+    Confirm the ssh_config_file is correct by passing it to ssh command to the second node:  
+    $ `ssh -F ./ssh_config_file eosdemo-151.mero.colo.seagate.com`  
+    
+    This should work fine without asking any password or yes/no input for key addition.  
 
 1. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information                                                      
