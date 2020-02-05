@@ -140,28 +140,28 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
    Here is the sample ssh config file where hostname of node2 is *eosdemo-151.mero.colo.seagate.com*:  
 
    **NOTE**: For most of the times you just need to update the HostName in this sample file, rest of the things can be kept as is (unless you are very sure about those options).  
-```
-$ cat ./ssh_config_file  
-Host eosnode-1                                                                                          
-  HostName <Node1 or IP>
-  User root
-  UserKnownHostsFile /dev/null
-  StrictHostKeyChecking no
-  IdentityFile /root/.ssh/id_rsa
-  IdentitiesOnly yes
+    ```
+    $ cat ./ssh_config_file  
+    Host eosnode-1                                                                                          
+      HostName <Node1 or IP>
+      User root
+      UserKnownHostsFile /dev/null
+      StrictHostKeyChecking no
+      IdentityFile /root/.ssh/id_rsa
+      IdentitiesOnly yes
 
-Host eosnode-2                                                                                          
-  HostName <Node2 or IP>
-  User root
-  UserKnownHostsFile /dev/null
-  StrictHostKeyChecking no
-  IdentityFile /root/.ssh/id_rsa
-  IdentitiesOnly yes
-```  
+    Host eosnode-2                                                                                          
+      HostName <Node2 or IP>
+      User root
+      UserKnownHostsFile /dev/null
+      StrictHostKeyChecking no
+      IdentityFile /root/.ssh/id_rsa
+      IdentitiesOnly yes
+    ```  
 
-  Confirm the ssh_config_file is correct by passing it to ssh command to the second node:  
-  $ `ssh -F ./ssh_config_file eosdemo-151.mero.colo.seagate.com`  
-  This should work fine without asking any password or yes/no input for key addition.  
+    Confirm the ssh_config_file is correct by passing it to ssh command to the second node:  
+    $ `ssh -F ./ssh_config_file eosdemo-151.mero.colo.seagate.com`  
+    This should work fine without asking any password or yes/no input for key addition.  
 
 1. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information                                                      
@@ -326,26 +326,6 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
  ```
  
 
-CLI Help   
-http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
- 
-References
-SSH Config File
-  Sample file:   
-  ```
-  Host eosnode-1
-    HostName <EOSNODE-1-HOSTNAME-OR-IP-1>
-    User root
-    UserKnownHostsFile /dev/null
-    StrictHostKeyChecking no
-    IdentityFile <PATH-TO-SSH-KEY>
-    IdentitiesOnly yes
-
-  Host eosnode-2
-    HostName <EOSNODE-2-HOSTNAME-OR-IP>
-    User root
-    UserKnownHostsFile /dev/null
-    StrictHostKeyChecking no
-    IdentityFile <PATH-TO-SSH-KEY>
-    IdentitiesOnly yes
-  ```
+# References
+## CLI Help   
+*  http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
