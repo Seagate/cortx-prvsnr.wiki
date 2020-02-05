@@ -218,13 +218,17 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
         }
         ```  
     1. $ `scp -F /opt/seagate/eos-prvsnr/ssh_config /etc/multipath.conf eosnode-2:/etc/multipath.conf`
-    1. $ `systemctl start multipathd`
-    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`
+    1. $ `salt "*" cmd.run "multipath -F"`
+    1. $ `salt "*" service.start multipathd`
+    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`    # For primary node (eosnode-1 storage list)
+    1. $ `multipath -ll|grep -B2 prio=10|grep mpath|sort -k2.2`    # For non-primary node (eosnode-2 storage list)
 
 1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
-    * Check which devices are attached
+    * Check which devices are attached  
     $ `lsblk`
-    * Check ethernet interface                               $ `ifconfig -a`  
+    
+    * Check ethernet interface  
+    $ `ifconfig -a`  
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     
     **NOTE**: For reference use template for dual node `/opt/seagate/eos-prvsnr/pillar/components/sample/ees.cluster.sls`.  
