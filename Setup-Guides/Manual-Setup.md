@@ -117,7 +117,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt 'eosnode-1' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     $ `salt 'eosnode-2' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     1. Setup Corosync-Pacemaker  
-    $ `salt '*' state.apply components.ha.corosync-pacemaker`  
+    $ `salt 'eosnode-2' state.apply components.ha.corosync-pacemaker`
+    $ `salt 'eosnode-1' state.apply components.ha.corosync-pacemaker`  
     1. Setup HAProxy  
     $ `salt '*' state.apply components.ha.haproxy`  
     1. Setup OpenLDAP  
