@@ -2,7 +2,8 @@
 
 # Manual Setup
 ## Prerequisites(selinux disable,centos7.7 OS,Storage Controller)
-* [Prerequisites Steps](../Setup-Guides/Prerequisites)              
+* [Prerequisites Steps](../Setup-Guides/Prerequisites)  
+# Setup Steps            
 1.  Install and setup Git on the target node
 1.  Point to the supported YUM repos.  
     *Ref: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master/files/etc/yum.repos.d*  
@@ -105,7 +106,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1.  Update **/opt/seagate/eos-prvsnr/cluster.sls**  
     1.  Update **/opt/seagate/eos-prvsnr/release.sls**  
 
-## Use Salt to Provision EOS Components
+# Use Salt to Provision EOS Components
 1. Setup System  
     $ `salt '*' state.apply components.system`  
 1. Setup Storage  
