@@ -1,7 +1,7 @@
 [[_TOC_]]
 
 # Manual Setup
-## Prerequisites(selinux disable,centos7.7 OS,Storage Controller)
+## Prerequisites
 * [Prerequisites Steps](../Setup-Guides/Prerequisites)                                                       
 
 # Setup Steps            
