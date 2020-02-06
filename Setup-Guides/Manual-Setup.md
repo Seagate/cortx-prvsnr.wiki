@@ -2,7 +2,8 @@
 
 # Manual Setup
 ## Prerequisites(selinux disable,centos7.7 OS,Storage Controller)
-* [Prerequisites Steps](../Setup-Guides/Prerequisites)  
+* [Prerequisites Steps](../Setup-Guides/Prerequisites)                                                       
+
 # Setup Steps            
 1.  Install and setup Git on the target node
 1.  Point to the supported YUM repos.  
