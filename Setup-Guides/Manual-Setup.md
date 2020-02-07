@@ -113,6 +113,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
 1. Setup Storage  
     $ `salt '*' state.apply components.system.storage`  
 1. Setup 3rd party components  
+    $ `salt '*' state.apply components.misc_pkgs.rsyslog
     1. Build SSL certs rpm package for S3server  
     $ `salt 'eosnode-1' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     $ `salt 'eosnode-2' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
