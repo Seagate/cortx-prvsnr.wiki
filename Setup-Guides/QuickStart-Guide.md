@@ -156,12 +156,12 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ```
     $ cat /opt/seagate/eos-prvsnr/ssh_config  
     Host eosnode-1
-        HostName <Node1 or IP>
-        User root
-        UserKnownHostsFile /dev/null
-        StrictHostKeyChecking no
-        IdentityFile /root/.ssh/id_rsa
-        IdentitiesOnly yes
+      HostName <Node1 or IP>
+      User root
+      UserKnownHostsFile /dev/null
+      StrictHostKeyChecking no
+      IdentityFile /root/.ssh/id_rsa
+      IdentitiesOnly yes
 
     Host eosnode-2
       HostName <Node2 or IP>
