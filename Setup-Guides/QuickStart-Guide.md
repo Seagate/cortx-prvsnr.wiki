@@ -179,7 +179,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 1. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F ./ssh_config_file -v`                            
+    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F /opt/seagate/eos-prvsnr/ssh_config_file -v`                            
     ~~**Note**: if setup_provisioner couldn't establish the master-minion configuration, check if the firewall is    
           disabled, if so, enable it and open the ports required for salt~~
     ~~* Check if firewall service is started, if not start the service~~  
