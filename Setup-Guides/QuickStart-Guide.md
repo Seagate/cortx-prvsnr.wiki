@@ -189,6 +189,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ~~$ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`~~  
     ~~$ `firewall-cmd --reload`~~  
 
+1. Scan SAS HBA:  
+    $ `yum install sg3_utils -y`  
+    $ `rescan-scsi-bus.sh`
+
 1. Install multipath and configure (if on Hardware)  
     **On Primary Node**
     1. $ `salt "*" pkg.install device-mapper-multipath`
@@ -227,10 +231,6 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     1. $ `salt "*" service.start multipathd`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`    # For primary node (eosnode-1 storage list)
     1. $ `multipath -ll|grep -B2 prio=10|grep mpath|sort -k2.2`    # For non-primary node (eosnode-2 storage list)
-
-1. Scan SAS HBA:  
-    $ `yum install sg3_utils -y`  
-    $ `rescan-scsi-bus.sh`
 
 1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
     * Check which devices are attached  
