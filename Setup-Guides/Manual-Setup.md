@@ -138,6 +138,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt '*' state.apply components.misc_pkgs.statsd`  
 
 1. Setup IO path components
+    1. Setup Lustre Client  
+    $ `salt '*' state.apply components.misc_pkgs.lustre`  
     1. Setup EOS Core  
     $ `salt '*' state.apply components.eoscore`  
     1. Setup S3Server  
