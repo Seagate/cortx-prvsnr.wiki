@@ -120,14 +120,16 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Setup Corosync-Pacemaker  
     $ `salt 'eosnode-2' state.apply components.ha.corosync-pacemaker`  
     $ `salt 'eosnode-1' state.apply components.ha.corosync-pacemaker`  
+    1. Setup Rsyslog  
+    $ `salt '*' state.apply components.misc_pkgs.rsyslog`  
+    1. Setup ElasticSearch  
+    $ `salt '*' state.apply components.misc_pkgs.elasticsearch`
     1. Setup HAProxy  
     $ `salt '*' state.apply components.ha.haproxy`  
     1. Setup OpenLDAP  
     $ `salt '*' state.apply components.misc_pkgs.openldap`  
     ~~1. Setup Consul  
     $ `salt '*' state.apply components.misc_pkgs.consul`~~  
-    1. Setup ElasticSearch  
-    $ `salt '*' state.apply components.misc_pkgs.elasticsearch`  
     1. Setup Kibana  
     $ `salt '*' state.apply components.misc_pkgs.kibana`  
     1. Setup node.js  
