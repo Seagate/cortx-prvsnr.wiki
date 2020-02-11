@@ -24,7 +24,8 @@ Connectivity to internet to be able to download and install third party open sou
    8100 CSM                                                                                                                                                                                                                               
 
 # Pre-setup Checklist
-1.  Disable SE Linux:  
+1. SE Linux needs to be disabled  
+   Steps to disable SE Linux:  
     $ `vi /etc/selinux/config`  
     **Set SELINUX=disabled**  
     ```
