@@ -3,11 +3,12 @@
 # Hardware Checklist                                                      
 1. **Operating System**:                                                                                      
 Centos 7.7.1908                                                                                                                                                      
-*Note*: Install a vanilla OS for Centos 7.7.1908 release and connect using root user                                      
+*Note*: Install a vanilla OS for Centos 7.7.1908 release and ensure to have root credentials                                      
                                 
 1. **Network**:                                                                                                
 *Single node EOS setup*: None                                                                                           
-*Dual node EOS setup*:                                                                                                                                                                If two network interfaces are available  e.g. eth0 and eth1 on node1 then they should be available on node2 as well.                                                                                                            
+*Dual node EOS setup*:                                                                                                                                                                Ensure uniform network interfaces are available on both the nodes  
+e.g. If there are eth0 and eth1 interfaces available on node1 then they should be available on node2 with the same name and properties (subnet, mtu etc) as well.  
 
 1. **Hardware Configuration and Storage**:                                                                                
 Minimum 2GB space should be available under /opt/ directory or partition                                                          
@@ -15,7 +16,7 @@ Minimum 2 LUNs available from storage controller or 2 raw disks available locall
 
 1. **Miscellaneous**:                                                                                                           
 Connectivity to ci-storage.mero.colo.seagate.com                                               
-Connectivity to internet to be able to download third party software                                                                                                                                                                                                                                                                                                                                                                                         
+Connectivity to internet to be able to download and install third party open source softwares                                                                                                                                                                                                                                                                                                                                                                                         
 
    Following ports needs to be opened:                                                                                                
    80 haproxy                                                                                                   
