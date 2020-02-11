@@ -2,7 +2,7 @@
 
 # Hardware Checklist                                                      
 1. **Operating System**:                                                                                      
-Centos 7.5.1804 or Centos 7.7.1908                                                                                                                                                      
+Centos 7.7.1908                                                                                                                                                      
 *Note*: Install a vanilla OS for Centos 7.7.1908 release and connect using root user                                      
                                 
 1. **Network**:                                                                                                
