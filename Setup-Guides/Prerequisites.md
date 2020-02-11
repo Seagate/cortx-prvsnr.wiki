@@ -6,8 +6,8 @@ Centos 7.7.1908
 *Note*: Install a vanilla OS for Centos 7.7.1908 release and ensure to have root credentials                                      
                                 
 1. **Network**:                                                                                                
-*Single node EOS setup*: None                                                                                           
-*Dual node EOS setup*:                                                                                                                                                                Ensure uniform network interfaces are available on both the nodes  
+**Single node EOS setup**: None                                                                                           
+**Dual node EOS setup**:                                                                                                                                                                Ensure uniform network interfaces are available on both the nodes  
 e.g. If there are eth0 and eth1 interfaces available on node1 then they should be available on node2 with the same name and properties (subnet, mtu etc) as well.  
 
 1. **Hardware Configuration and Storage**:                                                                                
