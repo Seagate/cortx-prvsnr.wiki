@@ -104,8 +104,43 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
             - /dev/disk/by-id/dm-name-mpathah
          ```  
     1.  Repeat for other nodes  
+    1.  Update network interfaces, netmask and gateway under section  
+        ```
+        network:
+          mgmt_nw:                  # Management network interfaces
+            iface:
+              - eno1
+              - eno2
+            ipaddr: 
+            netmask: 
+          data_nw:                  # Data network interfaces
+            iface: 
+              - enp175s0f0
+              - enp175s0f0
+            ipaddr: 172.19.10.101
+            netmask: 255.255.255.0
+          gateway_ip: 10.230.160.1              # Gateway IP of network
+        ```  
+        If you find bond0 already configured, just update the interfaces as below  
+        ```
+        network:
+          mgmt_nw:                  # Management network interfaces
+            iface:
+              - eno1
+            ipaddr: 
+            netmask: 
+          data_nw:                  # Data network interfaces
+            iface: 
+              - bond0
+            ipaddr:
+            netmask: 255.255.255.0
+          gateway_ip: 10.230.160.1              # Gateway IP of network
+        ```  
+        Update both sections for ees cluster
     1.  Update **/opt/seagate/eos-prvsnr/cluster.sls**  
     1.  Update **/opt/seagate/eos-prvsnr/release.sls**  
+    1.  Update pillar data  
+        `salt "*" saltutil.refresh_pillar`
 
 # Use Salt to Provision EOS Components
 1. Setup System  
