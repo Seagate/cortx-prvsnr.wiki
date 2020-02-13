@@ -74,7 +74,39 @@ e.g.
     **NOTES:**
       1. Identify the network interfaces to be used for mgmt and data channels.  
       1. If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eno1* for *data0*.  
-      1. If two interfaces are not available a single interface name (e.g. eth0) can also be provided against both *data0* and *mgmt0* options in *cluster.sls*  
+      1.  Update network interfaces, netmask and gateway under section  
+        ```
+        network:
+          mgmt_nw:                  # Management network interfaces
+            iface:
+              - eno1
+              - eno2
+            ipaddr: 
+            netmask: 
+          data_nw:                  # Data network interfaces
+            iface: 
+              - enp175s0f0
+              - enp175s0f0
+            ipaddr: 172.19.10.101
+            netmask: 255.255.255.0
+          gateway_ip: 10.230.160.1              # Gateway IP of network
+        ```  
+        If you find bond0 already configured, just update the interfaces as below  
+        ```
+        network:
+          mgmt_nw:                  # Management network interfaces
+            iface:
+              - eno1
+            ipaddr: 
+            netmask: 
+          data_nw:                  # Data network interfaces
+            iface: 
+              - bond0
+            ipaddr:
+            netmask: 255.255.255.0
+          gateway_ip: 10.230.160.1              # Gateway IP of network
+        ```  
+        Update both sections for ees cluster
     * Update *cluster.sls* to provide above details.  
     $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
@@ -84,34 +116,68 @@ e.g.
       type: ees                           # single/ees/ecs
       node_list:
         - eosnode-1
+        - eosnode-2
       eosnode-1:
-      hostname: eosnode-1.mero.colo.seagate.com
-      is_primary: true
-      network:
-        mgmt_if: eth0                  # Management network interfaces for bonding
-        data_if: eth0                  # Management network interfaces for bonding
-        gateway_ip:                     # No Implementation
-      storage:
-        metadata_device:                # Device for /var/mero and possibly SWAP
-          - /dev/sdb
-        data_devices:                   # Data device/LUN from storage enclosure
-          - /dev/sdc
+        hostname: eosnode-1
+        is_primary: true
+        network:
+          mgmt_nw:                  # Management network interfaces
+            iface:
+              - eth0
+            ipaddr: 
+            netmask: 255.255.255.0
+          data_nw:                  # Data network interfaces
+            iface: 
+              - eth1
+            ipaddr: 
+            netmask: 255.255.255.0
+          floating_ip:
+          gateway_ip:               # Gateway IP of network
+        storage:
+          metadata_device:                # Device for /var/mero and possibly SWAP
+            - /dev/sdb
+          data_devices:                   # Data device/LUN from storage enclosure
+            - /dev/sdc
+      eosnode-2:
+        hostname: eosnode-2
+        is_primary: false
+        network:
+          mgmt_nw:                  # Management network interfaces
+            iface:
+              - eth0
+            ipaddr: 
+            netmask: 255.255.255.0
+          data_nw:                  # Data network interfaces
+            iface: 
+              - eth1
+            ipaddr: 
+            netmask: 255.255.255.0
+          floating_ip:
+          gateway_ip:               # Gateway IP of network
+        storage:
+          metadata_device:                # Device for /var/mero and possibly SWAP
+            - /dev/sdb
+          data_devices:                   # Data device/LUN from storage enclosure
+            - /dev/sdc
       storage_enclosure:
-      id: storage_node_1            # equivalent to fqdn for server node
-      type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
-      controller:
-        type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
-        primary_mc:
-          ip: 127.0.0.1
-          port: 8090
-        secondary_mc:
-          ip: 127.0.0.1
-          port: 8090
-        user: user
-        password: 'passwd'
+        id: storage_node_1            # equivalent to fqdn for server node
+        type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
+        controller:
+          type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
+          primary_mc:
+            ip: 127.0.0.1
+            port: 80
+          secondary_mc:
+            ip: 127.0.0.1
+            port: 80
+          user: user
+          password: 'passwd'
     ```
     _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
     **NOTE:** If above details are not provided correctly the cluster deployment might fail.  
+    1.  Update **/opt/seagate/eos-prvsnr/release.sls**  
+    1.  Update pillar data  
+        `salt "*" saltutil.refresh_pillar`
 
 1. Provide target build for EOS components.  
   By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below   
