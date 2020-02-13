@@ -424,7 +424,10 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ```  
     
     If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
-    **NOTE:** Provide it only on the node1 (primary node)
+    **NOTE:** Provide it only on the node1 (primary node)  
+
+1. Setup Network  
+    $ `salt '*' state.apply components.system.network`  
   
 1. Deploy Cluster using script `deploy-eos`  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
