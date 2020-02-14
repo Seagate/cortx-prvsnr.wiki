@@ -16,8 +16,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * Runs these commands (Execution of sspl sanity test suite)  
  
 > $ `sudo pip3.6 install flask==1.1.1`       
-> $ `cd /opt/seagate/sspl/`   
-> $ `cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`  
+> $ `cd /opt/seagate/sspl/`     
 > $ `/opt/seagate/sspl/sspl_init`  
 > $ `cd sspl_test`  
 > $ `sudo ./run_tests.sh`   
