@@ -255,7 +255,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
     ~~$ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`~~  
     ~~$ `firewall-cmd --reload`~~  
 
-1. Scan SAS HBA:  
+1. Scan SAS HBA (run only on hardware):  
     $ `yum install sg3_utils -y`  
     $ `rescan-scsi-bus.sh`
 
