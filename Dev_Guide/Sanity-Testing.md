@@ -14,8 +14,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/
 > * NOTE: You can check installed RPM'S with this commands `rpm -qa |grep` **Your rpm name**
 >
 > * Runs these commands (Execution of sspl sanity test suite)  
-> $ `sudo yum install -y sspl`  
-> $ `sudo yum install -y sspl-test`    
+ 
 > $ `sudo pip3.6 install flask==1.1.1`       
 > $ `cd /opt/seagate/sspl/`   
 > $ `cp /opt/seagate/sspl/low-level/files/opt/seagate/sspl/conf/sspl.conf.EES /etc/sspl.conf`  
