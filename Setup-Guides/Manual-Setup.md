@@ -15,13 +15,29 @@
     ***Note**: You might be required to downgrade a few packages (like glibc and dependencies), in case there are setup issues.*
 1.  Update hostname:  
     $ `hostnamectl set-hostname <hostname>`
-1.  Rescan SAS HBA:  
-    $ `yum install sg3_utils -y`  
-    $ `rescan-scsi-bus.sh`
-1.  Install Provisioner CLI rpm (eos-prvsnr-cli) from the eos release repo:  
+1.  Install Provisioner CLI rpm (eos-prvsnr-cli) from the eos release repo on all nodes to be provisioned (requied to setup passwordless `ssh` communication):  
 http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
     e.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/259/eos-prvsnr-cli-1.0.0-20_gitb373291_el7.x86_64.rpm`  
+1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
+    ```
+    Host eosnode-1 <node-1 hostname> <node-1 fqdn>
+        HostName <node-1 hostname or mgmt IP>
+        User root
+        UserKnownHostsFile /dev/null
+        StrictHostKeyChecking no
+        IdentityFile /root/.ssh/id_rsa_prvsnr
+        IdentitiesOnly yes
+
+    Host eosnode-2 <node-2 hostname> <node-2 fqdn>
+        HostName <node-2 hostname or mgmt IP>
+        User root
+        UserKnownHostsFile /dev/null
+        StrictHostKeyChecking no
+        IdentityFile /root/.ssh/id_rsa_prvsnr
+        IdentitiesOnly yes
+    ```
+    Copy `/root/.ssh/config` to other nodes
 1.  Install Provisioner rpm (eos-prvsnr) from the eos release repo:  
 http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
     e.g. $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/259/eos-prvsnr-1.0.0-20_gitb373291_el7.x86_64.rpm`  
@@ -50,6 +66,9 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
 1.  Register node into salt-master  
     $ `salt-key -L`  
     $ `salt-key -A -y`  
+1.  Rescan SAS HBA:  
+    $ `yum install sg3_utils -y`  
+    $ `rescan-scsi-bus.sh`
 1. Install multipath and configure (if on Hardware)  
     **On each node**
     1. $ `yum install -y device-mapper-multipath`
@@ -209,4 +228,3 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt '*' state.apply components.csm`  
 
 The setup is now ready. To validate the setup please refer to [Sanity Tests](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Sanity-Testing) page.
-
