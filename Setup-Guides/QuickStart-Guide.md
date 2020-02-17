@@ -10,8 +10,20 @@ e.g.
   $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`  
 **NOTE:** replace rpm with appropriate rpm file in above command.
 
+1. Modify contents of file `/root/.ssh/config` on primary node as suggested below:
+
+    ```
+    Host eosnode-1 <node-1 hostname> <node-1 fqdn>
+        HostName <node-1 hostname or mgmt IP>
+        User root
+        UserKnownHostsFile /dev/null
+        StrictHostKeyChecking no
+        IdentityFile /root/.ssh/id_rsa_prvsnr
+        IdentitiesOnly yes
+    ```
+
 1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
-    $ `cd /opt/seagate/eos-prvsnr/cli`
+    $ `cd /opt/seagate/eos-prvsnr/cli`  
 
 1. Execute setup-provisioner script  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`  
@@ -200,47 +212,29 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
 
+1. Modify contents of file `/root/.ssh/config` on primary node as suggested below:
+
+    ```
+    Host eosnode-1 <node-1 hostname> <node-1 fqdn>
+        HostName <node-1 hostname or mgmt IP>
+        User root
+        UserKnownHostsFile /dev/null
+        StrictHostKeyChecking no
+        IdentityFile /root/.ssh/id_rsa_prvsnr
+        IdentitiesOnly yes
+
+    Host eosnode-2 <node-2 hostname> <node-2 fqdn>
+        HostName <node-2 hostname or mgmt IP>
+        User root
+        UserKnownHostsFile /dev/null
+        StrictHostKeyChecking no
+        IdentityFile /root/.ssh/id_rsa_prvsnr
+        IdentitiesOnly yes
+    ```
+    Copy `/root/.ssh/config` to other nodes  
+
 1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
     $ `cd /opt/seagate/eos-prvsnr/cli`  
-
-1. Establish ssh passwordless communication between the nodes  
-    On node1:  
-    $ `ssh-keygen`  
-    $ `ssh-copy-id <node2>`  
-    On node2:  
-    $ `ssh-keygen`  
-    $ `ssh-copy-id <node1>`  
-
-1. Prepare ssh_config_file **on primary node**  
-    ssh config file should only mention about the remote nodes.  
-    Since we are doing this on primary nodes,
-    **only the details of second node needs to be provided in ssh config file**.  
-    
-    Here is the sample ssh config file where hostname of node2 is *eosdemo-151.mero.colo.seagate.com*:  
-    
-    **NOTE**: For most of the times you just need to update the HostName in this sample file, rest of the things can be kept as is (unless you are very sure about those options).  
-    ```
-    $ cat /opt/seagate/eos-prvsnr/ssh_config  
-    Host eosnode-1
-      HostName <Node1 or IP>
-      User root
-      UserKnownHostsFile /dev/null
-      StrictHostKeyChecking no
-      IdentityFile /root/.ssh/id_rsa
-      IdentitiesOnly yes
-
-    Host eosnode-2
-      HostName <Node2 or IP>
-      User root
-      UserKnownHostsFile /dev/null
-      StrictHostKeyChecking no
-      IdentityFile /root/.ssh/id_rsa
-      IdentitiesOnly yes
-    ```  
-    
-    Confirm the ssh_config_file is correct by passing it to ssh command to the second node:      
-    $ `ssh -F /opt/seagate/eos-prvsnr/ssh_config eosdemo-151.mero.colo.seagate.com`  
-    This should work fine without asking any password or yes/no input for key addition.  
 
 1. Execute setup-provisioner script  
     * Check --help option in setup-provisioner for usage information  
