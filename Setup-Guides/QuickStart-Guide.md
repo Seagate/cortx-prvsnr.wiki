@@ -209,7 +209,7 @@ $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 # Dual Node Setup 
 1. Identify the Primary node for setup  
 
-1. Install CLI rpm from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
+1. Install CLI rpm on both the nodes from http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/. E.g.  
     $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful/eos-prvsnr-cli-1.0.0-26_git1d0511b_el7.x86_64.rpm`
 
 1. Modify contents of file `/root/.ssh/config` on primary node as suggested below:
