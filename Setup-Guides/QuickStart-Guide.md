@@ -206,12 +206,12 @@
         $ `salt "*" state.apply compoenents.system.network.management`
 
 1. Deploy the single node cluster using `deploy-eos` command  
-$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
+$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`  
 
-1. Bootstrap the cluster using `bootstrap-eos` command 
-$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
+1. Bootstrap the cluster using `bootstrap-eos` command  
+$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`  
 
-1. Check cluster status using command `hctl status`
+1. Check cluster status using command `hctl status`  
     ```
     [root@sm20-r22 ~]# hctl status
     Profile: 0x7000000000000001:0x59
@@ -394,10 +394,10 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
       $ `salt "*" state.apply compoenents.system.network.management`
 
 1. Deploy the single node cluster using `deploy-eos` command  
-$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
+$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`  
 
-1. Bootstrap the cluster using `bootstrap-eos` command 
-$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
+1. Bootstrap the cluster using `bootstrap-eos` command  
+$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`  
 
 # References
 ## CLI Help   
