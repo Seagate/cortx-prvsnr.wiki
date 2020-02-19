@@ -177,7 +177,7 @@
                 password: 'passwd'  
           ```  
           **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
-    
+
 1. Provide target build for EOS components.  
     By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below  
 
@@ -189,21 +189,21 @@
     
     If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
     **NOTE:** Provide it only on the node1 (primary node)  
-
-1.  Provide target build for EOS components  
-    By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below:  
-    ```  
-    $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls  
-    eos_release:
-          target_build: integration/centos-7.7.1908/last_successful  
-    ```  
-    If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
     
     ```
     WIP:
       Release parameter would be accepted as CLI argument for setup-provisioner script as:
       sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --release <build_number>
+
+      In near future, the repos would be mounted to the node as iso files.
     ```
+
+1.  Setup network bonding  
+    **Note**: Currently we lack the confidence for management interface bonding and do not recommend that although the step has been mentioned below:  
+    1.  Setup network and bond data network
+        $ `salt "*" state.apply compoenents.system.network`
+    1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)
+        $ `salt "*" state.apply compoenents.system.network.management`
 
 1. Deploy the single node cluster using `deploy-eos` command  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
@@ -384,6 +384,14 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
       Release parameter would be accepted as CLI argument for setup-provisioner script as:
       sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --release <build_number>
     ```
+
+
+1.  Setup network bonding  
+    **Note**: Currently we lack the confidence for management interface bonding and do not recommend that although the step has been mentioned below:  
+    1.  Setup network and bond data network
+      $ `salt "*" state.apply compoenents.system.network`
+    1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)
+      $ `salt "*" state.apply compoenents.system.network.management`
 
 1. Deploy the single node cluster using `deploy-eos` command  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
