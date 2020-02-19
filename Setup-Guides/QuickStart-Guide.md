@@ -4,12 +4,12 @@
 *  [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
 # Dual Node Setup 
-1. Identify the Primary node for setup  
+1.  Identify the Primary node for setup  
   
-1. Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo:   
+1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo:   
   $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
-1. Modify contents of file `/root/.ssh/config` on primary node as suggested below:
+1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
 
     ```
     Host eosnode-1 <node-1 hostname> <node-1 fqdn>
@@ -28,183 +28,156 @@
         IdentityFile /root/.ssh/id_rsa_prvsnr
         IdentitiesOnly yes
     ```
-    Copy `/root/.ssh/config` to other nodes  
+    
+    Copy `/root/.ssh/config` to other node(s)  
+    $ `scp /root/.ssh/config eosnode-2:/root/.ssh/config`
 
-1. Change directory to **/opt/seagate/eos-prvsnr/cli**  
-    $ `cd /opt/seagate/eos-prvsnr/cli`  
+1.  Execute setup-provisioner script  
+    * Setup provisioner on both nodes of EES cluster using command  
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F /root/.ssh/config -v`  
+    * If required, check --help option in setup-provisioner for usage information  
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
+    
 
-1. Execute setup-provisioner script  
-    * Check --help option in setup-provisioner for usage information  
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F /root/.ssh/config -v`                            
-    ~~**Note**: if setup_provisioner couldn't establish the master-minion configuration, check if the firewall is    
-          disabled, if so, enable it and open the ports required for salt~~
-    ~~* Check if firewall service is started, if not start the service~~  
-    ~~$ `systemctl status firewalld`~~                                                 
-    ~~$ `systemctl start firewalld`~~  
-    ~~* Open firewall port for Salt~~    
-    ~~$ `firewall-cmd --zone=public --add-port=4505-4506/tcp --permanent`~~  
-    ~~$ `firewall-cmd --reload`~~  
+1.  Install multipath and configure (if provisioning Hardware)  
+    The following command should:  
+    1.  Rescan SCSI devices
+    1.  Setup multipath
+    1.  Add storage devices based on affinity (prio=50, prio=10) to **cluster.sls** file  
+    
+    $ `salt "eosnode-1" state.apply components.system.storage.multipath`  
+    
+    **NOTE**: Checklist  
+    * [ ]  Ensure volumes are created on storage and are available for multipath config
+    * [ ]  Ensure SAS cabling is in place and functional
 
-1. Scan SAS HBA (run only on hardware):  
-    $ `yum install sg3_utils -y`  
-    $ `rescan-scsi-bus.sh`
-
-1. Install multipath and configure (if on Hardware)  
-    **On Primary Node**
-    1. $ `salt "*" pkg.install device-mapper-multipath`
-    1. $ `salt "*" cmd.run "mpathconf --enable"`
-    1. $ `salt "*" service.stop multipathd`
-    1. Update `/etc/multipath.conf` with
+1. Update **cluster.sls** file (config pillar file for Salt provisioner)  
+    1.  Prepare the EOS deployment configuration file: **cluster.sls**  
         ```
-        defaults {
-            polling_interval 10
-            max_fds 8192
-            user_friendly_names yes
-            find_multipaths yes
-        }
-
-        devices {
-          device {
-              vendor "SEAGATE"
-              product "*"
-              path_grouping_policy group_by_prio
-              uid_attribute "ID_SERIAL"
-              prio alua
-              path_selector "service-time 0"
-              path_checker tur
-              hardware_handler "1 alua"
-              failback immediate
-              rr_weight uniform
-              rr_min_io_rq 1
-              no_path_retry 18
-          }
-        }
-        blacklist {
-        }
+        WIP:  
+        1. Auto-update hostname in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls 
+        2. Auto-update section ['cluster']['storage_enclosure'] once inband is setup between server and storage.
+        3. Freeze section ['cluster']['eosnode-1']['network'] to use mgmt0 and data0 established using kickstart
         ```  
-    1. $ `scp -F /opt/seagate/eos-prvsnr/ssh_config /etc/multipath.conf eosnode-2:/etc/multipath.conf`
-    1. $ `salt "*" cmd.run "multipath -F"`
-    1. $ `salt "*" service.start multipathd`
-    1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`    # For primary node (eosnode-1 storage list)
-    1. $ `multipath -ll|grep -B2 prio=10|grep mpath|sort -k2.2`    # For non-primary node (eosnode-2 storage list)
+        E.g. hostname of eosnode, network interface for mgmt and data channels, storage enclosure details etc.  
+    
+      1.  Check network interfaces  
+          $ `ip a`  
 
-1. Update ***cluster.sls*** file (config pillar file for Salt provisioner)  
-    * Check which devices are attached  
-    $ `lsblk`
-    
-    * Check ethernet interface  
-    $ `ip a`  
-    $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
-    
-1. Prepare the EOS deployment configuration file: ***cluster.sls***  
-    
-    **NOTES:**
-      1. Identify the network interfaces to be used for mgmt and data channels.  
-      1. If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eno1* for *data0*.  
+          **NOTE:**  
+          *  Identify the network interfaces to be used for mgmt and data channels.  
+          *  If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eth1* for *data0*.  
+        
       1.  Update network interfaces, netmask and gateway under section  
-        ```
-        network:  
-          mgmt_nw:                  # Management network interfaces  
-            iface:  
-              - eno1  
-              - eno2  
-            ipaddr:  
-            netmask:   
-          data_nw:                  # Data network interfaces  
-            iface:   
-              - enp175s0f0  
-              - enp175s0f0  
-            ipaddr: 172.19.10.101  
-            netmask: 255.255.255.0  
-          gateway_ip: 10.230.160.1              # Gateway IP of network  
-        ```    
-        If you find bond0 already configured, just update the interfaces as below    
-        ```  
-        network:  
-          mgmt_nw:                  # Management network interfaces  
-            iface:  
-              - eno1  
-            ipaddr:   
-            netmask:   
-          data_nw:                  # Data network interfaces  
-            iface:   
-              - bond0  
-            ipaddr:  
-            netmask: 255.255.255.0  
-          gateway_ip: 10.230.160.1              # Gateway IP of network  
-        ```    
-        Update both sections for ees cluster  
-    * Update *cluster.sls* to provide above details.    
-    $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`    
-    **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/ees.cluster.sls`.    
-    A sample *cluster.sls* for single node EOS deployment might look like this:   
-    ```  
-    cluster:  
-      type: ees                           # single/ees/ecs  
-      node_list:  
-        - eosnode-1  
-        - eosnode-2  
-      eosnode-1:  
-        hostname: eosnode-1  
-        is_primary: true  
-        network:  
-          mgmt_nw:                  # Management network interfaces  
-            iface:  
-              - eth0  
-            ipaddr:   
-            netmask: 255.255.255.0  
-          data_nw:                  # Data network interfaces  
-            iface:   
-              - eth1  
-            ipaddr:   
-            netmask: 255.255.255.0  
-          floating_ip:  
-          gateway_ip:               # Gateway IP of network  
-        storage:  
-          metadata_device:                # Device for /var/mero and possibly SWAP  
-            - /dev/sdb  
-          data_devices:                   # Data device/LUN from storage enclosure  
-            - /dev/sdc  
-      eosnode-2:  
-        hostname: eosnode-2  
-        is_primary: false  
-        network:  
-          mgmt_nw:                  # Management network interfaces  
-            iface:  
-              - eth0  
-            ipaddr:   
-            netmask: 255.255.255.0  
-          data_nw:                  # Data network interfaces  
-            iface:   
-              - eth1  
-            ipaddr:   
-            netmask: 255.255.255.0  
-          floating_ip:  
-          gateway_ip:               # Gateway IP of network  
-        storage:  
-          metadata_device:                # Device for /var/mero and possibly SWAP  
-            - /dev/sdb  
-          data_devices:                   # Data device/LUN from storage enclosure  
-            - /dev/sdc  
-      storage_enclosure:  
-        id: storage_node_1            # equivalent to fqdn for server node  
-        type: 5U84                    # Type of enclosure. E.g. 5U84/PODS  
-        controller:  
-          type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati   
-          primary_mc:  
-            ip: 127.0.0.1  
-            port: 80  
-          secondary_mc:  
-            ip: 127.0.0.1  
-            port: 80  
-          user: user  
-          password: 'passwd'  
-    ```  
-    _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_  
-    **NOTE:** If above details are not provided correctly the cluster deployment might fail.    
-    _NOTE: Values above should be based on target primary/secondary node and leave any other values intact_    
+          ```
+          network:
+            mgmt_nw:                  # Management network interfaces
+              iface:
+                - eno1
+                - eno2
+              ipaddr: 
+              netmask: 
+            data_nw:                  # Data network interfaces
+              iface: 
+                - enp175s0f0
+                - enp175s0f0
+              ipaddr: 172.19.10.101
+              netmask: 255.255.255.0
+            gateway_ip: 10.230.160.1              # Gateway IP of network
+          ```  
+          If you find bond0 already configured, just update the interfaces as below  
+          ```
+          network:
+            mgmt_nw:                  # Management network interfaces
+              iface:
+                - eno1
+              ipaddr: 
+              netmask: 
+            data_nw:                  # Data network interfaces
+              iface: 
+                - bond0
+              ipaddr:
+              netmask: 255.255.255.0
+            gateway_ip: 10.230.160.1              # Gateway IP of network
+          ```  
+          Update both sections (eosnode-1, eosnode-2) for EES cluster
+  
+      1.  Update *cluster.sls* to provide above details  
+          $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
 
+          **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/ees.cluster.sls`  
+      
+          A sample *cluster.sls* for single node EOS deployment might look like this:  
+          ```  
+          cluster:  
+            type: ees                           # single/ees/ecs  
+            
+            node_list:  
+              - eosnode-1  
+              - eosnode-2  
+            
+            eosnode-1:  
+              hostname: eosnode-1  
+              is_primary: true  
+              network:  
+                mgmt_nw:                  # Management network interfaces  
+                  iface:  
+                    - eth0  
+                  ipaddr:   
+                  netmask: 255.255.255.0  
+                data_nw:                  # Data network interfaces  
+                  iface:   
+                    - eth1  
+                  ipaddr:   
+                  netmask: 255.255.255.0  
+                floating_ip:  
+                gateway_ip:               # Gateway IP of network  
+              storage:  
+                metadata_device:                # Device for /var/mero and possibly SWAP  
+                  - /dev/sdb  
+                data_devices:                   # Data device/LUN from storage enclosure  
+                  - /dev/sdc  
+            
+            eosnode-2:  
+              hostname: eosnode-2  
+              is_primary: false  
+            
+              network:  
+                mgmt_nw:                  # Management network interfaces  
+                  iface:  
+                    - eth0  
+                  ipaddr:   
+                  netmask: 255.255.255.0  
+                data_nw:                  # Data network interfaces  
+                  iface:   
+                    - eth1  
+                  ipaddr:   
+                  netmask: 255.255.255.0  
+                floating_ip:  
+                gateway_ip:               # Gateway IP of network  
+            
+              storage:  
+                metadata_device:                # Device for /var/mero and possibly SWAP  
+                  - /dev/sdb  
+                data_devices:                   # Data device/LUN from storage enclosure  
+                  - /dev/sdc  
+            
+            storage_enclosure:  
+              id: storage_node_1            # equivalent to fqdn for server node  
+              type: 5U84                    # Type of enclosure. E.g. 5U84/PODS  
+              controller:  
+                type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati   
+                primary_mc:  
+                  ip: 127.0.0.1  
+                  port: 80  
+                secondary_mc:  
+                  ip: 127.0.0.1  
+                  port: 80  
+                user: user  
+                password: 'passwd'  
+          ```  
+          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
+    
 1. Provide target build for EOS components.  
     By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below  
 
@@ -217,14 +190,26 @@
     If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
     **NOTE:** Provide it only on the node1 (primary node)  
 
-1. Setup Network  
-    $ `salt '*' state.apply components.system.network`  
-  
-1. Deploy Cluster using script `deploy-eos`  
-    $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`
+1.  Provide target build for EOS components  
+    By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below:  
+    ```  
+    $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls  
+    eos_release:
+          target_build: integration/centos-7.7.1908/last_successful  
+    ```  
+    If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
+    
+    ```
+    WIP:
+      Release parameter would be accepted as CLI argument for setup-provisioner script as:
+      sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --release <build_number>
+    ```
 
-1. Bootstrap Cluster using script `bootstrap-eos`  
-    $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`
+1. Deploy the single node cluster using `deploy-eos` command  
+$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`
+
+1. Bootstrap the cluster using `bootstrap-eos` command 
+$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`
 
 1. Check cluster status using command `hctl status`
     ```
@@ -251,6 +236,7 @@
         [started   ] s3server             0x7200000000000001:0x56        172.19.22.21@o2ib:12345:3:4
     ```  
 
+
 # Single Node Setup
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo:   
 $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
@@ -269,6 +255,7 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
 
 1.  Execute setup-provisioner script  
     $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`  
+
     **NOTE:** Check --help option in setup-provisioner for detailed usage information 
     
     *  Confirm whether the setup-provisioner has established the master-minion communication successfully:     
@@ -280,14 +267,15 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
         It should return True for eosnode-1 as shown above. 
 
 1.  Install multipath and configure (if provisioning Hardware)  
-    `$ salt "eosnode-1" state.apply components.system.storage.multipath`
-    **NOTE**: Checklist    
-    *  Ensure volumes are created on storage and are available for multipath config
-    *  Ensure SAS cabling is in place and functional
+    `$ salt "eosnode-1" state.apply components.system.storage.multipath`  
 
-1.  Prepare the EOS deployment configuration file: ***cluster.sls***  
-    **WIP**:  
+    **NOTE**: Checklist  
+    * [ ]  Ensure volumes are created on storage and are available for multipath config
+    * [ ]  Ensure SAS cabling is in place and functional
+
+1.  Prepare the EOS deployment configuration file: **cluster.sls**  
     ```
+    WIP:  
     1. Auto-update hostname in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls 
     2. Auto-update section ['cluster']['storage_enclosure'] once inband is setup between server and storage.
     3. Freeze section ['cluster']['eosnode-1']['network'] to use mgmt0 and data0 established using kickstart
@@ -333,7 +321,6 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
               netmask: 255.255.255.0
             gateway_ip: 10.230.160.1              # Gateway IP of network
           ```  
-          Update both sections for ees cluster
 
     *  Update *cluster.sls* to provide above details.  
         $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
