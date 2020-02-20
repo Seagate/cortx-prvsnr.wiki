@@ -389,9 +389,9 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
 1.  Setup network bonding  
     **Note**: Currently we lack the confidence for management interface bonding and do not recommend that although the step has been mentioned below:  
     1.  Setup network and bond data network
-      $ `salt "*" state.apply compoenents.system.network`
+      $ `salt "*" state.apply components.system.network`
     1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)
-      $ `salt "*" state.apply compoenents.system.network.management`
+      $ `salt "*" state.apply components.system.network.management`
 
 1. Deploy the single node cluster using `deploy-eos` command  
 $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`  
