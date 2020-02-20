@@ -216,10 +216,10 @@
         $ `salt "*" state.apply components.system.network.management`
 
 1.  Deploy the single node cluster using `deploy-eos` command  
-    $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`  
+    $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`  
 
 1.  Bootstrap the cluster using `bootstrap-eos` command  
-    $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`  
+    $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`  
 
 1. Check cluster status using command `hctl status`  
     ```
