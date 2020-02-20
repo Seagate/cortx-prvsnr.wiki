@@ -114,7 +114,8 @@
       1.  Update *cluster.sls* to provide above details  
           $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
 
-          **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/ees.cluster.sls`  
+          **NOTE**: The reference template for single node can be seen at:  
+                    `/opt/seagate/eos-prvsnr/pillar/components/samples/ees.cluster.sls`  
       
           A sample *cluster.sls* for single node EOS deployment might look like this:  
           ```  
@@ -209,16 +210,16 @@
 
 1.  Setup network bonding  
     **Note**: Currently we lack the confidence for management interface bonding and do not recommend that although the step has been mentioned below:  
-    1.  Setup network and bond data network
+    1.  Setup network and bond data network  
         $ `salt "*" state.apply components.system.network`
-    1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)
+    1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)  
         $ `salt "*" state.apply components.system.network.management`
 
-1. Deploy the single node cluster using `deploy-eos` command  
-$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`  
+1.  Deploy the single node cluster using `deploy-eos` command  
+    $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`  
 
-1. Bootstrap the cluster using `bootstrap-eos` command  
-$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`  
+1.  Bootstrap the cluster using `bootstrap-eos` command  
+    $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`  
 
 1. Check cluster status using command `hctl status`  
     ```
