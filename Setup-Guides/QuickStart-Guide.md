@@ -51,18 +51,27 @@
     * [ ]  Ensure volumes are created on storage and are available for multipath config
     * [ ]  Ensure SAS cabling is in place and functional
 
-1. Update **cluster.sls** file (config pillar file for Salt provisioner)  
-    1.  Prepare the EOS deployment configuration file: **cluster.sls**  
-        ```
-        WIP:  
-        1. Auto-update hostname in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls 
-        2. Auto-update section ['cluster']['storage_enclosure'] once inband is setup between server and storage.
-        3. Freeze section ['cluster']['eosnode-1']['network'] to use mgmt0 and data0 established using kickstart
-        ```  
-        E.g. hostname of eosnode, network interface for mgmt and data channels, storage enclosure details etc.  
+1. Prepare the EOS deployment configuration file: **cluster.sls**  
+    ```
+    WIP:  
+    1. Auto-update hostname in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls 
+    2. Auto-update section ['cluster']['storage_enclosure'] once inband is setup between server and storage.
+    3. Freeze section ['cluster']['eosnode-1']['network'] to use mgmt0 and data0 established using kickstart
+    ```
+
+    E.g. hostname of eosnode, network interface for mgmt and data channels, storage enclosure details etc.  
     
-      1.  Check network interfaces  
-          $ `ip a`  
+      *  Check network interfaces
+          *  To get interfaces  
+              $ `ip a`  
+          *  TO get route (gateway) info  
+              $ `ip r`  
+              ```
+              [root@eos-democ-197 /]# ip r
+              default via 10.230.160.1 dev eth0 proto dhcp metric 100 
+              10.230.160.0/21 dev eth0 proto kernel scope link src 10.230.161.141 metric 100 
+              192.168.0.0/24 dev eth1 proto kernel scope link src 192.168.0.194 metric 101
+              ```
 
           **NOTE:**  
           *  Identify the network interfaces to be used for mgmt and data channels.  
@@ -283,9 +292,17 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
 
     E.g. hostname of eosnode, network interface for mgmt and data channels, storage enclosure details etc.  
     
-      * Check network interfaces  
-        $ `ip a`  
-
+      *  Check network interfaces
+          *  To get interfaces  
+              $ `ip a`  
+          *  TO get route (gateway) info  
+              $ `ip r`  
+              ```
+              [root@eos-democ-197 /]# ip r
+              default via 10.230.160.1 dev eth0 proto dhcp metric 100 
+              10.230.160.0/21 dev eth0 proto kernel scope link src 10.230.161.141 metric 100 
+              192.168.0.0/24 dev eth1 proto kernel scope link src 192.168.0.194 metric 101
+              ```
         **NOTES:**
         *  Identify the network interfaces to be used for mgmt and data channels.  
         *  If *data0* and *mgmt0* interfaces are not available on the system, any other interface name can also be provided e.g. *eth0* for *mgmt0* and *eth1* for *data0*.  
