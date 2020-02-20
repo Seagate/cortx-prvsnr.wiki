@@ -6,7 +6,7 @@
 # Dual Node Setup 
 1.  Identify the Primary node for setup  
   
-1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo:   
+1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo on all nodes:   
   $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
 1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
