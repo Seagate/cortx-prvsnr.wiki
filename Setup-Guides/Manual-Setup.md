@@ -202,7 +202,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
     1. Setup Hare  
-    $ `salt '*' state.apply components.hare`  
+    $ `salt 'eosnode-2' state.apply components.hare`  
+    $ `salt 'eosnode-1' state.apply components.hare`  
     1. Bootstrap cluster  
     $ `salt '*' state.apply components.post_setup`  
     1. Check cluster status  
