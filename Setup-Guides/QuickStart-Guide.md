@@ -8,7 +8,11 @@
   
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo on all nodes:   
   $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+    This command will install provisioner RPM from last_successful build
+    
+    Note : For specific build install, use RPM from specific build.
 
+    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/745/eos-prvsnr-cli-1.0.0-133_gitcf8be48_el7.x86_64.rpm`
 1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
 
     ```
