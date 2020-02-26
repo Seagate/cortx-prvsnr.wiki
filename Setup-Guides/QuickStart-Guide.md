@@ -37,7 +37,7 @@
     $ `scp /root/.ssh/config eosnode-2:/root/.ssh/config`
 
 1.  Execute setup-provisioner script  
-    * Setup provisioner on both nodes of EES cluster using command  
+    * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F /root/.ssh/config -v`  
     * If required, check --help option in setup-provisioner for usage information  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
