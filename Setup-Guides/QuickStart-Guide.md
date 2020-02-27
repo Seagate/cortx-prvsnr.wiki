@@ -58,6 +58,12 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
     * [ ]  Ensure volumes are created on storage and are available for multipath config
     * [ ]  Ensure SAS cabling is in place and functional
 
+```
+As a temp fix for [EOS-5769](https://jts.seagate.com/browse/EOS-5769), disable firewall on both nodes using command:
+$ salt "*" service.stop firewalld
+$ salt "*" service.disable firewalld
+```
+
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
     ```
     WIP:  
@@ -221,12 +227,31 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
         $ `salt "*" state.apply components.system.network`
     1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)  
         $ `salt "*" state.apply components.system.network.management`
+```
+NOTE: As temporary workaround for build #786, until [EOS-5760](https://jts.seagate.com//browse/EOS-5760) lands.
+After above step perform following actions:
+1.  Open file /etc/sysconfig/network-scripts/ifcfg-data0
+2.  Delete line: NETMASK="pillar['cluster'][node]['network']['data_nw']['netmask']"
+3.  Run command: ifdown data0; ifup data0
+```
 
 1.  Deploy the single node cluster using `deploy-eos` command  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`  
 
-1.  Bootstrap the cluster using `bootstrap-eos` command  
-    $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`  
+```
+NOTE: Fails on HW as it needs a system reboot for Mellanox drivers and related Lnet drivers to take effect. Being addressed with [EOS-5595](https://jts.seagate.com/browse/EOS-5595)
+Follow steps as temporary workaround:
+1.  Execute shutdown sequence:  
+    $ salt "eosnode-2" system.reboot --async
+    $ salt "eosnode-1" system.reboot --async
+2.  After reboot recovery
+    2.1  hctl bootstrap --mkfs /var/lib/hare/cluster.yaml
+    2.2  salt "*" state.apply components.sspl
+    2.3  salt "*" state.apply components.csm
+```
+
+~~1.  Bootstrap the cluster using `bootstrap-eos` command  
+    $ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos`~~  
 
 1. Check cluster status using command `hctl status`  
     ```
@@ -254,7 +279,7 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
     ```  
 
 
-# Single Node Setup
+# Single Node Setup [Requires update]
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo:   
 $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
