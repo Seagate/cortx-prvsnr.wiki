@@ -3,6 +3,13 @@
 # Prerequisites
 *  [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
+**NOTE**:
+**Known Issue 1**:  
+```
+minion fail to contact master.  
+The real cause of this is unknown as this is not a consistent issue. Possibly network blip causes it. As a resolution try executing deploy-eos at least twice to confirm the issue
+```
+
 # Dual Node Setup 
 1.  Identify the Primary node for setup  
   
