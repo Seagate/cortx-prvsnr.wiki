@@ -147,5 +147,5 @@ $ `s3cmd -c /root/.s3cfg rb s3://seagate`
 ### CSM Sanity Testing  
 $ `csm_test -f /opt/seagate/eos/csm/test/test_data/args.yaml -t /opt/seagate/eos/csm/test/plans/sanity.pln`  
 ### Hit this in Browser.
-$ `https://smc35-m09.mero.colo.seagate.com:28100/#/login` 
-*NOTE:* It depends on your node name. `[ smc35-m09.mero.colo.seagate.com ]`
+$ `https://smc35-m09.mero.colo.seagate.com:28100/#/login`  
+`NOTE:` It depends on your node name. `[ smc35-m09.mero.colo.seagate.com ]`
