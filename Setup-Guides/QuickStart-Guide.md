@@ -260,16 +260,18 @@ $ salt "*" service.disable firewalld
 1.  Deploy the single node cluster using `deploy-eos` command  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`  
 
+**Known Issue 2:**
 ```
-NOTE: Fails on HW as it needs a system reboot for Mellanox drivers and related Lnet drivers to take effect. Being addressed with [EOS-5595](https://jts.seagate.com/browse/EOS-5595)
-Follow steps as temporary workaround:
-1.  Execute shutdown sequence:  
-    $ salt "eosnode-2" system.reboot --async
-    $ salt "eosnode-1" system.reboot --async
-2.  After reboot recovery
-    2.1  hctl bootstrap --mkfs /var/lib/hare/cluster.yaml
-    2.2  salt "*" state.apply components.sspl
-    2.3  salt "*" state.apply components.csm
+SSPL Provisioning fails with
+  Initializing SSPL configuration ...
+  SSPL configured successfully.
+  Consul is not running, exiting..
+
+Resolution:
+Execute commands:
+  - salt "*" state.apply components.hare.start
+  - salt "*" state.apply components.sspl
+  - salt "*" state.apply components.csm
 ```
 
 ~~1.  Bootstrap the cluster using `bootstrap-eos` command  
