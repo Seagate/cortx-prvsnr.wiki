@@ -75,6 +75,12 @@ systemctl restart salt-master
 systemctl restart salt-minion
 ```
 
+```
+As a temp fix for [EOS-5769](https://jts.seagate.com/browse/EOS-5769), disable firewall on both nodes using command:
+$ salt "*" service.stop firewalld
+$ salt "*" service.disable firewalld
+```
+
 1.  Install multipath and configure (if provisioning Hardware)  
     The following command should:  
     1.  Rescan SCSI devices
@@ -87,20 +93,8 @@ systemctl restart salt-minion
     * [ ]  Ensure volumes are created on storage and are available for multipath config
     * [ ]  Ensure SAS cabling is in place and functional
 
-```
-As a temp fix for [EOS-5769](https://jts.seagate.com/browse/EOS-5769), disable firewall on both nodes using command:
-$ salt "*" service.stop firewalld
-$ salt "*" service.disable firewalld
-```
 
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
-    ```
-    WIP:  
-    1. Auto-update hostname in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls 
-    2. Auto-update section ['cluster']['storage_enclosure'] once inband is setup between server and storage.
-    3. Freeze section ['cluster']['eosnode-1']['network'] to use mgmt0 and data0 established using kickstart
-    ```
-
     E.g. hostname of eosnode, network interface for mgmt and data channels, storage enclosure details etc.  
     
       *  Check network interfaces
