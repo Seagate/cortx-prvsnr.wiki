@@ -257,6 +257,7 @@ Resolution: https://jts.seagate.com/browse/EOS-5740
 Short term resolution:
 Execute commands:
   - salt "*" state.apply components.hare.start
+  - salt "*" state.apply components.sspl.teardown
   - salt "*" state.apply components.sspl
   - salt "*" state.apply components.csm
 ```
