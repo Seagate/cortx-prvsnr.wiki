@@ -54,7 +54,8 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
 **Known Issue 1**:  
 ```
 minion did not return.  
-FIX:
+
+Probable fix:
 Make changes to /etc/salt/master on eosnode-1
 ----------------------------------------------
 Change line
