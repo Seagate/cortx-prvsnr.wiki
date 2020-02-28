@@ -50,11 +50,13 @@ The real cause of this is unknown as this is not a consistent issue. Possibly ne
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -F /root/.ssh/config -v`  
     * If required, check --help option in setup-provisioner for usage information  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --help`    
-    * Setup provisioner by default install the last_successfull build of eos-provisioner rpm. 
-      If the last_successful is not the desired build of provisioner then the build can be overridden by following option.  
+    * Setup provisioner by default install the last_successfull build of eos-provisioner rpm.  
+```
+If the last_successful is not the desired build of provisioner then the build can be overridden by following option.  
 e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:  
       $ `./setup-provisioner -F ssh_conf_file <other optons if needed> 'integration/centos-7.7.1908/760'`  
-     
+```  
+
 1.  Install multipath and configure (if provisioning Hardware)  
     The following command should:  
     1.  Rescan SCSI devices
