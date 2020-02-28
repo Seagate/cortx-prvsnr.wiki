@@ -6,8 +6,13 @@
 **NOTE**:
 **Known Issue 1**:  
 ```
-minion fail to contact master.  
-The real cause of this is unknown as this is not a consistent issue. Possibly network blip causes it. As a resolution try executing deploy-eos at least twice to confirm the issue
+minion did not return.  
+FIX:
+Make changes to /etc/salt/master
+Change line
+#interface: 0.0.0.0
+to
+#interface: <IP of management interface (eno1)>
 ```
 
 # Dual Node Setup 
