@@ -236,15 +236,8 @@ $ salt "*" service.disable firewalld
     **Note**: Currently we lack the confidence for management interface bonding and do not recommend that although the step has been mentioned below:  
     1.  Setup network and bond data network  
         $ `salt "*" state.apply components.system.network`
-    1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)  
+    1.  **At your own RISK:** Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)  
         $ `salt "*" state.apply components.system.network.management`
-```
-NOTE: As temporary workaround for build #786, until [EOS-5760](https://jts.seagate.com//browse/EOS-5760) lands.
-After above step perform following actions:
-1.  Open file /etc/sysconfig/network-scripts/ifcfg-data0
-2.  Delete line: NETMASK="pillar['cluster'][node]['network']['data_nw']['netmask']"
-3.  Run command: ifdown data0; ifup data0
-```
 
 1.  Deploy the single node cluster using `deploy-eos` command  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`  
