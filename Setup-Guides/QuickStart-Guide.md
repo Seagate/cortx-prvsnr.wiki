@@ -291,7 +291,7 @@ Execute commands:
     ```  
 
 
-# Single Node Setup [Requires update]
+# Single Node Setup [Unsupported untill further update]
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo:   
 $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
