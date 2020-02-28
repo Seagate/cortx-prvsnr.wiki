@@ -3,18 +3,6 @@
 # Prerequisites
 *  [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
-**NOTE**:
-**Known Issue 1**:  
-```
-minion did not return.  
-FIX:
-Make changes to /etc/salt/master
-Change line
-#interface: 0.0.0.0
-to
-#interface: <IP of management interface (eno1)>
-```
-
 # Dual Node Setup 
 1.  Identify the Primary node for setup  
   
@@ -61,6 +49,26 @@ If the last_successful is not the desired build of provisioner then the build ca
 e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:  
       $ `./setup-provisioner -F ssh_conf_file <other optons if needed> 'integration/centos-7.7.1908/760'`  
 ```  
+
+**NOTE**:
+**Known Issue 1**:  
+```
+minion did not return.  
+FIX:
+Make changes to /etc/salt/master on eosnode-1
+----------------------------------------------
+Change line
+#interface: 0.0.0.0
+to
+#interface: <IP of management interface (eno1)>
+
+Make changes to /etc/salt/minion on eosnode-1
+----------------------------------------------
+Change line
+master: localhost
+to
+master: <hostname_of_eosnode-1>
+```
 
 1.  Install multipath and configure (if provisioning Hardware)  
     The following command should:  
