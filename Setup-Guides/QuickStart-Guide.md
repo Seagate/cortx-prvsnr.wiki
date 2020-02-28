@@ -68,6 +68,11 @@ Change line
 master: localhost
 to
 master: <hostname_of_eosnode-1>
+
+Restart following services on eosnode-1
+----------------------------------------
+systemctl restart salt-master
+systemctl restart salt-minion
 ```
 
 1.  Install multipath and configure (if provisioning Hardware)  
