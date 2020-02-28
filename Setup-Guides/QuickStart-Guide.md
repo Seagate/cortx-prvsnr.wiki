@@ -241,14 +241,6 @@ $ salt "*" service.disable firewalld
     
     If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
     **NOTE:** Provide it only on the node1 (primary node)  
-    
-    ```
-    WIP:
-      Release parameter would be accepted as CLI argument for setup-provisioner script as:
-      sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --release <build_number>
-
-      In near future, the repos would be mounted to the node as iso files.
-    ```
 
 1.  Setup network bonding  
     **Note**: Currently we lack the confidence for management interface bonding and do not recommend that although the step has been mentioned below:  
@@ -267,7 +259,8 @@ SSPL Provisioning fails with
   SSPL configured successfully.
   Consul is not running, exiting..
 
-Resolution:
+Resolution: https://jts.seagate.com/browse/EOS-5740
+Short term resolution:
 Execute commands:
   - salt "*" state.apply components.hare.start
   - salt "*" state.apply components.sspl
