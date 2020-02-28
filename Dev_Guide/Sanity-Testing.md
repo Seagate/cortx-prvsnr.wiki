@@ -145,4 +145,4 @@ $ `s3cmd -c /root/.s3cfg rb s3://seagate`
 	$ salt-call state.apply components.s3server.teardown  
 
 ### CSM Sanity Testing  
-$ `csm_test -f /opt/seagate/csm/test/test_data/args.yaml -t /opt/seagate/csm/test/plans/sanity.pln`  
+$ `csm_test -f /opt/seagate/eos/csm/test/test_data/args.yaml -t /opt/seagate/eos/csm/test/plans/sanity.pln`  
