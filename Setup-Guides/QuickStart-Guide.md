@@ -54,32 +54,7 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
 **Known Issue 1**:  
 ```
 minion did not return.  
-
-Probable fix:
-Make changes to /etc/salt/master on eosnode-1
-----------------------------------------------
-Change line
-#interface: 0.0.0.0
-to
-#interface: <IP of management interface (eno1)>
-
-Make changes to /etc/salt/minion on eosnode-1
-----------------------------------------------
-Change line
-master: localhost
-to
-master: <hostname_of_eosnode-1>
-
-Restart following services on eosnode-1
-----------------------------------------
-systemctl restart salt-master
-systemctl restart salt-minion
-```
-
-```
-As a temp fix for [EOS-5769](https://jts.seagate.com/browse/EOS-5769), disable firewall on both nodes using command:
-$ salt "*" service.stop firewalld
-$ salt "*" service.disable firewalld
+Temporary resolution: Rerun the same command.
 ```
 
 1.  Install multipath and configure (if provisioning Hardware)  
