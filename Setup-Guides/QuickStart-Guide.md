@@ -49,14 +49,6 @@ If the last_successful is not the desired build of provisioner then the build ca
 e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:  
       $ `./setup-provisioner -F ssh_conf_file <other optons if needed> 'integration/centos-7.7.1908/760'`  
 ```  
-
-**NOTE**:
-**Known Issue 1**:  
-```
-minion did not return.  
-Temporary resolution: Rerun the same command.
-```
-
 1.  Install multipath and configure (if provisioning Hardware)  
     The following command should:  
     1.  Rescan SCSI devices
@@ -221,6 +213,26 @@ Temporary resolution: Rerun the same command.
 
 1.  Deploy the single node cluster using `deploy-eos` command  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`  
+
+**NOTE**:
+
+**Known Issue 1**:  
+```
+[root@sm26-r19 ~]# sh /opt/seagate/eos-prvsnr/cli/deploy-eos
+INFO: Updating salt pillar data
+eosnode-1:
+    True
+eosnode-2:
+    True
+INFO: Applying 'components.system' for both nodes
+eosnode-1:
+    Minion did not return. [No response]
+eosnode-2:
+    Minion did not return. [No response]
+ERROR: Minions returned with non-zero exit code
+[root@sm26-r19 ~]#
+``` 
+**Temporary resolution: Rerun the same command.**
 
 **Known Issue 2:**
 ```
