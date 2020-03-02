@@ -219,11 +219,12 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
 1.  Deploy the single node cluster using `deploy-eos` command  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos`  
 
-    **NOTE**: (EOS-5834)
+   ** During deploy-eos.sh execution, after lustre installation nodes get rebooted. Please rerun above command again for remaining component installation.**
+
+
+    **NOTE**: (EOS-5834/EOS-5836)
     
-    During deploy-eos.sh execution, after lustre installation nodes get rebooted. Please rerun above command again.
     Sometimes after reboot, host goes into maintenance mode. 
-    
     To resolve this,  
     1. Login to host in maintenance mode and comment /var/mero and swap entries and reboot again. 
     2. Once host is up, uncomment /var/mero/ and swap entries on both the nodes and rerun the deploy-eos.sh on primary node.
