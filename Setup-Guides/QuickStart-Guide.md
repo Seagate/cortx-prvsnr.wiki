@@ -50,16 +50,21 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
       $ `./setup-provisioner -F ssh_conf_file <other optons if needed> 'integration/centos-7.7.1908/760'`  
 ```  
 1.  Install multipath and configure (if provisioning Hardware)  
+
+    **NOTE**: Checklist  
+    * [ ]  Ensure volumes are created on storage and are available for multipath config (both nodes should display 16 devices)
+    * [ ]  Ensure SAS cabling is in place and functional
+
+    $ `salt "*" state.apply components.system.storage.multipath` 
+
     The following command should:  
     1.  Rescan SCSI devices
-    1.  Setup multipath
-    1.  Add storage devices based on affinity (prio=50, prio=10) to **cluster.sls** file  
+    2.  Setup multipath
+    3.  Add storage devices based on affinity (prio=50, prio=10) to **cluster.sls** file  
+   
+   
     
-    $ `salt "*" state.apply components.system.storage.multipath`  
-    
-    **NOTE**: Checklist  
-    * [ ]  Ensure volumes are created on storage and are available for multipath config
-    * [ ]  Ensure SAS cabling is in place and functional
+   
 
 
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
