@@ -156,8 +156,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
           gateway_ip: 10.230.160.1              # Gateway IP of network
         ```  
         Update both sections for ees cluster
-    1.  Update **/opt/seagate/eos-prvsnr/cluster.sls**  
-    1.  Update **/opt/seagate/eos-prvsnr/release.sls**  
+    1.  Update **/opt/seagate/eos-prvsnr/pillar/components/cluster.sls**  
+    1.  Update **/opt/seagate/eos-prvsnr/pillar/components/release.sls**  
     1.  Update pillar data  
         `salt "*" saltutil.refresh_pillar`
 
