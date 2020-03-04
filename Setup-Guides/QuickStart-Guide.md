@@ -12,7 +12,7 @@
     
     **Note** : For specific build install, use RPM from specific build . 
            e.g. To install provisioner-cli rpm from build no 786 run 
-                $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/786/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/786/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+                $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/821/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/821/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
    
 1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
@@ -203,7 +203,7 @@ e.g. if eos-provisioner rpm is to be installed from 760 integration build, run:
     ```  
     $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls  
     eos_release:
-          target_build: integration/centos-7.7.1908/last_successful  
+          target_build: integration/centos-7.7.1908/821 
     ```  
     
     If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
