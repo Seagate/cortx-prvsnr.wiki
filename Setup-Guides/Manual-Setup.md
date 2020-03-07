@@ -170,8 +170,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt '*' state.apply components.system.network`  
 1. Setup 3rd party components  
     1. Build SSL certs rpm package for S3server  
-    $ `salt 'eosnode-1' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
-    ~~$ `salt 'eosnode-2' state.apply components.misc_pkgs.build_ssl_cert_rpms`~~  
+    $ `salt '*' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     1. Setup Corosync-Pacemaker  
     $ `salt 'eosnode-2' state.apply components.ha.corosync-pacemaker`  
     $ `salt 'eosnode-1' state.apply components.ha.corosync-pacemaker`  
