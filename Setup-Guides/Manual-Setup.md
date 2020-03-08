@@ -203,6 +203,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Setup Hare  
     $ `salt 'eosnode-2' state.apply components.hare`  
     $ `salt 'eosnode-1' state.apply components.hare`  
+    $ `salt '*' state.apply components.ha.ees_ha`  
     1. Bootstrap cluster  
     $ `salt '*' state.apply components.post_setup`  
     1. Check cluster status  
