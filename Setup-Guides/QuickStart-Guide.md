@@ -133,7 +133,7 @@
                             gateway_ip: null         # Gateway IP of network, leave it default value
                ```
 
-               Ensure that it also has assigned the ip address to data network interfaces.  
+         Ensure that it also has assigned the ip address to data network interfaces.  
 
                ```
                [root@sm10-r20 ~]# ip a
@@ -153,8 +153,8 @@
                valid_lft forever preferred_lft forever
                [root@sm10-r20 ~]# 
                ```               
-             **NOTE**: Note the ip addresses that got assigned to the above network interfaces.
-                       Ensure that same is assigned on the other node.
+         **NOTE**: Note the ip addresses that got assigned to the above network interfaces.
+                   Ensure that same is assigned on the other node.  
    
 1.  Deploy the cluster using `deploy-eos` command  
     $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  # needed since we updated network details in pillar
