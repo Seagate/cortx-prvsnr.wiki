@@ -101,11 +101,12 @@
     This also assigns the roaming ip addresses to second data network interface on both the nodes.   
     Also the static IP address provided for data_nw in cluster.sls gets assigned to first data network interface mentioned in cluster.sls  
 
-        $ `salt "*" state.apply components.system.network`  
+    $ `salt "*" state.apply components.system.network.direct`  
 
-        Once this runs successful, the cluster.sls gets updated with network detials.
-        Following is the sample snippet from cluster.sls after running above command.
-            ```  
+    Once this runs successful, the cluster.sls gets updated with network detials.
+    Following is the sample snippet from cluster.sls after running above command.
+
+        ```  
             cluster:  
                 cluster_ip: 172.19.220.10   
                 type: ees                           # single/ees/ecs  
@@ -131,9 +132,9 @@
                             netmask: 255.255.0.0  
                             roaming_ip: 192.168.0.3  <---------------- should be updated after runningn network.direct ccomponent
                             gateway_ip: null         # Gateway IP of network, leave it default value
-               ```
+         ```
 
-         Ensure that it also has assigned the ip address to data network interfaces.  
+      Ensure that it also has assigned the ip address to data network interfaces.  
 
                ```
                [root@sm10-r20 ~]# ip a
