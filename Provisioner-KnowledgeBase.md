@@ -207,7 +207,7 @@ use some temporary layer of active VBox machine to apply initial solution if we 
 # Components  
 ## Check Logs  
 `SSPL`  
-$ tail -f /var/log/sspl/sspl.log   
+$ tail -f /var/log/eos/sspl/sspl.log     
 
 `S3server`  
 $ var/log/seagate/s3/s3server.INFO  
