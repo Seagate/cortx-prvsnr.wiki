@@ -60,7 +60,7 @@
 
             ```
             cluster:  
-                cluster_ip: 172.19.220.10         <------------ put in the static ip provided by infra  
+                cluster_ip: 172.19.220.10         <------------ put in the static ip provided by infra team  
                 type: ees                           # single/ees/ecs  
                 node_list:  
                     - eosnode-1  
@@ -70,17 +70,17 @@
                     is_primary: true  
                     network:  
                         pvt_nw_addr: 192.168.0.0  # Do not change  
-                        nw_search: pun.seagate.com  <----------------- change if needed, the value set here is systems in pune lab
+                        nw_search: pun.seagate.com  <----- change if needed, the value set here is systems in pune lab
                         mgmt_nw:                  # Management network interfaces  
                             iface:  
-                            - eno1              <-----------------------Provide interface idetified for mgmt network.  
-                            ipaddr:               <---------------------- Can be left blank if not sure.
+                            - eno1              <--------- Provide interface idetified for mgmt network.  
+                            ipaddr:               <----------- Can be left blank if not sure.
                             netmask: 255.255.0.0  
                         data_nw:                  # Data network interfaces  
                             iface:   
                             - enp175s0f0         <--------------- first data network interface name  
                             - enp175s0f1         <--------------- second data network interface name
-                            ipaddr: 172.19.20.10   <---------------- to be filled with static IP received from infra team
+                            ipaddr: 172.19.20.10   <----------- put in the public data nw static IP received from infra team
                             netmask: 255.255.0.0  
                             roaming_ip:               # Keep blank will be populated by provisioner  
                             gateway_ip: null         # Gateway IP of network, leave it default value
@@ -158,7 +158,7 @@
                    Ensure that same is assigned on the other node.  
    
 1.  Deploy the cluster using `deploy-eos` command  
-    $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  # needed since we updated network details in pillar
+    $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  # needed since we updated network details in pillar  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
    ** During deploy-eos.sh execution, after lustre installation nodes get rebooted. Please rerun above command again for remaining component installation.**
@@ -189,7 +189,10 @@ eosnode-2:
 ERROR: Minions returned with non-zero exit code
 [root@sm26-r19 ~]#
 ``` 
-1. Check cluster status using command `pcs cluster status`  
+1. Check the corosync-pacemake cluster status using command:
+     `$ pcs cluster status`  
+1. Check eos cluster status using command:
+     `$pcs status`  
 
 
 # Single Node Setup [Unsupported untill further update]
