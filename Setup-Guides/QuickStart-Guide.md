@@ -148,10 +148,7 @@
                link/ether 1c:34:da:52:21:b9 brd ff:ff:ff:ff:ff:ff
                inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1
                valid_lft forever preferred_lft forever
-               inet 192.168.0.3/24 brd 192.168.0.255 scope global secondary enp175s0f1:c1
-               valid_lft forever preferred_lft forever
                inet6 fe80::1e34:daff:fe52:21b9/64 scope link 
-               valid_lft forever preferred_lft forever
                [root@sm10-r20 ~]# 
                ```               
          **NOTE**: Note the ip addresses that got assigned to the above network interfaces.
