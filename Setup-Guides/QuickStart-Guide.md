@@ -165,9 +165,11 @@ Before running the commands, please take a look at the known issues:
    ** During deploy-eos.sh execution, after lustre installation nodes get rebooted. Please rerun above command again for remaining component installation.**
 
 
-1. Check the corosync-pacemake cluster status using command:
+1. Check the corosync-pacemake cluster status using command:  
+
      `$ pcs cluster status`  
-1. Check eos cluster status using command:
+1. Check eos cluster status using command:  
+
      `$pcs status`  
 
 
