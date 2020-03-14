@@ -173,7 +173,7 @@ Before running the commands, please take a look at the known issues:
 
 # Single Node Setup  
 The single node setup is not support till further notice.
-The guide can however be referred [here]( [Single-node-setup])
+The guide can however be referred [here](SIngle-node-setup)
 # References
 ## CLI Help   
 *  http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guides/CLI
