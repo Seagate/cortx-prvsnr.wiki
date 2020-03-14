@@ -15,7 +15,7 @@ The objective shall be to
 * [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
 # Known issues
-* [deploy-eos]()
+* [deploy-eos](Known-issues-for-deploy-eos)
 # Miscellaneous Guides
 * [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
 * [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
