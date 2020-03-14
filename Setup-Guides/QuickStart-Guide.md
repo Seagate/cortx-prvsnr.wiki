@@ -25,9 +25,9 @@ Before running the commands, please take a look at the known issues:
 1.  Execute setup-provisioner script  
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <build to install>`  
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
     e.g. to isntall build 969 with eosnode-2's fqdn as `sm10-r20.pun.seagate.com` run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm10-r20.pun.seagate.com integration/centos-7.7.1908/969
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm10-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1025/
     
 1.  Update storage devices (LUNs) in cluster.sls  
 
