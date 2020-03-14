@@ -45,6 +45,6 @@ Connectivity to internet to be able to download and install third party open sou
     $ `shutdown -r now`
 
 # Controller is provisioned
-1. Ensure the storage controller attached to the servers is configured correctly with pools and volumes.
-   To configure the controller refer [this](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration) guide:
+1. Ensure the storage controller attached to the servers is configured correctly with pools and volumes.  
+   Refer [this](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration) guide to create pools and volumes
    
