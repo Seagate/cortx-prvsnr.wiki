@@ -3,6 +3,10 @@
 # Prerequisites
 *  [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
+# Known issues
+Before running the commands, please take a look at the known issues:
+* [Known Issues for dual node setup](Known-issues-for-deploy-eos)
+
 # Dual Node Setup on Hardware
 1.  Identify the Primary node for setup  
   
