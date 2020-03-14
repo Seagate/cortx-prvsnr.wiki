@@ -23,6 +23,7 @@ Before running the commands, please take a look at the known issues:
                 $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/821/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/821/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
 1.  Execute setup-provisioner script  
+    - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <build to install>`  
     e.g. to isntall build 969 with eosnode-2's fqdn as `sm10-r20.pun.seagate.com` run:  
