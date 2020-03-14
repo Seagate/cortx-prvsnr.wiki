@@ -34,6 +34,7 @@ Before running the commands, please take a look at the known issues:
    
 
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
+    `/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     E.g. network interface names for mgmt and data channels, storage enclosure details etc.  
     
       *  Check network interfaces
@@ -60,8 +61,9 @@ Before running the commands, please take a look at the known issues:
              ```  
 
          *  Update this network details under network section for both the nodes in cluster.sls  
-            **NOTE**: Update only the fields shown with <-----
-
+            **NOTE**: Update only the fields shown with <-----  
+            $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
+      
             ```
             cluster:  
                 cluster_ip: 172.19.220.10         <------------ put in the static ip provided by infra team  
