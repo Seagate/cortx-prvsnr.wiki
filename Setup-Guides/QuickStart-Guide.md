@@ -1,7 +1,10 @@
 [[_TOC_]]
 
 # Prerequisites
-*  [Prerequisites Steps](../Setup-Guides/Prerequisites)
+*  [Prerequisites Steps](../Setup-Guides/Prerequisites)  
+- Ensure that long hostnames (FQDNs) are used on both nodes e.g. sm10-r22.pun.seagate.com or smc28-m11.colo.seagate.com  
+- Ensure that hostname provided in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls matches with output of `hostname -f` . 
+
 
 # Known issues
 Before running the commands, please take a look at the known issues:
