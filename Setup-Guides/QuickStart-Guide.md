@@ -3,7 +3,7 @@
 # Prerequisites
 *  [Prerequisites Steps](../Setup-Guides/Prerequisites)
 
-# Dual Node Setup 
+# Dual Node Setup on Hardware
 1.  Identify the Primary node for setup  
   
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:   
