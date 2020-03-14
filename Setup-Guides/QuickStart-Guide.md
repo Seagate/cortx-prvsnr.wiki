@@ -112,7 +112,7 @@ Before running the commands, please take a look at the known issues:
     Once this runs successful, the cluster.sls gets updated with network detials.
     Following is the sample snippet from cluster.sls after running above command.
 
-        ```
+            ```
             cluster:  
                 cluster_ip: 172.19.220.10   
                 type: ees                           # single/ees/ecs  
@@ -138,7 +138,7 @@ Before running the commands, please take a look at the known issues:
                             netmask: 255.255.0.0  
                             roaming_ip: 192.168.0.3  <---------------- should be updated after runningn network.direct ccomponent
                             gateway_ip: null         # Gateway IP of network, leave it default value
-         ```  
+             ```  
 
 
       Ensure that it also has assigned the ip address to data network interfaces.  
@@ -158,7 +158,7 @@ Before running the commands, please take a look at the known issues:
                inet6 fe80::1e34:daff:fe52:21b9/64 scope link 
                [root@sm10-r20 ~]# 
                ```  
-         **NOTE**: Note the ip addresses that got assigned to the above network interfaces.
+       **NOTE**: Note the ip addresses that got assigned to the above network interfaces.
                    Ensure that same is assigned on the other node.  
    
 1.  Deploy the cluster using `deploy-eos` command  
