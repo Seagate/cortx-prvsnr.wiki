@@ -27,9 +27,4 @@ eosnode-2:
 ERROR: Minions returned with non-zero exit code
 [root@sm26-r19 ~]#
 ``` 
-1. Check the corosync-pacemake cluster status using command:
-     `$ pcs cluster status`  
-1. Check eos cluster status using command:
-     `$pcs status`  
-
 
