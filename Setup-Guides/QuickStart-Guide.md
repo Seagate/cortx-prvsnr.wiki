@@ -74,7 +74,7 @@
                         mgmt_nw:                  # Management network interfaces  
                             iface:  
                             - eno1              <--------- Provide interface idetified for mgmt network.  
-                            ipaddr:               <----------- Can be left blank if not sure.
+                            ipaddr:               <----------- Can be left blank if it's DHCP
                             netmask: 255.255.0.0  
                         data_nw:                  # Data network interfaces  
                             iface:   
