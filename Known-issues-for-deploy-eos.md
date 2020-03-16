@@ -1,15 +1,4 @@
 # Known issues  
- ** During deploy-eos.sh execution, after lustre installation nodes get rebooted. Please rerun above command again for remaining component installation.**
-
-
-    **NOTE**: (EOS-5834/EOS-5836)
-    
-    Sometimes after reboot, host goes into maintenance mode. 
-    To resolve this,  
-    1. Login to host in maintenance mode and comment /var/mero and swap entries and reboot again. 
-    2. Once host is up, uncomment /var/mero/ and swap entries on both the nodes and rerun the deploy-eos.sh on primary node.
-
-
 
 ## **Known Issue 1**:  
 ```
