@@ -62,7 +62,7 @@ ERROR: Minions returned with non-zero exit code
 
 **Solution:**  
  **Update */etc/hosts* file on both nodes** so that all s3 endpoints point to the cluster ip.  
- Run following command to get the cluster ip:  
+ Run following command **on primary node** to get the cluster ip:  
  ```
  $ salt 'eosnode-1' pillar.item cluster:cluster_ip | tail -1
    172.19.222.27
