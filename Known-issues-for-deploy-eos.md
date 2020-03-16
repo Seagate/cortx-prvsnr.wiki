@@ -71,3 +71,13 @@
  172.19.222.27  s3.seagate.com sts.seagate.com iam.seagate.com   sts.cloud.seagate.com
  ``` 
 **NOTE:** The above line will already be there in */etc/hosts* just update it with cluster ip.
+
+## **Known Issue 4**:
+
+**Problem:**  
+  `pcs status` shows some services under *Failed Resource Action*  
+**Description**:  
+  After the cluster is deployed successfully and all the eos services are listed as 'started' a few services are listed uneder "Failed Resource Action"
+
+**Solution:**  
+  They are harmless for now and they will get removed as part of HA milestone 3 (M3).
