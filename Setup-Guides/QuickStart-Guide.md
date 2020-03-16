@@ -2,6 +2,7 @@
 
 # Prerequisites
 [Prerequisites Steps](../Setup-Guides/Prerequisites)  
+  * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.  
   * [ ] Ensure that long hostnames (FQDNs) are used on both nodes e.g. sm10-r22.pun.seagate.com or smc28-m11.colo.seagate.com  
   * [ ] Ensure that hostname provided in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls matches with output of 
  `hostname -f`.  
@@ -10,7 +11,7 @@
      $ subscription-manager repos --list   
      This system has no repositories available through subscriptions.  
      ```
-         If the subscription-manager is enabled, disable it.  
+     If the subscription-manager is enabled, disable it.  
          $ `subscription-manager config --rhsm.manage_repos=0`  
   * [ ] Copy Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
          $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`  
