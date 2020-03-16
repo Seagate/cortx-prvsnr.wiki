@@ -72,3 +72,4 @@ ERROR: Minions returned with non-zero exit code
  $ cat /etc/hosts | grep s3
  172.19.222.27  s3.seagate.com sts.seagate.com iam.seagate.com   sts.cloud.seagate.com
  ``` 
+**NOTE:** The above line will already be there in */etc/hosts* just update it with cluster ip.
