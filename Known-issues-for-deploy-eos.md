@@ -22,7 +22,7 @@
   [root@sm26-r19 ~]#
   ``` 
   This is a timing issue as default timeout set for salt commands to wait for minions was 5 minutes.
-  Provisioner has made the changes to make it to 10 minutes, still on some systems (depending upon the configuration) if the component is able to finish the work within 10 minutes the above error is seen.  
+  Provisioner has made the changes to make it to 10 minutes, still on some systems (depending upon the configuration) if the minion is not able to apply the component within 10 minutes the above error is seen.  
 **Solution:**  
   The solution is to rerun the command again.
 
