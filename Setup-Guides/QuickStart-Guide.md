@@ -189,10 +189,9 @@ Before running the commands, please take a look at the known issues:
    
 1.  Deploy the cluster using `deploy-eos` command  
     $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  # needed since we updated network details in pillar  
-    $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
+    $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`   
 
-    **During deploy-eos.sh execution, after lustre installation nodes get rebooted. Please rerun above command again for remaining component installation.**  
-
+    **NOTE:** This will take some time to run, please be patient.
 
 1. Check the corosync-pacemake cluster status using command:  
      ```
