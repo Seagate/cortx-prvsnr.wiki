@@ -11,7 +11,7 @@
 
 
 
-**Known Issue 1**:  
+## **Known Issue 1**:  
 ```
 [root@sm26-r19 ~]# sh /opt/seagate/eos-prvsnr/cli/deploy-eos
 INFO: Updating salt pillar data
@@ -27,4 +27,27 @@ eosnode-2:
 ERROR: Minions returned with non-zero exit code
 [root@sm26-r19 ~]#
 ``` 
+
+## **Known Issue 2**:
+
+At the end of setup-provisioner, the command appears hang while updating the salt mines.
+
+   ```
+   INFO: Updating hostnames in cluster pillar
+   INFO: Updating target build in release pillar
+   INFO: Triggering salt data mining
+   eosnode-1:
+       True
+   ```
+   **Solution:**
+   Just terminate the command using ctrl+c to end it.
+   Ensure that salt configuration is working fine:
+   ```
+   # salt '*' test.ping
+   eosnode-1:
+       True
+   eosnode-2:
+       True
+   ```
+   Should return True for both the nodes
 
