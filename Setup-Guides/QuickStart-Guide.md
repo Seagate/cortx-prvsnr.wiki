@@ -37,12 +37,11 @@ Before running the commands, please take a look at the known issues:
 1.  Identify the Primary node for setup  
   
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:   
-  $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
-    This command will install provisioner RPM from last_successful build
+    **NOTE**: Following command will install eos-provisioner-cli RPM from the build# **1054**
+
+    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1054/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1054/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
     
-    **Note** : For specific build install, use RPM from specific build . 
-           e.g. To install provisioner-cli rpm from build no 786 run 
-                $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/821/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/821/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+    **Note** : To install eos-prvsnr-cli rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
 1.  Execute setup-provisioner script  
     - **Ensure that the long hostname is set**
