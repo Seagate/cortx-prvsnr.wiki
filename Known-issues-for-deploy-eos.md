@@ -1,21 +1,30 @@
 # Known issues  
 
 ## **Known Issue 1**:  
-```
-[root@sm26-r19 ~]# sh /opt/seagate/eos-prvsnr/cli/deploy-eos
-INFO: Updating salt pillar data
-eosnode-1:
-    True
-eosnode-2:
-    True
-INFO: Applying 'components.system' for both nodes
-eosnode-1:
-    Minion did not return. [No response]
-eosnode-2:
-    Minion did not return. [No response]
-ERROR: Minions returned with non-zero exit code
-[root@sm26-r19 ~]#
-``` 
+
+**Problem:**  
+  Minions timeout during deploy-eos execution & the deploy-eos command exits with error "Minion did not return. [No response]"  
+**Description:**  
+  Some salt components (e.g. components.system) take longer time to execute during deploy-eos and the deploy-eos exits with following message:  
+  ```
+  [root@sm26-r19 ~]# sh /opt/seagate/eos-prvsnr/cli/deploy-eos
+  INFO: Updating salt pillar data
+  eosnode-1:
+      True
+  eosnode-2:
+      True
+  INFO: Applying 'components.system' for both nodes
+  eosnode-1:
+      Minion did not return. [No response]
+  eosnode-2:
+      Minion did not return. [No response]
+  ERROR: Minions returned with non-zero exit code
+  [root@sm26-r19 ~]#
+  ``` 
+  This is a timing issue as default timeout set for salt commands to wait for minions was 5 minutes.
+  Provisioner has made the changes to make it to 10 minutes, still on some systems (depending upon the configuration) if the component is able to finish the work within 10 minutes the above error is seen.
+**Solution:**  
+  The solution is to rerun the command again.
 
 ## **Known Issue 2**:
 
