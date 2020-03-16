@@ -4,8 +4,18 @@
 [Prerequisites Steps](../Setup-Guides/Prerequisites)  
 - Ensure that long hostnames (FQDNs) are used on both nodes e.g. sm10-r22.pun.seagate.com or smc28-m11.colo.seagate.com  
 - Ensure that hostname provided in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls matches with output of `hostname -f`.  
-
-
+- Ensure that Redhat subscriprtion manager is disabled:  
+  $`subscription-manager repos --list`
+   `This system has no repositories available through subscriptions.`
+- Copy Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
+  $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`
+  This will copy the tar bundle (of the repos) to the current working directory.  
+  Extract the repo files and copy them to */etc/yum.repos.d/* directory:  
+  $`tar -xf repos.tar -C /etc/yum.repos.d/`  
+- Ensure that the repos are working by listing them:  
+  $`yum repolist`  
+  The repos base, epel, extras and saltstack-repo should get listed.
+    
 # Known issues
 Before running the commands, please take a look at the known issues:
 * [Known Issues for dual node setup](Known-issues-for-deploy-eos)
