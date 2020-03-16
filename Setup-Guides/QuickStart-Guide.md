@@ -15,6 +15,7 @@
 - Ensure that the repos are working by listing them:  
   $`yum repolist`  
   The repos base, epel, extras and saltstack-repo should get listed.
+- Ensure that the millanox ofed direvers are installed and systems are rebooted before provisioner (*deploy-eos*) is started.  
     
 # Known issues
 Before running the commands, please take a look at the known issues:
