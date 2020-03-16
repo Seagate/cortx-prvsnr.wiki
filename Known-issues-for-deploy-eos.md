@@ -53,10 +53,19 @@ At the end of setup-provisioner, the command appears hang while updating the sal
 
 ## **Known Issue 3**:
 
-s3 endpoints points to wrong ip in /etc/hosts
-  After cluster ip feature is added, the s3 endpoints (s3.seagate sts.seagate.com iam.seagate.com sts.cloud.seagate.com) need to point to cluster ip but it is pointing to data interface ip.
+s3 endpoints points to wrong ip in */etc/hosts*
+**Description**:
+After cluster ip feature is added, the s3 endpoints (*s3.seagate sts.seagate.com iam.seagate.com sts.cloud.seagate.com*) need to point to cluster ip on both the nodes but they point to data interface ip.
 
 Solution:
- Update /etc/hosts file on **both nodes** so that all s3 endpoints point to the cluster ip (provided in cluster.sls).
-
-
+ Update **/etc/hosts** file on **both nodes** so that all s3 endpoints point to the cluster ip.  
+ Run following command to get the cluster ip:  
+ ```
+ $ salt 'eosnode-1' pillar.item cluster:cluster_ip | tail -1
+   172.19.222.27
+ ```
+ put this cluster ip in */etc/hosts* against s3 endpoints  
+ ``` 
+ $ cat /etc/hosts | grep s3
+ 172.19.222.27  s3.seagate.com sts.seagate.com iam.seagate.com   sts.cloud.seagate.com
+ ``` 
