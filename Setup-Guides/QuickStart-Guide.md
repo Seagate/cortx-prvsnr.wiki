@@ -8,7 +8,7 @@
   $`subscription-manager repos --list`
    `This system has no repositories available through subscriptions.`
 - Copy Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
-  $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`
+  $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`  
   This will copy the tar bundle (of the repos) to the current working directory.  
   Extract the repo files and copy them to */etc/yum.repos.d/* directory:  
   $`tar -xf repos.tar -C /etc/yum.repos.d/`  
