@@ -2,29 +2,27 @@
 
 # Prerequisites
 [Prerequisites Steps](../Setup-Guides/Prerequisites)  
-- Ensure that long hostnames (FQDNs) are used on both nodes e.g. sm10-r22.pun.seagate.com or smc28-m11.colo.seagate.com  
-- Ensure that hostname provided in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls matches with output of `hostname -f`.  
-- Ensure that Redhat subscriprtion manager is disabled:  
-  ```
-  $ subscription-manager repos --list
-   This system has no repositories available through subscriptions.
-  ```
-  If the subscription-manager is enabled, disable it.  
-  ```  
-  $ subscription-manager config --rhsm.manage_repos=0
-  ```  
-
-- Copy Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
-  $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`  
-  This will copy the tar bundle (of the repos) to the current working directory.  
-  Extract the repo files and copy them to */etc/yum.repos.d/* directory:  
-  $`tar -xf repos.tar -C /etc/yum.repos.d/`  
-- Ensure that the repos are working by listing them:  
-  $`yum repolist`  
-  Ensure the repos *base*, *epel*, *extras*, *commons* and *saltstack-repo* should get listed as enabled.
-- Ensure that the millanox ofed direvers are installed and systems are rebooted before provisioner (*deploy-eos*) is started.  
-  $`yum install -y mlnx-ofed-all mlnx-fw-updater`  
-  $`shutdown -r now`  
+  * [ ] Ensure that long hostnames (FQDNs) are used on both nodes e.g. sm10-r22.pun.seagate.com or smc28-m11.colo.seagate.com  
+  * [ ] Ensure that hostname provided in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls matches with output of 
+ `hostname -f`.  
+  * [ ]  Ensure that Redhat subscriprtion manager is disabled:  
+         ```
+         $ subscription-manager repos --list  
+          This system has no repositories available through subscriptions.  
+         ```. 
+         If the subscription-manager is enabled, disable it.  
+         `$ subscription-manager config --rhsm.manage_repos=0`  
+  * [ ] Copy Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
+         $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`  
+           This will copy the tar bundle (of the repos) to the current working directory.  
+           Extract the repo files and copy them to */etc/yum.repos.d/* directory:  
+         $`tar -xf repos.tar -C /etc/yum.repos.d/`  
+  * [ ] Ensure that the repos are working by listing them:  
+         $`yum repolist`  
+         Ensure the repos *base*, *epel*, *extras*, *commons* and *saltstack-repo* should get listed as enabled.
+  * [ ] Ensure that the millanox ofed direvers are installed and systems are rebooted before provisioner (*deploy-eos*) is started.  
+         $`yum install -y mlnx-ofed-all mlnx-fw-updater`  
+         $`shutdown -r now`  
 
 **Repeat above steps for both the nodes**
     
