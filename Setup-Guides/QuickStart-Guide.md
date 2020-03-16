@@ -212,6 +212,7 @@ Before running the commands, please take a look at the known issues:
       
 1. Check eos cluster status with all the service listed    
      ```
+     $ pcs status
      Cluster name: eos_cluster
      Stack: corosync
      Current DC: sm27-r22.pun.seagate.com (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
