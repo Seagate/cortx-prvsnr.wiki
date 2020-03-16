@@ -6,12 +6,12 @@
   * [ ] Ensure that hostname provided in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls matches with output of 
  `hostname -f`.  
   * [ ]  Ensure that Redhat subscriprtion manager is disabled:  
-         ```
-         $ subscription-manager repos --list  
-          This system has no repositories available through subscriptions.  
-         ```  
+     ```
+     $ subscription-manager repos --list   
+     This system has no repositories available through subscriptions.  
+     ```
          If the subscription-manager is enabled, disable it.  
-         `$ subscription-manager config --rhsm.manage_repos=0`  
+         $ `subscription-manager config --rhsm.manage_repos=0`  
   * [ ] Copy Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
          $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`  
            This will copy the tar bundle (of the repos) to the current working directory.  
