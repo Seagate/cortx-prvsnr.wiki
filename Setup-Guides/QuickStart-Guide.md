@@ -197,7 +197,7 @@ Before running the commands, please take a look at the known issues:
 
     **NOTE:** This will take some time to run, please be patient.
 
-1. Check the corosync-pacemake cluster status using command:  
+1. Check the corosync-pacemake cluster status using `pcs cluster status` command:  
      ```
      $ pcs cluster status  
      Cluster Status:
@@ -213,7 +213,7 @@ Before running the commands, please take a look at the known issues:
        sm28-r22.pun.seagate.com: Online
      ```
       
-1. Check eos cluster status with all the service listed    
+1. Check eos cluster status in detail with all the services listed using `pcs status`    
      ```
      $ pcs status
      Cluster name: eos_cluster
