@@ -292,7 +292,7 @@ Before running the commands, please take a look at the known issues:
        pcsd: active/enabled
 
      ```
-
+     **NOTE:** You may want to check [this known issue](Known-issues-for-deploy-eos#known-issue-4)
 # Single Node Setup  
 The single node setup is not support till further notice.
 The guide can however be referred [here](SIngle-node-setup)
