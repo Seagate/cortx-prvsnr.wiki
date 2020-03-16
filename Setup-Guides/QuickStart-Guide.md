@@ -187,9 +187,12 @@ Before running the commands, please take a look at the known issues:
        **NOTE**: Note the ip addresses (172.19.20.10 & 192.168.0.1) that got assigned to the above network interfaces.
                    Ensure that same interfaces on the other node also has similar addresses assigned to them.  
    
-1.  Deploy the cluster using *deploy-eos* command  
-    # Refresh salt in memory pillar data  
+1.  Deploy the EOS cluster components and bootstrap the cluster.  
+  
+    - Refresh salt in memory pillar data  
     $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  
+
+    - Run deploy-eos  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`   
 
     **NOTE:** This will take some time to run, please be patient.
