@@ -81,3 +81,64 @@
 
 **Solution:**  
   They are harmless for now and they will get removed as part of HA milestone 3 (M3).
+
+## **Known Issue 5**:  
+
+**Problem:**  
+ deploy-eos fails during provisioning of HA component.   
+**Description**:  
+  deploy-eos fails with following error:  
+  ```
+  ----------
+  ID: start EES HA cluster
+    Function: cmd.run
+    Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
+    Result: False
+    Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/
+    hare/build-ees-ha-args.yaml" run
+    Started: 06:16:07.483593
+    Duration: 8516.062 ms
+    Changes:   
+              ----------
+              pid:
+                  57761
+              retcode:
+                  1
+              stderr:
+                  ERROR: the IP address on the sm10-r20.pun.seagate.com failed to be configured.
+                  Check the networking configuration, make sure the netmask of
+                  the main IP on enp175s0f1 interface is <= 24 bits.
+              stdout:
+                  Adding the roaming IP addresses into Pacemaker...
+                  Warning: Validation for node existence in the cluster will be skipped
+                  Warning: Validation for node existence in the cluster will be skipped
+                  CIB updated
+                  Adding LNet...
+                  Adding lnet-clone ip-c1 (kind: Mandatory) (Options: first-action=start then-action=$tart)
+                  Adding lnet-clone ip-c2 (kind: Mandatory) (Options: first-action=start then-action=start)
+                  CIB updated
+                  CIB updated
+                  Preparing Hare configuration files...
+  ```  
+  This is a config issue and finding a root cause is in progress.  
+  There is a workaround available:   
+
+**Solution:**  
+  Run following commands in the exact **same sequence from primary node**:  
+  ```
+  pcs cluster stop --all    # This takes time, it takes forever kill it and run next command
+  pcs cluster destroy
+  salt 'eosnode-2' state.apply components.ha.corosync-pacemaker
+  salt 'eosnode-1' state.apply components.ha.corosync-pacemaker
+  ```
+  Run following commands on both the nodes  
+  ```
+  - find out the failed services.   
+    systemctl list-units --state=failed
+  - reset the failed services for all failed services listed in prev command:  
+    systemctl reset-failed <failed - service >
+  ```
+  Rerun the ees_ha component again:  
+  ```
+  salt '*' state.apply components.ha.ees_ha
+  ```
