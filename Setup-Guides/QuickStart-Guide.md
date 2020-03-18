@@ -22,8 +22,7 @@
          $`yum repolist`  
          Ensure the repos *base*, *epel*, *extras*, *commons* and *saltstack-repo* should get listed as enabled.
   * [ ] Ensure that the millanox ofed direvers are installed and systems are rebooted before provisioner (*deploy-eos*) is started.  
-         $`yum install -y mlnx-ofed-all mlnx-fw-updater`  
-         $`shutdown -r now`  
+         $`yum install -y mlnx-ofed-all mlnx-fw-updater && shutdown -r now`  
 
 **Repeat above steps for both the nodes**
     
