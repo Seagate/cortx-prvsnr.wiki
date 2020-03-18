@@ -204,11 +204,9 @@
       $ `systemctl list-units --state=failed`  
   - reset the failed services for all failed services listed in prev command:  
     systemctl reset-failed <failed - service >  
-  ```
+  
   Rerun the ees_ha component again:  
-  ```
-  salt '*' state.apply components.ha.ees_ha
-  ```
+  $ `salt '*' state.apply components.ha.ees_ha`  
   Run deploy-eos command to continue installing the rest of the components  
   $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
