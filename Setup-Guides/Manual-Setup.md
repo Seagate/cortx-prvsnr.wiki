@@ -1,7 +1,6 @@
 [[_TOC_]]
 
-# Manual Setup
-## Prerequisites
+# Prerequisites
 * [Prerequisites Steps](../Setup-Guides/Prerequisites)                                                       
 
 # Setup Steps            
@@ -162,6 +161,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
         `salt "*" saltutil.refresh_pillar`
 
 # Use Salt to Provision EOS Components
+
 1. Setup System  
     $ `salt '*' state.apply components.system`  
 1. Setup Storage  
