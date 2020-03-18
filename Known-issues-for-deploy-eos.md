@@ -195,13 +195,15 @@
   pcs cluster destroy
   salt 'eosnode-2' state.apply components.ha.corosync-pacemaker
   salt 'eosnode-1' state.apply components.ha.corosync-pacemaker
+  salt '*' state.apply components.ha.ees_ha.teardown  
   ```
   Run following commands on both the nodes  
-  ```
+  - unmount /var/mero if mounted  
+      $ `umount /var/mero `  
   - find out the failed services.   
-    systemctl list-units --state=failed
+      $ `systemctl list-units --state=failed`  
   - reset the failed services for all failed services listed in prev command:  
-    systemctl reset-failed <failed - service >
+    systemctl reset-failed <failed - service >  
   ```
   Rerun the ees_ha component again:  
   ```
