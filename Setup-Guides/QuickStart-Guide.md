@@ -12,8 +12,7 @@
      This system has no repositories available through subscriptions.  
      ```
      If the subscription-manager is enabled, disable it.  
-         $ `subscription-manager unregister`  
-         $ `subscription-manager config --rhsm.manage_repos=0`  
+         $ `subscription-manager unregister && subscription-manager config --rhsm.manage_repos=0`  
   * [ ] Copy Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
          $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar`  
            This will copy the tar bundle (of the repos) to the current working directory.  
