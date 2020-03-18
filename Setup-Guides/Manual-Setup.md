@@ -1,6 +1,25 @@
 [[_TOC_]]
 
+# This is not the page you are looking for
+
+Most users will want to read [Dual Node Setup on Hardware][dual-node-setup]
+section of the \[not-so-\][QuickStart Guide][] instead.  The instructions there
+use Provisioner CLI scripts (`setup-provisioner`, `deploy-eos`, etc.)
+to deploy the cluster.  The [QuickStart Guide][] page is better maintained
+and is more likely to reflect the latest changes in Provisioner.
+
+This page provides instructions on how to install individual EOS
+components using Salt commands without Provisioner CLI scripts.
+The information on this page might be useful for debugging purposes or
+in case anyone wants to teardown/install a specific component.
+The Salt commands mentioned here will eventually get incorporated into
+one of the Provisioner CLI scripts.
+
+[QuickStart Guide]: ../Setup-Guides/QuickStart-Guide
+[dual-node-setup]: ../Setup-Guides/QuickStart-Guide#dual-node-setup-on-hardware
+
 # Prerequisites
+
 * [Prerequisites Steps](../Setup-Guides/Prerequisites)                                                       
 
 # Setup Steps            
