@@ -4,17 +4,8 @@
 [Prerequisites Steps](../Setup-Guides/Prerequisites)  
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.  
   * [ ] Ensure that long hostnames (FQDNs) are used on both nodes e.g. sm10-r22.pun.seagate.com or smc28-m11.colo.seagate.com  
-  * [ ] Ensure that hostname provided in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls matches with output of 
- `hostname -f`.  
-  * [ ] If the subscription-manager is enabled, disable it.  
-        $ `subscription-manager unregister && subscription-manager config --rhsm.manage_repos=0`  
-  * [ ] Download Seagate internal repos from ci-storage server and copy it to */etc/yum.repos.d* :  
-         $`curl -# -o repos.tar http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/repos.tar && tar -xf repos.tar -C /etc/yum.repos.d/`  
-  * [ ] Ensure that the repos are working by listing them:  
-         $`yum repolist`  
-         Ensure the repos *base*, *epel*, *extras*, *commons* and *saltstack-repo* should get listed as enabled.
-  * [ ] Install millanox ofed direvers reboot the system.  
-         $`yum install -y mlnx-ofed-all mlnx-fw-updater && shutdown -r now`  
+  * [ ] Run eos-eos-prereqs script  
+        $`bash <(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh)`
 
 **Repeat above steps for both the nodes**
     
@@ -49,7 +40,6 @@ Before running the commands, please take a look at the known issues:
 
     $ `salt "*" state.apply components.system.storage.multipath`    
    
-
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
     `/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
     E.g. network interface names for mgmt and data channels, storage enclosure details etc.  
@@ -179,7 +169,14 @@ Before running the commands, please take a look at the known issues:
                    Ensure that same interfaces on the other node also has similar addresses assigned to them.  
    
 1.  Deploy the EOS cluster components and bootstrap the cluster.  
-  
+    * [ ] Ensure that hostnames in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls are FQDNs
+      ```
+      [root@sm10-r20 components]# grep -i hostname /opt/seagate/eos-prvsnr/pillar/components/cluster.sls
+        hostname: sm10-r20.pun.seagate.com
+        hostname: sm11-r20.pun.seagate.com
+      [root@sm10-r20 components]# 
+      ```
+
     - Refresh salt in memory pillar data  
     $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  
 
