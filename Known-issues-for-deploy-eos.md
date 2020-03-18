@@ -212,3 +212,15 @@
   $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
   
+## **Known Issue 7**:  
+
+**Problem:**  
+ after deploy-eos is run successfuly service haproxy remains in failed state.   
+
+**Description**:  
+  [EOS-6369](https://jts.seagate.com/browse/EOS-6369)
+  deploy-eos runs successfully but due to the issue mentioned above EOS-6369 the haproxy service remains in failed state.
+
+**Solution:**. 
+  restart the haproxy service on both nodes using following command, run this on primary node:  
+  $`salt '*' service.start haproxy`  
