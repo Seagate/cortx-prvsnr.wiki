@@ -2,6 +2,7 @@
 
 # Prerequisites
 [Prerequisites Steps](../Setup-Guides/Prerequisites)  
+  * [ ] Ensure that RHEL 7.7 OS is installed and the kernel version is **3.10.0-1062.el7.x86_64**  
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.  
   * [ ] Ensure that `hostname -f` returns long hostnames (FQDNs) e.g. sm10-r22.pun.seagate.com & **NOT** sm10-r20  
   * [ ] Run eos-eos-prereqs script  **on both nodes**  
