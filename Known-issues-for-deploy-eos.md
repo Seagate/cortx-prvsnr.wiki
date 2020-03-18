@@ -142,3 +142,72 @@
   ```
   salt '*' state.apply components.ha.ees_ha
   ```
+
+## **Known Issue 6**:  
+
+**Problem:**  
+ [EOS-6325](https://jts.seagate.com/browse/EOS-6325)  
+ deploy-eos fails during provisioning of HA component.   
+
+**Description**:  
+  deploy-eos fails with following error:  
+  ```
+  ----------
+  ID: start EES HA cluster
+    Function: cmd.run
+    Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
+    Result: False
+    Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/
+    hare/build-ees-ha-args.yaml" run
+    Started: 06:16:07.483593
+    Duration: 8516.062 ms
+    Changes:   
+              ----------
+              pid:
+                  57761
+              retcode:
+                  1
+              stderr:
+                  ?[1;33mWarning?[0m: Could not locate a cache base directory from the environment.
+
+                  You can provide a cache base directory by pointing the $XDG_CACHE_HOME
+                  environment variable to a directory with read and write permissions.
+
+
+                  ?[1;33mWarning?[0m: Could not locate a cache base directory from the environment.
+
+                  You can provide a cache base directory by pointing the $XDG_CACHE_HOME
+                  environment variable to a directory with read and write permissions.
+                  
+                  { Truncated output}
+
+                  mount: special device /dev/disk/by-id/dm-name-mpathp2 does not exist
+  ```  
+  This is [known issue with multipath](https://access.redhat.com/solutions/227073) on Rehad based systems  
+   
+  
+**Solution:**  
+  This will be fixed in Provisioning soon to forcefully detect the path of the multipath devices.  
+
+  As a workaround please run following commands in the exact **same sequence from primary node**:  
+  ```
+  pcs cluster stop --all    # This takes time, it takes forever kill it and run next command
+  pcs cluster destroy
+  salt 'eosnode-2' state.apply components.ha.corosync-pacemaker
+  salt 'eosnode-1' state.apply components.ha.corosync-pacemaker
+  ```
+  Run following commands on both the nodes  
+  ```
+  - find out the failed services.   
+    systemctl list-units --state=failed
+  - reset the failed services for all failed services listed in prev command:  
+    systemctl reset-failed <failed - service >
+  ```
+  Rerun the ees_ha component again:  
+  ```
+  salt '*' state.apply components.ha.ees_ha
+  ```
+  Run deploy-eos command to continue installing the rest of the components  
+  $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
+
+  
