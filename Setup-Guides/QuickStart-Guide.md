@@ -3,11 +3,9 @@
 # Prerequisites
 [Prerequisites Steps](../Setup-Guides/Prerequisites)  
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.  
-  * [ ] Ensure that long hostnames (FQDNs) are used on both nodes e.g. sm10-r22.pun.seagate.com or smc28-m11.colo.seagate.com  
-  * [ ] Run eos-eos-prereqs script  
-        $`bash <(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh)`
-
-**Repeat above steps for both the nodes**
+  * [ ] Ensure that `hostname -f` returns long hostnames (FQDNs) e.g. sm10-r22.pun.seagate.com & **NOT** sm10-r20  
+  * [ ] Run eos-eos-prereqs script  **on both nodes**  
+  $`bash <(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh)`
     
 # Known issues
 Before running the commands, please take a look at the known issues:
