@@ -32,7 +32,7 @@ Before running the commands, please take a look at the known issues:
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
-    e.g. to isntall build 969 with eosnode-2's fqdn as `sm10-r20.pun.seagate.com` run:  
+    e.g. to isntall build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm10-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1025/`
     
 1.  Update storage devices (LUNs) in cluster.sls  
@@ -60,7 +60,7 @@ Before running the commands, please take a look at the known issues:
                 link/ether 1c:34:da:52:22:05 brd ff:ff:ff:ff:ff:ff  
              ```  
              Find name of the management interface.  
-             On one of the system following interface was identified to be used for management channel.  
+             e.g. following interface was identified to be used for management channel on test system.  
              ```  
              2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
                 link/ether ac:1f:6b:c6:38:3c brd ff:ff:ff:ff:ff:ff
@@ -104,7 +104,24 @@ Before running the commands, please take a look at the known issues:
           **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls
           
           **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
-
+1. Update storage_enclosure section in cluster.sls  
+   **NOTE**: Update only the fields shown with <-----
+   ```
+    storage_enclosure:
+    id: storage_node_1            # equivalent to fqdn for server node
+    type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
+    controller:
+      type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
+      primary_mc:
+        ip: 127.0.0.1.    <-------- ip address of controller A
+        port: 80
+      secondary_mc:
+        ip: 127.0.0.1.    <-------- ip address of controller A
+        port: 80
+      user: user          <--------
+      password: 'passwd'  <--------
+   ```
+   save and close the clustre.sls file  
 1. Refresh the in memory salt pillar data and sync up the custom salt modules on both the nodes  
         $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  
 
@@ -151,7 +168,7 @@ Before running the commands, please take a look at the known issues:
              ```  
 
 
-      Ensure that it also has assigned the ip address to data network interfaces.  
+      Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
 
                ```  
                [root@sm10-r20 ~]# ip a
