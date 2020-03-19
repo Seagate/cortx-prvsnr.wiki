@@ -126,12 +126,12 @@
 **Solution:**  
   Run following commands in the exact **same sequence from primary node**:  
   ```
-  pcs cluster stop --all    # This takes time, it takes forever kill it and run next command
+  pcs cluster stop --all    # This takes time, if it takes forever then kill it and run next command
   pcs cluster destroy
   salt 'eosnode-2' state.apply components.ha.corosync-pacemaker
   salt 'eosnode-1' state.apply components.ha.corosync-pacemaker
   ```
-  Run following commands on both the nodes  
+  Run following commands **on both the nodes**  
   ```
   - find out the failed services.   
     systemctl list-units --state=failed
