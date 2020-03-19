@@ -135,20 +135,19 @@ Before running the commands, please take a look at the known issues:
 
     $ `salt "*" state.apply components.system.network.direct`  
     On successful run on this command, ensure    
-    [ ] roaming_ip is updated in cluster.sls   
-    ```
-    $ grep roaming_ip /opt/seagate/eos-prvsnr/pillar/components/cluster.sls
-                roaming_ip: 192.168.0.3
-                roaming_ip: 192.168.0.4
-    ```
-    [ ] Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
-
-    ```
-    $ ip -o -h -4 addr | grep enp 
-      3: enp175s0f0  inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\ valid_lft forever preferred_lft forever
-      5: enp175s0f1  inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\ valid_lft forever preferred_lft forever
-    ```    
-    **NOTE**: Ensure that same interfaces on the other node also got updated similarly.  
+    * [ ] roaming_ip is updated in cluster.sls   
+      ```
+      $ grep roaming_ip /opt/seagate/eos-prvsnr/pillar/components/cluster.sls
+                  roaming_ip: 192.168.0.3
+                  roaming_ip: 192.168.0.4
+      ```
+    * [ ] Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
+      ```
+      $ ip -o -h -4 addr | grep enp 
+        3: enp175s0f0  inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\ valid_lft forever preferred_lft forever
+        5: enp175s0f1  inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\ valid_lft forever preferred_lft forever
+      ```    
+      **NOTE**: Ensure that same interfaces on the other node also got updated similarly.  
    
 1.  Deploy the EOS cluster components and bootstrap the cluster.  
     * [ ] Ensure that hostnames in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls are FQDNs
