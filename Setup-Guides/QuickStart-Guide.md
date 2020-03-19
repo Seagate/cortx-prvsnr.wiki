@@ -44,66 +44,61 @@ Before running the commands, please take a look at the known issues:
     $ `salt "*" state.apply components.system.storage.multipath`    
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
-    `/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
-    E.g. network interface names for mgmt and data channels, storage enclosure details etc.  
+   `/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
+   Above file needs to be updated with cluster details, e.g. network interface names for mgmt and data channels, storage enclosure details etc.  
     
-      *  Check network interfaces
-          *  To get interfaces  
-              $ `ip a`  
-          **NOTE:**  
-          *  Identify the network interfaces to be used for mgmt and data channels.  
-             For data channel, there should be two interfaces starting with enp as shown below   
-             ```  
-             3: enp175s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000  
-                link/ether 1c:34:da:52:22:04 brd ff:ff:ff:ff:ff:ff  
-             5: enp175s0f1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000  
-                link/ether 1c:34:da:52:22:05 brd ff:ff:ff:ff:ff:ff  
-             ```  
-             Find name of the management interface.  
-             e.g. following interface was identified to be used for management channel on test system.  
-             ```  
-             2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
-                link/ether ac:1f:6b:c6:38:3c brd ff:ff:ff:ff:ff:ff
-                inet 10.237.66.12/22 brd 10.237.67.255 scope global noprefixroute dynamic eno1
-                valid_lft 1193842sec preferred_lft 1193842sec
-                inet6 fe80::fd7b:f588:266:a82b/64 scope link noprefixroute 
-                valid_lft forever preferred_lft forever
-             ```  
+   *  Check network interfaces
+      *  Identify the network interfaces to be used for mgmt and data channels.  
+         For data channel, there should be two interfaces starting with enp as shown below   
+         ```  
+         3: enp175s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000  
+            link/ether 1c:34:da:52:22:04 brd ff:ff:ff:ff:ff:ff  
+         5: enp175s0f1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000  
+            link/ether 1c:34:da:52:22:05 brd ff:ff:ff:ff:ff:ff  
+         ```  
+         Find name of the management interface.  
+         e.g. following interface was identified to be used for management channel on test system.  
+         ```  
+         2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+            link/ether ac:1f:6b:c6:38:3c brd ff:ff:ff:ff:ff:ff
+            inet 10.237.66.12/22 brd 10.237.67.255 scope global noprefixroute dynamic eno1
+            valid_lft 1193842sec preferred_lft 1193842sec
+            inet6 fe80::fd7b:f588:266:a82b/64 scope link noprefixroute 
+            valid_lft forever preferred_lft forever
+         ```  
 
-         *  Update this network details under network section for both the nodes in cluster.sls  
-            **NOTE**: Update only the fields shown with <-----  
-            $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
-      
-            ```
-            cluster:  
-                cluster_ip: 172.19.220.10         <------------ put in the static ip provided by infra team  
-                type: ees                           # single/ees/ecs  
-                node_list:  
-                    - eosnode-1  
-                    - eosnode-2  
-                eosnode-1:  
-                    hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
-                    is_primary: true  
-                    network:  
-                        pvt_nw_addr: 192.168.0.0  # Do not change  
-                        nw_search: pun.seagate.com  <----- change if needed, the value set here is systems in pune lab
-                        mgmt_nw:                  # Management network interfaces  
-                            iface:  
-                            - eno1              <--------- Provide interface idetified for mgmt network.  
-                            ipaddr:               <----------- Can be left blank if it's DHCP
-                            netmask: 255.255.0.0  
-                        data_nw:                  # Data network interfaces  
-                            iface:   
-                            - enp175s0f0         <--------------- first data network interface name  
-                            - enp175s0f1         <--------------- second data network interface name
-                            ipaddr: 172.19.20.10   <----------- put in the public data nw static IP received from infra team
-                            netmask: 255.255.0.0  
-                            roaming_ip:               # Keep blank will be populated by provisioner  
-                            gateway_ip: null         # Gateway IP of network, leave it default value
-               ```
-          **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls
-          
-          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
+      *  Update this network details under network section for both the nodes in cluster.sls  
+         **NOTE**: Update only the fields shown with <-----  
+         $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
+         ```
+         cluster:  
+             cluster_ip: 172.19.220.10         <------------ put in the static ip provided by infra team  
+             type: ees                           # single/ees/ecs  
+             node_list:  
+                 - eosnode-1  
+                 - eosnode-2  
+             eosnode-1:  
+                 hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
+                 is_primary: true  
+                 network:  
+                     pvt_nw_addr: 192.168.0.0  # Do not change  
+                     nw_search: pun.seagate.com  <----- change if needed, the value set here is systems in pune lab
+                     mgmt_nw:                  # Management network interfaces  
+                         iface:  
+                         - eno1              <--------- Provide interface idetified for mgmt network.  
+                         ipaddr:               <----------- Can be left blank if it's DHCP
+                         netmask: 255.255.0.0  
+                     data_nw:                  # Data network interfaces  
+                         iface:   
+                         - enp175s0f0         <--------------- first data network interface name  
+                         - enp175s0f1         <--------------- second data network interface name
+                         ipaddr: 172.19.20.10   <----------- put in the public data nw static IP received from infra team
+                         netmask: 255.255.0.0  
+                         roaming_ip:               # Keep blank will be populated by provisioner  
+                         gateway_ip: null         # Gateway IP of network, leave it default value
+         ```
+         **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls
+         **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
 1. Update storage_enclosure section in cluster.sls  
    **NOTE**: Update only the fields shown with <-----
    ```
