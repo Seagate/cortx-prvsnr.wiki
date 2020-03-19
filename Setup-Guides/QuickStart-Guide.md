@@ -128,31 +128,27 @@ Before running the commands, please take a look at the known issues:
     This is required after any salt pillar file is modified.  
 
 1.  Setup private & public data network   
-    Set up the private data network between two nodes.
-    Following command assigns the ip address to second data interface name provided in cluster.sls  
-    The ip address is assigned based on the pvt_nw_addr field provided in cluster.sls (default is 192.168.0.0)    
-    This also assigns the roaming ip addresses to second data network interface on both the nodes.   
-    Also the static IP address provided for data_nw in cluster.sls gets assigned to first data network interface mentioned in cluster.sls  
+    Following command  
+     1. Assigns the static IP address provided for public data nw interface in cluster.sls i.e. *enp175s0f0* in this case  
+     1. Generates and assigns the ip address to private data network interface (second interface provided in cluster.sls) in 192.168.0.0 network      
+     1. Updates the roaming ip addresses for both the nodes in cluster.sls      
 
     $ `salt "*" state.apply components.system.network.direct`  
-
-    Once this runs successful, the cluster.sls gets updated with network detials.
-    Following is the sample snippet from cluster.sls after running above command.
-
+    On successful run on this command, ensure    
+    [ ] roaming_ip is updated in cluster.sls   
     ```
     $ grep roaming_ip /opt/seagate/eos-prvsnr/pillar/components/cluster.sls
                 roaming_ip: 192.168.0.3
                 roaming_ip: 192.168.0.4
     ```
-    Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
+    [ ] Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
 
     ```
     $ ip -o -h -4 addr | grep enp 
       3: enp175s0f0  inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\ valid_lft forever preferred_lft forever
       5: enp175s0f1  inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\ valid_lft forever preferred_lft forever
     ```    
-    **NOTE**: Note the ip addresses (172.19.20.10 & 192.168.0.1) that got assigned to the above network interfaces.  
-              Ensure that same interfaces on the other node also has similar addresses assigned to them.  
+    **NOTE**: Ensure that same interfaces on the other node also got updated similarly.  
    
 1.  Deploy the EOS cluster components and bootstrap the cluster.  
     * [ ] Ensure that hostnames in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls are FQDNs
