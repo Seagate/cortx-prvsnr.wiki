@@ -139,54 +139,20 @@ Before running the commands, please take a look at the known issues:
     Once this runs successful, the cluster.sls gets updated with network detials.
     Following is the sample snippet from cluster.sls after running above command.
 
-            ```
-            cluster:  
-                cluster_ip: 172.19.220.10   
-                type: ees                           # single/ees/ecs  
-                node_list:  
-                    - eosnode-1  
-                    - eosnode-2  
-                eosnode-1:  
-                    hostname: sm10-r20.pun.seagate.com
-                    is_primary: true  
-                    network:  
-                        pvt_nw_addr: 192.168.0.0  # Do not change  
-                        nw_search: pun.seagate.com  
-                        mgmt_nw:                  # Management network interfaces  
-                            iface:  
-                            - eno1                
-                            ipaddr:             
-                            netmask: 255.255.0.0  
-                        data_nw:                  # Data network interfaces  
-                            iface:   
-                            - enp175s0f0          
-                            - enp175s0f1        
-                            ipaddr: 172.19.20.10  
-                            netmask: 255.255.0.0  
-                            roaming_ip: 192.168.0.3  <---------------- should be updated after runningn network.direct ccomponent
-                            gateway_ip: null         # Gateway IP of network, leave it default value
-             ```  
+    ```
+    $ grep roaming_ip /opt/seagate/eos-prvsnr/pillar/components/cluster.sls
+                roaming_ip: 192.168.0.3
+                roaming_ip: 192.168.0.4
+    ```
+    Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
 
-
-      Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
-
-               ```  
-               [root@sm10-r20 ~]# ip a
-               3: enp175s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc mq state UP group default qlen 1000
-               link/ether 1c:34:da:52:21:b8 brd ff:ff:ff:ff:ff:ff
-               inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0
-               valid_lft forever preferred_lft forever
-               inet6 fe80::1e34:daff:fe52:21b8/64 scope link 
-               valid_lft forever preferred_lft forever
-               5: enp175s0f1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc mq state UP group default qlen 1000
-               link/ether 1c:34:da:52:21:b9 brd ff:ff:ff:ff:ff:ff
-               inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1
-               valid_lft forever preferred_lft forever
-               inet6 fe80::1e34:daff:fe52:21b9/64 scope link 
-               [root@sm10-r20 ~]# 
-               ```  
-       **NOTE**: Note the ip addresses (172.19.20.10 & 192.168.0.1) that got assigned to the above network interfaces.
-                   Ensure that same interfaces on the other node also has similar addresses assigned to them.  
+    ```
+    $ ip -o -h -4 addr | grep enp 
+      3: enp175s0f0  inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\ valid_lft forever preferred_lft forever
+      5: enp175s0f1  inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\ valid_lft forever preferred_lft forever
+    ```    
+    **NOTE**: Note the ip addresses (172.19.20.10 & 192.168.0.1) that got assigned to the above network interfaces.  
+              Ensure that same interfaces on the other node also has similar addresses assigned to them.  
    
 1.  Deploy the EOS cluster components and bootstrap the cluster.  
     * [ ] Ensure that hostnames in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls are FQDNs
