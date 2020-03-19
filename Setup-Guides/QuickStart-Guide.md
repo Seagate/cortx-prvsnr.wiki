@@ -25,7 +25,7 @@ Before running the commands, please take a look at the known issues:
     **Note** : To install eos-prvsnr-cli rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
 1.  Identify the Primary node for setup  
-1.  Execute setup-provisioner script  **from primary node**
+1.  Execute setup-provisioner script  **from primary node**  
     **NOTE**: Check [this](Known-issues-for-deploy-eos#known-issue-2) known issue#2 before you proceed
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
