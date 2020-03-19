@@ -1,7 +1,7 @@
 [[_TOC_]]
 
 # Prerequisites
-[Prerequisites Steps](../Setup-Guides/Prerequisites)  
+Also check [these prerequisites](../Setup-Guides/Prerequisites) before starting the list below    
   * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
   * [ ] RedHat subscription-manager is disabled.  
   * [ ] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
