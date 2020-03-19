@@ -9,7 +9,7 @@ Also check [these prerequisites](../Setup-Guides/Prerequisites) before starting 
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.  
   * [ ] Ensure that `hostname -f` returns **long hostnames** (FQDNs) e.g. sm10-r22.pun.seagate.com & **NOT** sm10-r20  
   * [ ] Run eos-eos-prereqs script  **on both nodes**  
-  $`bash <(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh)`
+  $`curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
     **NOTE:** The system will be rebooted after the script is run  
 
 # Known issues
