@@ -16,7 +16,6 @@ Before running the commands, please take a look at the known issues:
 
 # Dual Node Setup on Hardware
 1. Ensure that the [Prerequisites](Setup-Guides/QuickStart-Guide#prerequisites) are met.  
-1.  Identify the Primary node for setup  
   
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:   
     **NOTE**: Following command will install eos-provisioner-cli RPM from the build# **1054**
@@ -25,7 +24,8 @@ Before running the commands, please take a look at the known issues:
     
     **Note** : To install eos-prvsnr-cli rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
-1.  Execute setup-provisioner script  
+1.  Identify the Primary node for setup  
+1.  Execute setup-provisioner script  **from primary node**
     **NOTE**: Check [this](Known-issues-for-deploy-eos#known-issue-2) known issue#2 before you proceed
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
