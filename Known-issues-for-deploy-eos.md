@@ -224,3 +224,7 @@
 **Solution:**. 
   restart the haproxy service on both nodes using following command, run this on primary node:  
   $`salt '*' service.start haproxy`  
+
+## **Known Issue 8**:
+[EOS-5922](https://jts.seagate.com/browse/EOS-5922) issue is a blocker for LCO lab nodes. `cluster_ip` parameter can't be set in cluster.sls.  
+Please check status this issue before doing provisioning.
