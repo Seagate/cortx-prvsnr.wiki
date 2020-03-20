@@ -1,15 +1,19 @@
 [[_TOC_]]
 
 # Prerequisites
-Also check [these prerequisites](../Setup-Guides/Prerequisites) before starting the list below    
+Also check [these prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
+  * [ ] For LCO Lab nodes check this [this](Known-issues-for-deploy-eos#known-issue-8) known issue#8
   * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
-  * [ ] RedHat subscription-manager is disabled.  
+    Use: `lsb-release -a` command.
+  * [ ] RedHat subscription-manager is disabled. This step is already incorporated to `eos-install-prereqs.sh` script mentioned below.  
   * [ ] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
   * [ ] Ensure that **SAS connections** from controllers to servers are **NOT cross connected**.  
-  * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.  
+  * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.
+    This can be done via controller web-interface on "Mappings" page.  
   * [ ] Ensure that `hostname -f` returns **long hostnames** (FQDNs) e.g. sm10-r22.pun.seagate.com & **NOT** sm10-r20  
+    Use `hostnamectl set-hostname <fqdn>` command to change it. Check is incorporated to `eos-install-prereqs.sh`
   * [ ] Run eos-eos-prereqs script  **on both nodes**  
-  $`curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
+  \# `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
     **NOTE:** The system will be rebooted after the script is run  
 
 # Known issues
@@ -19,12 +23,17 @@ Before running the commands, please take a look at the known issues:
 # Dual Node Setup on Hardware
 1. Ensure that the [Prerequisites](Setup-Guides/QuickStart-Guide#prerequisites) are met.  
   
-1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:   
+1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:  
+    Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
+    `last_successful` directory contains last build.  
+    **Note**: packages can update in the middle of manual provisioning leading to different packages installed on cluster nodes. Consider numbered builds as possible option.
+
+
     **NOTE**: Following command will install eos-provisioner-cli RPM from the build# **1054**
 
-    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1054/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1054/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+    \# `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1054/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1054/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
     
-    **Note** : To install eos-prvsnr-cli rpm from different build install, **replace 1054 with the required build number e.g 1080**
+    **Note** : To install `eos-prvsnr-cli` rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
 1.  Identify the Primary node for setup  
 1.  Execute setup-provisioner script  **from primary node**  
@@ -32,7 +41,7 @@ Before running the commands, please take a look at the known issues:
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
-    e.g. to isntall build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
+    e.g. to install build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm10-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1025/`
     
 1.  Update storage devices (LUNs) in cluster.sls  
@@ -68,6 +77,7 @@ Before running the commands, please take a look at the known issues:
          ```  
 
       *  Update this network details under network section for both the nodes in cluster.sls  
+          
          **NOTE**: Update only the fields shown with <-----  
          $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
          ```
@@ -81,23 +91,24 @@ Before running the commands, please take a look at the known issues:
                  hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
                  is_primary: true  
                  network:  
-                     pvt_nw_addr: 192.168.0.0  # Do not change  
-                     nw_search: pun.seagate.com  <----- change if needed, the value set here is systems in pune lab
+                     pvt_nw_addr: 192.168.0.0  # Do not change 
+                     # Parameter is used to configure management network interface if no DHCP is set up.
+                     nw_search: pun.seagate.com  <----- Default for Pune lab. Change if needed. For LCO lab use colo.seagate.com.
                      mgmt_nw:                  # Management network interfaces  
                          iface:  
-                         - eno1              <--------- Provide interface idetified for mgmt network.  
+                         - eno1              <--------- Provide interface identified for mgmt network.  
                          ipaddr:               <----------- Can be left blank if it's DHCP
-                         netmask: 255.255.0.0  
+                         netmask: 255.255.0.0  <----------- Can be updated depending on IP address.
                      data_nw:                  # Data network interfaces  
                          iface:   
                          - enp175s0f0         <--------------- first data network interface name  
                          - enp175s0f1         <--------------- second data network interface name
                          ipaddr: 172.19.20.10   <----------- put in the public data nw static IP received from infra team
-                         netmask: 255.255.0.0  
+                         netmask: 255.255.0.0   <----------- Can be updated depending on IP address.
                          roaming_ip:               # Keep blank will be populated by provisioner  
                          gateway_ip: null         # Gateway IP of network, leave it default value
          ```
-         **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls
+         **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
 1. Update storage_enclosure section in cluster.sls  
    **NOTE**: Update only the fields shown with <-----
