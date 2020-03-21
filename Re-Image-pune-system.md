@@ -25,6 +25,8 @@
    `$ hostnamectl set-hostname <hostname of the system>`  
 
      Eg: hostnamectl set-hostname `sm11-r20.pun.seagate.com`
+
+9. After setting the hostname just a reboot the system.
   
   
 
