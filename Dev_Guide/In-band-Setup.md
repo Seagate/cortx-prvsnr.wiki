@@ -1,0 +1,43 @@
+# 5U84 Side
+1. Enable In-band SES capability
+![Inband-1](uploads/4ce3a406909ffbba8ecc76d1db40526a/Inband-1.png)
+
+1. Set static IPS for IP over SES to each controller
+![Inband-2](uploads/ba4f031787fcd57eb12910cfad6d4795/Inband-2.png)
+
+1. Apply and logout
+
+# Server Side
+
+1. Install package scsi-network-relay from ftp://hst.lcd.colo.seagate.com/scsi-network-relay or http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/misc/scsi-network-relay-1.1.0-47.x86_64.rpm  
+ 
+1. Create file /etc/scsi-network-relay.conf on both nodes with contents as under: 
+#### EOS Node 1 
+```
+# Default settings for the first host and array 
+address = 10.0.0.1/24 
+mc-a-address = 10.0.0.2 
+mc-b-address = 10.0.0.3 
+fix-addresses = false 
+stream-id = 1 
+```
+ 
+#### EOS Node 2 
+```
+# Default settings for the first host and array 
+address = 10.0.0.1/24 
+mc-a-address = 10.0.0.2 
+mc-b-address = 10.0.0.3 
+fix-addresses = false 
+stream-id = 2 
+```
+ 
+1. Start and Enable service: 
+```
+systemctl enable scsi-network-relay 
+systemctl start scsi-network-relay 
+```
+ 
+# Reference:  
+https://sites.google.com/a/seagate.com/rss-host-software/home/scsi-network-relay 
+ 
