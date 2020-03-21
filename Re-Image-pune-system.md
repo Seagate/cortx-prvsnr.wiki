@@ -1,6 +1,6 @@
 1. Get the  BMCIP  of the system you would like to re-image from the 'PUN Lab systems' google sheets. Link given below:  
 
-https://docs.google.com/spreadsheets/d/1JIWP2Yr7ybrLWQek9cxH8Ee-SCpmwJJh1VO3zMi79XI/edit?usp=sharing  
+    https://docs.google.com/spreadsheets/d/1JIWP2Yr7ybrLWQek9cxH8Ee-SCpmwJJh1VO3zMi79XI/edit?usp=sharing  
 
 2. Login into the BMC of system in the browser using the BMCIP. `EX:` GIVEN BELOW.  
 
