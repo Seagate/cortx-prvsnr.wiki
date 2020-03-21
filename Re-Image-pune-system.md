@@ -1,4 +1,4 @@
-##### 1. Get the  BMCIP  of the system you would like to re-image from the 'PUN Lab systems' google sheets. Link given below:  
+##### 1. Get the  BMCIP  of the system you would like to re-image from the `PUN Lab systems` google sheets. Link given below:  
 
     https://docs.google.com/spreadsheets/d/1JIWP2Yr7ybrLWQek9cxH8Ee-SCpmwJJh1VO3zMi79XI/edit?usp=sharing  
 
@@ -10,7 +10,7 @@
 
 ![MicrosoftTeams-image](uploads/03b32e50ddc3f635b8b5f712a3d2dc32/MicrosoftTeams-image.png)  
 
-##### 4. `Login` and `reboot` the system. While system is booting up, 'Press F11' when you see white screen to get into the boot manager.  
+##### 4. `Login` and `reboot` the system. While system is booting up, `Press F11` when you see white screen to get into the boot manager.  
 
 ##### 5. Select `IBA XE  slot 1800 v2432`  
 
