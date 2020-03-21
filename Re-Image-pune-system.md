@@ -20,7 +20,7 @@ https://docs.google.com/spreadsheets/d/1JIWP2Yr7ybrLWQek9cxH8Ee-SCpmwJJh1VO3zMi7
 
 ![MicrosoftTeams-image__3_](uploads/dc9c59f5c6bf5ccc78c53bd3438ffad7/MicrosoftTeams-image__3_.png)  
 
-8. From the 'PUN Lab Systems' google sheets page, get the hostname of the system that was re-imaged and change the hostname using the below command.  
+8. After the systems is re-imaged and back up, change the hostname using the below command. Hostnames of the systems can be found from the 'PUN Lab Systems' google sheets page 'Net Name'  Column.  
 
    `$ hostnamectl set-hostname <hostname of the system>`  
   
