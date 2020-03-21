@@ -23,6 +23,8 @@ https://docs.google.com/spreadsheets/d/1JIWP2Yr7ybrLWQek9cxH8Ee-SCpmwJJh1VO3zMi7
 8. After the systems is re-imaged and back up, change the hostname using the below command. Hostnames of the systems can be found from the 'PUN Lab Systems' google sheets page 'Net Name'  Column.  
 
    `$ hostnamectl set-hostname <hostname of the system>`  
+
+     Eg: hostnamectl set-hostname `sm11-r20.pun.seagate.com`
   
   
 
