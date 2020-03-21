@@ -2,7 +2,7 @@
 
 # Step to Re-image the Pune-System.  
 
-`http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Re-Image-pune-system`  
+http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Re-Image-pune-system  
 
 # Prerequisites
 Also check [these prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
