@@ -1,8 +1,7 @@
 [[_TOC_]]
 
-# Step to Re-image the Pune-System.  
-
-http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Re-Image-pune-system  
+# Re-image the server nodes in Pune Lab.  
+  If you want to reinstall the OS (RHEL 7.7) on the nodes in Pune lab, please follow [this guide](Re-Image-pune-system)  
 
 # Prerequisites
 Also check [these prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
