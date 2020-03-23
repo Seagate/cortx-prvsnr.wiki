@@ -1,9 +1,10 @@
+[[_TOC_]]  
 
-# Teardown the installed EOS components & reinstall with new build.  
+  Teardown the installed EOS components & reinstall with new build.  
   Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
   This could be achieved either for entire system or for each component individually.
 
-## Reinstall EOS components selectively with new build
+# Reinstall EOS components selectively with new build
   * Remove existing EOS components 
    - Stop the pcs cluster  
     $ `pcs cluster stop --force`  
@@ -30,11 +31,11 @@
    - Run deploy-eos to install the eos components with target_build mentioned in release.sls  
      $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
-## Teardown all components at once  (This will remove all the EOS components including third party packages)
+# Teardown all components at once  (This will remove all the EOS components including third party packages)
 To teardown all components i.e. entire system at once, execute  
 $ `salt '*' state.apply components.teardown`
 
-## Teardown the installed EOS components individually (For Advanced users)
+# Teardown the installed EOS components individually (For Advanced users)
 
 [Uninstall Existing build](../Dev_Guide/Build upgrade on Hardware nodes)
 
