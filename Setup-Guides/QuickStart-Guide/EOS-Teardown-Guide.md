@@ -18,6 +18,22 @@
     $ `rm -rf /opt/seagate/eos-prvsnr/generated_configs/eosnode*`  
     - for node-2  
     $ `ssh eosnode-2 "rm -rf /opt/seagate/eos-prvsnr/generated_configs/eosnode-2*.*"`  
+    - Remove roaming ips/cluster ip assigned by HA  
+      ```
+      $ ip -o -h -4 addr | grep enp
+       3: enp175s0f0    inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\       valid_lft forever preferred_lft forever
+       3: enp175s0f0    inet 172.19.220.10/16 brd 172.19.255.255 scope global secondary enp175s0f0\       valid_lft forever preferred_lft forever
+       5: enp175s0f1    inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\       valid_lft forever preferred_lft forever  
+      ```
+      This system had cluster ip assigned to enp175s0f0 interface, it needs to be deleted. Had there been a roaming ip assigned to it as well, it should be deleted as well.  
+      $ `ip a del 172.19.220.10/16 dev enp175s0f0`      
+      Ensure the ip address got removed  
+      ```
+      $ ip -o -h -4 addr | grep enp
+       3: enp175s0f0    inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\       valid_lft forever preferred_lft forever
+       5: enp175s0f1    inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\       valid_lft forever preferred_lft forever  
+      **NOTE: Ensure this on both the nodes**  
+      ```
    - Reboot both the nodes  
     $`salt '*' cmd.run "shutdown -r now"`  
 
