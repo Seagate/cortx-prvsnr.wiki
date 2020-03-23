@@ -9,7 +9,7 @@
    - Stop the pcs cluster  
     $ `pcs cluster stop --force`  
    - teardown ha & IO components  
-    $ `salt '*' state.apply components.csm.teardown; salt '*' state.apply components.sspl.teardown; salt '*' state.apply components.ha.ees_ha.teardown; salt '*' state.apply components.ha.corosync-pacemaker.teardown; salt '*' state.apply components.s3server.teardown; salt '*' state.apply components.s3server.teardown; salt '*' state.apply components.eoscore.teardown`
+    $ `salt '*' state.apply components.csm.teardown; salt '*' state.apply components.sspl.teardown; salt '*' state.apply components.ha.ees_ha.teardown; salt '*' state.apply components.ha.corosync-pacemaker.teardown; salt '*' state.apply components.hare.teardown; salt '*' state.apply components.s3server.teardown; salt '*' state.apply components.eoscore.teardown`
 
    - Ensure that all eos packages are removed:  
     $ `rpm -qa | grep -E "mero|s3server|eos-hare|sspl|csm"`  
@@ -30,8 +30,10 @@
      update the target_build in above file, if you want to install eos compononts from some other build.  
    * Create checkpoint files to ensure that deploy-eos skips installing the third party components  
      $ `salt 'eosnode-1' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-1.lustre"; salt 'eosnode-2' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-2.lustre"`  
+   * Install corosync-pacemaker components  
+     $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && salt '*' state.apply components.ha.corosync-pacemaker`  
    * Run deploy-eos to install the eos components with target_build mentioned in release.sls  
-     $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
+     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
    * Check if the cluster is started  
      $`pcs cluster status`  
