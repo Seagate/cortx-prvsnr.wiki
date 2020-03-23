@@ -1,25 +1,41 @@
-# Teardown the installed EOS components
-Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
-This could be achieved either for entire system or for each component individually.
+# Teardown the installed EOS components & reinstall with new build.  
+  Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
+  This could be achieved either for entire system or for each component individually.
 
-* [Uninstall Existing build](../Dev_Guide/Build upgrade on Hardware nodes)
-# Stop all services
-```
-hctl shutdown
-systemctl start mero-cleanup
-systemctl stop haproxy
-systemctl stop s3authserver
-systemctl stop slapd
-systemctl stop lnet  
-systemctl stop mero-kernel
-systemctl stop sspl-ll
-```
+## Reinstall EOS components selectively with new build
+  * Remove existing EOS components 
+   - Stop the pcs cluster  
+    $ `pcs cluster stop --force`  
+   - teardown ha & IO components  
+    $ `salt '*' state.apply components.ha.ees_ha.teardown; salt '*' state.apply components.ha.corosync-pacemaker.teardown; salt '*' state.apply components.s3server.teardown; salt '*' state.apply components.s3server.teardown; salt '*' state.apply components.eoscore.teardown`
 
-# Teardown all components at once
+   - Ensure that all eos packages are removed:  
+    $ `rpm -qa | grep -E "mero|s3server|eos-hare|sspl|csm"`  
+   - Remove checkpoint flag files   
+    $ `salt '*' cmd.run "rm –rf /opt/seagate/eos-prvsnr/generated_configs/eosnode*.*"`  
+   - Reboot both the nodes  
+  *  Reinstall EOS components with new build
+   - Update new target_build (if needed)  
+     ```
+     $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls | grep target_build
+     target_build: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1169/  
+     ```
+     update the target_build in above file, if you want to install eos compononts from some other build.  
+   - Ensure all the required services are running  
+     $ `for service in slapd haproxy s3authserver lnet; do echo "$service"; salt '*' service.status $service; done`  
+     This should return True for all the services on both the nodes.  
+   - Create checkpoint files to ensure that deploy-eos skips installing the third party components  
+     $ `salt 'eosnode-1' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-1.lustre"; salt 'eosnode-2' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-2.lustre"  
+   - Run deploy-eos to install the eos components with target_build mentioned in release.sls  
+     $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
+
+## Teardown all components at once  (This will remove all the EOS components including third party packages)
 To teardown all components i.e. entire system at once, execute  
 $ `salt '*' state.apply components.teardown`
 
-## Teardown the installed EOS components individually
+## Teardown the installed EOS components individually (For Advanced users)
+
+[Uninstall Existing build](../Dev_Guide/Build upgrade on Hardware nodes)
 
 **Execute the following command(s) to tear down the eos components one by one:**  
 ### Remove Management stack
@@ -27,6 +43,8 @@ $ `salt '*' state.apply components.csm.teardown`
 
 $ `salt '*' state.apply components.sspl.teardown`
 ### Remove Data stack
+$ `salt '*' state.apply components.ha.ees_ha.teardown`
+
 $ `salt '*' state.apply components.hare.teardown`
 
 $ `salt '*' state.apply components.s3server.teardown`
