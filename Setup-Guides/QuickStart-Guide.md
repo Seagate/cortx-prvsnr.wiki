@@ -273,7 +273,7 @@ Before running the commands, please take a look at the known issues:
      **NOTE:** You may want to check [this known issue](Known-issues-for-deploy-eos#known-issue-4)
 
 # Teardown EOS  
-  Follow [this guide](EOS-Teardown-Guide) to teardown EOS components.  
+  Follow [this guide](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide) to teardown EOS components.  
 # S3client setup  
   Follow [this guide](Dev_Guide/Client-Setup) for s3client setup  
 # Single Node Setup  
