@@ -1,4 +1,4 @@
-[[ TOC ]]
+
 # Teardown the installed EOS components & reinstall with new build.  
   Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
   This could be achieved either for entire system or for each component individually.
