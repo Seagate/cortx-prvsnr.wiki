@@ -13,6 +13,8 @@ The objective shall be to
 * [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
 * [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
+# Demo Videos
+* Check [these](Demo_Videos) demo videos  
 # Known issues
 * [deploy-eos](Known-issues-for-deploy-eos)
 # Miscellaneous Guides
