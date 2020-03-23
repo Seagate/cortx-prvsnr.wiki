@@ -32,9 +32,11 @@
      $ `salt 'eosnode-1' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-1.lustre"; salt 'eosnode-2' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-2.lustre"`  
    * Install corosync-pacemaker components  
      $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && salt '*' state.apply components.ha.corosync-pacemaker`  
+   * Clean yum cache data  
+     $ `yum clean packages; yum clean headers; yum clean metadata; yum clean all; rm -rf /var/cache/yum`  
    * Run deploy-eos to install the eos components with target_build mentioned in release.sls  
      $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
-
+     **Note:If deploy-eos fails for package installation, run manual salt commands to install component by component**  
    * Check if the cluster is started  
      $`pcs cluster status`  
    * Check if all the services in cluster are running  
