@@ -10,7 +10,7 @@ The objective shall be to
 # Setup Guides
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
-* [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
+* [Teardown EOS](./Miscellaneous Guides/Teardown Steps)
 * [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
 # Demo Videos
