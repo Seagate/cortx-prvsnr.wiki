@@ -10,13 +10,13 @@ The objective shall be to
 # Setup Guides
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
+* [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
 * [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
 # Known issues
 * [deploy-eos](Known-issues-for-deploy-eos)
 # Miscellaneous Guides
 * [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
-* [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
 * [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
 
 
