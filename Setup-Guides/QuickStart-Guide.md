@@ -272,7 +272,8 @@ Before running the commands, please take a look at the known issues:
      ```
      **NOTE:** You may want to check [this known issue](Known-issues-for-deploy-eos#known-issue-4)
 
-# 
+# Teardown EOS  
+  Follow [this guide](Dev_Guide/Client-Setup) to teardown EOS components.  
 # Single Node Setup  
 The single node setup is not support till further notice.
 The guide can however be referred [here](SIngle-node-setup)
