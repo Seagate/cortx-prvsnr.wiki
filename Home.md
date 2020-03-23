@@ -8,7 +8,6 @@ The objective shall be to
 *  To act as single source of truth, reducing confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
 # Setup Guides
-* [Prerequisites](Setup-Guides/Prerequisites)
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
 * [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
