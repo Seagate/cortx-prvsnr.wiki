@@ -19,6 +19,8 @@
     - for node-2  
     $ `ssh eosnode-2 "rm -rf /opt/seagate/eos-prvsnr/generated_configs/eosnode-2*.*"`  
    - Reboot both the nodes  
+    $`salt '*' cmd.run "shutdown -r now"`  
+
   *  Reinstall EOS components with new build
    - Update new target_build (if needed)  
      ```
