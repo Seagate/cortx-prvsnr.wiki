@@ -31,43 +31,57 @@
    - Run deploy-eos to install the eos components with target_build mentioned in release.sls  
      $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
-# Teardown all components at once  (This will remove all the EOS components including third party packages)
-To teardown all components i.e. entire system at once, execute  
-$ `salt '*' state.apply components.teardown`
+   - Check if the cluster is started  
+     $`pcs cluster status`  
+   - Check if all the services in cluster are running  
+     $`pcs status`  
+
+**DONE**
+
+
+# Teardown all components at once  
+  **NOTE: This will remove all the EOS components including third party packages**
+
+  * To teardown all components i.e. entire system at once, execute  
+    $ `salt '*' state.apply components.teardown`
 
 # Teardown the installed EOS components individually (For Advanced users)
+
+  **NOTE: Removing individual components one by one will break the EOS cluster run only if you know what you are doing**  
 
 [Uninstall Existing build](../Dev_Guide/Build upgrade on Hardware nodes)
 
 **Execute the following command(s) to tear down the eos components one by one:**  
-### Remove Management stack
-$ `salt '*' state.apply components.csm.teardown`
 
-$ `salt '*' state.apply components.sspl.teardown`
-### Remove Data stack
-$ `salt '*' state.apply components.ha.ees_ha.teardown`
+  * Remove Management stack  
+    $ `salt '*' state.apply components.csm.teardown`
 
-$ `salt '*' state.apply components.hare.teardown`
+    $ `salt '*' state.apply components.sspl.teardown`
 
-$ `salt '*' state.apply components.s3server.teardown`
+  * Remove Data stack  
+    $ `salt '*' state.apply components.ha.ees_ha.teardown`
 
-$ `salt '*' state.apply components.eoscore.teardown`
+    $ `salt '*' state.apply components.hare.teardown`
 
-### Remove pre-reqs
-$ `salt '*' state.apply components.ha.haproxy.teardown`
+    $ `salt '*' state.apply components.s3server.teardown`
 
-$ `salt '*' state.apply components.ha.corosync-pacemaker.teardown`
+    $ `salt '*' state.apply components.eoscore.teardown`
 
-$ `salt '*' state.apply components.misc_pkgs.openldap.teardown`
+  * Remove pre-reqs  
+    $ `salt '*' state.apply components.ha.haproxy.teardown`
 
-$ `salt '*' state.apply components.misc_pkgs.statsd.teardown`
+    $ `salt '*' state.apply components.ha.corosync-pacemaker.teardown`
 
-$ `salt '*' state.apply components.misc_pkgs.rabbitmq.teardown`
+    $ `salt '*' state.apply components.misc_pkgs.openldap.teardown`
 
-$ `salt '*' state.apply components.misc_pkgs.nodejs.teardown`
+    $ `salt '*' state.apply components.misc_pkgs.statsd.teardown`
 
-$ `salt '*' state.apply components.misc_pkgs.kibana.teardown`
+    $ `salt '*' state.apply components.misc_pkgs.rabbitmq.teardown`
 
-$ `salt '*' state.apply components.misc_pkgs.elasticsearch.teardown`
+    $ `salt '*' state.apply components.misc_pkgs.nodejs.teardown`
 
-$ `salt '*' state.apply components.misc_pkgs.build_ssl_cert_rpms.teardown`
+    $ `salt '*' state.apply components.misc_pkgs.kibana.teardown`
+
+    $ `salt '*' state.apply components.misc_pkgs.elasticsearch.teardown`
+
+    $ `salt '*' state.apply components.misc_pkgs.build_ssl_cert_rpms.teardown`
