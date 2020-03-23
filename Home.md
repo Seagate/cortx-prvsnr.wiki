@@ -11,7 +11,6 @@ The objective shall be to
 * [Prerequisites](Setup-Guides/Prerequisites)
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
-* [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
 * [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
 # Known issues
@@ -19,5 +18,6 @@ The objective shall be to
 # Miscellaneous Guides
 * [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
 * [Teardown Steps](./Miscellaneous Guides/Teardown Steps)
+* [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
 
 
