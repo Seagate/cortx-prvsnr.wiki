@@ -14,7 +14,10 @@
    - Ensure that all eos packages are removed:  
     $ `rpm -qa | grep -E "mero|s3server|eos-hare|sspl|csm"`  
    - Remove checkpoint flag files   
-    $ `salt '*' cmd.run "rm –rf /opt/seagate/eos-prvsnr/generated_configs/eosnode*.*"`  
+    - for node-1  
+    $ `rm -rf /opt/seagate/eos-prvsnr/generated_configs/eosnode*`  
+    - for node-2  
+    $ `ssh eosnode-2 "rm -rf /opt/seagate/eos-prvsnr/generated_configs/eosnode-2*.*"`  
    - Reboot both the nodes  
   *  Reinstall EOS components with new build
    - Update new target_build (if needed)  
