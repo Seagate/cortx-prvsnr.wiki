@@ -36,7 +36,7 @@
    - Check if all the services in cluster are running  
      $`pcs status`  
 
-** The pcs status should show all the services started and cluster online**
+**The pcs status should show all the services started and cluster online**
 
 
 # Teardown all components at once  
