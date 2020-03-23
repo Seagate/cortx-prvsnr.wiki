@@ -5,7 +5,7 @@
   This could be achieved either for entire system or for each component individually.
 
 # Reinstall EOS components selectively with new build
-  * Remove existing EOS components 
+* Remove existing EOS components 
    - Stop the pcs cluster  
     $ `pcs cluster stop --force`  
    - teardown ha & IO components  
@@ -21,24 +21,24 @@
    - Reboot both the nodes  
     $`salt '*' cmd.run "shutdown -r now"`  
 
-  *  Reinstall EOS components with new build
-   - Update new target_build (if needed)  
+-  Reinstall EOS components with new build
+   * Update new target_build (if needed)  
      ```
      $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls | grep target_build
      target_build: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1169/  
      ```
      update the target_build in above file, if you want to install eos compononts from some other build.  
-   - Ensure all the required services are running  
+   * Ensure all the required services are running  
      $ `for service in slapd haproxy s3authserver lnet; do echo "$service"; salt '*' service.status $service; done`  
      This should return True for all the services on both the nodes.  
-   - Create checkpoint files to ensure that deploy-eos skips installing the third party components  
+   * Create checkpoint files to ensure that deploy-eos skips installing the third party components  
      $ `salt 'eosnode-1' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-1.lustre"; salt 'eosnode-2' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-2.lustre"  
-   - Run deploy-eos to install the eos components with target_build mentioned in release.sls  
+   * Run deploy-eos to install the eos components with target_build mentioned in release.sls  
      $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
-   - Check if the cluster is started  
+   * Check if the cluster is started  
      $`pcs cluster status`  
-   - Check if all the services in cluster are running  
+   * Check if all the services in cluster are running  
      $`pcs status`  
 
 **The pcs status should show all the services started and cluster online**
