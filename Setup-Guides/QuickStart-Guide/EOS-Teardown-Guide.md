@@ -9,7 +9,7 @@
    - Stop the pcs cluster  
     $ `pcs cluster stop --force`  
    - teardown ha & IO components  
-    $ `salt '*' state.apply components.csm.teardown; salt '*' state.apply components.sspl.teardown; salt '*' state.apply components.ha.ees_ha.teardown; salt '*' state.apply components.ha.corosync-pacemaker.teardown; salt '*' state.apply components.hare.teardown; salt '*' state.apply components.s3server.teardown; salt '*' state.apply components.eoscore.teardown`
+    $ `salt '*' state.apply components.csm.teardown; salt '*' state.apply components.sspl.teardown; salt '*' state.apply components.ha.ees_ha.teardown; salt '*' state.apply components.ha.corosync-pacemaker.teardown; salt '*' state.apply components.hare.teardown; salt '*' state.apply components.hare.teardown; salt '*' state.apply components.eoscore.teardown`
 
    - Ensure that all eos packages are removed:  
     $ `rpm -qa | grep -E "mero|s3server|eos-hare|sspl|csm"`  
