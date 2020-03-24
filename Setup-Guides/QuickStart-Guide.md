@@ -4,7 +4,7 @@
   If you want to reinstall the OS (RHEL 7.7) on the nodes in Pune lab, please follow [this guide](Re-Image-pune-system)  
 
 # Prerequisites
-Also check [these prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
+Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
   * [ ] For LCO Lab nodes check this [this](Known-issues-for-deploy-eos#known-issue-8) known issue#8
   * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
     Use: `lsb-release -a` command.
