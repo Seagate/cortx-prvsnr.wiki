@@ -1,9 +1,10 @@
 # Known issues  
 
-## **Known Issue 1**:  
+## Known Issue 1
 
 **Problem:**  
-  Minions timeout during deploy-eos execution & the deploy-eos command exits with error "Minion did not return. [No response]"  
+  Minions timeout during deploy-eos execution & the deploy-eos command exits with error "Minion did not return. [No response]"
+
 **Description:**  
   Some salt components (e.g. components.system) take longer time to execute during deploy-eos and the deploy-eos exits with following message:  
   ```
@@ -22,11 +23,12 @@
   [root@sm26-r19 ~]#
   ``` 
   This is a timing issue as default timeout set for salt commands to wait for minions was 5 minutes.
-  Provisioner has made the changes to make it to 10 minutes, still on some systems (depending upon the configuration) if the minion is not able to apply the component within 10 minutes the above error is seen.  
+  Provisioner has made the changes to make it to 10 minutes, still on some systems (depending upon the configuration) if the minion is not able to apply the component within 10 minutes the above error is seen.
+
 **Solution:**  
   The solution is to rerun the command again.
 
-## **Known Issue 2**:
+## Known Issue 2
 
 **Problem:**  
    At the end of setup-provisioner, the command appears hung while updating the salt mines.  
@@ -50,11 +52,12 @@
    ```
    Should return True for both the nodes
 
-## **Known Issue 3**:
+## Known Issue 3
 
 **Problem:**  
-  s3 endpoints points to wrong ip in */etc/hosts*  
-**Description**:  
+  s3 endpoints points to wrong ip in */etc/hosts*
+
+**Description:**
   After cluster ip feature is added, the s3 endpoints (*s3.seagate sts.seagate.com iam.seagate.com 
   sts.cloud.seagate.com*) need to point to cluster ip on both the nodes but they point to data interface ip.  
 
@@ -72,21 +75,23 @@
  ``` 
 **NOTE:** The above line will already be there in */etc/hosts* just update it with cluster ip.
 
-## **Known Issue 4**:
+## Known Issue 4
 
 **Problem:**  
-  `pcs status` shows some services under *Failed Resource Action*  
-**Description**:  
+  `pcs status` shows some services under *Failed Resource Action*
+
+**Description:**
   After the cluster is deployed successfully and all the eos services are listed as 'started' a few services are listed uneder "Failed Resource Action"
 
 **Solution:**  
   They are harmless for now and they will get removed as part of HA milestone 3 (M3).
 
-## **Known Issue 5**:  
+## Known Issue 5
 
 **Problem:**  
- deploy-eos fails during provisioning of HA component.   
-**Description**:  
+ deploy-eos fails during provisioning of HA component.
+
+**Description:**
   deploy-eos fails with following error:  
   ```
   ----------
@@ -120,7 +125,7 @@
                   CIB updated
                   Preparing Hare configuration files...
   ```  
-  This is a config issue and finding a root cause is in progress.  
+  This is a config issue and finding a root cause is in progress *(XXX Jira link?)*. 
   There is a workaround available:   
 
 **Solution:**  
@@ -143,13 +148,13 @@
   salt '*' state.apply components.ha.ees_ha
   ```
 
-## **Known Issue 6**:  
+## Known Issue 6
 
 **Problem:**  
  [EOS-6325](https://jts.seagate.com/browse/EOS-6325)  
  deploy-eos fails during provisioning of HA component.   
 
-**Description**:  
+**Description:**
   deploy-eos fails with following error:  
   ```
   ----------
@@ -183,8 +188,7 @@
 
                   mount: special device /dev/disk/by-id/dm-name-mpathp2 does not exist
   ```  
-  This is [known issue with multipath](https://access.redhat.com/solutions/227073) on Rehad based systems  
-   
+  This is [known issue with multipath](https://access.redhat.com/solutions/227073) on Rehad based systems
   
 **Solution:**  
   This will be fixed in Provisioning soon to forcefully detect the path of the multipath devices.  
@@ -211,20 +215,19 @@
   Run deploy-eos command to continue installing the rest of the components  
   $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
-  
-## **Known Issue 7**:  
+## Known Issue 7
 
 **Problem:**  
  after deploy-eos is run successfuly service haproxy remains in failed state.   
 
-**Description**:  
+**Description:**
   [EOS-6369](https://jts.seagate.com/browse/EOS-6369)
   deploy-eos runs successfully but due to the issue mentioned above EOS-6369 the haproxy service remains in failed state.
 
-**Solution:**. 
+**Solution:** 
   restart the haproxy service on both nodes using following command, run this on primary node:  
   $`salt '*' service.start haproxy`  
 
-## **Known Issue 8**:
+## Known Issue 8
 [EOS-5922](https://jts.seagate.com/browse/EOS-5922) issue is a blocker for LCO lab nodes. `cluster_ip` parameter can't be set in cluster.sls.  
 Please check status this issue before doing provisioning.
