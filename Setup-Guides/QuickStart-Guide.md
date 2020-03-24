@@ -5,7 +5,7 @@
 
 # Prerequisites
 Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
-  * [ ] For LCO Lab nodes check this [this](Known-issues-for-deploy-eos#known-issue-8) known issue#8
+  * [ ] For LCO Lab nodes check [Known Issue #8](Known-issues-for-deploy-eos#known-issue-8)
   * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
     Use: `lsb-release -a` command.
   * [ ] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
@@ -39,7 +39,7 @@ Before running the commands, please take a look at the known issues:
 
 1.  Identify the Primary node for setup  
 1.  Execute setup-provisioner script  **from primary node**  
-    **NOTE**: Check [this](Known-issues-for-deploy-eos#known-issue-2) known issue#2 before you proceed
+    **NOTE**: Check [Known Issue #2](Known-issues-for-deploy-eos#known-issue-2) before you proceed
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
@@ -269,7 +269,7 @@ Before running the commands, please take a look at the known issues:
        pcsd: active/enabled
 
      ```
-     **NOTE:** You may want to check [this known issue](Known-issues-for-deploy-eos#known-issue-4)
+     **NOTE:** You may want to check [Known Issue #4](Known-issues-for-deploy-eos#known-issue-4)
 
 # Teardown EOS  
   Follow [this guide](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide) to teardown EOS components.  
