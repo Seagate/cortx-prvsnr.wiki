@@ -1,4 +1,4 @@
-# Known issues  
+# Known EOS deployment issues
 
 ## Known Issue 1
 
