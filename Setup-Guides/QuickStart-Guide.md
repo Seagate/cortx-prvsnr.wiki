@@ -9,7 +9,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
   * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
     Use: `lsb-release -a` command.
   * [ ] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
-  * [ ] Ensure that **SAS connections** from controllers to servers are **NOT cross connected**.  
+  * [ ] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.
     This can be done via controller web-interface on "Mappings" page.  
   * [ ] Ensure that `hostname -f` returns **long hostnames** (FQDNs) e.g. sm10-r22.pun.seagate.com & **NOT** sm10-r20  
