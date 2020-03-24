@@ -11,7 +11,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
   * [ ] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
   * [ ] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.
-    This can be done via controller web-interface on "Mappings" page.  
+    This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
   * [ ] Ensure that `hostname -f` returns **long hostnames** (FQDNs) e.g. sm10-r22.pun.seagate.com & **NOT** sm10-r20  
     Use `hostnamectl set-hostname <fqdn>` command to change it. Check is incorporated to `eos-install-prereqs.sh`
   * [ ] Run eos-eos-prereqs script  **on both nodes**  
