@@ -82,6 +82,8 @@ Before running the commands, please take a look at the known issues:
       *  Update this network details under network section for both the nodes in cluster.sls  
           
          **NOTE**: Update only the fields shown with <-----  
+         **NOTE**: For LCO Lab nodes there is no IP for cluster_ip parameter. Assign unused IP address from public data network (172.16). It should not conflict with existing IP addresses.   
+         **NOTE**: For LCO lab nodes all other IP addresses may be **kept** `null` - DHCP will be used to assign addresses.  
          $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
          ```
          cluster:  
@@ -153,6 +155,7 @@ Before running the commands, please take a look at the known issues:
         5: enp175s0f1  inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\ valid_lft forever preferred_lft forever
       ```    
       **NOTE**: Ensure that same interfaces on the other node also got updated similarly.  
+      **NOTE**: Run `ip r` and check that there is only one default gateway entry present. Gateway to public management network is expected. Remove other default gateways if needed.  
    
 1.  Deploy the EOS cluster components and bootstrap the cluster. 
     * Check [Known Issue #9](Known-issues-for-deploy-eos#known-issue-9) before you proceed   
