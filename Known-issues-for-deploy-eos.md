@@ -231,3 +231,11 @@
 ## Known Issue 8
 [EOS-5922](https://jts.seagate.com/browse/EOS-5922) issue is a blocker for LCO lab nodes. `cluster_ip` parameter can't be set in cluster.sls.  
 Please check status this issue before doing provisioning.
+
+
+## Known Issue 9
+Valid at least for LCO Lab nodes.  
+It was found that enabled puppet agent causes `/etc/yum.repo.d` directory to be cleaned at arbitrary moment during deploy.    
+It leads to deploy fail when some random package can't be installed due to missing dependencies - in fact - missing repos.  
+Workaround:  
+Call `systemctl stop puppet.service` once system is successfully loaded.  
