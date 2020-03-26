@@ -130,10 +130,6 @@ Before running the commands, please take a look at the known issues:
       password: 'passwd'  <--------
    ```
    save and close the clustre.sls file  
-1. Refresh the in memory salt pillar data and sync up the custom salt modules on both the nodes  
-        $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  
-
-    This is required after any salt pillar file is modified.  
 
 1.  Setup private & public data network   
     Following command  
@@ -165,10 +161,6 @@ Before running the commands, please take a look at the known issues:
         hostname: sm11-r20.pun.seagate.com
       [root@sm10-r20 components]# 
       ```
-
-    - Refresh salt in memory pillar data  
-    $ `salt '*' saltutil.refresh_pillar; salt '*' saltutil.sync_all`  
-
     - Run deploy-eos  
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`   
 
