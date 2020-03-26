@@ -39,7 +39,8 @@ Before running the commands, please take a look at the known issues:
 
 1.  Identify the Primary node for setup  
 1.  Execute setup-provisioner script  **from primary node**  
-    **NOTE**: Check [Known Issue #2](Known-issues-for-deploy-eos#known-issue-2) before you proceed
+    **NOTE**: Check [Known Issue #2](Known-issues-for-deploy-eos#known-issue-2) before you proceed  
+    **NOTE**: Check [Known Issue #9](Known-issues-for-deploy-eos#known-issue-9) before you proceed  
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
@@ -153,7 +154,8 @@ Before running the commands, please take a look at the known issues:
       ```    
       **NOTE**: Ensure that same interfaces on the other node also got updated similarly.  
    
-1.  Deploy the EOS cluster components and bootstrap the cluster.  
+1.  Deploy the EOS cluster components and bootstrap the cluster. 
+    * Check [Known Issue #9](Known-issues-for-deploy-eos#known-issue-9) before you proceed   
     * [ ] Ensure that hostnames in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls are FQDNs
       ```
       [root@sm10-r20 components]# grep -i hostname /opt/seagate/eos-prvsnr/pillar/components/cluster.sls
