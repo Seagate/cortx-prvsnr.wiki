@@ -48,11 +48,13 @@ Before running the commands, please take a look at the known issues:
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm10-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1025/`
     
 1.  Update storage devices (LUNs) in cluster.sls  
+    **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
 
     **NOTE**: Checklist  
     * [ ]  Ensure volumes are created on storage and are available for multipath config (both nodes should display 16 devices)
     * [ ]  Ensure SAS cabling is in place and functional
 
+    **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
     $ `salt "*" state.apply components.system.storage.multipath`    
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
@@ -135,12 +137,15 @@ Before running the commands, please take a look at the known issues:
    save and close the clustre.sls file  
 
 1.  Setup private & public data network   
+      **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
     Following command  
      1. Assigns the static IP address provided for public data nw interface in cluster.sls i.e. *enp175s0f0* in this case  
      1. Generates and assigns the ip address to private data network interface (second interface provided in cluster.sls) in 192.168.0.0 network      
      1. Updates the roaming ip addresses for both the nodes in cluster.sls      
 
+    **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
     $ `salt "*" state.apply components.system.network.direct`  
+
     On successful run on this command, ensure    
     * [ ] roaming_ip is updated in cluster.sls   
       ```
