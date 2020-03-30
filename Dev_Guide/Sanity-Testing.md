@@ -15,7 +15,7 @@ $ `echo "state=active" > /var/eos/sspl/data/state.txt && PID=$(/sbin/pidof -s /u
 
 ### S3 Sanity Testing  
  
-$ /opt/seagate/s3/scripts/s3-sanity-test.sh
+$ `/opt/seagate/s3/scripts/s3-sanity-test.sh`
 
 
 ### Mero & Halon Sanity testing
