@@ -4,7 +4,7 @@
 
 ### CSM Sanity Testing  
 $ `csm_test -f /opt/seagate/eos/csm/test/test_data/args.yaml -t /opt/seagate/eos/csm/test/plans/self_test.pln`  
-##### Hit this in Browser:  
+##### Check this url in Browser:  
 $ `https://smc35-m09.mero.colo.seagate.com:28100/#/login`  
 **NOTE: Replace the smc35-m09 with your hostname in the url above**.   
 
