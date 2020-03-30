@@ -6,7 +6,7 @@
 $ `csm_test -f /opt/seagate/eos/csm/test/test_data/args.yaml -t /opt/seagate/eos/csm/test/plans/self_test.pln`  
 ##### Hit this in Browser:  
 $ `https://smc35-m09.mero.colo.seagate.com:28100/#/login`  
-`NOTE:` It depends on your node name. `[ smc35-m09.mero.colo.seagate.com ]`  
+**NOTE: Replace the smc35-m09 with your hostname in the url above**.   
 
 ### SSPL Sanity Testing
 
