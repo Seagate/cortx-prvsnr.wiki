@@ -15,6 +15,12 @@ $ `echo "state=active" > /var/eos/sspl/data/state.txt && PID=$(/sbin/pidof -s /u
 
 ### S3 Sanity Testing  
  
+$ `salt '*' state.apply components.s3clients`  
+
+##### Update the s3client pillar with `Cluster IP`.
+
+$ `/opt/seagate/eos-prvsnr/pillar/components/s3clients.sls`   
+
 $ `/opt/seagate/s3/scripts/s3-sanity-test.sh`
 
 
