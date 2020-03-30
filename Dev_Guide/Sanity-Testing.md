@@ -2,84 +2,16 @@
 
 # Sanity Testing
 
+### CSM Sanity Testing  
+$ `csm_test -f /opt/seagate/eos/csm/test/test_data/args.yaml -t /opt/seagate/eos/csm/test/plans/self_test.pln`  
+##### Hit this in Browser:  
+$ `https://smc35-m09.mero.colo.seagate.com:28100/#/login`  
+`NOTE:` It depends on your node name. `[ smc35-m09.mero.colo.seagate.com ]`  
+
 ### SSPL Sanity Testing
-http://ci-storage.mero.colo.seagate.com/releases/eos/    
-**[ Make sure which Sprint Build you want to take ]**  
 
-* Changing defaults.yaml file video.   
-  * https://drive.google.com/drive/folders/1bOav7abzlzMPVOFD6-UeFCxSxGc76pOC
-
->  This also installs and runs sspl sanity test suite
-
-> * NOTE: You can check installed RPM'S with this commands `rpm -qa |grep` **Your rpm name**
->
-> * Runs these commands (Execution of sspl sanity test suite)  
- 
-> $ `sudo /opt/seagate/eos/sspl/sspl_init`       
-> $ `sudo systemctl start sspl-ll`     
-> $ `pip3.6 install flask==1.1.1`  
-> $ `cd /opt/seagate/eos/sspl/sspl_test`  
-> $ `sudo ./run_tests.sh`   
+$ `echo "state=active" > /var/eos/sspl/data/state.txt && PID=$(/sbin/pidof -s /usr/bin/sspl_ll_d) && sh /opt/seagate/eos/sspl/sspl_test/run_tests.sh`    
   
-
->  Note: If you want to Reset `sspl` component use the command given below:  
-	$ salt-call state.apply components.sspl.teardown
-
-### Mero & Halon Sanity testing
-$ `hctl mero status`
-
-* NOTE: You need to make `yaml` file before doing given below steps.  
-`sanity_io.yaml`
-```
-CrateConfig_Sections: [MERO_CONFIG, WORKLOAD_SPEC]
-
-MERO_CONFIG:
-   MERO_LOCAL_ADDR: 172.19.10.101@tcp:12345:41:302  
-   MERO_HA_ADDR: 172.19.10.101@tcp:12345:34:101
-   CLOVIS_PROF: <0x7000000000000001:0x6d>  # Profile
-   LAYOUT_ID: 1                     # Defines the UNIT_SIZE
-   IS_OOSTORE: 1                    # Is oostore-mode?
-   IS_READ_VERIFY: 0                # Enable read-verify?
-   CLOVIS_TM_RECV_QUEUE_MIN_LEN: 16 # Minimum length of the receive queue
-   CLOVIS_MAX_RPC_MSG_SIZE: 65536   # Maximum rpc message size
-   CLOVIS_PROCESS_FID: <0x7200000000000001:0xd>
-   CLOVIS_IDX_SERVICE_ID: 1
-
-LOG_LEVEL: 4  # err(0), warn(1), info(2), trace(3), debug(4)
-
-WORKLOAD_SPEC:               # Workload specification section
-   WORKLOAD:                 # First Workload
-      WORKLOAD_TYPE: 1       # Index(0), IO(1)
-      WORKLOAD_SEED: tstamp  # SEED to the random number generator
-      OPCODE: 3              # CREATE(0), DELETE(1), READ(2), WRITE(3)
-      CLOVIS_IOSIZE: 4k      # Total Size of IO to perform per object
-      BLOCK_SIZE: 4k         # In N+K conf set to (N * UNIT_SIZE) for max perf
-      BLOCKS_PER_OP: 1       # Number of blocks per Clovis operation
-      MAX_NR_OPS: 1          # Max concurrent operations per thread
-      NR_OBJS: 1024           # Number of objects to create by each thread
-      NR_THREADS: 1          # Number of threads to run in this workload
-      RAND_IO: 1             # Random (1) or sequential (0) IO?
-      MODE: 1                # Synchronous=0, Asynchronous=1
-      THREAD_OPS: 0          # All threads write to the same object?
-      NR_ROUNDS: 1           # Number of times this workload is run
-      EXEC_TIME: unlimited   # Execution time (secs or "unlimited")
-      SOURCE_FILE: /tmp/128M # Source data file
-```
-
-* In the above file, change these lines with local IP address:
-> MERO_LOCAL_ADDR: `127.0.0.1`@tcp:12345:41:302      
-> MERO_HA_ADDR: `127.0.0.1`@tcp:12345:34:101  
-
-> CLOVIS_PROF: <0x7000000000000001:0x57>  # Profile  
-Note :-   `profile:    0x7000000000000001:0x57`
- 
-> CLOVIS_PROCESS_FID: `<0x7200000000000001:0x20>`  
-Note :- `0x7200000000000001:0x20`  127.0.0.1@tcp:12345:34:101 halon
-
-`$ dd if=/dev/urandom of=/tmp/128M bs=1M count=128`  
-`$ m0crate -S sanity_io.yaml -U`  
-> Note: If you want to Reset `mero` component use the command given below:  
-	$ salt-call state.apply components.mero.teardown  
 
 ### S3 Sanity Testing
 * Create S3 IAM Account  
@@ -144,8 +76,5 @@ $ `s3cmd -c /root/.s3cfg rb s3://seagate`
 > Note: If you want to Reset `s3server` component use the command given below:  
 	$ salt-call state.apply components.s3server.teardown  
 
-### CSM Sanity Testing  
-$ `csm_test -f /opt/seagate/eos/csm/test/test_data/args.yaml -t /opt/seagate/eos/csm/test/plans/self_test.pln`  
-### Hit this in Browser:  
-$ `https://smc35-m09.mero.colo.seagate.com:28100/#/login`  
-`NOTE:` It depends on your node name. `[ smc35-m09.mero.colo.seagate.com ]`
+### Mero & Halon Sanity testing
+TBD  
