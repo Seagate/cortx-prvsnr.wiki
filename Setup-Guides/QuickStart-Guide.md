@@ -1,5 +1,9 @@
 [[_TOC_]]
 
+# Required documents:
+* [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/r/personal/pradeep_gothoskar_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7Bf3cd0857-848c-4bf6-97fd-1003309c02bd%7D&action=view&activeCell=%27Dev%27!C9&wdInitialSession=fe93460b-3fed-4f12-a27f-d1c5893d5f14&wdRldC=1) - source of Cluster Virtual IP addresses for LCO Lab nodes.
+* [LCO Lab Systems](https://docs.google.com/spreadsheets/d/1mFF53wupNj5L-2U7ieoMgvoG6k5MaC5Byf8DyOtZCcY/edit#gid=551105449) - source of information about LCO Lab nodes: controller/ipmi credentials.
+
 # Re-image the server nodes in Pune Lab.  
   If you want to reinstall the OS (RHEL 7.7) on the nodes in Pune lab, please follow [this guide](Re-Image-pune-system)  
 
@@ -84,12 +88,12 @@ Before running the commands, please take a look at the known issues:
       *  Update this network details under network section for both the nodes in cluster.sls  
           
          **NOTE**: Update only the fields shown with <-----  
-         **NOTE**: For LCO Lab nodes there is no IP for cluster_ip parameter. Assign unused IP address from public data network (172.16). It should not conflict with existing IP addresses.   
+         **NOTE**: Use documents from [required documents](#required-documents) section to determine parameters for your cluster.  
          **NOTE**: For LCO lab nodes all other IP addresses may be **kept** `null` - DHCP will be used to assign addresses.  
          $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
          ```
          cluster:  
-             cluster_ip: 172.19.220.10         <------------ put in the static ip provided by infra team  
+             cluster_ip: 172.19.220.10         <------------ put in the static ip for public data network provided by infra team  
              type: ees                           # single/ees/ecs  
              node_list:  
                  - eosnode-1  
