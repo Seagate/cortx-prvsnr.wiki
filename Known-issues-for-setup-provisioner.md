@@ -3,7 +3,7 @@
 ## Known Issue 1
 
 **Problem:**  
-  setup-provisioner script fails with Permission denied error
+  setup-provisioner script fails with `Permission denied` error
 
 **Description:**
   Installing eos-prvsnr-cli rpm multiple times corrupts the ssh configuration.  
