@@ -16,6 +16,7 @@ The objective shall be to
 # Demo Videos
 * Check [these](Demo_Videos) demo videos  
 # Known issues
+* [setup-provisioner](Known-issues-for-setup-provisioner)
 * [deploy-eos](Known-issues-for-deploy-eos)
 # Miscellaneous Guides
 * [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
