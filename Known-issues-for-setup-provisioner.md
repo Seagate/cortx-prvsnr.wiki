@@ -26,4 +26,4 @@
   Permission denied (publickey,gssapi-keyex,gssapi-with-mic,password,keyboard-interactive).
   ```
 **Solution:**  
-  remove existing eos-prvsnr-cli rpm and install a new one, do not update the existing one.
+  Remove existing eos-prvsnr-cli rpm and install a new one, do not update the existing one.
