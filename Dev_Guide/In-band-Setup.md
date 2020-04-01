@@ -37,7 +37,14 @@ stream-id = 2
 systemctl enable scsi-network-relay 
 systemctl start scsi-network-relay 
 ```
- 
+
+## Connecting Over SOCKv5 Proxy
+### On User System Bash Terminal
+Use command: `ssh -D 4000 -q -C -N root@sm18-r20.pun.seagate.com`
+
+### In Firefox Settings - Configure
+![firefox_settings](uploads/bb578dcd6b3d3acdad7ceddf75205052/firefox_settings.JPG)
+
 # Reference:  
 https://sites.google.com/a/seagate.com/rss-host-software/home/scsi-network-relay 
  
