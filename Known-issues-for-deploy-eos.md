@@ -3,30 +3,31 @@
 ## Known Issue 1
 
 **Problem:**  
-  Minions timeout during deploy-eos execution & the deploy-eos command exits with error "Minion did not return. [No response]"
+  [EOS-6598](https://jts.seagate.com/browse/EOS-6598) aws s3 ls fails as openldap database does not sync across the nodes  
+  
 
 **Description:**  
-  Some salt components (e.g. components.system) take longer time to execute during deploy-eos and the deploy-eos exits with following message:  
+  Openldap ports need to be opened in the firewall.
+
   ```
-  [root@sm26-r19 ~]# sh /opt/seagate/eos-prvsnr/cli/deploy-eos
-  INFO: Updating salt pillar data
-  eosnode-1:
-      True
-  eosnode-2:
-      True
-  INFO: Applying 'components.system' for both nodes
-  eosnode-1:
-      Minion did not return. [No response]
-  eosnode-2:
-      Minion did not return. [No response]
-  ERROR: Minions returned with non-zero exit code
-  [root@sm26-r19 ~]#
+  [root@smc26-m10 .aws]# aws s3 ls
+  2020-03-30 04:36:33 seagatebucket
+  [root@smc26-m10 .aws]# aws s3 lsAn error occurred (InvalidAccessKeyId) when calling the ListBuckets operation: The 
+  AWS access key Id you provided does not exist in our records.
+  [root@smc26-m10 .aws]#
   ``` 
-  This is a timing issue as default timeout set for salt commands to wait for minions was 5 minutes.
-  Provisioner has made the changes to make it to 10 minutes, still on some systems (depending upon the configuration) if the minion is not able to apply the component within 10 minutes the above error is seen.
 
 **Solution:**  
-  The solution is to rerun the command again.
+  Until the fix is provided user following workaround:
+  ```
+  Run these from primary node
+
+  # salt ‘*’ cmd.run “firewall-cmd --zone=public --permanent --add-port=389/tcp”
+  # salt ‘*’ service.restart firewalld
+  # ssh eosnode-2 “systemctl restart salt-minion”
+  # salt ‘*’ test.ping
+  # salt ‘*’ service.restart slapd 
+  ```
 
 ## Known Issue 2
 
