@@ -17,7 +17,7 @@ $ `echo "state=active" > /var/eos/sspl/data/state.txt && PID=$(/sbin/pidof -s /u
  
 Update the s3client pillar with `Cluster IP`.
 
-$ vi `/opt/seagate/eos-prvsnr/pillar/components/s3clients.sls`   
+$ `vi /opt/seagate/eos-prvsnr/pillar/components/s3clients.sls`   
 
 $ `salt 'eosnode-1' state.apply components.s3clients`  
 
