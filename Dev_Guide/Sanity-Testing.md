@@ -10,16 +10,16 @@ $ `https://smc35-m09.mero.colo.seagate.com:28100/#/login`
 
 ### SSPL Sanity Testing
 
-$ `echo "state=active" > /var/eos/sspl/data/state.txt && PID=$(/sbin/pidof -s /usr/bin/sspl_ll_d) && sh /opt/seagate/eos/sspl/sspl_test/run_tests.sh`    
+$ `echo "state=active" > /var/eos/sspl/data/state.txt && PID=$(/sbin/pidof -s /usr/bin/sspl_ll_d) && kill -s SIGHUP $PID && sh /opt/seagate/eos/sspl/sspl_test/run_tests.sh`    
   
 
 ### S3 Sanity Testing  
  
+Update the s3client pillar with `Cluster IP`.
+
+$ vi `/opt/seagate/eos-prvsnr/pillar/components/s3clients.sls`   
+
 $ `salt 'eosnode-1' state.apply components.s3clients`  
-
-##### Update the s3client pillar with `Cluster IP`.
-
-$ `/opt/seagate/eos-prvsnr/pillar/components/s3clients.sls`   
 
 $ `/opt/seagate/s3/scripts/s3-sanity-test.sh`
 
