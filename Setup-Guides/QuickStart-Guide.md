@@ -51,15 +51,6 @@ Before running the commands, please take a look at the known issues:
     e.g. to install build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm10-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1025/`
     
-1.  Update storage devices (LUNs) in cluster.sls  
-    **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
-
-    **NOTE**: Checklist  
-    * [ ]  Ensure volumes are created on storage and are available for multipath config (both nodes should display 16 devices)
-    * [ ]  Ensure SAS cabling is in place and functional
-
-    **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
-    $ `salt "*" state.apply components.system.storage.multipath`    
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
    `/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
@@ -114,7 +105,7 @@ Before running the commands, please take a look at the known issues:
                          iface:   
                          - enp175s0f0         <--------------- first data network interface name  
                          - enp175s0f1         <--------------- second data network interface name
-                         ipaddr: 172.19.20.10   <----------- put in the public data nw static IP received from infra team
+                         ipaddr: 172.19.20.10   <----------- if DHCP is not enabled, put in the public data nw static IP received from infra team
                          netmask: 255.255.0.0   <----------- Can be updated depending on IP address.
                          roaming_ip:               # Keep blank will be populated by provisioner  
                          gateway_ip: null         # Gateway IP of network, leave it default value
@@ -135,36 +126,11 @@ Before running the commands, please take a look at the known issues:
       secondary_mc:
         ip: 127.0.0.1.    <-------- ip address of controller A
         port: 80
-      user: user          <--------
-      password: 'passwd'  <--------
+      user: manage          <--------
+      password: '!passwd'  <--------
    ```
    save and close the clustre.sls file  
 
-1.  Setup private & public data network   
-      **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
-    Following command  
-     1. Assigns the static IP address provided for public data nw interface in cluster.sls i.e. *enp175s0f0* in this case  
-     1. Generates and assigns the ip address to private data network interface (second interface provided in cluster.sls) in 192.168.0.0 network      
-     1. Updates the roaming ip addresses for both the nodes in cluster.sls      
-
-    **NOTE: Skip this step for build#1315 onwards, deploy-eos will take care of it.**  
-    $ `salt "*" state.apply components.system.network.direct`  
-
-    On successful run on this command, ensure    
-    * [ ] roaming_ip is updated in cluster.sls   
-      ```
-      $ grep roaming_ip /opt/seagate/eos-prvsnr/pillar/components/cluster.sls
-                  roaming_ip: 192.168.0.3
-                  roaming_ip: 192.168.0.4
-      ```
-    * [ ] Ensure that the interfaces mentioned in cluster.sls under data_nw section also got the ips assigned to them.  
-      ```
-      $ ip -o -h -4 addr | grep enp 
-        3: enp175s0f0  inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\ valid_lft forever preferred_lft forever
-        5: enp175s0f1  inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\ valid_lft forever preferred_lft forever
-      ```    
-      **NOTE**: Ensure that same interfaces on the other node also got updated similarly.  
-      **NOTE**: Run `ip r` and check that there is only one default gateway entry present. Gateway to public management network is expected. Remove other default gateways if needed.  
    
 1.  Deploy the EOS cluster components and bootstrap the cluster. 
     * Check [Known Issue #9](Known-issues-for-deploy-eos#known-issue-9) before you proceed   
