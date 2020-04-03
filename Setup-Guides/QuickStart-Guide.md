@@ -124,7 +124,7 @@ Before running the commands, please take a look at the known issues:
         ip: 127.0.0.1.    <-------- ip address of controller A
         port: 80
       secondary_mc:
-        ip: 127.0.0.1.    <-------- ip address of controller A
+        ip: 127.0.0.1.    <-------- ip address of controller B
         port: 80
       user: manage          <--------
       password: '!passwd'  <--------
