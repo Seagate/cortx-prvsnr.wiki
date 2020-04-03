@@ -31,7 +31,7 @@ Before running the commands, please take a look at the known issues:
   
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:  
     Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
-    `last_successful` directory contains last build.  
+    select the build# directory from this link.  
     **Note**: packages can update in the middle of manual provisioning leading to different packages installed on cluster nodes. Consider numbered builds as possible option.
 
 
