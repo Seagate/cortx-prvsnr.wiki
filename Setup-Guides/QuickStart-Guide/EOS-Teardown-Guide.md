@@ -1,22 +1,21 @@
 [[_TOC_]]  
 
-  Teardown the installed EOS components & reinstall with new build.  
   Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
   This could be achieved either for entire system or for each component individually.
+
+# Wipe out everything including provisioner packages:    
+  **WARNING: This will wipe out everything including salt and provisioner packages**  
+  * To wipe out everything at once, execute  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos && sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr && yum remove -y eos-prvsnr-cli`  
+    **NOTE:** There may be some failures, ignore them.  
+    - Check & confirm if everything is wiped out:  
+      $ `rpm -qa | grep -E "eos-core|s3server|eos-hare|sspl|csm|eos-prvsnr|salt"`  
 
 # Teardown all components at once  
   **NOTE: This will remove all the EOS components including third party packages**
 
   * To teardown all components i.e. entire system at once, execute:  
     $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos`  
-
-# Wipe out everything including provisioner packages:    
-  **NOTE: This will wipe out everything including salt and provisioner packages**  
-  * To wipe out everything at once, execute  
-    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos && sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr && yum remove -y eos-prvsnr-cli`  
-    **NOTE:** There may be some failures, ignore them.  
-    - Check & confirm if everything is wiped out:  
-      $ `rpm -qa | grep -E "eos-core|s3server|eos-hare|sspl|csm|eos-prvsnr|salt"`  
 
 # Teardown only specific group components  
   destroy-eos now supports tearing down specific group states:  
