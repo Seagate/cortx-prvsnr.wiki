@@ -38,10 +38,8 @@
        **NOTE:** iopath states has dependency with ha-states, so use it cautiously, like following:  
        $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --iopath-states --ha-states`  
     
-# Reinstall EOS components selectively with new build
-* Remove existing EOS components 
    
-#  Reinstall EOS components with different build   
+#  Reinstall EOS proprietary components with different build   
    Following steps will re-install proprietary EOS components (eos-core, s3server, hare, sspl & csm).  
    This will keep the provisioner & third party components (haproxy, openldap etc) as is.  
    **NOTE: Due to interdependency of the EOS components, it's advised to do it only if you have the knowledge of component dependencies.  Also if the new build has provisioner changes that are required for some component then this is not recommended.**  
