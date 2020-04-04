@@ -4,39 +4,38 @@
   Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
   This could be achieved either for entire system or for each component individually.
 
+# Teardown all components at once  
+  **NOTE: This will remove all the EOS components including third party packages**
+
+  * To teardown all components i.e. entire system at once, execute  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos`
+
+# Teardown only specific group components  
+  destroy-eos now supports tearing down specific group states:
+  Provisioner has grouped up following components states:  
+  1. iopath-states: lustre, eoscore, s3server, hare  
+  2. ha-states: corosync-pacemaker, ees_ha  
+  3. ctrlpath-states: sspl, csm  
+
+  * To teardown only eos proprietary components i.e. eoscore, s3server, hare, sspl & csm, execute  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --ctrlpath-states --ha-states --iopath-states`  
+  
+  * Teardown specific group state  
+    **NOTE: It is recommended to use it only if you understand the group-states inter-dependencies**  
+    1. To teardown only ctrlpath states (sspl, csm) run:  
+       $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --ctrlpath-states`  
+    1. To teardown only ha states (corosync-pacemaker, ees_ha) run:  
+       $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --ha-states`   
+    1. To teardown only iopath states (lustre, eos-core, s3server, hare) run:  
+       $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --iopath-states`  
+       **NOTE:** iopath states has dependency with ha-states, so use it cautiously, like following:  
+       $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --iopath-states --ha-states`  
+       
+    
+
 # Reinstall EOS components selectively with new build
 * Remove existing EOS components 
-   - Stop the pcs cluster  
-    $ `pcs cluster stop --force`  
-   - teardown ha & IO components  
-    $ `salt '*' state.apply components.csm.teardown; salt '*' state.apply components.sspl.teardown; salt '*' state.apply components.ha.ees_ha.teardown; salt '*' state.apply components.ha.corosync-pacemaker.teardown; salt '*' state.apply components.hare.teardown; salt '*' state.apply components.s3server.teardown; salt '*' state.apply components.eoscore.teardown`
-
-   - Ensure that all eos packages are removed:  
-    $ `rpm -qa | grep -E "mero|s3server|eos-hare|sspl|csm"`  
-   - Remove checkpoint flag files   
-    - for node-1  
-    $ `rm -rf /opt/seagate/eos-prvsnr/generated_configs/eosnode*`  
-    - for node-2  
-    $ `ssh eosnode-2 "rm -rf /opt/seagate/eos-prvsnr/generated_configs/eosnode-2*.*"`  
-    - Remove roaming ips/cluster ip assigned by HA  
-      ```
-      $ ip -o -h -4 addr | grep enp
-       3: enp175s0f0    inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\       valid_lft forever preferred_lft forever
-       3: enp175s0f0    inet 172.19.220.10/16 brd 172.19.255.255 scope global secondary enp175s0f0\       valid_lft forever preferred_lft forever
-       5: enp175s0f1    inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\       valid_lft forever preferred_lft forever  
-      ```
-      This system had cluster ip assigned to enp175s0f0 interface, it needs to be deleted. Had there been a roaming ip assigned to it as well, it should be deleted as well.  
-      $ `ip a del 172.19.220.10/16 dev enp175s0f0`      
-      Ensure the ip address got removed  
-      ```
-      $ ip -o -h -4 addr | grep enp
-       3: enp175s0f0    inet 172.19.20.10/16 brd 172.19.255.255 scope global enp175s0f0\       valid_lft forever preferred_lft forever
-       5: enp175s0f1    inet 192.168.0.1/24 brd 192.168.0.255 scope global enp175s0f1\       valid_lft forever preferred_lft forever  
-      **NOTE: Ensure this on both the nodes**  
-      ```
-   - Reboot both the nodes  
-    $`salt '*' cmd.run "shutdown -r now"`  
-
+   
 -  Reinstall EOS components with new build
    * Update new target_build (if needed)  
      ```
@@ -61,11 +60,6 @@
 **The pcs status should show all the services started and cluster online**
 
 
-# Teardown all components at once  
-  **NOTE: This will remove all the EOS components including third party packages**
-
-  * To teardown all components i.e. entire system at once, execute  
-    $ `salt '*' state.apply components.teardown`
 
 # Teardown the installed EOS components individually (For Advanced users)
 
