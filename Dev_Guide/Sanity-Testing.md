@@ -10,6 +10,7 @@ $ `https://smc35-m09.mero.colo.seagate.com:28100/#/login`
 
 ### SSPL Sanity Testing
 
+$ `pip3.6 install flask==1.1.1`  
 $ `echo "state=active" > /var/eos/sspl/data/state.txt && PID=$(/sbin/pidof -s /usr/bin/sspl_ll_d) && kill -s SIGHUP $PID && sh /opt/seagate/eos/sspl/sspl_test/run_tests.sh`    
   
 
