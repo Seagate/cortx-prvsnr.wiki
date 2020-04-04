@@ -21,5 +21,5 @@ The objective shall be to
 # Miscellaneous Guides
 * [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
 * [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
-
+* [Sanity testing](Dev_Guide/Sanity-Testing)
 
