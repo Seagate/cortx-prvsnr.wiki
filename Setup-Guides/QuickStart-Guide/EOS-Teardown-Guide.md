@@ -7,15 +7,23 @@
 # Teardown all components at once  
   **NOTE: This will remove all the EOS components including third party packages**
 
-  * To teardown all components i.e. entire system at once, execute  
-    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos`
+  * To teardown all components i.e. entire system at once, execute:  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos`  
+
+# Wipe out everything including provisioner packages:    
+  **NOTE: This will wipe out everything including salt and provisioner packages**  
+  * To wipe out everything at once, execute  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos && sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr && yum remove -y eos-prvsnr-cli`  
+    **NOTE:** There may be some failures, ignore them.  
+    - Check & confirm if everything is wiped out:  
+      $ `rpm -qa | grep -E "eos-core|s3server|eos-hare|sspl|csm|eos-prvsnr|salt"`  
 
 # Teardown only specific group components  
-  destroy-eos now supports tearing down specific group states:
-  Provisioner has grouped up following components states:  
+  destroy-eos now supports tearing down specific group states:  
+  Provisioner has grouped up following components states:   
   1. iopath-states: lustre, eoscore, s3server, hare  
   2. ha-states: corosync-pacemaker, ees_ha  
-  3. ctrlpath-states: sspl, csm  
+  3. ctrlpath-states: sspl, csm   
 
   * To teardown only eos proprietary components i.e. eoscore, s3server, hare, sspl & csm, execute  
     $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --ctrlpath-states --ha-states --iopath-states`  
@@ -30,38 +38,44 @@
        $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --iopath-states`  
        **NOTE:** iopath states has dependency with ha-states, so use it cautiously, like following:  
        $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --iopath-states --ha-states`  
-       
     
-
 # Reinstall EOS components selectively with new build
 * Remove existing EOS components 
    
--  Reinstall EOS components with new build
-   * Update new target_build (if needed)  
-     ```
-     $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls | grep target_build
-     target_build: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1169/  
-     ```
-     update the target_build in above file, if you want to install eos compononts from some other build.  
-   * Create checkpoint files to ensure that deploy-eos skips installing the third party components  
-     $ `salt 'eosnode-1' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-1.lustre"; salt 'eosnode-2' cmd.run "touch /opt/seagate/eos-prvsnr/generated_configs/eosnode-2.lustre"`  
-   * Install corosync-pacemaker components  
-     $ `salt '*' saltutil.refresh_pillar && salt '*' saltutil.sync_all && salt '*' state.apply components.ha.corosync-pacemaker`  
-   * Clean yum cache data  
-     $ `yum clean packages; yum clean headers; yum clean metadata; yum clean all; rm -rf /var/cache/yum`  
-   * Run deploy-eos to install the eos components with target_build mentioned in release.sls  
-     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
-     **Note:If deploy-eos fails for package installation, run manual salt commands to install component by component**  
-   * Check if the cluster is started  
-     $`pcs cluster status`  
-   * Check if all the services in cluster are running  
-     $`pcs status`  
+#  Reinstall EOS components with new build (without re-installing provisioner & third party components e.g haproxy, openldap etc)  
 
-**The pcs status should show all the services started and cluster online**
+    - Teardown only eos proprietary components i.e. eoscore, s3server, hare, sspl & csm, execute  
+      $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --ctrlpath-states --ha-states --iopath-states`  
+   
+    - Cleanup the failed services   
+      $ `systemctl reset-failed`  
+   
+    - Update new target_build  
+      Update the target_build in release.sls. if you want to install eos compononts from some other build.  
 
+      ```
+      $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls | grep target_build
+      target_build: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1476/  
+      ```  
 
+    - Ensure all pre requisites services are up and running:  
+      $`for service in firewalld slapd haproxy kibana elasticsearch statsd rabbitmq-server; do echo "$service"; salt '*' service.start $service; done`
+      **NOTE:** If any service is not started (reported False in above command), troubleshoot why it is failing to start, fix it and then move to the next step.  
+    
+    - Re-deploy EOS proprietary components with the target build updated in release.sls file in previous step  
+      $`/opt/seagate/eos-prvsnr/cli/deploy-eos --iopath-states --ha-states --ctrlpath-states`    
 
-# Teardown the installed EOS components individually (For Advanced users)
+    - Check if the cluster is started  
+      $`pcs cluster status`  
+
+    - Check if all the services in cluster are running  
+      $`pcs status`  
+      **The pcs status should show all the services started and cluster online**
+
+    - Check if all required services are up and running:  
+      $ `for service in firewalld slapd haproxy s3authserver lnet kibana elasticsearch statsd rabbitmq-server csm_web csm_agent sspl-ll pcsd ; do echo "$service"; salt '*' service.status $service; done`  
+
+# Teardown the installed EOS components individually using salt commands(For Advanced users)
 
   **NOTE: Removing individual components one by one will break the EOS cluster run only if you know what you are doing**  
 
