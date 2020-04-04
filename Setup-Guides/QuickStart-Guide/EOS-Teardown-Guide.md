@@ -41,38 +41,41 @@
 # Reinstall EOS components selectively with new build
 * Remove existing EOS components 
    
-#  Reinstall EOS components with new build (without re-installing provisioner & third party components e.g haproxy, openldap etc)  
+#  Reinstall EOS components with different build   
+   Following steps will re-install proprietary EOS components (eos-core, s3server, hare, sspl & csm).  
+   This will keep the provisioner & third party components (haproxy, openldap etc) as is.  
+   **NOTE: Due to interdependency of the EOS components, it's advised to do it only if you have the knowledge of component dependencies.  Also if the new build has provisioner changes that are required for some component then this is not recommended.**  
 
-    - Teardown only eos proprietary components i.e. eoscore, s3server, hare, sspl & csm, execute  
+   - Teardown only eos proprietary components i.e. eoscore, s3server, hare, sspl & csm, execute  
       $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --ctrlpath-states --ha-states --iopath-states`  
    
-    - Cleanup the failed services   
+   - Cleanup the failed services   
       $ `systemctl reset-failed`  
    
-    - Update new target_build  
+   - Update new target_build  
       Update the target_build in release.sls. if you want to install eos compononts from some other build.  
 
-      ```
-      $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls | grep target_build
-      target_build: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1476/  
-      ```  
+     ```
+     $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls | grep target_build
+     target_build: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1476/  
+     ```  
 
-    - Ensure all pre requisites services are up and running:  
-      $`for service in firewalld slapd haproxy kibana elasticsearch statsd rabbitmq-server; do echo "$service"; salt '*' service.start $service; done`
-      **NOTE:** If any service is not started (reported False in above command), troubleshoot why it is failing to start, fix it and then move to the next step.  
+   - Ensure all pre requisites services are up and running:  
+     $`for service in firewalld slapd haproxy kibana elasticsearch statsd rabbitmq-server; do echo "$service"; salt '*' service.start $service; done`  
+     **NOTE:** If any service is not started (reported False in above command), troubleshoot why it is failing to start, fix it and then move to the next step.  
     
-    - Re-deploy EOS proprietary components with the target build updated in release.sls file in previous step  
-      $`/opt/seagate/eos-prvsnr/cli/deploy-eos --iopath-states --ha-states --ctrlpath-states`    
+   - Re-deploy EOS proprietary components with the target build updated in release.sls file in previous step  
+     $`/opt/seagate/eos-prvsnr/cli/deploy-eos --iopath-states --ha-states --ctrlpath-states`    
 
-    - Check if the cluster is started  
-      $`pcs cluster status`  
+   - Check if the cluster is started  
+     $`pcs cluster status`  
 
-    - Check if all the services in cluster are running  
-      $`pcs status`  
-      **The pcs status should show all the services started and cluster online**
+   - Check if all the services in cluster are running  
+     $`pcs status`  
+     **The pcs status should show all the services started and cluster online**
 
-    - Check if all required services are up and running:  
-      $ `for service in firewalld slapd haproxy s3authserver lnet kibana elasticsearch statsd rabbitmq-server csm_web csm_agent sspl-ll pcsd ; do echo "$service"; salt '*' service.status $service; done`  
+   - Check if all required services are up and running:  
+     $ `for service in firewalld slapd haproxy s3authserver lnet kibana elasticsearch statsd rabbitmq-server csm_web csm_agent sspl-ll pcsd ; do echo "$service"; salt '*' service.status $service; done`  
 
 # Teardown the installed EOS components individually using salt commands(For Advanced users)
 
