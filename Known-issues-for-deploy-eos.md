@@ -323,6 +323,7 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
     Duration: 19456.695 ms
      Changes:
   ----------  
+  ```  
 
 ## Known Issue 12  
 **Problem:** deploy-eos fails to provision ees_ha component    
