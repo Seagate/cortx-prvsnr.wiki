@@ -323,9 +323,36 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
     Duration: 19456.695 ms
      Changes:
   ----------  
+
+## Known Issue 12  
+**Problem:** deploy-eos fails to provision ees_ha component    
+**Description:**  
+  deploy-eos fails to provision ees_ha component and errors out with following error  
+  ```
+  ----------
+          ID: start EES HA cluster
+    Function: cmd.run
+        Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
+      Result: False
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml" run
+     Started: 13:40:15.729859
+    Duration: 14.716 ms
+     Changes:   
+              ----------
+              pid:
+                  65391
+              retcode:
+                  1
+              stderr:
+                  build-ees-ha: ERROR: meta-data volume /dev/disk/by-id/dm-name-mpatho2 is not available
+              stdout:
   ```  
-**solution:**  
-  This happens after build# 1436, after this build name of the mero rpm got changed to eos-core.  
-  Run following command to fix it:  
-  $`rm -rf /usr/libexec/mero* && deploy-eos --iopath-states --ha-states --ctrlpath-states`  
-  This will re-provision the eoscore with correct rpm name and continue deploy afterwards.  
+**Solution:**  
+  On some systems it is observed that the partitions are not getting updated across nodes  
+  Update the partition using parprobe and retry:  
+  $ `salt '*' cmd.run "partprobe /dev/disk/by-id/dm-name-mpath*"`
+  $ `salt '*' state.apply components.ha.ees_ha.teardown && salt '*' state.apply components.ha.ees_ha`  
+  To continue with sspl and csm components run deploy-eos again:  
+  $ `deploy-eos --ctrlpath-states`  
+
+
