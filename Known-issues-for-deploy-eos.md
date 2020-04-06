@@ -241,8 +241,8 @@ It leads to deploy fail when some random package can't be installed due to missi
 Workaround:  
 Call `systemctl stop puppet.service` once system is successfully loaded.  
 
-## Known Issue 9  
-Problem: deploy-eos fails during nodejs components  
+## Known Issue 10  
+**Problem:** deploy-eos fails during nodejs components  
 **Description:**  
   The deploye-eos script fails with following error while provisioning the nodejs component:  
 
