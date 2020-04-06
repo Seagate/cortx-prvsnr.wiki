@@ -274,3 +274,58 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
   $ `salt '*' state.apply components.misc_pkgs.nodejs.teardown && salt '*' state.apply components.misc_pkgs.nodejs`  
   Run deploy-eos again by skipping the components provisioned so far.  
   
+## Known Issue 11  
+**Problem:** deploy-eos fails to install eoscore component  
+**Description:**  
+  deploy-eos fails to provision eoscore with cpio error:  
+
+  ```  
+  ----------
+          ID: Install EOSCore
+    Function: pkg.installed
+      Result: False
+     Comment: Error occurred installing package(s). Additional info follows:
+              errors:
+                  - Running scope as unit run-95141.scope.
+                    Loaded plugins: enabled_repos_upload, package_upload, product-id, search-
+                                  : disabled-repos, subscription-manager
+                    This system is not registered with an entitlement server. You can use subscription-manager to register.
+                    Resolving Dependencies
+                    --> Running transaction check
+                    ---> Package eos-core.x86_64 0:1.0.0-224_git71cd330a1_3.10.0_1062.el7 will be installed
+                    --> Finished Dependency Resolution
+                    Dependencies Resolved
+                    ================================================================================
+                     Package    Arch     Version                                    Repository
+                                                                                               Size
+                    ================================================================================
+                    Installing:
+                     eos-core   x86_64   1.0.0-224_git71cd330a1_3.10.0_1062.el7     eoscore    28 M
+                    Transaction Summary
+                    ================================================================================
+                    Install  1 Package
+                    Total download size: 28 M
+                    Installed size: 141 M
+                    Downloading packages:
+                    Running transaction check
+                    Running transaction test
+                    Transaction test succeeded
+                    Running transaction
+                      Installing : eos-core-1.0.0-224_git71cd330a1_3.10.0_1062.el7.x86_64       1/1Error unpacking rpm package eos-core-1.0.0-224_git71cd330a1_3.10.0_1062.el7.x86_64
+                    error: unpacking of archive failed on file /usr/libexec/mero: cpio: rename
+                    Uploading Package Profile
+                      Verifying  : eos-core-1.0.0-224_git71cd330a1_3.10.0_1062.el7.x86_64       1/1
+                    Failed:
+                      eos-core.x86_64 0:1.0.0-224_git71cd330a1_3.10.0_1062.el7
+                    Complete!
+                    Uploading Enabled Repositories Report
+     Started: 14:10:33.628967
+    Duration: 19456.695 ms
+     Changes:
+  ----------  
+  ```  
+**solution:**  
+  This happens after build# 1436, after this build name of the mero rpm got changed to eos-core.  
+  Run following command to fix it:  
+  $`rm -rf /usr/libexec/mero* && deploy-eos --iopath-states --ha-states --ctrlpath-states`  
+  This will re-provision the eoscore with correct rpm name and continue deploy afterwards.  
