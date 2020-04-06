@@ -240,3 +240,37 @@ It was found that enabled puppet agent causes `/etc/yum.repo.d` directory to be 
 It leads to deploy fail when some random package can't be installed due to missing dependencies - in fact - missing repos.  
 Workaround:  
 Call `systemctl stop puppet.service` once system is successfully loaded.  
+
+## Known Issue 9  
+Problem: deploy-eos fails during nodejs components  
+**Description:**  
+  The deploye-eos script fails with following error while provisioning the nodejs component:  
+
+  ```  
+  eosnode-1:
+  ----------
+       ID: Extract Node.js
+       Function: archive.extracted
+       Name: /opt/nodejs
+       Result: False
+       Comment: Error: HTTP 500: Internal Server Error reading http://nodejs.org/dist/v12.13.0/node-v12.13.0-linux-x64.tar.xz
+       Started: 19:39:42.145335
+       Duration: 1478.155 ms
+       Changes:
+  ----------
+       ID: Check nodejs version
+      Function: cmd.run
+      Name: /opt/nodejs/node-v12.13.0-linux-x64/bin/node -v
+      Result: False
+      Comment: One or more requisite failed: components.misc_pkgs.nodejs.Extract Node.js
+      Started: 19:39:43.624650
+      Duration: 0.006 ms
+      Changes:
+  ```  
+  This is not completely root caused but initial investigation suggests that it happens due to intermittent network outage.  
+
+**Solution:**  
+  Rerun the component again:  
+  $ `salt '*' state.apply components.misc_pkgs.nodejs.teardown && salt '*' state.apply components.misc_pkgs.nodejs`  
+  Run deploy-eos again by skipping the components provisioned so far.  
+  
