@@ -356,4 +356,32 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
   To continue with sspl and csm components run deploy-eos again:  
   $ `deploy-eos --ctrlpath-states`  
 
-
+## Known Issue 13  
+**Problem:** deploy-eos fails to provision post_setup component with build#1476     
+**Description:**  
+  post_setup component fails during deploy-eos with following error:  
+  ```
+  INFO: Applying 'components.post_setup' for both nodes
+  eosnode-2:
+  ----------
+          ID: Post install for SSPL
+    Function: cmd.run
+        Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/sspl/conf/setup.yaml', 'sspl:ha')
+      Result: False
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha-sspl /var/lib/hare/build-ees-ha-args.yaml" run
+     Started: 08:00:47.253846
+    Duration: 26.05 ms
+     Changes:   
+              ----------
+              pid:
+                  75844
+              retcode:
+                  1
+              stderr:
+                  [smc2-m11.colo.seagate.com] build-ees-ha-sspl: No active Consul instance found
+              stdout:
+  ----------
+  ```  
+**Solution:**  
+  This is a bug in provisioner and is seen only during build#1476. It is safe to ignore it.  
+  Just ensure that the `pcs status` is showing all services as started.  
