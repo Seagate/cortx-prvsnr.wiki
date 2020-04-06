@@ -208,7 +208,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Setup node.js  
     $ `salt '*' state.apply components.misc_pkgs.nodejs`  
     1. Setup RabbitMQ  
-    $ `salt '*' state.apply components.misc_pkgs.rabbitmq`  
+    $ `salt 'eosnode-1' state.apply components.misc_pkgs.rabbitmq`  
+    $ `salt 'eosnode-2' state.apply components.misc_pkgs.rabbitmq`  
     1. Setup statsd  
     $ `salt '*' state.apply components.misc_pkgs.statsd`  
 
