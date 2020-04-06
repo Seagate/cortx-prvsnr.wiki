@@ -351,7 +351,7 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
 **Solution:**  
   On some systems it is observed that the partitions are not getting updated across nodes  
   Update the partition using parprobe and retry:  
-  $ `salt '*' cmd.run "partprobe /dev/disk/by-id/dm-name-mpath*"`
+  $ `salt '*' cmd.run "partprobe /dev/disk/by-id/dm-name-mpath*"`  
   $ `salt '*' state.apply components.ha.ees_ha.teardown && salt '*' state.apply components.ha.ees_ha`  
   To continue with sspl and csm components run deploy-eos again:  
   $ `deploy-eos --ctrlpath-states`  
