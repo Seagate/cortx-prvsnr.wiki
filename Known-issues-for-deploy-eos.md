@@ -324,6 +324,10 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
      Changes:
   ----------  
   ```  
+**Solution:**  
+  Delete the following file and retry again:  
+  $ `salt '*' cmd.run "rm -rf /usr/libexec/mero*" && ./deploy-eos --iopath-states --ha-states --ctrlpath-states` 
+
 
 ## Known Issue 12  
 **Problem:** deploy-eos fails to provision ees_ha component    
