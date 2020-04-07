@@ -37,7 +37,7 @@ Before running the commands, please take a look at the known issues:
 
     **NOTE**: Following command will install eos-provisioner-cli RPM from the build# **1054**
 
-    \# `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1476/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1476/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+    \# `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1531/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1531/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
     
     **Note** : To install `eos-prvsnr-cli` rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
