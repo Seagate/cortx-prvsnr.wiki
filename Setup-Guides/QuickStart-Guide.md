@@ -49,7 +49,7 @@ Before running the commands, please take a look at the known issues:
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
     e.g. to install build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm10-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1025/`
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm11-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1531/`
     
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
