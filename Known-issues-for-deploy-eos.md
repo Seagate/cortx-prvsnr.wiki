@@ -357,31 +357,53 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
   $ `deploy-eos --ctrlpath-states`  
 
 ## Known Issue 13  
-**Problem:** deploy-eos fails to provision post_setup component with build#1476     
+**Problem:** deploy-eos fails to provision post_setup component with build#1507     
 **Description:**  
   post_setup component fails during deploy-eos with following error:  
   ```
   INFO: Applying 'components.post_setup' for both nodes
-  eosnode-2:
-  ----------
+eosnode-2:
+----------
           ID: Post install for SSPL
     Function: cmd.run
         Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/sspl/conf/setup.yaml', 'sspl:ha')
       Result: False
      Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha-sspl /var/lib/hare/build-ees-ha-args.yaml" run
-     Started: 08:00:47.253846
-    Duration: 26.05 ms
+     Started: 06:20:54.631085
+    Duration: 28.53 ms
      Changes:   
               ----------
               pid:
-                  75844
+                  92539
               retcode:
                   1
               stderr:
-                  [smc2-m11.colo.seagate.com] build-ees-ha-sspl: No active Consul instance found
+                  [sm21-r22.pun.seagate.com] build-ees-ha-sspl: No active Consul instance found
               stdout:
-  ----------
+----------
+          ID: Post install for CSM
+    Function: cmd.run
+        Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/csm/conf/setup.yaml', 'csm:ha')
+      Result: False
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha-csm /var/lib/hare/build-ees-ha-csm-args.yaml" run
+     Started: 06:20:54.659825
+    Duration: 23.967 ms
+     Changes:   
+              ----------
+              pid:
+                  92544
+              retcode:
+                  1
+              stderr:
+                  [sm21-r22.pun.seagate.com] build-ees-ha-csm: No active Consul instance found
+              stdout:
+
+Summary for eosnode-2
+------------
+Succeeded: 0 (changed=2)
+Failed:    2
+------------
   ```  
 **Solution:**  
-  This is a bug in provisioner and is seen only during build#1476. It is safe to ignore it.  
+  It is safe to ignore it.  
   Just ensure that the `pcs status` is showing all services as started.  
