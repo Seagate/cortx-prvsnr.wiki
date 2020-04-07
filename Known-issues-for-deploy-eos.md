@@ -324,8 +324,11 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
      Changes:
   ----------  
   ```  
+  The error is because the rpm name of mero got changed to eos-core from build #1436.
+  This occurs if the system is not freshly re-imaged.
+  
 **Solution:**  
-  Delete the following file and retry again:  
+  Delete the following file and retry again, following command does the same:  
   $ `salt '*' cmd.run "rm -rf /usr/libexec/mero*" && ./deploy-eos --iopath-states --ha-states --ctrlpath-states` 
 
 
