@@ -6,7 +6,7 @@
 # Wipe out everything including provisioner packages:    
   **WARNING: This will wipe out everything including salt and provisioner packages**  
   * To wipe out everything at once, execute  
-    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos && sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr && yum remove -y eos-prvsnr-cli`  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos; sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr && yum remove -y eos-prvsnr-cli`  
     **NOTE:** There may be some failures, ignore them.  
     - Check & confirm if everything is wiped out:  
       $ `rpm -qa | grep -E "eos-core|s3server|eos-hare|sspl|csm|eos-prvsnr|salt"`  
