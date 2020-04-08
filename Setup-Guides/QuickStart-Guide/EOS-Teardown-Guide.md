@@ -8,7 +8,7 @@
   * To wipe out everything at once, execute  
     $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos; sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr && yum remove -y eos-prvsnr-cli`  
     **NOTE:** There may be some failures, ignore them.  
-    - Check & confirm if everything is wiped out:  
+    - Check & confirm if everything is wiped out **(run on both nodes)**:  
       $ `rpm -qa | grep -E "eos-core|s3server|eos-hare|sspl|csm|eos-prvsnr|salt"`  
 
 # Teardown all components at once  
