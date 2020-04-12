@@ -37,7 +37,7 @@ Before running the commands, please take a look at the known issues:
 
     **NOTE**: Following command will install eos-provisioner-cli RPM from the build# **1054**
 
-    \# `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1603/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1603/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+    \# `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1606/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1606/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
     
     **Note** : To install `eos-prvsnr-cli` rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
@@ -84,31 +84,35 @@ Before running the commands, please take a look at the known issues:
          $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
          ```
          cluster:  
-             cluster_ip: 172.19.220.10         <------------ put in the static ip for public data network provided by infra team  
-             type: ees                           # single/ees/ecs  
-             node_list:  
+              cluster_ip: 172.19.220.10         <------------ put in the static ip for public data network provided by infra team  
+              type: ees                           # single/ees/ecs  
+              node_list:  
                  - eosnode-1  
                  - eosnode-2  
-             eosnode-1:  
-                 hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
-                 is_primary: true  
-                 network:  
-                     pvt_nw_addr: 192.168.0.0  # Do not change 
-                     # Parameter is used to configure management network interface if no DHCP is set up.
-                     nw_search: pun.seagate.com  <----- Default for Pune lab. Change if needed. For LCO lab use colo.seagate.com.
-                     mgmt_nw:                  # Management network interfaces  
-                         iface:  
-                         - eno1              <--------- Provide interface identified for mgmt network.  
-                         ipaddr:               <----------- Can be left blank if it's DHCP
-                         netmask: 255.255.0.0  <----------- Can be updated depending on IP address.
-                     data_nw:                  # Data network interfaces  
-                         iface:   
-                         - enp175s0f0         <--------------- first data network interface name  
-                         - enp175s0f1         <--------------- second data network interface name
-                         ipaddr: 172.19.20.10   <----------- if DHCP is not enabled, put in the public data nw static IP received from infra team
-                         netmask: 255.255.0.0   <----------- Can be updated depending on IP address.
-                         roaming_ip:               # Keep blank will be populated by provisioner  
-                         gateway_ip: null         # Gateway IP of network, leave it default value
+              eosnode-1:  
+                hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
+                is_primary: true  
+                bmc:
+                    ip: <BMC_IP>              <--- Autoupdates, so change only if requried
+                    user: <BMC_User>          <--- Update with BMC User if required
+                    secret: <BMC_Secret>      <--- Update with BMC Password if required
+                network:  
+                    pvt_nw_addr: 192.168.0.0  # Do not change 
+                    # Parameter is used to configure management network interface if no DHCP is set up.
+                    nw_search: pun.seagate.com  <----- Default for Pune lab. Change if needed. For LCO lab use colo.seagate.com.
+                    mgmt_nw:                  # Management network interfaces  
+                        iface:  
+                        - eno1              <--------- Provide interface identified for mgmt network.  
+                        ipaddr:               <----------- Can be left blank if it's DHCP
+                        netmask: 255.255.0.0  <----------- Can be updated depending on IP address.
+                    data_nw:                  # Data network interfaces  
+                        iface:   
+                        - enp175s0f0         <--------------- first data network interface name  
+                        - enp175s0f1         <--------------- second data network interface name
+                        ipaddr: 172.19.20.10   <----------- if DHCP is not enabled, put in the public data nw static IP received from infra team
+                        netmask: 255.255.0.0   <----------- Can be updated depending on IP address.
+                        roaming_ip:               # Keep blank will be populated by provisioner  
+                        gateway_ip: null         # Gateway IP of network, leave it default value
          ```
          **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
