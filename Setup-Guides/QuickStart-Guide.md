@@ -84,8 +84,9 @@ Before running the commands, please take a look at the known issues:
          $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
          ```
          cluster:  
-              cluster_ip: 172.19.220.10         <------------ put in the static ip for public data network provided by infra team  
+              cluster_ip: 172.19.220.10         <------------ Update with static ip for public data network provided by infra team  
               type: ees                           # single/ees/ecs  
+              mgmt_vip:                          <------------ Update with static ip for public network provided by infra team 
               node_list:  
                  - eosnode-1  
                  - eosnode-2  
