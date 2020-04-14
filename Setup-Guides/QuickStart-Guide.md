@@ -254,6 +254,6 @@ Before running the commands, please take a look at the known issues:
   Follow [this guide](Dev_Guide/Client-Setup) for s3client setup  
 # Single Node Setup  
 The single node setup is not support till further notice.
-The guide can however be referred [here](SIngle-node-setup)
+The guide can however be referred [here](Setup-Guides/Single-node-setup)
 # References
   * CLI [Help](User-Guides/CLI)
