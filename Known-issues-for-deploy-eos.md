@@ -451,5 +451,5 @@ This is not a bug, but cleanup issue. ees_ha don't clean up hare-consul-agent du
 **Solution:**  
   clean up the service - hare-consul-agent on both nodes, teardown ees_ha and rerun it again.  
    $ `salt '*' service.stop hare-consul-agent`  
-   $ `salt '*' state.apply components.ha.ees_ha.teardown  
+   $ `salt '*' state.apply components.ha.ees_ha.teardown`  
    $ `salt '*' state.apply components.ha.ees_ha`  
