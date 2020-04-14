@@ -414,3 +414,42 @@ Failed:    2
 **Solution:**  
   It is safe to ignore it.  
   Just ensure that the `pcs status` is showing all services as started.  
+
+## Known Issue 14  
+**Problem:** deploy-eos fails to provision ees_ha.     
+**Description:**  
+This is not a bug, but cleanup issue. ees_ha don't clean up hare-consul-agent during teardown  
+  ```
+         ID: start EES HA cluster
+    Function: cmd.run
+        Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
+      Result: False
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml" run
+     Started: 05:48:51.207723
+    Duration: 9916.546 ms
+     Changes:
+              ----------
+              pid:
+                  174010
+              retcode:
+                  1
+              stderr:
+                  hare-bootstrap: hare-consul-agent is active ==> cluster is already running
+              stdout:
+                  Adding the roaming IP addresses into Pacemaker...
+                  Warning: Validation for node existence in the cluster will be skipped
+                  Warning: Validation for node existence in the cluster will be skipped
+                  CIB updated
+                  Adding LNet...
+                  Adding lnet-clone ip-c1 (kind: Mandatory) (Options: first-action=start then-action=start)
+                  Adding lnet-clone ip-c2 (kind: Mandatory) (Options: first-action=start then-action=start)
+                  CIB updated
+                  CIB updated
+                  Preparing Hare configuration files...
+ 
+  ```  
+**Solution:**  
+  clean up the service - hare-consul-agent on both nodes, teardown ees_ha and rerun it again.  
+   $ `salt '*' service.stop hare-consul-agent`  
+   $ `salt '*' state.apply components.ha.ees_ha.teardown   
+   $ `salt '*' state.apply components.ha.ees_ha`  
