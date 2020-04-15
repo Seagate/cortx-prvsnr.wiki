@@ -512,17 +512,23 @@ eosnode-2:
 ```  
 **Solution:**  
 ```
+# Fix
 $ ssh eosnode-2 "sed -i 's/eb21357f-41eb-4a7b-b94e-0c48e51cbfd5/1fc03122-d7d4-4ee4-849a-cf0a1709f46a/g' /etc/salt/grains"; salt "*" saltutil.refresh_grains
 eosnode-1:
     True
 eosnode-2:
     True
-```
-**Confirmation:**  
-```
+
+# Confirm
 $ salt "*" grains.get cluster_id
 eosnode-1:
     1fc03122-d7d4-4ee4-849a-cf0a1709f46a
 eosnode-2:
     1fc03122-d7d4-4ee4-849a-cf0a1709f46a
+
+# Reset Openldap
+$ salt "*" state.apply components.misc_pkgs.openldap.teardown
+
+# Resume Provisioner
+$ sh /opt/seagate/eos-prvsnr/cli/deploy-eos
 ```
