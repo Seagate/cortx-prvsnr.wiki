@@ -513,7 +513,7 @@ eosnode-2:
 **Solution:**  
 ```
 # Fix
-$ ssh eosnode-2 "sed -i 's/eb21357f-41eb-4a7b-b94e-0c48e51cbfd5/1fc03122-d7d4-4ee4-849a-cf0a1709f46a/g' /etc/salt/grains"; salt "*" saltutil.refresh_grains
+$ cluster_id_var=$(salt-call grains.get cluster_id --output=newline_values_only);ssh eosnode-2 "sed -i 's/cluster_id:.*/cluster_id: ${cluster_id_var}/g' /etc/salt/grains"; salt "*" saltutil.refresh_grains
 eosnode-1:
     True
 eosnode-2:
