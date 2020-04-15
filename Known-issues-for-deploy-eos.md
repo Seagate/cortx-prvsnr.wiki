@@ -1,6 +1,7 @@
 # Known EOS deployment issues
+[[_TOC_]]
 
-## Known Issue 1
+## Known Issue 1: aws s3 ls fails as openldap database does not sync across the nodes
 
 **Problem:**  
   [EOS-6598](https://jts.seagate.com/browse/EOS-6598) aws s3 ls fails as openldap database does not sync across the nodes  
@@ -29,7 +30,7 @@
   # salt ‘*’ service.restart slapd 
   ```
 
-## Known Issue 2
+## Known Issue 2: At the end of setup-provisioner, the command appears hung while updating the salt mines
 
 **Problem:**  
    At the end of setup-provisioner, the command appears hung while updating the salt mines.  
@@ -53,8 +54,7 @@
    ```
    Should return True for both the nodes
 
-## Known Issue 3
-
+## Known Issue 3: s3 endpoints points to wrong ip in */etc/hosts*
 **Problem:**  
   s3 endpoints points to wrong ip in */etc/hosts*
 
@@ -76,8 +76,7 @@
  ``` 
 **NOTE:** The above line will already be there in */etc/hosts* just update it with cluster ip.
 
-## Known Issue 4
-
+## Known Issue 4: `pcs status` shows some services under *Failed Resource Action*
 **Problem:**  
   `pcs status` shows some services under *Failed Resource Action*
 
@@ -87,8 +86,7 @@
 **Solution:**  
   They are harmless for now and they will get removed as part of HA milestone 3 (M3).
 
-## Known Issue 5
-
+## Known Issue 5: deploy-eos fails during provisioning of HA component.
 **Problem:**  
  deploy-eos fails during provisioning of HA component.
 
@@ -149,8 +147,7 @@
   salt '*' state.apply components.ha.ees_ha
   ```
 
-## Known Issue 6
-
+## Known Issue 6: deploy-eos fails during provisioning of HA component.
 **Problem:**  
  [EOS-6325](https://jts.seagate.com/browse/EOS-6325)  
  deploy-eos fails during provisioning of HA component.   
@@ -216,8 +213,7 @@
   Run deploy-eos command to continue installing the rest of the components  
   $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
-## Known Issue 7
-
+## Known Issue 7: after deploy-eos is run successfuly service haproxy remains in failed state.
 **Problem:**  
  after deploy-eos is run successfuly service haproxy remains in failed state.   
 
@@ -229,19 +225,19 @@
   restart the haproxy service on both nodes using following command, run this on primary node:  
   $`salt '*' service.start haproxy`  
 
-## Known Issue 8
+## Known Issue 8: issue is a blocker for LCO lab nodes. `cluster_ip` parameter can't be set in cluster.sls
 [EOS-5922](https://jts.seagate.com/browse/EOS-5922) issue is a blocker for LCO lab nodes. `cluster_ip` parameter can't be set in cluster.sls.  
 Please check status this issue before doing provisioning.
 
 
-## Known Issue 9
+## Known Issue 9: `/etc/yum.repo.d` directory cleaned
 Valid at least for LCO Lab nodes.  
 It was found that enabled puppet agent causes `/etc/yum.repo.d` directory to be cleaned at arbitrary moment during deploy.    
 It leads to deploy fail when some random package can't be installed due to missing dependencies - in fact - missing repos.  
 Workaround:  
 Call `systemctl stop puppet.service` once system is successfully loaded.  
 
-## Known Issue 10  
+## Known Issue 10: deploy-eos fails during nodejs components  
 **Problem:** deploy-eos fails during nodejs components  
 **Description:**  
   The deploye-eos script fails with following error while provisioning the nodejs component:  
@@ -274,7 +270,7 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
   $ `salt '*' state.apply components.misc_pkgs.nodejs.teardown && salt '*' state.apply components.misc_pkgs.nodejs`  
   Run deploy-eos again by skipping the components provisioned so far.  
   
-## Known Issue 11  
+## Known Issue 11: deploy-eos fails to install eoscore component  
 **Problem:** deploy-eos fails to install eoscore component  
 **Description:**  
   deploy-eos fails to provision eoscore with cpio error:  
@@ -332,7 +328,7 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
   $ `salt '*' cmd.run "rm -rf /usr/libexec/mero*" && ./deploy-eos --iopath-states --ha-states --ctrlpath-states` 
 
 
-## Known Issue 12  
+## Known Issue 12: deploy-eos fails to provision ees_ha component  
 **Problem:** deploy-eos fails to provision ees_ha component    
 **Description:**  
   deploy-eos fails to provision ees_ha component and errors out with following error  
@@ -363,7 +359,7 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
   To continue with sspl and csm components run deploy-eos again:  
   $ `deploy-eos --ctrlpath-states`  
 
-## Known Issue 13  
+## Known Issue 13: deploy-eos fails to provision post_setup component with build#1507  
 **Problem:** deploy-eos fails to provision post_setup component with build#1507     
 **Description:**  
   post_setup component fails during deploy-eos with following error:  
@@ -415,7 +411,7 @@ Failed:    2
   It is safe to ignore it.  
   Just ensure that the `pcs status` is showing all services as started.  
 
-## Known Issue 14  
+## Known Issue 14: deploy-eos fails to provision ees_ha  
 **Problem:** deploy-eos fails to provision ees_ha.     
 **Description:**  
 This is not a bug, but cleanup issue. ees_ha don't clean up hare-consul-agent during teardown  
@@ -453,3 +449,80 @@ This is not a bug, but cleanup issue. ees_ha don't clean up hare-consul-agent du
    $ `salt '*' service.stop hare-consul-agent`  
    $ `salt '*' state.apply components.ha.ees_ha.teardown`  
    $ `salt '*' state.apply components.ha.ees_ha`  
+
+## Known Issue 15: deploy-eos fails to provision openldap on eosnode-2
+**Problem:** deploy-eos fails to provision openldap on eosnode-2  
+**Description:**  
+Root cause of below issue is cluster_id miss-match across nodes:  
+```
+[INFO    Apr 15 04:47 ]: Applying 'components.misc_pkgs.openldap' for eosnode-2                                                                                    [98/1906]
+eosnode-2:
+    Data failed to compile:
+----------
+    Rendering SLS 'base:components.misc_pkgs.openldap.config.base' failed: Jinja error: Decryption failed
+Traceback (most recent call last):
+  File "/usr/lib64/python3.6/site-packages/cryptography/fernet.py", line 104, in _verify_signature
+    h.verify(data[-32:])
+  File "/usr/lib64/python3.6/site-packages/cryptography/hazmat/primitives/hmac.py", line 66, in verify
+    ctx.verify(signature)
+  File "/usr/lib64/python3.6/site-packages/cryptography/hazmat/backends/openssl/hmac.py", line 74, in verify
+    raise InvalidSignature("Signature did not match digest.")
+cryptography.exceptions.InvalidSignature: Signature did not match digest.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.6/site-packages/eos/utils/security/cipher.py", line 49, in decrypt
+    decrypted = Fernet(key).decrypt(data)
+  File "/usr/lib64/python3.6/site-packages/cryptography/fernet.py", line 75, in decrypt
+    return self._decrypt_data(data, timestamp, ttl)
+  File "/usr/lib64/python3.6/site-packages/cryptography/fernet.py", line 117, in _decrypt_data
+    self._verify_signature(data)
+  File "/usr/lib64/python3.6/site-packages/cryptography/fernet.py", line 106, in _verify_signature
+    raise InvalidToken
+cryptography.fernet.InvalidToken
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.6/site-packages/salt/utils/templates.py", line 392, in render_jinja_tmpl
+    output = template.render(**decoded_context)
+  File "/usr/lib/python3.6/site-packages/jinja2/environment.py", line 989, in render
+    return self.environment.handle_exception(exc_info, True)
+  File "/usr/lib/python3.6/site-packages/jinja2/environment.py", line 754, in handle_exception
+    reraise(exc_type, exc_value, tb)
+  File "/usr/lib/python3.6/site-packages/jinja2/_compat.py", line 37, in reraise
+    raise value.with_traceback(tb)
+  File "<template>", line 3, in top-level template code
+  File "/var/cache/salt/minion/extmods/modules/lyveutil.py", line 20, in decrypt
+    retval = (Cipher.decrypt(cipher_key, secret.encode("utf-8"))).decode("utf-8")
+  File "/usr/lib/python3.6/site-packages/eos/utils/security/cipher.py", line 51, in decrypt
+    raise CipherInvalidToken(f'Decryption failed')
+eos.utils.security.cipher.CipherInvalidToken: Decryption failed
+
+; line 3
+```  
+**Cause:**  
+```
+$ salt "*" grains.get cluster_id
+eosnode-1:
+    1fc03122-d7d4-4ee4-849a-cf0a1709f46a
+eosnode-2:
+    eb21357f-41eb-4a7b-b94e-0c48e51cbfd5
+```  
+**Solution:**  
+```
+$ ssh eosnode-2 "sed -i 's/eb21357f-41eb-4a7b-b94e-0c48e51cbfd5/1fc03122-d7d4-4ee4-849a-cf0a1709f46a/g' /etc/salt/grains"; salt "*" saltutil.refresh_grains
+eosnode-1:
+    True
+eosnode-2:
+    True
+```
+**Confirmation:**  
+```
+$ salt "*" grains.get cluster_id
+eosnode-1:
+    1fc03122-d7d4-4ee4-849a-cf0a1709f46a
+eosnode-2:
+    1fc03122-d7d4-4ee4-849a-cf0a1709f46a
+```
