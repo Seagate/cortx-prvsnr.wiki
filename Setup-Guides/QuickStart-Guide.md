@@ -11,7 +11,7 @@
 Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
   * [ ] For LCO Lab nodes check [Known Issue #8](Known-issues-for-deploy-eos#known-issue-8)
   * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
-    Use: `lsb-release -a` command.
+    Use: `lsb_release -a` command.
   * [ ] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
   * [ ] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.
