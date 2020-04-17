@@ -9,6 +9,7 @@
 
 # Prerequisites
 Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
+  * [ ] Check and ensure that the IPMI is configured and BMC IPs are assigned on both nodes.
   * [ ] For LCO Lab nodes check [Known Issue #8](Known-issues-for-deploy-eos#known-issue-8)
   * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
     Use: `lsb_release -a` command.
