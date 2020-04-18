@@ -175,6 +175,55 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
         ```  
         Update both sections for ees cluster
     1.  Update **/opt/seagate/eos-prvsnr/pillar/components/cluster.sls**  
+        ```
+        cluster:  
+            cluster_ip: 172.19.220.10         <------------ Update with static ip for public data network provided by infra team  
+            type: ees                           # single/ees/ecs  
+            mgmt_vip:                          <------------ Update with static ip for public network provided by infra team 
+            node_list:  
+                - eosnode-1  
+                - eosnode-2  
+            eosnode-1:  
+              hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
+              is_primary: true  
+              bmc:
+                  ip: <BMC_IP>              <--- Autoupdates, so change only if requried
+                  user: <BMC_User>          <--- Update with BMC User if required
+                  secret: <BMC_Secret>      <--- Update with BMC Password if required
+              network:  
+                  pvt_nw_addr: 192.168.0.0  # Do not change 
+                  # Parameter is used to configure management network interface if no DHCP is set up.
+                  nw_search: pun.seagate.com  <----- Default for Pune lab. Change if needed. For LCO lab use colo.seagate.com.
+                  mgmt_nw:                  # Management network interfaces  
+                      iface:  
+                      - eno1              <--------- Provide interface identified for mgmt network.  
+                      ipaddr:               <----------- Can be left blank if it's DHCP
+                      netmask: 255.255.0.0  <----------- Can be updated depending on IP address.
+                  data_nw:                  # Data network interfaces  
+                      iface:   
+                      - enp175s0f0         <--------------- first data network interface name  
+                      - enp175s0f1         <--------------- second data network interface name
+                      ipaddr: 172.19.20.10   <----------- if DHCP is not enabled, put in the public data nw static IP received from infra team
+                      netmask: 255.255.0.0   <----------- Can be updated depending on IP address.
+                      roaming_ip:               # Keep blank will be populated by provisioner  
+                      gateway_ip: null         # Gateway IP of network, leave it default value
+        ```  
+    1.  Update **/opt/seagate/eos-prvsnr/pillar/components/storage_enclosure.sls**  
+        ```
+        storage_enclosure:
+          id: storage_node_1            # equivalent to fqdn for server node
+          type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
+          controller:
+            type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
+            primary_mc:
+              ip: 10.0.0.2    <-------- ip address of controller A (if without in-band)
+              port: 80
+            secondary_mc:
+              ip: 10.0.0.3    <-------- ip address of controller B (if without in-band)
+              port: 80
+            user: manage          <-------- Controller access user
+            secret: '!passwd'     <-------- Controller access secret
+        ```
     1.  Update **/opt/seagate/eos-prvsnr/pillar/components/release.sls**  
     1.  Update pillar data  
         `salt "*" saltutil.refresh_pillar`
