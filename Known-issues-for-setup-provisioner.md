@@ -28,7 +28,7 @@
 **Solution:**  
   Remove existing eos-prvsnr-cli rpm and install a new one, do not update the existing one.
 
-## Known Issue 1
+## Known Issue 2
 
 **Problem:** 
 Setup-provisioner fails with below error,
