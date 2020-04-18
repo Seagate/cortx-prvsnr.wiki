@@ -118,7 +118,7 @@ Before running the commands, please take a look at the known issues:
          ```
          **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
-1. Update storage_enclosure section in cluster.sls  
+1. Update storage_enclosure section in storage_enclosure.sls  
    **NOTE**: Update only the fields shown with <-----
    ```
     storage_enclosure:
@@ -127,10 +127,10 @@ Before running the commands, please take a look at the known issues:
     controller:
       type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
       primary_mc:
-        ip: 127.0.0.1.    <-------- ip address of controller A
+        ip: 10.0.0.2    <-------- ip address of controller A (if without in-band)
         port: 80
       secondary_mc:
-        ip: 127.0.0.1.    <-------- ip address of controller B
+        ip: 10.0.0.3    <-------- ip address of controller B (if without in-band)
         port: 80
       user: manage          <--------
       password: '!passwd'  <--------
