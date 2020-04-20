@@ -229,6 +229,8 @@
 [EOS-5922](https://jts.seagate.com/browse/EOS-5922) issue is a blocker for LCO lab nodes. `cluster_ip` parameter can't be set in cluster.sls.  
 Please check status this issue before doing provisioning.
 
+**Issue status:** RESOLVED. Upd. from 2020-04-20
+
 
 ## Known Issue 9: `/etc/yum.repo.d` directory cleaned
 Valid at least for LCO Lab nodes.  
