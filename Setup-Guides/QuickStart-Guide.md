@@ -118,7 +118,8 @@ Before running the commands, please take a look at the known issues:
          ```
          **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
-1. Update storage_enclosure section in storage_enclosure.sls  
+1. Update storage_enclosure section in **storage_enclosure.sls**  
+   `/opt/seagate/eos-prvsnr/pillar/components/storage_enclosure.sls`   
    **NOTE**: Update only the fields shown with <-----
    ```
     storage_enclosure:
