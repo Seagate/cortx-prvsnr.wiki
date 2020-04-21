@@ -43,8 +43,8 @@ Before running the commands, please take a look at the known issues:
 
 1.  Identify the Primary node for setup  
 1.  Execute setup-provisioner script  **from primary node**  
-    **NOTE**: Check [Known Issue #2](Known-issues-for-deploy-eos#known-issue-2) before you proceed  
-    **NOTE**: Check [Known Issue #9](Known-issues-for-deploy-eos#known-issue-9) before you proceed  
+    **NOTE**: Check [Known Issue #2](Known-issues-for-deploy-eos#known-issue-2) before you proceed.  
+    **NOTE**: Check [Known Issue #9](Known-issues-for-deploy-eos#known-issue-9) before you proceed. Important for LCO lab.  
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
