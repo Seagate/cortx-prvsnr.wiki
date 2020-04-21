@@ -86,6 +86,8 @@
 **Solution:**  
   They are harmless for now and they will get removed as part of HA milestone 3 (M3).
 
+**Issue status:** RESOLVED. Upd. from 2020-04-21  
+
 ## Known Issue 5: deploy-eos fails during provisioning of HA component.
 **Problem:**  
  deploy-eos fails during provisioning of HA component.
@@ -146,6 +148,8 @@
   ```
   salt '*' state.apply components.ha.ees_ha
   ```
+
+**Issue status:** RESOLVED. Upd. from 2020-04-21  
 
 ## Known Issue 6: deploy-eos fails during provisioning of HA component.
 **Problem:**  
@@ -213,6 +217,8 @@
   Run deploy-eos command to continue installing the rest of the components  
   $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
+**Issue status:** PRESUMABLY RESOLVED. Upd. from 2020-04-21  
+
 ## Known Issue 7: after deploy-eos is run successfuly service haproxy remains in failed state.
 **Problem:**  
  after deploy-eos is run successfuly service haproxy remains in failed state.   
@@ -237,7 +243,12 @@ Valid at least for LCO Lab nodes.
 It was found that enabled puppet agent causes `/etc/yum.repo.d` directory to be cleaned at arbitrary moment during deploy.    
 It leads to deploy fail when some random package can't be installed due to missing dependencies - in fact - missing repos.  
 Workaround:  
-Call `systemctl stop puppet.service` once system is successfully loaded.  
+Call following commands once system is successfully loaded after OS provisioning.  
+```
+systemctl stop puppet.service
+systemctl disable puppet.service
+```
+**Issue status:** ACTIVE. Upd. from 2020-04-21  
 
 ## Known Issue 10: deploy-eos fails during nodejs components  
 **Problem:** deploy-eos fails during nodejs components  
@@ -271,6 +282,9 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
   Rerun the component again:  
   $ `salt '*' state.apply components.misc_pkgs.nodejs.teardown && salt '*' state.apply components.misc_pkgs.nodejs`  
   Run deploy-eos again by skipping the components provisioned so far.  
+
+**Issue status:** PRESUMABLY RESOLVED. Upd. from 2020-04-21  
+
   
 ## Known Issue 11: deploy-eos fails to install eoscore component  
 **Problem:** deploy-eos fails to install eoscore component  
@@ -328,6 +342,8 @@ Call `systemctl stop puppet.service` once system is successfully loaded.
 **Solution:**  
   Delete the following file and retry again, following command does the same:  
   $ `salt '*' cmd.run "rm -rf /usr/libexec/mero*" && ./deploy-eos --iopath-states --ha-states --ctrlpath-states` 
+
+**Issue status:** PRESUMABLY RESOLVED. Upd. from 2020-04-21  
 
 
 ## Known Issue 12: deploy-eos fails to provision ees_ha component  
