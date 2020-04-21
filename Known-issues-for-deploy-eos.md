@@ -54,6 +54,8 @@
    ```
    Should return True for both the nodes
 
+**Issue status:** PRESUMABLY RESOLVED. Upd. from 2020-04-21  
+
 ## Known Issue 3: s3 endpoints points to wrong ip in */etc/hosts*
 **Problem:**  
   s3 endpoints points to wrong ip in */etc/hosts*
