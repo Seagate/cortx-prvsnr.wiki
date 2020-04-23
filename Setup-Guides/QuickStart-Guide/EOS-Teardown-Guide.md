@@ -6,16 +6,36 @@
 # Wipe out everything including provisioner packages:    
   **WARNING: This will wipe out everything including salt and provisioner packages**  
   * To wipe out everything at once, execute  
-    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos; sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr && yum remove -y eos-prvsnr-cli`  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos`    
     **NOTE:** There may be some failures, ignore them.  
-    - Check & confirm if everything is wiped out **(run on both nodes)**:  
-      $ `rpm -qa | grep -E "eos-core|s3server|eos-hare|sspl|csm|eos-prvsnr|salt"`  
+  * Remove Provisioner, salt and cleanup /opt/seagate directory:  
+    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos --remove-prvsnr`   
+      - Check & confirm if required rpms are removed (run **on both nodes**):  
+        $ `rpm -qa | grep -E "eos|salt"`  
+        If any rpms are still there, remove them manually **on both nodes**:  
+          ```  
+          $ for pkg in `rpm -qa | grep -E "eos|salt"`; do yum remove -y $pkg; done 
+          $ rm -rf /etc/salt* && rm -rf /opt/seagate && rm -rf /root/.ssh/*   
+          ```  
 
-# Teardown all components at once  
-  **NOTE: This will remove all the EOS components including third party packages**
-
-  * To teardown all components i.e. entire system at once, execute:  
-    $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos`  
+# Teardown only EOS components at once  
+  **NOTE: This will remove all the EOS components (excluding Provisioner)**  
+  Components that will be removed are:   
+*   CSM  
+*   SSPL  
+*   HA(corosync pacemaker)  
+*   Hare  
+*   S3server  
+*   Eos-core  
+*   Lustre  
+*   Rabbitmq  
+*   Kibana  
+*   Elasticsearch  
+*   Statsd  
+*   Openldap  
+*   Un-configure other system components (cleanup storage partitions etc).  
+    * Execute:  
+      $ `sh /opt/seagate/eos-prvsnr/cli/destroy-eos`  
 
 # Teardown only specific group components  
   destroy-eos now supports tearing down specific group states:  
