@@ -1,11 +1,18 @@
-**1. This requires system to be in clean state   
-1. The command must be run from primary node in the cluster  
-1. Ensure the setup is clean and no eos & salt rpms are installed  **
-
 # Deploy EES on Hardware using auto-deploy-eos script:  
 
-1. Ensure all [prerequisite steps](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Setup-Guides/QuickStart-Guide#prerequisites) and mellanox drivers are installed on both nodes:   
+## Prerequisites  
+1. In order to run end to end auto deployment script successfully the systems need to be in clean state**   
+   * Ensure both the nodes are either:  
+     - freshly imaged  
+          OR  
+     - Cleanly teared down using ./destroy-eos scirpt with --remove-prvsnr option.  
+       - Check teardown steps [here](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide#wipe-out-everything-including-provisioner-packages)
 
+1. Ensure all [prerequisite steps](Setup-Guides/QuickStart-Guide#prerequisites) are followed.  
+1. Ensure mellanox drivers are installed on both nodes using prerequisite script mentioned above     
+
+
+## Auto deploy on both nodes  
 
 1. Download the auto-deploy-script on primary node:  
    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/auto-deploy-eos -o auto-deploy-eos; chmod a+x auto-deploy-eos`  
@@ -53,9 +60,13 @@
 1. Run auto-deploy-eos.  
    e.g. for seconday node as sm28-r22.pun.seagate.com, password seagate, cluster ip 172.19.222.27, mgmt vip 10.230.215.45, public network interface name as enp216s0f0, private network interface name enp216sof1, ip address of public network interface (enp216s0f0) is 172.19.22.27, ip address of public network interface (enp216s0f1) as 172.19.22.28, IP addresses of controller A & B as 10.230.10.2, 10.230.10.3 respectively, controller user name as 'manage' and password as '!manage' run following command to install EOS build no 1846.  
 
-  ```
-  $ auto-deploy-eos -s sm27-r22.pun.seagate.com -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'S34gate123!' -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1846/  
-  ```  
-  This will install everything - eos-prvsnrr-cli rpms on both nodes, run setup-provisioner, configure pillar values & deploy-eos.  
-  The entire logs gets saved at: /var/log/seagate/provisioner/auto-deploy-eos.log  
+  $ `auto-deploy-eos -s sm27-r22.pun.seagate.com -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'S34gate123!' -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1846/`    
+
+  This will do following  
+  - Install eos-prvsnrr-cli rpms on both nodes  
+  - run setup-provisioner  
+  - configure pillar values provided as input to the script  
+  - run deploy-eos.  
+
+  Since the script might take some time to finish the logs can be checked at `/var/log/seagate/provisioner/auto-deploy-eos.log` to monitor the progress separately.  
 
