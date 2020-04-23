@@ -285,7 +285,8 @@ Before running the commands, please take a look at the known issues:
       *  Identify the network interfaces to be used for mgmt and data channels.  
          For data channel, We should use eth1 and eth2.
          For mgmt channel, We should use eth0.
-      *  Update this network details under network section for both the nodes in cluster.sls  
+      *  Update this network details under network section for both the nodes in cluster.sls 
+      * [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/r/personal/pradeep_gothoskar_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7Bf3cd0857-848c-4bf6-97fd-1003309c02bd%7D&action=view&activeCell=%27Dev%27!C9&wdInitialSession=fe93460b-3fed-4f12-a27f-d1c5893d5f14&wdRldC=1) - source of Cluster Virtual IP addresses for LCO Lab nodes.
           
          **NOTE**: Update only the fields shown with <-----  
          **NOTE**: Use documents from [required documents](#required-documents) section to determine parameters for your cluster.  
@@ -306,23 +307,23 @@ Before running the commands, please take a look at the known issues:
 		   	 hostname: ssc-vm-c-xxx-colo.seagate.com  # setup-provisioner fills this
 		   	 is_primary: true
 		   	 bmc:
-		   	 ip: <BMC_IP>					<--- Autoupdates, so change only if requried
-		   	 user: <BMC_User>				<--- Update with BMC User if required
-		   	 secret: <BMC_Secret>			<--- Update with BMC Password if required
+		   	 ip: <BMC_IP>		   <--- Autoupdates, so change only if requried
+		   	 user: <BMC_User>	   <--- Update with BMC User if required
+		   	 secret: <BMC_Secret>	   <--- Update with BMC Password if required
 		   	 network:
 		   	 mgmt_nw:                        # Management network interfaces
 		   	   iface:
-		   		 - eno1						<--------- Provide interface identified for mgmt network(eth0). 
+		   		 - eno1		   <--------- Provide interface identified for mgmt network(eth0). 
 		   	   ipaddr:                       # DHCP is assumed if left blank
 		   		 netmask: 255.255.0.0
 		   	data_nw:                        # Data network interfaces
 		   	  iface:
-		   		- enp175s0f0                <--------------- first data network interface name (eth1)
-		   		- enp175s0f1                <--------------- second data network interface name (eth2)
+		   		- enp175s0f0       <--------- first data network interface name (eth1)
+		   		- enp175s0f1       <--------- second data network interface name (eth2)
 		      ipaddr:                       # DHCP is assumed if left blank
 		   	  netmask: 255.255.0.0
 		   	  pvt_ip_addr: 192.168.0.1      <--------- Remove this pvt_ip_addr value
-		   	  roaming_ip: 192.168.0.3       <--------- Use ip provided by infra team refer below documents									   * [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/r/personal/pradeep_gothoskar_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7Bf3cd0857-848c-4bf6-97fd-1003309c02bd%7D&action=view&activeCell=%27Dev%27!C9&wdInitialSession=fe93460b-3fed-4f12-a27f-d1c5893d5f14&wdRldC=1) - source of Cluster Virtual IP addresses for LCO Lab nodes.
+		   	  roaming_ip: 192.168.0.3       <--------- Use ip provided by infra team refer **EOS-LCO-VM-StaticIP-List**
 		   	gateway_ip:                     # Gateway IP of network. Not requried for DHCP.
 		   	storage:
 		   	  metadata_device:                # Device for /var/mero and possibly SWAP
