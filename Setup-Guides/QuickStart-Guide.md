@@ -329,6 +329,7 @@ Before running the commands, please take a look at the known issues:
 		   	  data_devices:                   # Data device/LUN from storage enclosure
 		   	    - /dev/sdc                    # Auto-populated by components.system.storage.multipath
          ```
+         **NOTE**: No roaming_ip is needed as HA is not being deployed   
          **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
    save and close the clustre.sls file  
