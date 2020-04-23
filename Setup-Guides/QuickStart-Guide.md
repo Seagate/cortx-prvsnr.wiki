@@ -251,13 +251,13 @@ Before running the commands, please take a look at the known issues:
 
      ```
      **NOTE:** You may want to check [Known Issue #4](Known-issues-for-deploy-eos#known-issue-4)
-#Dual Node Setup on Virtual Machine
+# Dual Node Setup on Virtual Machine
 1. Ensure below Prerequisites are met.
 	* Ensure that `hostname -f` returns **long hostnames** (FQDNs) e.g. ssc-vm-c-XXX.colo.seagate.com & **NOT** ssc-vm-c-XXX  
     Use `hostnamectl set-hostname <fqdn>` command to change it. Check is incorporated to `eos-install-prereqs.sh`
 	* Ensure that VMs have four interfaces with ip assinged 
 	Ex: lo, eth0, eth1 and eth2
-	* [ ] Run eos-eos-prereqs script  **on both nodes**  
+	* Run eos-eos-prereqs script  **on both nodes**  
   \# `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s no-reboot`   
 1. Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:  
     Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
@@ -322,8 +322,7 @@ Before running the commands, please take a look at the known issues:
 		      ipaddr:                       # DHCP is assumed if left blank
 		   	  netmask: 255.255.0.0
 		   	  pvt_ip_addr: 192.168.0.1      <--------- Remove this pvt_ip_addr value
-		   	  roaming_ip: 192.168.0.3       <--------- Use ip provided by infra team refer below documents
-													   [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/r/personal/pradeep_gothoskar_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7Bf3cd0857-848c-4bf6-97fd-1003309c02bd%7D&action=view&activeCell=%27Dev%27!C9&wdInitialSession=fe93460b-3fed-4f12-a27f-d1c5893d5f14&wdRldC=1) - source of Cluster Virtual IP addresses for LCO Lab nodes.
+		   	  roaming_ip: 192.168.0.3       <--------- Use ip provided by infra team refer below documents									   * [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/r/personal/pradeep_gothoskar_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7Bf3cd0857-848c-4bf6-97fd-1003309c02bd%7D&action=view&activeCell=%27Dev%27!C9&wdInitialSession=fe93460b-3fed-4f12-a27f-d1c5893d5f14&wdRldC=1) - source of Cluster Virtual IP addresses for LCO Lab nodes.
 		   	gateway_ip:                     # Gateway IP of network. Not requried for DHCP.
 		   	storage:
 		   	  metadata_device:                # Device for /var/mero and possibly SWAP
@@ -349,7 +348,7 @@ Before running the commands, please take a look at the known issues:
 	```
 	eos_release:
     target_build: VM-fixes         <---------- If require change this target_build to custom build 
-									ex: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/
+				ex: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/
     update:
         base_dir: /opt/seagate/eos/updates
         repos: {}  # dictionary with (release, source) pairs,
