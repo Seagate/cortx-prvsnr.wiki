@@ -251,6 +251,7 @@ Before running the commands, please take a look at the known issues:
      ```
      **NOTE:** You may want to check [Known Issue #4](Known-issues-for-deploy-eos#known-issue-4)
 # Dual Node Setup on Virtual Machine
+**NOTE:** These steps for deploying eos stack on VM without HA
 1. Ensure below Prerequisites are met.
 	* Ensure that `hostname -f` returns **long hostnames** (FQDNs) e.g. ssc-vm-c-XXX.colo.seagate.com & **NOT** ssc-vm-c-XXX  
     Use `hostnamectl set-hostname <fqdn>` command to change it. Check is incorporated to `eos-install-prereqs.sh`
@@ -284,7 +285,6 @@ Before running the commands, please take a look at the known issues:
          For data channel, We should use eth1 and eth2.
          For mgmt channel, We should use eth0.
       *  Update this network details under network section for both the nodes in cluster.sls 
-      * [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/r/personal/pradeep_gothoskar_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7Bf3cd0857-848c-4bf6-97fd-1003309c02bd%7D&action=view&activeCell=%27Dev%27!C9&wdInitialSession=fe93460b-3fed-4f12-a27f-d1c5893d5f14&wdRldC=1) - source of Cluster Virtual IP addresses for LCO Lab nodes.
           
          **NOTE**: Update only the fields shown with <-----  
          **NOTE**: Use documents from [required documents](#required-documents) section to determine parameters for your cluster.  
@@ -321,7 +321,7 @@ Before running the commands, please take a look at the known issues:
 		      ipaddr:                       # DHCP is assumed if left blank
 		   	  netmask: 255.255.0.0
 		   	  pvt_ip_addr: 192.168.0.1      <--------- Remove this pvt_ip_addr value
-		   	  roaming_ip: 192.168.0.3       <--------- Use ip provided by infra team refer **EOS-LCO-VM-StaticIP-List**
+		   	  roaming_ip: 192.168.0.3       <--------- Remove this roaming_ip value 
 		   	gateway_ip:                     # Gateway IP of network. Not requried for DHCP.
 		   	storage:
 		   	  metadata_device:                # Device for /var/mero and possibly SWAP
