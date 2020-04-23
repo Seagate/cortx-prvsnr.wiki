@@ -140,7 +140,6 @@ Before running the commands, please take a look at the known issues:
    ```
    save and close the clustre.sls file  
 
-   
 1.  Deploy the EOS cluster components and bootstrap the cluster. 
     * Check [Known Issue #9](Known-issues-for-deploy-eos#known-issue-9) before you proceed   
     * [ ] Ensure that hostnames in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls are FQDNs
@@ -281,7 +280,6 @@ Before running the commands, please take a look at the known issues:
 1.  Prepare the EOS deployment configuration file: **cluster.sls**
 	`/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
    Above file needs to be updated with cluster details, e.g. network interface names for mgmt and data channels details etc. 
-   *  Check network interfaces
       *  Identify the network interfaces to be used for mgmt and data channels.  
          For data channel, We should use eth1 and eth2.
          For mgmt channel, We should use eth0.
