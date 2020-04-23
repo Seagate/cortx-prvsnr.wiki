@@ -277,7 +277,7 @@ Before running the commands, please take a look at the known issues:
     e.g. to install build 1791 with eosnode-2's fqdn as *ssc-vm-c-XXX.colo.seagate.com* run:  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-001.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`
   Use below command until the changes pushed.   
-  $ 'sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-XXX.colo.seagate.com --repo-src=gitlab VM-fixes'   
+  $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-xxx.colo.seagate.com --repo-src=gitlab VM-fixes`   
 1.  Prepare the EOS deployment configuration file: **cluster.sls**
 	`/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
    Above file needs to be updated with cluster details, e.g. network interface names for mgmt and data channels details etc. 
