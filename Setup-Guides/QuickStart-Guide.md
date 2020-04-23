@@ -283,8 +283,8 @@ Before running the commands, please take a look at the known issues:
    Above file needs to be updated with cluster details, e.g. network interface names for mgmt and data channels details etc. 
    *  Check network interfaces
       *  Identify the network interfaces to be used for mgmt and data channels.  
-         For data channel, We should use eth1 and eth2 
-		 For mgmt channel, We should use eth0
+         For data channel, We should use eth1 and eth2.
+         For mgmt channel, We should use eth0.
       *  Update this network details under network section for both the nodes in cluster.sls  
           
          **NOTE**: Update only the fields shown with <-----  
