@@ -8,6 +8,7 @@ The objective shall be to
 *  To act as single source of truth, reducing confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
 # Setup Guides
+* [Auto deploy on 2 node hw setup](EES-deployment-on-HW-using-auto-deploy-eos)
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
 * [Teardown EOS](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide)
