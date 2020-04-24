@@ -15,7 +15,7 @@
 ## Auto deploy on both nodes  
 
 1. Download the auto-deploy-script on primary node:  
-   $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/auto-deploy-eos -o auto-deploy-eos; chmod a+x auto-deploy-eos`  
+   $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/blob/master/cli/src/auto-deploy-eos -o auto-deploy-eos; chmod a+x auto-deploy-eos`  
 
 1. Gather following details before proceeding further:  
    1. Secondary node hostname.  
