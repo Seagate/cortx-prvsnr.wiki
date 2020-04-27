@@ -294,7 +294,7 @@ Before running the commands, please take a look at the known issues:
          For data channel, We should use eth1 and eth2.
          For mgmt channel, We should use eth0.
       *  Update this network details under network section for both the nodes in cluster.sls 
-          
+      *  Update storage devices with respect to `lsblk` result.   e.g. `/dev/vdb` and `/dev/vdc` instead of `/dev/sdb` and `/dev/sdc` 
          **NOTE**: Update only the fields shown with <-----  
          **NOTE**: Use documents from [required documents](#required-documents) section to determine parameters for your cluster.  
          **NOTE**: For LCO lab nodes all other IP addresses may be **kept** `null` - DHCP will be used to assign addresses.  
@@ -334,9 +334,9 @@ Before running the commands, please take a look at the known issues:
 		   	gateway_ip:                     # Gateway IP of network. Not requried for DHCP.
 		   	storage:
 		   	  metadata_device:                # Device for /var/mero and possibly SWAP
-		   	    - /dev/sdb                    # Auto-populated by components.system.storage.multipath
+		   	    - /dev/sdb                  <---------- Update wrt lsblk result e.g. /dev/vdb
 		   	  data_devices:                   # Data device/LUN from storage enclosure
-		   	    - /dev/sdc                    # Auto-populated by components.system.storage.multipath
+		   	    - /dev/sdc                  <---------- Update wrt lsblk result e.g. /dev/vdc
          ```
          **NOTE**: No roaming_ip is needed as HA is not being deployed   
          **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
@@ -417,6 +417,7 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
          For data channel, We should use eth1 and eth2.
          For mgmt channel, We should use eth0.
       *  Update this network details under network section for both the nodes in cluster.sls 
+      *  Update storage devices with respect to `lsblk` result.   e.g. `/dev/vdb` and `/dev/vdc` instead of `/dev/sdb` and `/dev/sdc`
           
          **NOTE**: Update only the fields shown with <-----  
          **NOTE**: Use documents from [required documents](#required-documents) section to determine parameters for your cluster.  
@@ -457,9 +458,9 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
 		   	gateway_ip:                     # Gateway IP of network. Not requried for DHCP.
 		   	storage:
 		   	  metadata_device:                # Device for /var/mero and possibly SWAP
-		   	    - /dev/sdb                    # Auto-populated by components.system.storage.multipath
+		   	    - /dev/sdb                  <--------- Update wrt lsblk e.g. /dev/vdb
 		   	  data_devices:                   # Data device/LUN from storage enclosure
-		   	    - /dev/sdc                    # Auto-populated by components.system.storage.multipath
+		   	    - /dev/sdc                  <--------- Update wrt lsblk e.g. /dev/vdc
          ```
          **NOTE**: No roaming_ip is needed as HA is not being deployed   
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
