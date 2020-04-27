@@ -59,9 +59,9 @@ Before running the commands, please take a look at the known issues:
     e.g. to install build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm11-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1531/`
      
-    **For RC build**
+    **For RC builds**
 
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm27-r19.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/`
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm11-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/`
     
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
