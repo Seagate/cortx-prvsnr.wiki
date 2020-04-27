@@ -44,6 +44,11 @@ Before running the commands, please take a look at the known issues:
     
     **Note** : To install `eos-prvsnr-cli` rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
+    **For RC builds:**
+
+    `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/eos-prvsnr-cli-1.0.0-10_git7728336_el7.x86_64.rpm`
+
+
 1.  Identify the Primary node for setup  
 1.  Execute setup-provisioner script  **from primary node**  
     **NOTE**: Check [Known Issue #2](Known-issues-for-deploy-eos#known-issue-2) before you proceed.  
@@ -53,6 +58,10 @@ Before running the commands, please take a look at the known issues:
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
     e.g. to install build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm11-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1531/`
+     
+    **For RC build**
+
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm27-r19.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/`
     
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
