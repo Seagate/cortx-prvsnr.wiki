@@ -19,8 +19,6 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
   * [ ] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
   * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
-  * [ ] Ensure that `hostname -f` returns **long hostnames** (FQDNs) e.g. sm10-r22.pun.seagate.com & **NOT** sm10-r20  
-    Use `hostnamectl set-hostname <fqdn>` command to change it. Check is incorporated to `eos-install-prereqs.sh`
   * [ ] Run eos-eos-prereqs script  **on both nodes**  
   \# `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
     **NOTE:** The system will be rebooted after the script is run  
@@ -31,7 +29,48 @@ Before running the commands, please take a look at the known issues:
 
 # Dual Node Setup on Hardware
 1. Ensure that the [Prerequisites](Setup-Guides/QuickStart-Guide#prerequisites) are met.  
-  
+
+1.  Ensure that all the volumes/LUNs mapped from storage enclosure to the servers are visible **on both servers**.  
+    ```
+    $ lsblk -S 
+    [root@sm27-r22 ~]# lsblk -S
+    NAME HCTL       TYPE VENDOR   MODEL             REV TRAN
+    sda  0:0:0:1    disk SEAGATE  5565             G265 sas
+    sdb  0:0:0:2    disk SEAGATE  5565             G265 sas
+    sdc  0:0:0:3    disk SEAGATE  5565             G265 sas
+    sdd  0:0:0:4    disk SEAGATE  5565             G265 sas
+    sde  0:0:0:5    disk SEAGATE  5565             G265 sas
+    sdf  0:0:0:6    disk SEAGATE  5565             G265 sas
+    sdg  0:0:0:7    disk SEAGATE  5565             G265 sas
+    sdh  0:0:0:8    disk SEAGATE  5565             G265 sas
+    sdi  0:0:0:9    disk SEAGATE  5565             G265 sas
+    sdj  0:0:0:10   disk SEAGATE  5565             G265 sas
+    sdk  0:0:0:11   disk SEAGATE  5565             G265 sas
+    sdl  0:0:0:12   disk SEAGATE  5565             G265 sas
+    sdm  0:0:0:13   disk SEAGATE  5565             G265 sas
+    sdn  0:0:0:14   disk SEAGATE  5565             G265 sas
+    sdo  0:0:0:15   disk SEAGATE  5565             G265 sas
+    sdp  0:0:0:16   disk SEAGATE  5565             G265 sas
+    sdq  0:0:1:1    disk SEAGATE  5565             G265 sas
+    sdr  0:0:1:2    disk SEAGATE  5565             G265 sas
+    sds  0:0:1:3    disk SEAGATE  5565             G265 sas
+    sdt  0:0:1:4    disk SEAGATE  5565             G265 sas
+    sdu  0:0:1:5    disk SEAGATE  5565             G265 sas
+    sdv  0:0:1:6    disk SEAGATE  5565             G265 sas
+    sdw  0:0:1:7    disk SEAGATE  5565             G265 sas
+    sdx  0:0:1:8    disk SEAGATE  5565             G265 sas
+    sdy  0:0:1:9    disk SEAGATE  5565             G265 sas
+    sdz  0:0:1:10   disk SEAGATE  5565             G265 sas
+    sdaa 0:0:1:11   disk SEAGATE  5565             G265 sas
+    sdab 0:0:1:12   disk SEAGATE  5565             G265 sas
+    sdac 0:0:1:13   disk SEAGATE  5565             G265 sas
+    sdad 0:0:1:14   disk SEAGATE  5565             G265 sas
+    sdae 0:0:1:15   disk SEAGATE  5565             G265 sas
+    sdaf 0:0:1:16   disk SEAGATE  5565             G265 sas
+    sdag 1:0:0:0    disk ATA      ST1000NM0055-1V4 TN05 sata
+    sdah 2:0:0:0    disk ATA      ST1000NM0055-1V4 TN05 sata
+    [root@sm27-r22 ~]# 
+    ```
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:  
     Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
     select the build# directory from this link.  
