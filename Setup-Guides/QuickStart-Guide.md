@@ -72,6 +72,7 @@ Before running the commands, please take a look at the known issues:
     [root@sm27-r22 ~]# 
     ```
     **NOTE: If the disk devices aren't listed as shown above please don't proceed, it will fail the deploy.**  
+    **Try rebooting the servers and check again, if the disks aren't listed even after reboot, contact Provisioning or Infra team**. 
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:  
     Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
     select the build# directory from this link.  
