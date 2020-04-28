@@ -340,6 +340,7 @@ Before running the commands, please take a look at the known issues:
          ```
          **NOTE**: No roaming_ip is needed as HA is not being deployed   
          **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
+         **NOTE**: Since deploying on VMs, No need to update `storage_enclosure.sls`  
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
    save and close the clustre.sls file  
   
@@ -463,9 +464,10 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
 		   	    - /dev/sdc                  <--------- Update wrt lsblk e.g. /dev/vdc
          ```
          **NOTE**: No roaming_ip is needed as HA is not being deployed   
+         **NOTE**: Since deploying on VMs, No need to update `storage_enclosure.sls`   
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
    save and close the clustre.sls file  
-  
+
 1. Prepare the s3server file: **s3server.sls**
    `/opt/seagate/eos-prvsnr/pillar/components/s3server.sls`
 	```
