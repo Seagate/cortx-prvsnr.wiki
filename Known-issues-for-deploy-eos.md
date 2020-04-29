@@ -219,7 +219,7 @@
   Run deploy-eos command to continue installing the rest of the components  
   $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
 
-**Issue status:** PRESUMABLY RESOLVED. Upd. from 2020-04-21  
+**Issue status:** ACTIVE. Reproduced during partial re-provisioning. Upd. from 2020-04-29  
 
 ## Known Issue 7: after deploy-eos is run successfuly service haproxy remains in failed state.
 **Problem:**  
