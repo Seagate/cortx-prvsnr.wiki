@@ -305,8 +305,8 @@ Before running the commands, please take a look at the known issues:
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
     e.g. to install build 1791 with eosnode-2's fqdn as *ssc-vm-c-XXX.colo.seagate.com* run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-001.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`
-  Use below command until the changes pushed.   
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-001.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`   
+  **Use below command until the changes pushed.**    
   $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-xxx.colo.seagate.com --repo-src=gitlab VM-fixes`   
 1.  Prepare the EOS deployment configuration file: **cluster.sls**
 	`/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
@@ -429,8 +429,8 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
     * Setup provisioner using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --salt-master=<fqdn of node> <URL to latest build>`  
     e.g. to install build 1791 run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --salt-master=ssc-vm-0177.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`
-  Use below command until the changes pushed.   
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --salt-master=ssc-vm-0177.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`   
+  **Use below command until the changes pushed.**   
   $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --salt-master=ssc-vm-xxxx.colo.seagate.com --repo-src=gitlab VM-fixes`   
 1.  Prepare the EOS deployment configuration file: **cluster.sls**
 	`/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
