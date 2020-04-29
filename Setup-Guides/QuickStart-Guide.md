@@ -395,7 +395,7 @@ Before running the commands, please take a look at the known issues:
       [root@ssc-vm-c-453 components]# 
       ```
     - Run deploy-eos  
-    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos -v`   
+    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm -v`   
 
     **NOTE:** This will take some time to run, please be patient.	
 # Teardown EOS  
@@ -518,7 +518,7 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
       [root@ssc-vm-0177 components]# 
       ```
     - Run deploy-eos  
-    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos -S`   
+    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm -S`   
 
 # References
   * CLI [Help](User-Guides/CLI)
