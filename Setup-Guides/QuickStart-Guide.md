@@ -78,11 +78,11 @@ Before running the commands, please take a look at the known issues:
     * Setup provisioner on Primary node of EES cluster using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
     e.g. to install build 969 with eosnode-2's fqdn as *sm10-r20.pun.seagate.com* run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm11-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1531/`
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=< SECONDARY NODE FQDN> http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1531/`
      
     **For RC builds**
 
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=sm11-r20.pun.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/`
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<SECONDARY NODE FQDN>  http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/`
     
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
@@ -303,11 +303,11 @@ Before running the commands, please take a look at the known issues:
 1. Execute setup-provisioner script  **from primary node**    
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of second node> <URL to latest build>`  
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of secondary node> <URL to latest build>`  
     e.g. to install build 1791 with eosnode-2's fqdn as *ssc-vm-c-XXX.colo.seagate.com* run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-001.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`   
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<Secondary Node FQDN> http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`   
   **Use below command until the changes pushed.**    
-  $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=ssc-vm-c-xxx.colo.seagate.com --repo-src=gitlab VM-fixes`   
+  $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<Secondary Node FQDN> --repo-src=gitlab VM-fixes`   
 1.  Prepare the EOS deployment configuration file: **cluster.sls**
 	`/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
    Above file needs to be updated with cluster details, e.g. network interface names for mgmt and data channels details etc. 
