@@ -67,7 +67,7 @@ Before running the commands, please take a look at the known issues:
 
     **For RC builds:**
 
-    `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/eos-prvsnr-cli-1.0.0-10_git7728336_el7.x86_64.rpm`
+    `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/eos-prvsnr-1.0.0-15_git3e504b8_el7.x86_64.rpm`
 
 
 1.  Identify the Primary node for setup  
@@ -82,7 +82,7 @@ Before running the commands, please take a look at the known issues:
      
     **For RC builds**
 
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<SECONDARY NODE FQDN>  http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-1-rc1/`
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<SECONDARY NODE FQDN>  http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/`
     
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
