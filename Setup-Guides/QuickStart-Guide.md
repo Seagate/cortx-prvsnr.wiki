@@ -67,7 +67,7 @@ Before running the commands, please take a look at the known issues:
 
     **For RC builds:**
 
-    `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/eos-prvsnr-1.0.0-15_git3e504b8_el7.x86_64.rpm`
+    `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/eos-prvsnr-cli-1.0.0-15_git3e504b8_el7.x86_64.rpm`
 
 
 1.  Identify the Primary node for setup  
