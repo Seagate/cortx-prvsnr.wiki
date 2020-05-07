@@ -552,3 +552,18 @@ $ salt "*" state.apply components.misc_pkgs.openldap.teardown
 # Resume Provisioner
 $ sh /opt/seagate/eos-prvsnr/cli/deploy-eos
 ```
+
+## Known Issue 16: auto-deploy-eos remains hung while updating salt metadata   
+**Problem:** auto-deploy-eos remains hung while updating salt data  
+
+**Description:**  
+The command appears hung after following message:  
+```
+***** INFO: Running deploy-eos *****  
+Updating Salt data  
+```  
+The root cause is unknown.  
+
+**Solution:**   
+This hang situation is at the start of the deploy-eos command.  
+Solution is to run the deploy-eos command manually.  
