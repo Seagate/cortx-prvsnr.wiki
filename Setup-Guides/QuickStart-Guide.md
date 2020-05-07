@@ -303,11 +303,11 @@ Before running the commands, please take a look at the known issues:
 1. Execute setup-provisioner script  **from primary node**    
     - **Ensure that the long hostname is set**
     * Setup provisioner on Primary node of EES cluster using command  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<fqdn of secondary node> <URL to latest build>`  
-    e.g. to install build 1791 with eosnode-2's fqdn as *ssc-vm-c-XXX.colo.seagate.com* run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<Secondary Node FQDN> http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`   
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --srvnode-2=<fqdn of secondary node> <URL to latest build>`  
+    e.g. to install build 1791 with srvnode-2's fqdn as *ssc-vm-c-XXX.colo.seagate.com* run:  
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --srvnode-2=<Secondary Node FQDN> http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`   
   **Use below command until the changes pushed.**    
-  $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<Secondary Node FQDN> --repo-src=gitlab VM-fixes`   
+  $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --srvnode-2=<Secondary Node FQDN> --repo-src=gitlab VM-fixes`   
 1.  Prepare the EOS deployment configuration file: **cluster.sls**
 	`/opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
    Above file needs to be updated with cluster details, e.g. network interface names for mgmt and data channels details etc. 
@@ -329,9 +329,9 @@ Before running the commands, please take a look at the known issues:
 		   dns_servers:                        # Do not update
 		   type: ees                           # single/ees/ecs
 		   node_list:
-		   	 - eosnode-1
-		   	 - eosnode-2
-		   eosnode-1:
+		   	 - srvnode-1
+		   	 - srvnode-2
+		   srvnode-1:
 		   	 hostname: ssc-vm-c-xxx-colo.seagate.com  # setup-provisioner fills this
 		   	 is_primary: true
 		   	 bmc:
@@ -360,7 +360,7 @@ Before running the commands, please take a look at the known issues:
 		   	    - /dev/sdc                  <---------- Update wrt lsblk result e.g. /dev/vdc
          ```
          **NOTE**: No roaming_ip is needed as HA is not being deployed   
-         **NOTE**: Repeat/fill this information for eosnode-2's network section in cluster.sls  
+         **NOTE**: Repeat/fill this information for srvnode-2's network section in cluster.sls  
          **NOTE**: Since deploying on VMs, No need to update `storage_enclosure.sls`  
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
    save and close the clustre.sls file  
@@ -454,8 +454,8 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
 		   dns_servers:                        # Do not update
 		   type: ees                           # single/ees/ecs
 		   node_list:
-		   	 - eosnode-1
-		   	 - eosnode-2
+		   	 - srvnode-1
+		   	 - srvnode-2
 		   eosnode-1:
 		   	 hostname: ssc-vm-xxxx-colo.seagate.com  # setup-provisioner fills this
 		   	 is_primary: true
