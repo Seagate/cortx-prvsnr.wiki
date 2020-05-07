@@ -15,7 +15,11 @@
 ## Auto deploy on both nodes  
 
 1. Download the auto-deploy-script on primary node:  
+   For deploying master build:  
    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/auto-deploy-eos -o auto-deploy-eos; chmod a+x auto-deploy-eos`  
+
+   For deploying Cortx-Beta-RC2 build:  
+   $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/3e504b8c96f20cb1e3d95b20e81f144a80270446/cli/src/auto-deploy-eos -o auto-deploy-eos; chmod a+x auto-deploy-eos`  
 
 1. Gather following details before proceeding further:  
    1. Secondary node hostname.  
