@@ -1,4 +1,5 @@
 ##### 1. Remove all the volume mappings from 5U84. 
+  Optionally delete volumes to free up used space and Recreate volumes.
 
 
 ##### 2. Get the  BMCIP  of the system you would like to re-image from the `PUN Lab systems` google sheets. Link given below:  
