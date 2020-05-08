@@ -83,6 +83,10 @@ Before running the commands, please take a look at the known issues:
     **For RC builds**
 
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=<SECONDARY NODE FQDN>  http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/`
+     
+    **From Cortx-1.0.0-3-rc2-interim build onward**
+
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --srvnode-2=<SECONDARY NODE FQDN>  http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/`
     
    
 1. Prepare the EOS deployment configuration file: **cluster.sls**  
@@ -113,7 +117,10 @@ Before running the commands, please take a look at the known issues:
           
          **NOTE**: Update only the fields shown with <-----  
          **NOTE**: Use documents from [required documents](#required-documents) section to determine parameters for your cluster.  
-         **NOTE**: For LCO lab nodes all other IP addresses may be **kept** `null` - DHCP will be used to assign addresses.  
+         **NOTE**: For LCO lab nodes all other IP addresses may be **kept** `null` - DHCP will be used to assign addresses. 
+         
+         **NOTE**: Node list has changed from **'eosnode-1/2'** to **'srvnode-1/2'** from From Cortx-1.0.0-3-rc2-interim build onward
+         
          $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`
          ```
          cluster:  
