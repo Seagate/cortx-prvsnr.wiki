@@ -3,6 +3,44 @@
   Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
   This could be achieved either for entire system or for each component individually.
 
+  Since there are various inter dependencies of Cortx cluster services the same script to teardown cluster does not always work and the Cortx cluster needs different ways of teardown in different situation/scenarios.  
+  Following section covers steps to run in such scenarios    
+
+# Teardown cluster when the cluster is unstable and destroy-eos itself is hung :    
+  Cluster can be unhealthy if:
+    - one or more than one services or pcs resources are listed with status as Stopped/Offline   
+    - cluster is in failed-over state.  
+    - cluster is partially teared down  
+    - cluster is teared down in wrong sequence  
+   
+  In such scenarios the destroy-eos may get stuck somewhere due to some unknown reason. 
+  If the destroy-eos is stuck at some point for more that 30 minutes, check what service the salt-minion is running.   
+    
+  TO do so, keep the destroy-eos running on one session and open another ssh session for the same host (primary) and keep checking the running processes:   
+
+  $ ` ps -e f`  
+  This will list the processes in hierarchical manner (following is a snippet from the ps output):   
+
+    ```
+    206342 ?        Sl     0:00 /usr/bin/python3.6 -s /usr/bin/salt-minion
+    206465 ?        S      0:00  \_ bash /opt/seagate/eos/hare/libexec/prov-ha-reset None
+    206510 ?        S      0:00      \_ /usr/bin/python2 -Es /usr/sbin/pcs resource delete c2
+    206516 ?        S      0:00          \_ /usr/sbin/crm_resource --wait
+    ```
+
+  Destroy-eos will run salt commands to teardown the components one after another. Like in above output the salt minion has invoked process 206510 to delete resource c2 ( pcs resource delete c2) which further has invoked process 206516 (crm_resource —wait).    
+  To check if it’s proceeding or struck at  process 206516 keep running `ps -e f` command every 2-3 minutes, if it’s proceeding it will list the different  process under salt-minion. If it’s still shows the same command for more than 10-15 minutes it can be assumed   that the command is stuck for deleting resource C2.  
+  In such scenario, to make destroy-eos proceed ahead kill the stuck process (the last pid in the hierarchy)   
+   $ `kill -9 206516`  
+
+  This should make destroy-eos proceed.  
+
+  If it doesn’t, check the processes on second node and follow the same steps mentioned above.  
+  Repeat the same process if the destroy-eos is stuck tearing down a next component.  
+
+  Once destroy-eos completes successfully do reboot the nodes 
+
+
 # Wipe out everything including provisioner packages:    
   **WARNING: This will wipe out everything including salt and provisioner packages**  
   * To wipe out everything at once, execute  
