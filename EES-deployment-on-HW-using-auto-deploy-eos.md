@@ -64,7 +64,7 @@
 1. Run auto-deploy-eos.  
    e.g. for seconday node as sm28-r22.pun.seagate.com, password seagate, cluster ip 172.19.222.27, mgmt vip 10.230.215.45, public network interface name as enp216s0f0, private network interface name enp216sof1, ip address of public network interface (enp216s0f0) is 172.19.22.27, ip address of public network interface (enp216s0f1) as 172.19.22.28, IP addresses of controller A & B as 10.230.10.2, 10.230.10.3 respectively, controller user name as 'manage' and password as '!manage' run following command to install EOS build no 1846.  
 
-  $ `auto-deploy-eos -s sm27-r22.pun.seagate.com -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'S34gate123!' -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1846/`    
+  $ `auto-deploy-eos -s sm27-r22.pun.seagate.com -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'Seagate123$' -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1846/`    
 
   This will do following  
   - Install eos-prvsnrr-cli rpms on both nodes  
