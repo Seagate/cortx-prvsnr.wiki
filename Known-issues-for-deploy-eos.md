@@ -246,10 +246,12 @@ It was found that enabled puppet agent causes `/etc/yum.repo.d` directory to be 
 It leads to deploy fail when some random package can't be installed due to missing dependencies - in fact - missing repos.  
 Workaround:  
 Call following commands once system is successfully loaded after OS provisioning.  
-```
-systemctl stop puppet.service
-systemctl disable puppet.service
-```
+
+$ `systemctl stop puppet.service`  
+$ `systemctl disable puppet.service`  
+Restore the repos:  
+$ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`   
+
 **Issue status:** ACTIVE. Upd. from 2020-04-21  
 
 ## Known Issue 10: deploy-eos fails during nodejs components  
