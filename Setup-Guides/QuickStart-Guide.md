@@ -402,8 +402,10 @@ Before running the commands, please take a look at the known issues:
       [root@ssc-vm-c-453 components]# 
       ```
     - Run deploy-eos  
+    If you want to install full eos-stack(without HA)   
     $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm -v`   
-
+    If you want to install IO states only use below command   
+    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm --system-states --prereq-states --iopath-states`
     **NOTE:** This will take some time to run, please be patient.	
 # Teardown EOS  
   Follow [this guide](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide) to teardown EOS components.  
@@ -525,7 +527,10 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
       [root@ssc-vm-0177 components]# 
       ```
     - Run deploy-eos  
+    if you want install full eos-stack use below command   
     $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm -S`   
+    if you want install io-states only then use below command   
+    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm –S –system-states –prereq-states –iopath-states`      
 
 # References
   * CLI [Help](User-Guides/CLI)
