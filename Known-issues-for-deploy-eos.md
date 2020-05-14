@@ -240,16 +240,21 @@ Please check status this issue before doing provisioning.
 **Issue status:** RESOLVED. Upd. from 2020-04-20
 
 
-## Known Issue 9: `/etc/yum.repo.d` directory cleaned
-Valid at least for LCO Lab nodes.  
+## Known Issue 9: Puppet periodically cleans up the repos under `/etc/yum.repo.d` directory
+**Problem:**  Puppet periodically cleans up the repos under `/etc/yum.repo.d` directory
+**Description:**  
+This happens on the Puppet managed systems (LCO Lab nodes & SSC VMs).  
 It was found that enabled puppet agent causes `/etc/yum.repo.d` directory to be cleaned at arbitrary moment during deploy.    
 It leads to deploy fail when some random package can't be installed due to missing dependencies - in fact - missing repos.  
+**Solution:**   
+Switching to subscription manager based repos will solve it, it's in progress (EOS-7979).  
+There is following workaround available for now:  
 Workaround:  
-Call following commands once system is successfully loaded after OS provisioning.  
+Run following commands once system is successfully loaded after OS provisioning.  
 
 $ `systemctl stop puppet.service`  
 $ `systemctl disable puppet.service`  
-Restore the repos:  
+If the repos are deleted, run following command to restore the repos:  
 $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`   
 
 **Issue status:** ACTIVE. Upd. from 2020-04-21  
