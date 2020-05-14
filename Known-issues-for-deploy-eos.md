@@ -567,3 +567,64 @@ The root cause is unknown.
 **Solution:**   
 This hang situation is at the start of the deploy-eos command.  
 Solution is to run the deploy-eos command manually.  
+
+## Known Issue 17: deploy-eos fails during storage component while make/enable swap partition  
+**Problem:** deploy-eos fails during storage component while make/enable swap partition    
+**Description:**  
+Open the deploy log and check if there are any error related to swap:  
+```
+118678 ----------
+118679           ID: Make SWAP partition
+118680     Function: cmd.run
+118681         Name: mkswap -f /dev/disk/by-id/dm-name-mpatho4 && sleep 5
+118682       Result: False
+118683      Comment: Command "mkswap -f /dev/disk/by-id/dm-name-mpatho4 && sleep 5" run
+118684      Started: 06:30:15.836772
+118685     Duration: 11.086 ms
+118686      Changes:
+118687               ----------
+118688               pid:
+118689                   249129
+118690               retcode:
+118691                   1
+118692               stderr:
+118693                   /dev/disk/by-id/dm-name-mpatho4: Device or resource busy
+118694               stdout:
+118695 ----------
+118696           ID: Enable swap
+118697     Function: mount.swap
+118698         Name: /dev/disk/by-id/dm-name-mpatho4
+118699       Result: False
+118700      Comment: One or more requisite failed: components.system.storage.config.Make SWAP partition
+118701      Started: 06:30:15.849606
+118702     Duration: 0.003 ms
+118703      Changes:
+118704 ----------
+
+```  
+The root cause is unknown as of now, but mostly it's due to the timing issue.  
+
+**Solution:**   
+Even after the above error in log file the swap gets enabled most of the time. Check if the swap is enabled, if so, rerun the deploy-eos command.  
+Check what is the metadata device:
+```
+[root@smc39-m09 ~]# grep -A1 metadata /opt/seagate/eos-prvsnr/pillar/user/groups/all/cluster.sls
+            metadata_device:
+            - /dev/disk/by-id/dm-name-mpatho
+--
+            metadata_device:
+            - /dev/disk/by-id/dm-name-mpatha
+```  
+Check if SWAP is mounted on these devices  
+```
+[root@smc39-m09 ~]# lsblk | grep SWAP
+  ├─mpatho4              253:13   0   7.8T  0 part  [SWAP]
+  ├─mpatho4              253:13   0   7.8T  0 part  [SWAP]
+[root@smc39-m09 ~]# ssh srvnode-2 "lsblk | grep SWAP"
+  ├─mpatha4              253:17   0   7.8T  0 part  [SWAP]
+  ├─mpatha4              253:17   0   7.8T  0 part  [SWAP]
+[root@smc39-m09 ~]# 
+
+```
+So, if swap is mounted on the metadata device partition, you can safely ignore this error and run:  
+$ `deploy-eos`  
