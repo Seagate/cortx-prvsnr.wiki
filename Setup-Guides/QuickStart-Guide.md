@@ -382,7 +382,7 @@ Before running the commands, please take a look at the known issues:
     no_of_inst: 11                 <---------- Change this instant value 2 from 11
 	```
 1.  Prepare the release file: **release.sls**
-	`/opt/seagate/eos-prvsnr/pillar/components/s3server.sls`
+	`/opt/seagate/eos-prvsnr/pillar/components/release.sls`
 	```
 	eos_release:
     target_build: VM-fixes         <---------- If require change this target_build to custom build 
@@ -506,7 +506,7 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
     no_of_inst: 11                 <---------- Change this instant value 2 from 11
 	```
 1.  Prepare the release file: **release.sls**
-	`/opt/seagate/eos-prvsnr/pillar/components/s3server.sls`
+	`/opt/seagate/eos-prvsnr/pillar/components/release.sls`
 	```
 	eos_release:
     target_build: VM-fixes         <---------- If require change this target_build to custom build 
