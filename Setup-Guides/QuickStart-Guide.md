@@ -533,7 +533,7 @@ The guide can however be referred [here](Setup-Guides/Single-node-setup)
     if you want install full eos-stack use below command   
     $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm -S`   
     if you want install io-states only then use below command   
-    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm –S –system-states –prereq-states –iopath-states`      
+    $ `sh /opt/seagate/eos-prvsnr/cli/src/deploy-eos-vm -S –system-states --prereq-states --iopath-states`      
     `--iopath-states` will install `[eoscore, s3server and hare]`  
     `--ctrlpath-states` will install `[sspl, csm and uds]`  
     Apply only `--ctrlpath-states` is not supported, Since `--ctrlpath-states` are dependent with `--iopath-states`   
