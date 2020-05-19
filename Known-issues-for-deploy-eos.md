@@ -636,9 +636,12 @@ Check if SWAP is mounted on these devices
 So, if swap is mounted on the metadata device partition, you can safely ignore this error and run:  
 $ `deploy-eos`  
 
-## Known Issue 17: deploy-eos fails for openldap deployment     
+## Known Issue 18: deploy-eos fails for openldap deployment for ldap_add     
 **Problem:** auto-deploy-eos/deploy-eos command fails during openldap    
-
+```
+ldap_add: Other (e.g., implementation specific) error (80)
+                        additional info: <olcModuleLoad> handler exited with 1
+```
 **Description:**  
 
 The openldap component fails, this typically happens if the setup is previously teared down.  
