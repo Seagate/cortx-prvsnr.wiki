@@ -635,3 +635,41 @@ Check if SWAP is mounted on these devices
 ```
 So, if swap is mounted on the metadata device partition, you can safely ignore this error and run:  
 $ `deploy-eos`  
+
+## Known Issue 17: deploy-eos fails for openldap deployment     
+**Problem:** auto-deploy-eos/deploy-eos command fails during openldap    
+
+**Description:**  
+
+The openldap component fails, this typically happens if the setup is previously teared down.  
+The deploy-eos logs shows following error:  
+   
+```
+----------
+          ID: Configure openldap syncprov_mod
+    Function: cmd.run
+        Name: ldapadd -Y EXTERNAL -H ldapi:/// -f /opt/seagate/eos-prvsnr/generated_configs/ldap/syncprov_mod.ldif
+      Result: False
+     Comment: Command "ldapadd -Y EXTERNAL -H ldapi:/// -f /opt/seagate/eos-prvsnr/generated_configs/ldap/syncprov_mod.ldif" run
+     Started: 02:40:20.261706
+    Duration: 15.513 ms
+     Changes:
+              ----------
+              pid:
+                  26464
+              retcode:
+                  80
+              stderr:
+                  SASL/EXTERNAL authentication started
+                  SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
+                  SASL SSF: 0
+                  ldap_add: Other (e.g., implementation specific) error (80)
+                        additional info: <olcModuleLoad> handler exited with 1
+              stdout:
+                  adding new entry "cn=module,cn=config"
+----------
+```
+**Solution:**   
+Teardown the openldap and run deploy-eos again.  
+$ `salt '*' state.apply components.misc_pkgs.openldap.teardown`  
+$ `sh /opt/seagate/eos-prvnsr/cli/deploy-eos`  
