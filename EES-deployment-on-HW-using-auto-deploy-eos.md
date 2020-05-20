@@ -1,6 +1,22 @@
-# Deploy EES on Hardware using auto-deploy-eos script:  
+# Deploy EES on Hardware using auto-deploy-eos script and subscription manager on RedHat system:  
 
 ## Prerequisites  
+1. Ensure RedHat subscription manager is enabled on both the systems.  
+   ```
+   $ subscription-manager list | grep Status: | awk '{ print $2 }' && subscription-manager status | grep "Overall Status:" | awk '{ print $3 }'
+   Subscribed  
+   Current  
+   ``` 
+1. Ensure all [prerequisite steps](Setup-Guides/QuickStart-Guide#prerequisites) are followed except the prerequisite script, instead run following prerequisite-script:  
+   $`curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`  
+   **NOTE:**
+     1. This will reboot the system only if it successfully installs the Mellanox Drivers, else no reboot is done.  
+     1. This will setup the required repos- through subscription.  
+     1. Ensure mellanox drivers are installed on both nodes using prerequisite script mentioned above     
+
+
+## Auto deploy on both nodes  
+
 1. In order to run end to end auto deployment script successfully the systems need to be in clean state**   
    * Ensure both the nodes are either:  
      - freshly imaged  
@@ -8,11 +24,6 @@
      - Cleanly teared down using ./destroy-eos scirpt with --remove-prvsnr option.  
        - Check teardown steps [here](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide#wipe-out-everything-including-provisioner-packages)
 
-1. Ensure all [prerequisite steps](Setup-Guides/QuickStart-Guide#prerequisites) are followed.  
-1. Ensure mellanox drivers are installed on both nodes using prerequisite script mentioned above     
-
-
-## Auto deploy on both nodes  
 
 1. Download the auto-deploy-script on primary node:  
    For deploying master build:  
