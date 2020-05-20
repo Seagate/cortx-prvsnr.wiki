@@ -12,16 +12,28 @@
 
 # Prerequisites
 Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
-  * [ ] Check and ensure that the IPMI is configured and BMC IPs are assigned on both nodes.
-  * [ ] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
+  * [x] Check and ensure that the IPMI is configured and BMC IPs are assigned on both nodes.
+  * [x] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
     Use: `lsb_release -a` command.
-  * [ ] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
-  * [ ] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
-  * [ ] Ensure that pools and volumes are created on controller and are mapped to both the servers.
+  * [x] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
+  * [x] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
+  * [x] Ensure that pools and volumes are created on controller and are mapped to both the servers.
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
-  * [ ] Run eos-eos-prereqs script  **on both nodes**  
+  * [x] Run eos-eos-prereqs script  **on both nodes**  
   \# `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
     **NOTE:** The system will be rebooted after the script is run  
+  * [x] Check list contents of /etc/yum.repos.d  
+    $ `ls -1 /etc/yum.repos.d`  
+    **NOTE:** Output should not be empty and should have either of  
+    ```
+    lyve_platform.repo
+    ```
+    **Or**
+    ```
+    base.repo  
+    extras.repo 
+    updates.repo
+    ```
 
 # Known issues
 Before running the commands, please take a look at the known issues:
@@ -68,22 +80,6 @@ Before running the commands, please take a look at the known issues:
     **For RC builds:**
 
     `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/eos-prvsnr-cli-1.0.0-15_git3e504b8_el7.x86_64.rpm`
-
-  #### Check
-
-  `list contents of /etc/yum.repos.d`
-
-  $ `ls -1 /etc/yum.repos.d`  
-
-  **NOTE:** `Output should not be empty and should have either of`
-
-  `lyve_platform.repo`
-
-  **Or**
-
-  `base.repo`  
-  `extras.repo`  
-  `updates.repo`
 
 1.  Identify the Primary node for setup  
 1.  Execute setup-provisioner script  **from primary node**  
