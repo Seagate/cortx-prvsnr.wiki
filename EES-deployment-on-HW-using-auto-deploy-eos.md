@@ -1,12 +1,14 @@
 # Deploy EES on Hardware using auto-deploy-eos script and subscription manager on RedHat system:  
 
 ## Prerequisites  
-1. Ensure RedHat subscription manager is enabled on both the systems.  
+1. Ensure RedHat subscription manager is enabled on **both the systems.**  
    ```
    $ subscription-manager list | grep Status: | awk '{ print $2 }' && subscription-manager status | grep "Overall Status:" | awk '{ print $3 }'
    Subscribed  
-   Current  
-   ``` 
+   Current
+   $  
+   ```  
+   **NOTE:** If above output is not seen, please contact Infra team to setup the subscription manager on both nodes.
 1. Ensure all [prerequisite steps](Setup-Guides/QuickStart-Guide#prerequisites) are followed except the prerequisite script, instead run following prerequisite-script:  
    $`curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`  
    **NOTE:**
@@ -28,10 +30,7 @@
 1. Download the auto-deploy-script on primary node:  
    For deploying master build:  
    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/auto-deploy-eos -o auto-deploy-eos; chmod a+x auto-deploy-eos`  
-
-   For deploying Cortx-Beta-RC2 build:  
-   $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/3e504b8c96f20cb1e3d95b20e81f144a80270446/cli/src/auto-deploy-eos -o auto-deploy-eos; chmod a+x auto-deploy-eos`  
-
+   **NOTE:** For Beta release, replace **master** with **Cortx-v1.0.0_Beta** in the url above.    
 1. Gather following details before proceeding further:  
    1. Secondary node hostname.  
    1. Secondary node password  
