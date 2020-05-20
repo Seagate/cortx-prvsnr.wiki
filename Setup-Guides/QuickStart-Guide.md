@@ -79,7 +79,7 @@ Before running the commands, please take a look at the known issues:
 
   `lyve_platform.repo`
 
-  Or
+  **Or**
 
   `base.repo`  
   `extras.repo`  
