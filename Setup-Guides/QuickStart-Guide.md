@@ -69,21 +69,21 @@ Before running the commands, please take a look at the known issues:
 
     `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/eos-prvsnr-cli-1.0.0-15_git3e504b8_el7.x86_64.rpm`
 
-#### Check
+  #### Check
 
-`list contents of /etc/yum.repos.d`
+  `list contents of /etc/yum.repos.d`
 
-$ `ls -1 /etc/yum.repos.d`  
+  $ `ls -1 /etc/yum.repos.d`  
 
-**NOTE:** `Output should not be empty and should have either of`
+  **NOTE:** `Output should not be empty and should have either of`
 
-`lyve_platform.repo`
+  `lyve_platform.repo`
 
-Or
+  Or
 
-`base.repo`  
-`extras.repo`  
-`updates.repo`
+  `base.repo`  
+  `extras.repo`  
+  `updates.repo`
 
 1.  Identify the Primary node for setup  
 1.  Execute setup-provisioner script  **from primary node**  
