@@ -65,7 +65,7 @@ Before running the commands, please take a look at the known issues:
 
     Follow [this guide](EES-deployment-on-HW-using-auto-deploy-eos) for auto deploy Cortx in a single command  
 1.  Deploy Cortx the old way:  
-
+    [Old quick start guide](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw)
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:  
     Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
     select the build# directory from this link.  
