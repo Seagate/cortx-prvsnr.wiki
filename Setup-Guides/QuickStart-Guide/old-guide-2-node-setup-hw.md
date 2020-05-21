@@ -141,3 +141,99 @@
     $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`   
 
     **NOTE:** This will take some time to run, please be patient.
+1. Check the corosync-pacemake cluster status using `pcs cluster status` command:  
+     ```
+     $ pcs cluster status  
+     Cluster Status:
+       Stack: corosync
+       Current DC: sm27-r22.pun.seagate.com (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
+       Last updated: Mon Mar 16 15:06:24 2020
+       Last change: Mon Mar 16 09:34:37 2020 by root via cibadmin on sm27-r22.pun.seagate.com
+       2 nodes configured
+       54 resources configured
+
+     PCSD Status:
+       sm27-r22.pun.seagate.com: Online
+       sm28-r22.pun.seagate.com: Online
+     ```
+      
+1. Check eos cluster status in detail with all the services listed using `pcs status`    
+     ```
+     $ pcs status
+     Cluster name: eos_cluster
+     Stack: corosync
+     Current DC: sm27-r22.pun.seagate.com (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
+     Last updated: Mon Mar 16 15:09:59 2020
+     Last change: Mon Mar 16 09:34:37 2020 by root via cibadmin on sm27-r22.pun.seagate.com
+
+     2 nodes configured
+     54 resources configured
+
+     Online: [ sm27-r22.pun.seagate.com sm28-r22.pun.seagate.com ]
+
+     Full list of resources:
+
+      Clone Set: ClusterIP-clone [ClusterIP] (unique)
+          ClusterIP:0        (ocf::heartbeat:IPaddr2):       Started sm27-r22.pun.seagate.com
+          ClusterIP:1        (ocf::heartbeat:IPaddr2):       Started sm28-r22.pun.seagate.com
+      Clone Set: lnet-clone [lnet]
+          Started: [ sm27-r22.pun.seagate.com sm28-r22.pun.seagate.com ]
+      Resource Group: c1
+          ip-c1      (ocf::heartbeat:IPaddr2):       Started sm27-r22.pun.seagate.com
+          lnet-c1    (ocf::seagate:lnet):    Started sm27-r22.pun.seagate.com
+          consul-c1  (systemd:hare-consul-agent-c1): Started sm27-r22.pun.seagate.com
+          hax-c1     (systemd:hare-hax-c1):  Started sm27-r22.pun.seagate.com
+          mero-confd-c1      (systemd:m0d@0x7200000000000001:0x9):   Started sm27-r22.pun.seagate.com
+          mero-ios-c1        (systemd:m0d@0x7200000000000001:0xc):   Started sm27-r22.pun.seagate.com
+      Resource Group: c2
+          ip-c2      (ocf::heartbeat:IPaddr2):       Started sm28-r22.pun.seagate.com
+          lnet-c2    (ocf::seagate:lnet):    Started sm28-r22.pun.seagate.com
+          consul-c2  (systemd:hare-consul-agent-c2): Started sm28-r22.pun.seagate.com
+          hax-c2     (systemd:hare-hax-c2):  Started sm28-r22.pun.seagate.com
+          mero-confd-c2      (systemd:m0d@0x7200000000000001:0x4f):  Started sm28-r22.pun.seagate.com
+          mero-ios-c2        (systemd:m0d@0x7200000000000001:0x52):  Started sm28-r22.pun.seagate.com
+      Clone Set: mero-kernel-clone [mero-kernel]
+          Started: [ sm27-r22.pun.seagate.com sm28-r22.pun.seagate.com ]
+      ldap-c1        (systemd:slapd):        Started sm27-r22.pun.seagate.com
+      ldap-c2        (systemd:slapd):        Started sm28-r22.pun.seagate.com
+      s3auth-c1      (systemd:s3authserver): Started sm27-r22.pun.seagate.com
+      s3auth-c2      (systemd:s3authserver): Started sm28-r22.pun.seagate.com
+      els-search-c1  (systemd:elasticsearch):        Started sm27-r22.pun.seagate.com
+      els-search-c2  (systemd:elasticsearch):        Started sm28-r22.pun.seagate.com
+      statsd-c1      (systemd:statsd):       Started sm27-r22.pun.seagate.com
+      statsd-c2      (systemd:statsd):       Started sm28-r22.pun.seagate.com
+      haproxy-c1     (systemd:haproxy):      Started sm27-r22.pun.seagate.com
+      haproxy-c2     (systemd:haproxy):      Started sm28-r22.pun.seagate.com
+      s3backcons-c1  (systemd:s3backgroundconsumer): Started sm27-r22.pun.seagate.com
+      s3backprod-c1  (systemd:s3backgroundproducer): Started sm27-r22.pun.seagate.com
+      s3backcons-c2  (systemd:s3backgroundconsumer): Started sm28-r22.pun.seagate.com
+      s3backprod-c2  (systemd:s3backgroundproducer): Started sm28-r22.pun.seagate.com
+      s3server-c1-1  (systemd:s3server@0x7200000000000001:0x22):     Started sm27-r22.pun.seagate.com
+      s3server-c1-2  (systemd:s3server@0x7200000000000001:0x25):     Started sm27-r22.pun.seagate.com
+      s3server-c1-3  (systemd:s3server@0x7200000000000001:0x28):     Started sm27-r22.pun.seagate.com
+      s3server-c1-4  (systemd:s3server@0x7200000000000001:0x2b):     Started sm27-r22.pun.seagate.com
+      s3server-c1-5  (systemd:s3server@0x7200000000000001:0x2e):     Started sm27-r22.pun.seagate.com
+      s3server-c1-6  (systemd:s3server@0x7200000000000001:0x31):     Started sm27-r22.pun.seagate.com
+      s3server-c1-7  (systemd:s3server@0x7200000000000001:0x34):     Started sm27-r22.pun.seagate.com
+      s3server-c1-8  (systemd:s3server@0x7200000000000001:0x37):     Started sm27-r22.pun.seagate.com
+      s3server-c1-9  (systemd:s3server@0x7200000000000001:0x3a):     Started sm27-r22.pun.seagate.com
+      s3server-c1-10 (systemd:s3server@0x7200000000000001:0x3d):     Started sm27-r22.pun.seagate.com
+      s3server-c1-11 (systemd:s3server@0x7200000000000001:0x40):     Started sm27-r22.pun.seagate.com
+      s3server-c2-1  (systemd:s3server@0x7200000000000001:0x68):     Started sm28-r22.pun.seagate.com
+      s3server-c2-2  (systemd:s3server@0x7200000000000001:0x6b):     Started sm28-r22.pun.seagate.com
+      s3server-c2-3  (systemd:s3server@0x7200000000000001:0x6e):     Started sm28-r22.pun.seagate.com
+      s3server-c2-4  (systemd:s3server@0x7200000000000001:0x71):     Started sm28-r22.pun.seagate.com
+      s3server-c2-5  (systemd:s3server@0x7200000000000001:0x74):     Started sm28-r22.pun.seagate.com
+      s3server-c2-6  (systemd:s3server@0x7200000000000001:0x77):     Started sm28-r22.pun.seagate.com
+      s3server-c2-7  (systemd:s3server@0x7200000000000001:0x7a):     Started sm28-r22.pun.seagate.com
+      s3server-c2-8  (systemd:s3server@0x7200000000000001:0x7d):     Started sm28-r22.pun.seagate.com
+      s3server-c2-9  (systemd:s3server@0x7200000000000001:0x80):     Started sm28-r22.pun.seagate.com
+      s3server-c2-10 (systemd:s3server@0x7200000000000001:0x83):     Started sm28-r22.pun.seagate.com
+      s3server-c2-11 (systemd:s3server@0x7200000000000001:0x86):     Started sm28-r22.pun.seagate.com
+     Daemon Status:
+       corosync: active/enabled
+       pacemaker: active/enabled
+       pcsd: active/enabled
+
+     ```
+     **NOTE:** You may want to check [Known Issue #4](Known-issues-for-deploy-eos#known-issue-4)
