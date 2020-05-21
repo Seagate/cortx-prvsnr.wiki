@@ -20,21 +20,16 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
   * [x] Ensure that pools and volumes are created on controller and are mapped to both the servers.
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
   * [x] Run eos-eos-prereqs script  **on both nodes**  
-  \# `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
-    **NOTE:** The system will be rebooted after the script is run  
-  * [x] Check list contents of /etc/yum.repos.d  
-    $ `ls -1 /etc/yum.repos.d`  
-    **NOTE:** Output should not be empty and should have either of  
-    ```
-    lyve_platform.repo
-    ```
-    **Or**
-    ```
-    base.repo  
-    extras.repo 
-    updates.repo
-    ```
 
+Run Cortx prerequisite script:  
+  To install Cortx on RHEL with subscription manager enabled, run following prerequisite script:   
+  * [x] Enable subscription-manager:  
+    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
+  OR  
+  * [x] Old way of running prerequisite script (disables subscription manager)  
+    $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
+  **NOTE:** The system will be rebooted after the script is run  
+ 
 # Known issues
 Before running the commands, please take a look at the known issues:
 * [Known Issues for dual node setup](Known-issues-for-deploy-eos)
@@ -65,6 +60,12 @@ Before running the commands, please take a look at the known issues:
     ```
     **NOTE: If the disk devices aren't listed as shown above please don't proceed, it will fail the deploy.**  
     **Try rebooting the servers and check again, if the disks aren't listed even after reboot, contact Provisioning or Infra team**. 
+
+1.  Auto deploy Cortx in single command:  
+
+    Follow [this guide](EES-deployment-on-HW-using-auto-deploy-eos) for auto deploy Cortx in a single command  
+1.  Deploy Cortx the old way:  
+
 1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo **on both nodes**:  
     Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
     select the build# directory from this link.  
@@ -73,7 +74,7 @@ Before running the commands, please take a look at the known issues:
 
     **NOTE**: Following command will install eos-provisioner-cli RPM from the build# **1054**
 
-    \# `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1611/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1611/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+     `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1611/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1611/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
     
     **Note** : To install `eos-prvsnr-cli` rpm from different build install, **replace 1054 with the required build number e.g 1080**
 
