@@ -32,7 +32,14 @@
 
 ##### 9. After setting the hostname, run 'service network restart' command. 
 
-##### 10. From 5U84, map all the volumes to both the nodes(4 hosts on 5U84). 
+
+##### 10. Execute the following command to add RHEL subscription to he server.
+    
+    `subscription-manager register --org='12926980' --activationkey='PUN-RHEL1'`
+
+
+##### 11. From 5U84, map all the volumes to both the nodes(4 hosts on 5U84). 
+
 
   
   
