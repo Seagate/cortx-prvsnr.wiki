@@ -68,7 +68,7 @@ Before running the commands, please take a look at the known issues:
      **OR**  
 
    - Deploy Cortx the old way **(manual)**:  
-     Follow [Old quick start guide](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) to Deploy Cortx
+     Follow [This guide for old steps](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) to Deploy Cortx manually
 
 
 # Dual Node Setup on Virtual Machine
