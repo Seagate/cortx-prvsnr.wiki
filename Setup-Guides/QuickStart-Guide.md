@@ -21,7 +21,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
   * [x] Run eos-eos-prereqs script  **on both nodes**  
 
-Run Cortx prerequisite script:  
+**Run Cortx prerequisite script:**  
   * [x] To install Cortx on RHEL with subscription manager enabled **(Recommended for RHEL systems)**:
     Check if subscription manager is enabled:  
     ```
@@ -29,17 +29,21 @@ Run Cortx prerequisite script:
     Subscribed  
     Current
     $  
-    ```   
-    If Subscription manager is enabled (as per output from above command) run following prerequisite script:   
-    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
+    ```     
+    **NOTE:** If above output is not seen, please contact Infra team to setup the subscription manager on both nodes.   
+      If Subscription manager is enabled (as per output from above command) run following prerequisite script:  
+      $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
 
 **OR**  
 
-  * [x] Old way of running prerequisite script (disables subscription manager)  
+  * [x] If you don't want subscription manager on RHEL systems **(Not recommended)** you can optionally use following old way of running prerequisite script (which disables subscription manager):  
     $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
 
-**NOTE:** The system will be rebooted after the script is run  
- 
+**NOTE:**  
+  1. This will reboot the system only if it successfully installs the Mellanox Drivers, else no reboot is done.  
+  1. This will setup the required repos- through subscription.  
+  1. Ensure mellanox drivers are installed on both nodes using prerequisite script mentioned above     
+
 # Known issues
 Before running the commands, please take a look at the known issues:
 * [Known Issues for dual node setup](Known-issues-for-deploy-eos)
