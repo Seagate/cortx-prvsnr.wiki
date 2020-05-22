@@ -84,8 +84,7 @@ Before running the commands, please take a look at the known issues:
      **OR**  
 
    - Deploy Cortx the old way **(manual)**:  
-     Follow [This guide for old steps](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) to Deploy Cortx manually
-
+     Follow [This guide to Deploy Cortx manually](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) using old steps 
 
 # Dual Node Setup on Virtual Machine
 **NOTE:** These steps for deploying eos stack on VM without HA
