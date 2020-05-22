@@ -23,7 +23,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
 
 Run Cortx prerequisite script:  
   To install Cortx on RHEL with subscription manager enabled, run following prerequisite script:   
-  * [x] Enable subscription-manager:  
+  * [x] Enable subscription-manager **(Recommended for RHEL systems)**:  
     $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
   OR  
   * [x] Old way of running prerequisite script (disables subscription manager)  
