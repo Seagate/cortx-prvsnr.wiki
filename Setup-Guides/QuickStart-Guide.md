@@ -30,7 +30,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
     Current
     $  
     ```     
-    **NOTE:** If above output is not seen, please contact Infra team to setup the subscription manager on both nodes.   
+    **NOTE:** If above output is not seen, **please contact Infra team to setup the subscription manager on both nodes.**   
       If Subscription manager is enabled (as per output from above command) run following prerequisite script:  
       $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
 
@@ -41,15 +41,17 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
 
 **NOTE:**  
   1. This will reboot the system only if it successfully installs the Mellanox Drivers, else no reboot is done.  
-  1. This will setup the required repos- through subscription.  
-  1. Ensure mellanox drivers are installed on both nodes using prerequisite script mentioned above     
+  1. This will setup the required RedHat repos- through subscription.  
+  1. Seagate internal repos are set up manually in /etc/yum.repos.d/  
+
+  * [x] Ensure mellanox drivers are installed on both nodes using prerequisite script mentioned above     
 
 # Known issues
 Before running the commands, please take a look at the known issues:
 * [Known Issues for dual node setup](Known-issues-for-deploy-eos)
 
 # Dual Node Setup on Hardware
-1. Ensure that the [Prerequisites](Setup-Guides/QuickStart-Guide#prerequisites) are met.  
+1. Ensure that the [Prerequisites](Setup-Guides/QuickStart-Guide#prerequisites) are met and both systems are rebooted.  
 
 1.  Ensure that all the volumes/LUNs mapped from storage enclosure to the servers are visible **on both servers**.  
     ```
