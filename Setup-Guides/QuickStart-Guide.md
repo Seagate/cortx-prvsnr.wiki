@@ -86,11 +86,12 @@ Before running the commands, please take a look at the known issues:
    - Deploy Cortx the old way **(manual)**:  
      Follow [This guide to Deploy Cortx manually](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) using old steps 
 
-# Dual Node Setup on Virtual Machine
-  Follow [this guide to setup Cortx on VM](Setup-Guides/Cortx-setup-on-VM)
 # Teardown EOS  
   Follow [this guide](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide) to teardown EOS components.  
 
+# Cortx Setup on Virtual Machines
+  Follow [this guide to setup Cortx on dual node VM](Setup-Guides/Cortx-setup-on-VM)
+  Follow [this guide to setup Cortx on single node VM](Setup-Guides/Cortx-setup-on-VM-singlenode)
 # S3client setup  
   Follow [this guide](Dev_Guide/Client-Setup) for s3client setup  
 
@@ -98,8 +99,7 @@ Before running the commands, please take a look at the known issues:
 The single node setup is not support till further notice.
 The guide can however be referred [here](Setup-Guides/Single-node-setup)
 
-# Single Node Setup on Virtual Machine
-  Follow [this guide to setup Cortx on single node VM](Setup-Guides/Cortx-setup-on-VM-singlenode)
+
 
 # References
   * CLI [Help](User-Guides/CLI)
