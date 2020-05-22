@@ -19,7 +19,6 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
   * [x] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
   * [x] Ensure that pools and volumes are created on controller and are mapped to both the servers.
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
-  * [x] Run eos-eos-prereqs script  **on both nodes**  
 
 **Run Cortx prerequisite script:**  
   * [x] To install Cortx on RHEL with subscription manager enabled **(Recommended for RHEL systems)**:
