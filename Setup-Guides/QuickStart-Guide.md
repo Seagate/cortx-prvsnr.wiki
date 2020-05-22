@@ -77,9 +77,9 @@ Before running the commands, please take a look at the known issues:
     **NOTE: If the disk devices aren't listed as shown above please don't proceed, it will fail the deploy.**  
     **Try rebooting the servers and check again, if the disks aren't listed even after reboot, contact Provisioning or Infra team**. 
 
-1. Deploy Cortx
-   - **Auto deploy** Cortx in single command:  
-     Follow [this guide](EES-deployment-on-HW-using-auto-deploy-eos) for auto deploy Cortx using a single command  
+1. **Deploy Cortx**  
+   - **Auto deploy** Cortx in single command **(Recommended)**:  
+     Follow [this guide for auto deploy Cortx](EES-deployment-on-HW-using-auto-deploy-eos) using a single command  
 
      **OR**  
 
