@@ -1,5 +1,3 @@
-## Deploy EES on Hardware using auto-deploy-eos script and subscription manager on RedHat system:  
-
 
 Setup guide to deploy 2 node Crtx cluster on hardware using automated command.  
 
