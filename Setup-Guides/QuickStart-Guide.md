@@ -36,7 +36,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
 **OR**  
 
   * [x] If you don't want subscription manager enabled, run:  
-    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s --disable-sub-mg`  
+    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
 
 **NOTE:**  
   1. This will reboot the system only if the Mellanox Drivers are installed, if Mellanox Drivers are already installed no reboot is done.  
