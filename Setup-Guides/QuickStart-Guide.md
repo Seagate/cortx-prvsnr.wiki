@@ -35,11 +35,11 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
 
 **OR**  
 
-  * [x] If you don't want subscription manager on RHEL systems **(Not recommended)** you can optionally use following old way of running prerequisite script (which disables subscription manager):  
-    $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s`  
+  * [x] If you don't want subscription manager enabled, run:  
+    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s --disable-sub-mg`  
 
 **NOTE:**  
-  1. This will reboot the system only if it successfully installs the Mellanox Drivers, else no reboot is done.  
+  1. This will reboot the system only if the Mellanox Drivers are installed, if Mellanox Drivers are already installed no reboot is done.  
   1. This will setup the required RedHat repos- through subscription.  
   1. Seagate internal repos are set up manually in /etc/yum.repos.d/  
 
