@@ -24,4 +24,4 @@ The objective shall be to
 * [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
 * [Sanity testing](Dev_Guide/Sanity-Testing)
 # Sprints
-* [Sprint planning and exit info](Sprints-planning-and-exit-info)
+* [Sprints planning and exit info](Sprints-planning-and-exit-info)
