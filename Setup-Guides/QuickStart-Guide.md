@@ -30,13 +30,19 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
     $  
     ```     
     **NOTE:** If above output is not seen, **please contact Infra team to setup the subscription manager on both nodes.**   
-      If Subscription manager is enabled (as per output from above command) run following prerequisite script:  
+      If Subscription manager is enabled (as per output from above command) run following prerequisite script **(for master)**:  
       $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
+
+      For deploying the Beta builds use prerequisite script from **Beta branch**:  
+      $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/Cortx-v1.0.0_Beta/cli/src/cortx-prereqs.sh | bash -s`  
 
 **OR**  
 
-  * [x] If you don't want subscription manager enabled, run:  
+  * [x] If you don't want subscription manager enabled, run **(for master)**:  
     $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
+
+    For deploying the Beta builds use prerequisite script from **Beta branch**:  
+    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/Cortx-v1.0.0_Beta/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
 
 **NOTE:**  
   1. This will reboot the system only if the Mellanox Drivers are installed, if Mellanox Drivers are already installed no reboot is done.  
