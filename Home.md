@@ -9,6 +9,7 @@ The objective shall be to
 
 # Setup Guides
 * [Auto deploy on 2 node hw setup](EES-deployment-on-HW-using-auto-deploy-eos)
+* [Auto deploy on single or dual node VM setup](EES-deployment-on-VM-using-auto-deploy-eos)
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
 * [Teardown EOS](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide)
