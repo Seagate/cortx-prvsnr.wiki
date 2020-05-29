@@ -24,7 +24,9 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
   For Provisioner to deploy successfully on RHEL servers the subscription manager either needs to be enabled (with standard RHEL license with RHEL HA license enabled) or completely disabled.  
   Run prerequisite script based on your licenses enabled/disabled on your systems  
 
-  * **Check whether licenses are enabled (check run on both servers(:**  
+  Following section is for RedHat systems, for CentOS directly run the prerequisite script.  
+
+  * **Check whether licenses are enabled (check run on both servers):**  
     - **Check Licenses:**  
       Run following command to check if subscription manager is enabled  
       ```
