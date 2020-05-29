@@ -21,28 +21,44 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
 
 **Run Cortx prerequisite script:**  
-  * [x] To install Cortx on RHEL with subscription manager enabled **(Recommended for RHEL systems)**:
-    Check if subscription manager is enabled:  
-    ```
-    $ subscription-manager list | grep Status: | awk '{ print $2 }' && subscription-manager status | grep "Overall Status:" | awk '{ print $3 }'
-    Subscribed  
-    Current
-    $  
-    ```     
-    **NOTE:** If above output is not seen, **please contact Infra team to setup the subscription manager on both nodes.**   
-      If Subscription manager is enabled (as per output from above command) run following prerequisite script **(for master)**:  
-      $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
+  For Provisioner to deploy successfully on RHEL servers the subscription manager either needs to be enabled (with standard RHEL license with RHEL HA license enabled) or completely disabled.  
+  Run prerequisite script based on your licenses enabled/disabled on your systems  
 
-      For deploying the Beta builds use prerequisite script from **Beta branch**:  
-      $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/Cortx-v1.0.0_Beta/cli/src/cortx-prereqs.sh | bash -s`  
+  * **Check whether licenses are enabled (check run on both servers(:**  
+    - **Check Licenses:**  
+      Run following command to check if subscription manager is enabled  
+      ```
+      $ subscription-manager list | grep Status: | awk '{ print $2 }' && subscription-manager status | grep "Overall Status:" | awk '{ print $3 }'
+      Subscribed  
+      Current
+      $  
+      ```     
+      1. If above output is seen then subscription manager is enabled. Check if HA license now in next step.    
+      2. If not, then subscription manager is disabled. Run prerequisite script mentioned in the "subscription manager disabled" section  
 
-**OR**  
+    - **Check if HA license is also enabled:**   
+      Run following command to check if High availability license is also enabled:  
+      ```     
+      # subscription-manager repos --list | grep rhel-ha-for-rhel-7-server-rpms
+       Repo ID:   rhel-ha-for-rhel-7-server-rpms
+      #  
+      ```
+      If the ha repo listed as shown above then HA license is also enabled.  
+      **If HA repo is not listed** then HA license is not enabled, there are two choices now:  
+        1. Get the HA license enabled from Infra team  on both the nodes.  
+        2. Deploy with subscription manager disabled on both nodes.   
 
-  * [x] If you don't want subscription manager enabled, run **(for master)**:  
-    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
+  * **Run Prerequisite script:**  
+    By now it must be clear whether to deploy Cortex with subscription manager disabled or enabled.  
+    Based on your findings choose which prerequisite script is to be run:  
 
-    For deploying the Beta builds use prerequisite script from **Beta branch**:  
-    $ `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/Cortx-v1.0.0_Beta/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
+    - **subscription manager enabled**:   
+      \# `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
+
+    - **subscription manager disabled**:   
+      \# `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`   
+
+    **NOTE:**: To use prerequisite script for Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.  
 
 **NOTE:**  
   1. This will reboot the system only if the Mellanox Drivers are installed, if Mellanox Drivers are already installed no reboot is done.  
