@@ -2,7 +2,7 @@
 
 ## General Instructions
 
-1. Provision a VM using either Satellite web GUI or API commands (refer to [this document](https://seagatetechnology-my.sharepoint.com/:w:/r/personal/trent_geerdes_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7B0f7bdaf9-bbcf-49c1-bbea-73db84f42e51%7D&action=view&wdAccPdf=0&wdparaid=5) for the available commands and options)
+1. Provision a VM using either CloudForms for VM web GUI or CloudForms for VM API commands (refer to [this document](https://seagatetechnology-my.sharepoint.com/:w:/r/personal/trent_geerdes_seagate_com/_layouts/15/Doc.aspx?sourcedoc=%7B0f7bdaf9-bbcf-49c1-bbea-73db84f42e51%7D&action=view&wdAccPdf=0&wdparaid=5) for the available commands and options)
 
 2. Download auto-deploy script from:
 
