@@ -56,11 +56,11 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
 
     - **subscription manager enabled**:   
       \# `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
+      **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.   
 
     - **subscription manager disabled**:   
       \# `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`   
-
-    **NOTE:**: To use prerequisite script for Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.  
+      **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.  
 
 **NOTE:**  
   1. This will reboot the system only if the Mellanox Drivers are installed, if Mellanox Drivers are already installed no reboot is done.  
