@@ -19,7 +19,23 @@ auto-deploy-eos { -s <secondary node hostname (srvnode-2)> -p <password for sec 
                   -t <target build url for EOS>
 For Single Node:
 auto-deploy-eos { -S -t <target build url for EOS> }
+
+Optional Arguments (applicable to dual-node provisioning only):
+   -i    <IP ADDRESS>     IP address for pvt data n/w interface name on node-1.
+                          This IP will be assigned to the eth1 n/w interface.
+                          if you do not provide this ip,pvt_ip_addr will consider as null
+   -I    <IP ADDRESS>     IP address for pvt data n/w interface name on node-2,
+                          This IP will be assigned to the eth1 n/w interface name.
+                          if you do not provide this ip,pvt_ip_addr will consider as null
+
 ```
+## Where do I get information about VIPs and private IPs that I can use for VMs?
+
+When provisioning VMs in LCO lab, you must use assigned IP addresses and/or hostnames.
+
+The list is available in this spreadsheet: [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/g/personal/pradeep_gothoskar_seagate_com/EVcIzfOMhPZLl_0QAzCcAr0BTqDEMRmbh5lGwVjzrDHn5g?e=4%3AY1MuCV&at=9)
+
+Each developer has 4 hostnames/IP addresses assigned to him/her. The developers **MUST** use the assigned IPs.
 
 ## Known caveats and limitations
 1. The command must be run from the primary node in the cluster.
@@ -31,7 +47,7 @@ auto-deploy-eos { -S -t <target build url for EOS> }
 
 For Dual Node:
 ```
-# auto-deploy-eos -s ssc-vm-c-810.colo.seagate.com -p 'seagate' \
+# auto-deploy-eos -s ssc-vm-c-810.colo.seagate.com -p 'seagate' -i 192.168.252.44 -I 192.168.253.44 \
   -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
 
