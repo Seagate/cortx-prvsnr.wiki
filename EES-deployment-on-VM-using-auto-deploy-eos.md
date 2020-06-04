@@ -8,19 +8,20 @@
 
 `http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-eos-vm.sh`
 
-3. The script supports the following options:
+3. The script supports the following arguments:
 
 ```
 [root@ssc-vm-0375 ~]# sh auto-deploy-eos-vm.sh -h
 Usage:
 
 For Dual Node:
-auto-deploy-eos { -s <secondary node hostname (srvnode-2)> -p <password for sec node>
-                  -t <target build url for EOS>
-For Single Node:
-auto-deploy-eos { -S -t <target build url for EOS> }
+auto-deploy-eos -s <secondary node hostname (srvnode-2)> -p <password for sec node>
+                -t <target build url for EOS> 
 
-Optional Arguments (applicable to dual-node provisioning only):
+For Single Node:
+auto-deploy-eos -S -t <target build url for EOS> 
+
+Optional Arguments:
    -i    <IP ADDRESS>     IP address for pvt data n/w interface name on node-1.
                           This IP will be assigned to the eth1 n/w interface.
                           if you do not provide this ip,pvt_ip_addr will consider as null
@@ -29,6 +30,7 @@ Optional Arguments (applicable to dual-node provisioning only):
                           if you do not provide this ip,pvt_ip_addr will consider as null
 
 ```
+
 ## Where do I get information about VIPs and private IPs that I can use for VMs?
 
 When provisioning VMs in LCO lab, you must use assigned IP addresses and/or hostnames.
@@ -53,5 +55,5 @@ For Dual Node:
 
 For Single Node:
 ```
-# auto-deploy-eos -S -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+# auto-deploy-eos -S -i 192.168.252.44 -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
