@@ -4,6 +4,24 @@
 >**NOTE**:
 Software update refers to just yum package update and doesn't consider or is supposed to affect any software configurations. If there are any configuration changes or schema changes it qualifies as Software Upgrade and not Software Update
 
+## Process followed during Software Update
+1.  Remember current last yum txns ids (to be able to rollback later if needed)
+1.  **Turn on** hctl **maintenance mode**
+1.  Update provisioner
+1.  If salt-master config is changed due to Provisioner update, then restart salt-master service
+1.  If salt-minions configs are changed as well, then restart salt-minion service
+1.  Update Cortx components
+1.  **Turn off** hctl **maintenance mode**
+
+>**In case of any error**:
+>1.  rollback all yum updates (using yum history)
+>1.  If error happened during cluster maintenance enablement
+    1.  Call hctl to turn off maintenance mode in the background (no wait for the result since it may lead to nodes reboot)
+>1. Otherwise:
+    1. if configs for salt-master and/or minion are changed back due to that yum rollback - restart them
+    1. turn off pacemaker maintenance mode
+
+
 # Software Rollback
 >**NOTE**:
 Rollback is designed to be only reverting the packages changes effected by rpm update using *YUM rollback* capabilities.  
