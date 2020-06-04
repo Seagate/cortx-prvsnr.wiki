@@ -15,16 +15,41 @@
 Usage:
 
 For Dual Node:
-auto-deploy-eos -s <secondary node hostname (srvnode-2)> -p <password for sec node>
-                -t <target build url for EOS> 
+auto-deploy-eos -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
+                -t <target build url for EOS> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
+                -i <private_direct_connect_local_ip_address> -I <private_direct_connect_remote_ip_address>]
 
 For Single Node:
-auto-deploy-eos -S -t <target build url for EOS> 
+auto-deploy-eos -S -t <target build url for EOS> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
+                -i <private_direct_connect_local_ip_address> ]
+
+Required Arguments:
+   -s    <secondary node  FQDN of the secondary node in the dual-node cluster. 
+          hostname>       Only applicable to dual-node provisioning
+
+   -p    <password>       Root password for the secondary node.
+                          Only applicable to dual-node provisioning
+
+   -t    <target build    URL of the CORTX build you'd like to install
+          url for EOS>
+
+   -S                     Single-node provisioning. Only applicable to single-node deployment
 
 Optional Arguments:
+   -C    <Hostname/IP>    Hostname/IP address for Public Data n/w interface.
+                          This IP will be assigned to the n/w interface
+                          provided with -C option.
+                          If you do not provide this ip, cluster_ip will consider it as null
+
+   -M    <Hostname/IP>    Hostname/IP address for Management n/w interface.
+                          This IP will be assigned to the n/w interface
+                          provided with -M option.
+                          If you do not provide this ip, cluster_ip will consider it as null
+
    -i    <IP ADDRESS>     IP address for pvt data n/w interface name on node-1.
                           This IP will be assigned to the eth1 n/w interface.
                           if you do not provide this ip,pvt_ip_addr will consider as null
+
    -I    <IP ADDRESS>     IP address for pvt data n/w interface name on node-2,
                           This IP will be assigned to the eth1 n/w interface name.
                           if you do not provide this ip,pvt_ip_addr will consider as null
@@ -49,11 +74,13 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 
 For Dual Node:
 ```
-# auto-deploy-eos -s ssc-vm-c-810.colo.seagate.com -p 'seagate' -i 192.168.252.44 -I 192.168.253.44 \
-  -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+auto-deploy-eos -s ssc-vm-c-810.colo.seagate.com -p seagate -C eos-s3-vip-vm-xxx.eos.colo.seagate.com \
+ -M eos-mgmt-vip-xxx.colo.seagate.com -i 192.168.252.125 -I 192.168.253.125 \
+ -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
 
 For Single Node:
 ```
-# auto-deploy-eos -S -i 192.168.252.44 -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+auto-deploy-eos -S -C eos-s3-vip-vm-xxx.eos.colo.seagate.com -M eos-mgmt-vip-xxx.colo.seagate.com \
+ -i 192.168.252.125 -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
