@@ -6,12 +6,12 @@ Software update refers to just yum package update and doesn't consider or is sup
 
 ## Process followed during Software Update
 1.  Remember current last yum txns ids (to be able to rollback later if needed)
-1.  **Turn on** hctl **maintenance mode**
+1.  **Turn on** ***hctl* maintenance mode**
 1.  Update provisioner
 1.  If salt-master config is changed due to Provisioner update, then restart salt-master service
 1.  If salt-minions configs are changed as well, then restart salt-minion service
 1.  Update Cortx components
-1.  **Turn off** hctl **maintenance mode**
+1.  **Turn off** ***hctl* maintenance mode**
 
 >**In case of any error**:
 >1.  rollback all yum updates (using yum history)
