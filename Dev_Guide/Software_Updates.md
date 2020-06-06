@@ -23,25 +23,49 @@ Software update refers to just yum package update and doesn't consider or is sup
 
 ## Software Update Using Provisioner CLI
 * Take snapshot of installed rpms:  
-    `(rpm -qa|grep eos) > before_update.txt`
+    ```
+    [root@sm10-r20 ~]# (rpm -qa|grep eos) |tee before_update.txt
+    ```
 *  Set update repo  
     **Command**:  
     ```
-    $ provisioner set_eosupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
+    [root@sm10-r20 ~]# provisioner set_eosupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
     ```
     **Example**:  
     ```
-    $ provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/" vCortx-1.0.0-2-rc2
+    [root@sm10-r20 ~]# provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2382/
     ```
 *  Trigger update  
     **Command**:  
     ```
-    $ provisioner eos_update --logstream rsyslog --loglevel INFO
+    [root@sm10-r20 ~]# provisioner eos_update --logstream rsyslog --loglevel INFO
     ```
 *  Take snapshot of new rpms:  
-    `(rpm -qa|grep eos) > after_update.txt`
+    ```
+    [root@sm10-r20 ~]# (rpm -qa|grep eos) |tee after_update.txt
+    ```
 *  Verify update:  
-    `diff before_update.txt after_update.txt`
+    ```
+    [root@sm10-r20 ~]# diff before_update.txt after_update.txt
+    1a2
+    > eos-core-1.0.0-366_git65ca4ad0e_3.10.0_1062.el7.x86_64
+    4c5
+    < eos-prvsnr-1.0.0-309_gitd4fabec_el7.x86_64
+    ---
+    > eos-hare-1.0.0-641_git3aa5c9d.el7.x86_64
+    7d7
+    < eos-s3server-1.0.0-865_git83c3bc2e_el7.x86_64
+    9,10d8
+    < eos-s3iamcli-1.0.0-865_git83c3bc2e.noarch
+    < eos-hare-1.0.0-639_git3aa5c9d.el7.x86_64
+    11a10,11
+    > eos-prvsnr-1.0.0-310_gitb0273ad_el7.x86_64
+    > eos-s3iamcli-1.0.0-869_git44b1198a.noarch
+    15c15
+    < eos-core-1.0.0-364_git932e52fb4_3.10.0_1062.el7.x86_64
+    ---
+    > eos-s3server-1.0.0-869_git44b1198a_el7.x86_64
+    ```
 
 # Software Rollback
 >**NOTE**:
