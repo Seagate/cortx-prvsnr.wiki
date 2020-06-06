@@ -22,6 +22,8 @@ Software update refers to just yum package update and doesn't consider or is sup
     1. turn off pacemaker maintenance mode
 
 ## Software Update Using Provisioner CLI
+* Take snapshot of installed rpms:  
+    `(rpm -qa|grep eos) > before_update.txt`
 *  Set update repo  
     **Command**:  
     ```
@@ -36,11 +38,14 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
     $ provisioner eos_update --logstream rsyslog --loglevel INFO
     ```
+*  Take snapshot of new rpms:  
+    `(rpm -qa|grep eos) > after_update.txt`
+*  Verify update:  
+    `diff before_update.txt after_update.txt`
 
 # Software Rollback
 >**NOTE**:
 Rollback is designed to be only reverting the packages changes effected by rpm update using *YUM rollback* capabilities.  
-
 
 Please find below the steps that might be used to rollback the cluster to the state before sw update was triggered.
 
