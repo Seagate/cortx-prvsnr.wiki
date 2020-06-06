@@ -21,6 +21,21 @@ Software update refers to just yum package update and doesn't consider or is sup
     1. if configs for salt-master and/or minion are changed back due to that yum rollback - restart them
     1. turn off pacemaker maintenance mode
 
+## Software Update Using Provisioner CLI
+*  Set update repo  
+    **Command**:  
+    ```
+    $ provisioner set_eosupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
+    ```
+    **Example**:  
+    ```
+    $ provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-2-rc2/" vCortx-1.0.0-2-rc2
+    ```
+*  Trigger update  
+    **Command**:  
+    ```
+    $ provisioner eos_update --logstream rsyslog --loglevel INFO
+    ```
 
 # Software Rollback
 >**NOTE**:
