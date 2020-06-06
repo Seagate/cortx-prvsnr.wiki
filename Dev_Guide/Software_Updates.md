@@ -22,31 +22,39 @@ Software update refers to just yum package update and doesn't consider or is sup
     1. turn off pacemaker maintenance mode
 
 ## Software Update Using Provisioner CLI
+1.  Check cluster status  
+    ```
+    [user@host ~]# pcs status
+    ```
 1.  Take snapshot of installed rpms:  
     ```
-    [root@sm10-r20 ~]# (rpm -qa|grep eos) |tee before_update.txt
+    [user@host ~]# (rpm -qa|grep eos) |tee before_update.txt
     ```
 1.  Set update repo  
     **Command**:  
     ```
-    [root@sm10-r20 ~]# provisioner set_eosupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
+    [user@host ~]# provisioner set_eosupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
     ```
     **Example**:  
     ```
-    [root@sm10-r20 ~]# provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2382/
+    [user@host ~]# provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2382/
     ```
 1.  Trigger update  
     **Command**:  
     ```
-    [root@sm10-r20 ~]# provisioner eos_update --logstream rsyslog --loglevel INFO
+    [user@host ~]# provisioner eos_update --logstream rsyslog --loglevel INFO
     ```
 1.  Take snapshot of new rpms:  
     ```
-    [root@sm10-r20 ~]# (rpm -qa|grep eos) |tee after_update.txt
+    [user@host ~]# (rpm -qa|grep eos) |tee after_update.txt
+    ```
+1.  Check cluster status  
+    ```
+    [user@host ~]# pcs status
     ```
 1.  Verify update:  
     ```
-    [root@sm10-r20 ~]# diff before_update.txt after_update.txt
+    [user@host ~]# diff before_update.txt after_update.txt
     1a2
     > eos-core-1.0.0-366_git65ca4ad0e_3.10.0_1062.el7.x86_64
     4c5
