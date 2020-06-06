@@ -22,11 +22,11 @@ Software update refers to just yum package update and doesn't consider or is sup
     1. turn off pacemaker maintenance mode
 
 ## Software Update Using Provisioner CLI
-* Take snapshot of installed rpms:  
+1.  Take snapshot of installed rpms:  
     ```
     [root@sm10-r20 ~]# (rpm -qa|grep eos) |tee before_update.txt
     ```
-*  Set update repo  
+1.  Set update repo  
     **Command**:  
     ```
     [root@sm10-r20 ~]# provisioner set_eosupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
@@ -35,16 +35,16 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
     [root@sm10-r20 ~]# provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2382/
     ```
-*  Trigger update  
+1.  Trigger update  
     **Command**:  
     ```
     [root@sm10-r20 ~]# provisioner eos_update --logstream rsyslog --loglevel INFO
     ```
-*  Take snapshot of new rpms:  
+1.  Take snapshot of new rpms:  
     ```
     [root@sm10-r20 ~]# (rpm -qa|grep eos) |tee after_update.txt
     ```
-*  Verify update:  
+1.  Verify update:  
     ```
     [root@sm10-r20 ~]# diff before_update.txt after_update.txt
     1a2
