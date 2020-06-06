@@ -39,6 +39,14 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
     [user@host ~]# provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2382/" build_2382
     ```
+    **Verify the repo is set correctly**  
+    ```
+    [user@host ~]# salt-call pillar.get eos_release:update:repos
+    local:
+        ----------
+        Cortx-1.0.0-11-rc6-interim:
+            http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-11-rc6-interim/
+    ```
 1.  Trigger update  
     **Command**:  
     ```
