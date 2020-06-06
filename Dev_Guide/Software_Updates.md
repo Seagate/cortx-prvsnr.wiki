@@ -37,7 +37,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
     **Example**:  
     ```
-    [user@host ~]# provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2382/ build_2382
+    [user@host ~]# provisioner set_eosupdate_repo --source "http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2382/" build_2382
     ```
 1.  Trigger update  
     **Command**:  
