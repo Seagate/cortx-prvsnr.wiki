@@ -8,18 +8,18 @@ The objective shall be to
 *  To act as a single source of truth, reducing the confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
 # Setup Guides
-* [Auto deploy on 2 node hw setup](EES-deployment-on-HW-using-auto-deploy-eos)
-* [Auto deploy on single or dual node VM setup](EES-deployment-on-VM-using-auto-deploy-eos)
+* [Auto deploy on 2 node hw setup](Setup-Guides/Deployment-on-HW: auto-deploy-eos)
+* [Auto deploy on single or dual node VM setup](Setup-Guides/Deployment-on-VM:auto-deploy-eos)
 * [QuickStart Guide](Setup-Guides/QuickStart-Guide)
 * [Manual Setup](Setup-Guides/Manual-Setup)
-* [Teardown EOS](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide)
+* [Teardown EOS](Setup-Guides/EOS-Teardown-Guide)
 * [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
 
 # Demo Videos
 * Check [these](Demo_Videos) demo videos  
 # Known issues
-* [setup-provisioner](Known-issues-for-setup-provisioner)
-* [deploy-eos](Known-issues-for-deploy-eos)
+* [setup-provisioner](Known-issues/setup-provisioner)
+* [deploy-eos](Known-issues/deploy-eos)
 # Miscellaneous Guides
 * [Vagrant Setup](./Miscellaneous Guides/Vagrant-Setup)
 * [Dev/QA Setup](Setup-Guides/Dev-QA-Setup)
