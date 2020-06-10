@@ -6,7 +6,8 @@
 
 2. Download auto-deploy script from:
 
-`http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-eos-vm.sh`
+`http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-eos-vm.sh`   
+ex: `wget http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-eos-vm.sh`
 
 3. The script supports the following arguments:
 
@@ -15,12 +16,12 @@
 Usage:
 
 For Dual Node:
-auto-deploy-eos -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
+sh auto-deploy-eos-vm.sh -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
                 -t <target build url for EOS> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
                 -i <private_direct_connect_local_ip_address> -I <private_direct_connect_remote_ip_address>]
 
 For Single Node:
-auto-deploy-eos -S -t <target build url for EOS> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
+sh auto-deploy-eos-vm.sh -S -t <target build url for EOS> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
                 -i <private_direct_connect_local_ip_address> ]
 
 Required Arguments:
@@ -74,13 +75,13 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 
 For Dual Node:
 ```
-# auto-deploy-eos -s ssc-vm-c-810.colo.seagate.com -p seagate -C eos-s3-vip-vm-xxx.eos.colo.seagate.com \
+# sh auto-deploy-eos-vm.sh -s ssc-vm-c-810.colo.seagate.com -p seagate -C eos-s3-vip-vm-xxx.eos.colo.seagate.com \
  -M eos-mgmt-vip-xxx.colo.seagate.com -i 192.168.252.125 -I 192.168.253.125 \
  -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
 
 For Single Node:
 ```
-# auto-deploy-eos -S -C eos-s3-vip-vm-xxx.eos.colo.seagate.com -M eos-mgmt-vip-xxx.colo.seagate.com \
+# sh auto-deploy-eos-vm.sh -S -C eos-s3-vip-vm-xxx.eos.colo.seagate.com -M eos-mgmt-vip-xxx.colo.seagate.com \
  -i 192.168.252.125 -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
