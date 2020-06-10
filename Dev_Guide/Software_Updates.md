@@ -12,6 +12,10 @@ Software update refers to just yum package update and doesn't consider or is sup
 1.  If salt-minions configs are changed as well, then restart salt-minion service
 1.  Update Cortx components
 1.  **Turn off** ***hctl* maintenance mode**
+1.  Run HA upgrade script:  
+    ```
+    /opt/seagate/eos/hare/libexec/build-ees-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml /var/lib/hare/build-ees-ha-csm-args.yaml
+    ```
 
 >**In case of any error**:
 >1.  rollback all yum updates (using yum history)
