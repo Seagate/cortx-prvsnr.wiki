@@ -102,7 +102,7 @@ Before the update please explore last yum transaction ids for each node and **re
   $ `hctl node [--verbose] maintenance --all --timeout-sec=600`
 
 1.  Do yum rollback to stored ids  
-  `salt <node1> cmd.run "yum history rollback <ID>"`  
+  `salt <node1> cmd.run "yum history rollback -y <ID>"`  
 
 1.  Apply salt-master possibly changed configuration  
     `salt-run salt.cmd state.apply components.provisioner.salt_master.config`  
