@@ -8,12 +8,13 @@ The objective shall be to
 *  To act as a single source of truth, reducing the confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
 # Setup Guides
-* [Auto deploy on 2 node hw setup](Setup-Guides/Deployment-On-HW:-auto-depoly-eos)
-* [Auto deploy on single or dual node VM setup](Setup-Guides/Deployment-On-VM:-auto-depoly-eos)
-* [QuickStart Guide](Setup-Guides/QuickStart-Guide)
-* [Manual Setup](Setup-Guides/Manual-Setup)
-* [Teardown EOS](Setup-Guides/EOS-Teardown-Guide)
-* [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
+*  [Auto deploy on 2 node hw setup](Setup-Guides/Deployment-On-HW:-auto-depoly-eos)
+*  [Auto deploy on single or dual node VM setup](Setup-Guides/Deployment-On-VM:-auto-depoly-eos)
+*  [QuickStart Guide](Setup-Guides/QuickStart-Guide)
+*  [Manual Setup](Setup-Guides/Manual-Setup)
+*  [Teardown EOS](Setup-Guides/EOS-Teardown-Guide)
+*  [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration)
+*  [Software Updates](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Software_Updates)
 
 # Demo Videos
 * Check [these](Demo_Videos) demo videos  
