@@ -1,4 +1,4 @@
-# Using auto-deploy to automatically provision single- or dual-node VM
+# Using auto-deploy to automatically provision single-node or dual-node VM
 
 ## General Instructions
 
@@ -6,22 +6,22 @@
 
 2. Download auto-deploy script from:
 
-`http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-eos-vm.sh`   
-ex: `wget http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-eos-vm.sh`
+`http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-cortx-vm.sh`   
+ex: `wget http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-cortx-vm.sh`
 
 3. The script supports the following arguments:
 
 ```
-[root@ssc-vm-0375 ~]# sh auto-deploy-eos-vm.sh -h
+[root@ssc-vm-0375 ~]# sh auto-deploy-cortx-vm.sh -h
 Usage:
 
 For Dual Node:
-sh auto-deploy-eos-vm.sh -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
-                -t <target build url for EOS> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
+sh auto-deploy-cortx-vm.sh -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
+                -t <target build url for CORTX> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
                 -i <private_direct_connect_local_ip_address> -I <private_direct_connect_remote_ip_address>]
 
 For Single Node:
-sh auto-deploy-eos-vm.sh -S -t <target build url for EOS> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
+sh auto-deploy-cortx-vm.sh -S -t <target build url for CORTX> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
                 -i <private_direct_connect_local_ip_address> ]
 
 Required Arguments:
@@ -32,7 +32,7 @@ Required Arguments:
                           Only applicable to dual-node provisioning
 
    -t    <target build    URL of the CORTX build you'd like to install
-          url for EOS>
+          url for CORTX>
 
    -S                     Single-node provisioning. Only applicable to single-node deployment
 
@@ -61,27 +61,27 @@ Optional Arguments:
 
 When provisioning VMs in LCO lab, you must use assigned IP addresses and/or hostnames.
 
-The list is available in this spreadsheet: [EOS-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/g/personal/pradeep_gothoskar_seagate_com/EVcIzfOMhPZLl_0QAzCcAr0BTqDEMRmbh5lGwVjzrDHn5g?e=4%3AY1MuCV&at=9)
+The list is available in this spreadsheet: [CORTX-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/g/personal/pradeep_gothoskar_seagate_com/EVcIzfOMhPZLl_0QAzCcAr0BTqDEMRmbh5lGwVjzrDHn5g?e=4%3AY1MuCV&at=9)
 
 Each developer has 4 hostnames/IP addresses assigned to him/her. The developers **MUST** use the assigned IPs.
 
 ## Known caveats and limitations
 1. The command must be run from the primary node in the cluster.
 2. You must be root or use `sudo` to run the command.
-3. Ensure the setup is clean and no eos rpms are installed.
+3. Ensure the setup is clean and no cortx rpms are installed.
 4. Ensure that `/root/.ssh` directory is empty.
 
 ## Examples
 
 For Dual Node:
 ```
-# sh auto-deploy-eos-vm.sh -s ssc-vm-c-810.colo.seagate.com -p seagate -C eos-s3-vip-vm-xxx.eos.colo.seagate.com \
- -M eos-mgmt-vip-xxx.colo.seagate.com -i 192.168.252.125 -I 192.168.253.125 \
+# sh auto-deploy-cortx-vm.sh -s ssc-vm-c-810.colo.seagate.com -p seagate -C cortx-s3-vip-vm-xxx.colo.seagate.com \
+ -M cortx-mgmt-vip-xxx.colo.seagate.com -i 192.168.252.125 -I 192.168.253.125 \
  -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
 
 For Single Node:
 ```
-# sh auto-deploy-eos-vm.sh -S -C eos-s3-vip-vm-xxx.eos.colo.seagate.com -M eos-mgmt-vip-xxx.colo.seagate.com \
+# sh auto-deploy-cortx-vm.sh -S -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com \
  -i 192.168.252.125 -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
