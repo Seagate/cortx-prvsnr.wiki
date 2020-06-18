@@ -1,1 +1,1 @@
-Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
+A
