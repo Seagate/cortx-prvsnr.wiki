@@ -110,4 +110,4 @@ Source: EOS-9550
     This didn't happen on secondary node though. The keys were auto-detected by its master.
 
 1.  Created a basic pillar file and a state file and verified it is accessible across both nodes.
-    It was observed that, in a failover scenario the pillar files are required in sync across all nodes (only in case of updates of pillar). But, the srv files are not required across all nodes.
+    It was observed that, in a failover scenario the pillar files and srv(both srv & srv_user) are required in sync across all nodes.
