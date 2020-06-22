@@ -8,7 +8,7 @@ The objective shall be to
 *  To act as a single source of truth, reducing the confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
 # Setup Guides
-*  [Deployment on HW: auto deploy](Setup-Guides/Deployment on HW: Auto Deploy)
+*  [Deployment on HW: auto deploy](Setup-Guides/Auto-Deployment-on-2-node-HW-setup)
 *  [Deployment on VM: auto deploy](Setup-Guides/Deployment on VM: Auto Deploy)
 *  [QuickStart Guide](Setup-Guides/QuickStart Guide)
 *  [Manual Setup](Setup-Guides/Manual Setup)
