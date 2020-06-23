@@ -4,12 +4,18 @@
 
 1. Provision a VM using either CloudForms for VM web GUI or CloudForms for VM API commands (refer to [this document](https://seagatetechnology.sharepoint.com/sites/EOS.Lab/SitePages/SSC-API-Document.aspx) for the available commands and options)
 
-2. Download auto-deploy script from:
+2. Download and Run `cortx-prereqs.sh` on Both Nodes   
+To download 
+```curl 'http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh' -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh```   
+To run 
+`sh cortx-prereqs.sh` for Cent-OS VMs, `sh cortx-prereqs.sh --disable-sub-mgr` for Rhel VMs   
+
+3. Download auto-deploy script from:
 
 `http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-cortx-vm.sh`   
 ex: `wget http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-cortx-vm.sh`
 
-3. The script supports the following arguments:
+4. The script supports the following arguments:
 
 ```
 [root@ssc-vm-0375 ~]# sh auto-deploy-cortx-vm.sh -h
