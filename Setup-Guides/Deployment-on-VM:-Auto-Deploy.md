@@ -82,12 +82,10 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 For Dual Node:
 ```
 # sh auto-deploy-cortx-vm.sh -s ssc-vm-c-810.colo.seagate.com -p seagate -C cortx-s3-vip-vm-xxx.colo.seagate.com \
- -M cortx-mgmt-vip-xxx.colo.seagate.com \
- -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+ -M cortx-mgmt-vip-xxx.colo.seagate.com -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
 
 For Single Node:
 ```
-# sh auto-deploy-cortx-vm.sh -S -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com \
-  -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+# sh auto-deploy-cortx-vm.sh -S -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
