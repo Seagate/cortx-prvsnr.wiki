@@ -27,8 +27,8 @@ Source: EOS-9550
     > master:  
     >    - srvnode-1  
     >    - srvnode-2  
-    > master_type: str  
-    >   
+    > 
+    > master_type: str    
     > random_master: True  
     > master_shuffle: False  
 
