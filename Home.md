@@ -8,8 +8,8 @@ The objective shall be to
 *  To act as a single source of truth, reducing the confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
 
 # Setup Guides
-*  [Deployment on HW: auto deploy](Setup-Guides/Auto-Deployment-on-2-node-HW-setup)
-*  [Deployment on VM: auto deploy](Setup-Guides/Deployment on VM: Auto Deploy)
+*  [Deployment on HW: auto deploy](Setup-Guides/Deployment-on-HW_Auto-Deploy)
+*  [Deployment on VM: auto deploy](Setup-Guides/Deployment on VM_Auto Deploy)
 *  [QuickStart Guide](Setup-Guides/QuickStart Guide)
 *  [Manual Setup](Setup-Guides/Manual Setup)
 *  [Teardown Guide](Setup-Guides/Teardown Guide)
@@ -31,7 +31,7 @@ The objective shall be to
 
 # Miscellaneous Guides
 * [Vagrant Setup](Miscellaneous Guides/Vagrant-Setup)
-* [HW Setup: Storage Enclosure](Miscellaneous Guides/HW Setup: Storage Enclosure)
+* [HW Setup: Storage Enclosure](Miscellaneous Guides/HW Setup_Storage Enclosure)
 
 # Sprints
 * [Sprints planning and exit info](Sprints-planning-and-exit-info)
