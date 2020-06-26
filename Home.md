@@ -1,4 +1,4 @@
-[[_TOC_]]
+<!-- toc -->
 
 # Introduction
 The purpose of this repository is to provide a provisioning framework for EOS project.
