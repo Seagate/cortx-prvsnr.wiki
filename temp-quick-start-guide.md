@@ -55,7 +55,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
     Based on your findings choose which prerequisite script is to be run:  
 
     - **subscription manager enabled**:   
-       ADD COMMAND HERE
+       $ ` http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`
       **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.   
 
     - **subscription manager disabled**:   
