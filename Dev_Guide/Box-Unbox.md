@@ -19,9 +19,12 @@
     This will:  
     1. Put the cluster in maintenance mode   
     2. Stop all Cortx services   
-    3. Create a one time use (cortxub) and print all necessary information on screen as well as in a text file.  
-    4. Shuts down both the servers and resets the controllers    
-1.  At the end of boxing command it will print following details required for unboxing:  
+    3. Create a one time user- 'cortxub'  
+    4. Gather and print all necessary information on screen as well as in a text file.  
+    5. Shuts down both the servers and resets the controllers.    
+
+1.  At the end of boxing command the following details are posted on screen, it is required for unit shipping and during the unboxing:  
+
     ```
     **************************************************
     *             Lyve Drive Rack                    *
