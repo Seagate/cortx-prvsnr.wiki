@@ -31,12 +31,12 @@ Before running the commands, please take a look at the known issues:
 
 1. **Deploy Cortx**  
    - **Auto deploy** Cortx in single command **(Recommended)**:  
-     Follow [this guide for auto deploy Cortx](EES-deployment-on-HW-using-auto-deploy-eos) using a single command  
+     Follow [this guide for auto deploy Cortx](Setup-Guides/Deployment-on-HW_Auto-Deploy) using a single command  
 
      **OR**  
 
    - Deploy Cortx the old way **(manual)**:  
-     Follow [This guide to Deploy Cortx manually](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) using old steps 
+     Follow [This guide to Deploy Cortx manually](_Deprecated_/%5BDeprecated%5D-old-guide-2-node-setup-hw) using old steps 
 
 # Teardown EOS  
   Follow [this guide](Setup-Guides/Teardown%20Guide) to teardown EOS components.  
