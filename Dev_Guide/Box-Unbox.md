@@ -8,33 +8,75 @@
 
 1.  Factory setup complete and successful 
 1.  Sanity tests executed and successful 
+
 1.  System in healthy state (No failover has happened, and services are functioning as desired) 
 
 ### Boxing Procedure  
-
-1.  Health-check: if HA cluster is healthy and no failover has occurred [Manual]  
-1.  Collect system-wide support bundle [Manual]  
+1.  Ensure all prerequisites are met.  
 1.  Execute unboxing script as root user:  
-    $ /opt/seagate/eos-prvsnr/cli/factory_ops/boxing/init  
-    This script essentially does:  
-    1.  Put the HA (High Availability) cluster into maintenance mode  
-        $ `hctl node maintenance --all`  
-    1.  Stop HA cluster  
-        $ `pcs cluster stop –all`  
-    1.  Stop and teardown RabbitMQ cluster  
-    1.  Ensure Lnet service is in dead state  
-    1.  Backup files  
-        1.  */etc/multipath/bindings*  
-        1.  */etc/multipath.conf* 
-    1.  Create temporary user for unboxing (**cortxub**)  
-        <span style="color:red">Ensure the user information displayed is correctly captured and noted in safe place</span>   
-    1.  ~~Unmount /var/mero and SWAP?~~  
-        1.  ~~Cleanup /tmp~~  
-        1.  ~~Cleanup /var/log?~~  
-    1.  Create boxing flag file on primary node (ensures user executes unboxing script on primary node only): 
-        */opt/seagate/cortx/provisioner/generated_config/boxed*  
-    1.  Power-off storage node controllers (Currentlty set to reset the controllers rather than shutdown, due to lab access restrictions) 
-    1.  Power off node-2 & node-1 
+    $ `sh /opt/seagate/eos-prvsnr/cli/factory_ops/boxing/init`  
+    
+    This will:  
+    1. Put the cluster in maintenance mode   
+    2. Stop all Cortx services   
+    3. Create a one time use (cortxub) and print all necessary information on screen as well as in a text file.  
+    4. Shuts down both the servers and resets the controllers    
+1.  At the end of boxing command it will print following details required for unboxing:  
+    ```
+    **************************************************
+    *             Lyve Drive Rack                    *
+    **************************************************
+    *         Lyve Drive Rack System ID              *
+    *------------------------------------------------*
+    *                                                *
+    *                                                *
+    *                                                *
+    **************************************************
+
+
+    **************************************************
+    *    CORTX credentials for initial setup         *
+    -------------------------------------------------*
+      user     : cortxub
+      password : dd54cc20d019
+
+      NOTE: Password expires on first login.    
+
+    **************************************************
+
+
+    **************************************************
+    *                 Server A                       *
+    *------------------------------------------------*
+      Serial Number            :  S264223X9C04397           
+      Management Interface MAC : ac:1f:6b:c8:91:ca
+      BMC Interface MAC        : ac:1f:6b:cd:a0:2c
+      Data Interface MAC       : 98:03:9b:6b:6c:80
+
+    **************************************************
+
+
+    **************************************************
+    *                 Server B                       *
+    *------------------------------------------------*
+      Serial Number            :  S264223X9C04393
+      Management Interface MAC : ac:1f:6b:c8:91:d6
+      BMC Interface MAC        : ac:1f:6b:cd:a0:57
+      Data Interface MAC       : 98:03:9b:6b:6c:78
+
+    **************************************************
+    NOTE: The above system details are required for unboxing and is stored at: /root/Lyve_rack_SystemID_2020-06-15.txt
+      Please replace SystemID with actual System ID in the file name before shipping."
+    The cluster nodes are going to shutdown now, please copy the above details  
+    Have you copied the above details?  
+
+    ```
+    **Note:**  
+    **1. Please copy the file mentioned in the output above (/root/Lyve_rack_SystemID_2020-06-15.txt) to your laptop or some other place other than the server nodes and press y.**  
+    **2. The details printed above and in the file as same, it will be required for printing and pasting it on actual shipping units.**  
+    **3. These details will be required during unboxing command.**  
+
+1.  This is end of the boxing. Please power-off the storage controllers (Currentlty they just are reset due to lab access restrictions)  
  
 ## Unboxing  
 
