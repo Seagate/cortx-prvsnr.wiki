@@ -20,6 +20,38 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
   * [x] Ensure that pools and volumes are created on controller and are mapped to both the servers.
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
 
+**Run Cortx prerequisite script:**  
+  For Provisioner to deploy successfully on RHEL servers the subscription manager either needs to be enabled (with standard RHEL license with RHEL HA license enabled) or completely disabled.  
+  Run prerequisite script based on your licenses enabled/disabled on your systems  
+
+  Following section is for RedHat systems, for CentOS directly run the prerequisite script.  
+
+  * **Check whether licenses are enabled (check run on both servers):**  
+    - **Check Licenses:**  
+      Run following command to check if subscription manager is enabled  
+      ```
+      $ subscription-manager list | grep Status: | awk '{ print $2 }' && subscription-manager status | grep "Overall Status:" | awk '{ print $3 }'
+      Subscribed  
+      Current
+      $  
+      ```     
+      1. If above output is seen then subscription manager is enabled. Check if HA license now in next step.    
+      2. If not, then subscription manager is disabled. Run prerequisite script mentioned in the "subscription manager disabled" section  
+
+    - **Check if HA license is also enabled:**   
+      Run following command to check if High availability license is also enabled:  
+      ```     
+      # subscription-manager repos --list | grep rhel-ha-for-rhel-7-server-rpms
+       Repo ID:   rhel-ha-for-rhel-7-server-rpms
+      #  
+      ```
+      If the ha repo listed as shown above then HA license is also enabled.  
+      **If HA repo is not listed** then HA license is not enabled, there are two choices now:  
+        1. Get the HA license enabled from Infra team  on both the nodes.  
+        2. Deploy with subscription manager disabled on both nodes.   
+
+
+
 # Known issues
 Before running the commands, please take a look at the known issues:
 * [Known Issues for dual node setup](Known-issues-for-deploy-eos)
