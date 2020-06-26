@@ -10,6 +10,16 @@
 ## LCO Lab
   To reinstall OS on LCO lab use [this guide](Re-Image-LCO-system)  
 
+# Prerequisites
+Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
+  * [x] Check and ensure that the IPMI is configured and BMC IPs are assigned on both nodes.
+  * [x] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
+    Use: `lsb_release -a` command.
+  * [x] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
+  * [x] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
+  * [x] Ensure that pools and volumes are created on controller and are mapped to both the servers.
+    This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
+
 # Known issues
 Before running the commands, please take a look at the known issues:
 * [Known Issues for dual node setup](Known-issues-for-deploy-eos)
