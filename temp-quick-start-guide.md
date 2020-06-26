@@ -39,7 +39,7 @@ Before running the commands, please take a look at the known issues:
      Follow [This guide to Deploy Cortx manually](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) using old steps 
 
 # Teardown EOS  
-  Follow [this guide](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide) to teardown EOS components.  
+  Follow [this guide](Setup-Guides/Teardown%20Guide) to teardown EOS components.  
 
 # Cortx Setup on Virtual Machines
   Follow [this guide to setup Cortx on dual node VM](Setup-Guides/Cortx-setup-on-VM)
