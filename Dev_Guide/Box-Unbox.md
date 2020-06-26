@@ -52,11 +52,13 @@
     **NOTE:** In above example the IP address is not assigned.    
 
 1.  Keep following checklist handy before running unboxing command:  
-    [] Management network VIP  
-    [] Data network VIP   
+
+    * [x] Management network VIP  
+    * [x] Data network VIP   
+    
     IP addresses for public data interface are **NOT assigned by DHCP**
-    [] IP address of public data network interface for server A  
-    [] IP address of public data network interface for server B
+    * [x] IP address of public data network interface for server A  
+    * [x] IP address of public data network interface for server B
 
    
 ### Unboxing Procedure 
@@ -73,46 +75,6 @@
     If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
         $ `/opt/seagate/eos-prvsnr/cli/factory_ops/unboxing/init -C <Data network VIP> -M <Management Network VIP> --Ia <public data network ip for server A> --Ib <public data network ip for server B>`  
 
-    
-    This script essentially does: 
-    1.  Verify the IPs and hostnames have been acquired by the nodes by accessing the nodes  
-    1.  Check boxing flag file and go ahead only if boxed file is present 
-/opt/seagate/cortx/provisioner/generated_config/boxed 
-    1.  Check if IP is available on management network interface on node. 
-    1.  Check if hostname is available on node. Wait till node gets a hostname. 
-    1.  Ping across nodes over direct network to check connectivity and fetch peer hostname.  
-        Wait till success.  
-        From node-1 
-        $ `ping -c1 -Ienp175s0f1 eosnode-2`  
-        From node-2 
-        $ `ping -c1 -Ienp175s0f1 eosnode-1`  
-    1.  Updates /root/.ssh/config file  
-    1.  Update Salt minion files [/etc/salt/minion] on both nodes  
-    1.  Update cluster.sls with hostnames obtained for node-1 and node-2  
-    1.  Update cluster.sls with Management VIP and Data network VIP  
-    1.  Update cluster.sls with static Public data network interface IPs (if they are provided with --Ia and --Ib options).  
-    1.  Update cluster.sls with BMC IP addresses  
-    1.  Apply config for 
-        1.  S3server 
-        1.  CSM 
-    1.  ~~Run salt formula for corosync-pacemaker setup on node-1~~  
-        ~~$ `salt “eosnode-1” state.apply components.ha.corosync-pacemaker.config.base`~~  
-    1.  Start HA cluster 
-        $ pcs cluster start --all 
-    1.  Bring HA cluster out of maintenance mode 
-        $ `hctl node unmaintenance --all`  
-    1.  Configure data network VIP  
-        1.  ~~Run salt formula for configuring Data network VIP~~  
-        ~~$ `salt “*” state.apply components.ha.corosync-pacemaker.config.cluster_ip`~~      
-    1.  Configure management network VIP  
-        1.  ~~Run salt formula for configuring management network VIP~~  
-        ~~$ `salt “*” state.apply components.ha.corosync-pacemaker.config.mgmt_vip`~~      
-    1.  Configure Cluster fencing with Stonith   
-        ~~Run salt formula for Stonith fencing on both nodes~~  
-        ~~$ `salt “*” state.apply components.ha.corosync-pacemaker.config.stonith`~~   
-    1.  Lock temporary user: cortxub 
-    1.  Remove flag file after user confirms: 
-        */opt/seagate/cortx/provisioner/generated_config/boxed*  
 
 1.  At the end of unboxing the command waits for the confirmation from user.    
     ```
@@ -125,7 +87,8 @@
     **********************************************************"    
     Does Unboxing look good (y/n)?  
     ```
-    Before confirming y or n check the unboxing is successful by running following commands:   
+    Before confirming y or n check if the unboxing is successful by running following commands:   
+    **NOTE: Run and check on both servers.**
     $ `ip -o addr`  
       Check if all the IPs are assigned as expected.  
     $ `hostname -f`  
