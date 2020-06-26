@@ -9,7 +9,7 @@ The objective shall be to
 
 # Setup Guides
 *  [Deployment on HW: auto deploy](Deployment-on-HW_Auto-Deploy)
-*  [Deployment on VM: auto deploy](Setup-Guides/Deployment on VM_Auto Deploy)
+*  [Deployment on VM: auto deploy](Deployment on VM_Auto Deploy)
 *  [QuickStart Guide](Setup-Guides/QuickStart Guide)
 *  [Manual Setup](Setup-Guides/Manual Setup)
 *  [Teardown Guide](Setup-Guides/Teardown Guide)
