@@ -50,6 +50,17 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
         1. Get the HA license enabled from Infra team  on both the nodes.  
         2. Deploy with subscription manager disabled on both nodes.   
 
+  * **Run Prerequisite script:**  
+    By now it must be clear whether to deploy Cortex with subscription manager disabled or enabled.  
+    Based on your findings choose which prerequisite script is to be run:  
+
+    - **subscription manager enabled**:   
+       ADD COMMAND HERE
+      **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.   
+
+    - **subscription manager disabled**:   
+       ADD COMMAND HERE
+      **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.  
 
 
 # Known issues
