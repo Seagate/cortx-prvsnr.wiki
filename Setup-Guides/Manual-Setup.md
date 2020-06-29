@@ -34,12 +34,12 @@ one of the Provisioner CLI scripts.
 1.  Update hostname:  
     $ `hostnamectl set-hostname <hostname>`
 1.  Install Provisioner CLI rpm (eos-prvsnr-cli) from the eos release repo on all nodes to be provisioned (requied to setup passwordless `ssh` communication):  
-http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
+http://ci-storage.mero.colo.seagate.com/releases/eos/integration/rhel-7.7.1908/7/last_successful  
     e.g.  
-    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/259/eos-prvsnr-cli-1.0.0-20_gitb373291_el7.x86_64.rpm`  
+    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/rhel-7.7.1908/last_successful/eos-prvsnr-cli-1.0.0-10_gitd2bb181_el7.x86_64.rpm`  
 1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
     ```
-    Host eosnode-1 <node-1 hostname> <node-1 fqdn>
+    Host srvnode-1 <node-1 hostname> <node-1 fqdn>
         HostName <node-1 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
@@ -47,7 +47,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1
         IdentityFile /root/.ssh/id_rsa_prvsnr
         IdentitiesOnly yes
 
-    Host eosnode-2 <node-2 hostname> <node-2 fqdn>
+    Host srvnode-2 <node-2 hostname> <node-2 fqdn>
         HostName <node-2 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
@@ -58,7 +58,7 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1
     Copy `/root/.ssh/config` to other nodes
 1.  Install Provisioner rpm (eos-prvsnr) from the eos release repo:  
 http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
-    e.g. $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/259/eos-prvsnr-1.0.0-20_gitb373291_el7.x86_64.rpm`  
+    e.g. $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/rhel-7.7.1908/last_successful/eos-prvsnr-1.0.0-10_gitd2bb181_el7.x86_64.rpm`  
 
     **NOTE:** replace rpm with appropriate rpm file in above command.
 1.  Install SaltStack:  
@@ -70,13 +70,13 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
 ```
 1.  Setup minion_id  
     $ `vim /etc/salt/minion_id`  
-    ***NOTE**: Minion id for first node is `eosnode-1`. For subsequent nodes it would be `eosnode-n`, where n is the node count.  
-    E.g. eosnode-2 for second node and so on.*  
+    ***NOTE**: Minion id for first node is `srvnode-1`. For subsequent nodes it would be `srvnode-n`, where n is the node count.  
+    E.g. srvnode-2 for second node and so on.*  
 1.  Set salt-master fqdn in `/etc/salt/minion`  
     ```
     # Set the location of the salt master server. If the master server cannot be
     # resolved, then the minion will fail to start.
-    master: eosnode-1                   # <== Change this value to match salt-master fqdn
+    master: srvnode-1                   # <== Change this value to match salt-master fqdn
     ```
 1.  Restart Salt Minion:  
     $ `systemctl restart salt-minion`  
@@ -181,8 +181,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
             type: ees                           # single/ees/ecs  
             mgmt_vip:                          <------------ Update with static ip for public network provided by infra team 
             node_list:  
-                - eosnode-1  
-                - eosnode-2  
+                - srvnode-1  
+                - srvnode-2  
             eosnode-1:  
               hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
               is_primary: true  
@@ -240,8 +240,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Build SSL certs rpm package for S3server  
     $ `salt '*' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     1. Setup Corosync-Pacemaker  
-    $ `salt 'eosnode-2' state.apply components.ha.corosync-pacemaker`  
-    $ `salt 'eosnode-1' state.apply components.ha.corosync-pacemaker`  
+    $ `salt 'srvnode-2' state.apply components.ha.corosync-pacemaker`  
+    $ `salt 'srvnode-1' state.apply components.ha.corosync-pacemaker`  
     1. Setup Rsyslog  
     $ `salt '*' state.apply components.misc_pkgs.rsyslog`  
     1. Setup ElasticSearch  
@@ -257,8 +257,8 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Setup node.js  
     $ `salt '*' state.apply components.misc_pkgs.nodejs`  
     1. Setup RabbitMQ  
-    $ `salt 'eosnode-1' state.apply components.misc_pkgs.rabbitmq`  
-    $ `salt 'eosnode-2' state.apply components.misc_pkgs.rabbitmq`  
+    $ `salt 'srvnode-1' state.apply components.misc_pkgs.rabbitmq`  
+    $ `salt 'srvnode-2' state.apply components.misc_pkgs.rabbitmq`  
     1. Setup statsd  
     $ `salt '*' state.apply components.misc_pkgs.statsd`  
 
@@ -266,12 +266,12 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Setup Lustre Client  
     $ `salt '*' state.apply components.misc_pkgs.lustre`  
     1. Setup EOS Core  
-    $ `salt '*' state.apply components.eoscore`  
+    $ `salt '*' state.apply components.motr`  
     1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
     1. Setup Hare  
-    $ `salt 'eosnode-2' state.apply components.hare`  
-    $ `salt 'eosnode-1' state.apply components.hare`  
+    $ `salt 'srvnode-2' state.apply components.hare`  
+    $ `salt 'srvnode-1' state.apply components.hare`  
     $ `salt '*' state.apply components.ha.ees_ha`  
     1. Bootstrap cluster  
     $ `salt '*' state.apply components.post_setup`  
