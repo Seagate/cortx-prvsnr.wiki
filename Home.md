@@ -9,29 +9,29 @@ The objective shall be to
 
 # Setup Guides
 *  [Deployment on HW: auto deploy](Deployment-on-HW_Auto-Deploy)
-*  [Deployment on VM: auto deploy](Deployment-on-VM_Auto Deploy)
-*  [QuickStart Guide](Setup-Guides/QuickStart Guide)
-*  [Manual Setup](Setup-Guides/Manual Setup)
-*  [Teardown Guide](Setup-Guides/Teardown Guide)
-*  [Seagate Gallium Storage Controller Configuration](Setup-Guides/Seagate Gallium Storage Controller Configuration)
+*  [Deployment on VM: auto deploy](Deployment-on-VM_Auto-Deploy)
+*  [QuickStart Guide](QuickStart-Guide)
+*  [Manual Setup](Manual-Setup)
+*  [Teardown Guide](Teardown-Guide)
+*  [Seagate Gallium Storage Controller Configuration](Seagate-Gallium-Storage-Controller-Configuration)
 
 # Dev Guides
-*  [Provisioner Framework](Dev_Guide/Framework)
-*  [Software Updates](Dev_Guide/Software Updates)
-*  [Box Unbox](Dev_Guide/Box Unbox)
-*  [Sanity testing](Dev_Guide/Sanity Testing)
-*  [In band Setup](Dev_Guide/In band Setup)
+*  [Provisioner Framework](Framework)
+*  [Software Updates](Software-Updates)
+*  [Box Unbox](Box-Unbox)
+*  [Sanity testing](Sanity-Testing)
+*  [In band Setup](In-band-Setup)
 
 # Demo Videos
 * Check [these](Demo_Videos) demo videos  
 
 # Known issues
-* [setup-provisioner](Known-issues/setup-provisioner)
-* [deploy-eos](Known-issues/deploy-eos)
+* [setup-provisioner](setup-provisioner)
+* [deploy-eos](deploy-eos)
 
 # Miscellaneous Guides
-* [Vagrant Setup](Miscellaneous Guides/Vagrant-Setup)
-* [HW Setup: Storage Enclosure](Miscellaneous Guides/HW Setup_Storage Enclosure)
+* [Vagrant Setup](Vagrant-Setup)
+* [HW Setup: Storage Enclosure](HW-Setup_Storage-Enclosure)
 
 # Sprints
 * [Sprints planning and exit info](Sprints-planning-and-exit-info)
