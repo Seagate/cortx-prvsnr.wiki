@@ -1,6 +1,6 @@
 [[_TOC_]]
 
-# This is not the page you are looking for
+# ⚠️ This is not the page you are looking for
 
 Most users will want to read [Dual Node Setup on Hardware][dual-node-setup]
 section of the \[not-so-\][QuickStart Guide][] instead.  The instructions there
