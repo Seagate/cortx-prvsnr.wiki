@@ -11,7 +11,7 @@
   To reinstall OS on LCO lab use [this guide](Re-Image-LCO-system)  
 
 # Prerequisites
-Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before starting the list below  
+Also check [these pre-prerequisites](Prerequisites) before starting the list below  
   * [x] Check and ensure that the IPMI is configured and BMC IPs are assigned on both nodes.
   * [x] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
     Use: `lsb_release -a` command.
@@ -59,7 +59,7 @@ Also check [these pre-prerequisites](../Setup-Guides/Prerequisites) before start
       **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.   
 
     - **subscription manager disabled**:   
-      \# `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`   
+      \# `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APVYY2L4LNDY65X2ATNYVAC7AQZOM -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`   
       **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.  
 
 **NOTE:**  
@@ -74,7 +74,7 @@ Before running the commands, please take a look at the known issues:
 * [Known Issues for dual node setup](Known-issues-for-deploy-eos)
 
 # Dual Node Setup on Hardware
-1. Ensure that the [Prerequisites](Setup-Guides/QuickStart-Guide#prerequisites) are met and both systems are rebooted.  
+1. Ensure that the [Prerequisites](QuickStart-Guide#prerequisites) are met and both systems are rebooted.  
 
 1.  Ensure that all the volumes/LUNs mapped from storage enclosure to the servers are visible **on both servers**.  
     ```
@@ -106,23 +106,22 @@ Before running the commands, please take a look at the known issues:
 
      **OR**  
 
-   - Deploy Cortx the old way **(manual)**:  
-     Follow [This guide to Deploy Cortx manually](Setup-Guides/QuickStart-Guide/old-guide-2-node-setup-hw) using old steps 
+   - Deploy Cortx manually **(manual)**:  
+     Follow [This guide to Deploy Cortx manually](Manual-Setup) using old steps 
 
 # Teardown EOS  
-  Follow [this guide](Setup-Guides/QuickStart-Guide/EOS-Teardown-Guide) to teardown EOS components.  
+  Follow [this guide](Teardown-Guide) to teardown EOS components.  
 
 # Cortx Setup on Virtual Machines
-  Follow [this guide to setup Cortx on dual node VM](Setup-Guides/Cortx-setup-on-VM)
-  Follow [this guide to setup Cortx on single node VM](Setup-Guides/Cortx-setup-on-VM-singlenode)
+  Follow [this guide to setup Cortx on dual node VM](Cortx-setup-on-VM)
+  Follow [this guide to setup Cortx on single node VM](Cortx-setup-on-VM-singlenode)
 # S3client setup  
-  Follow [this guide](Dev_Guide/Client-Setup) for s3client setup  
+  Follow [this guide](Client-Setup) for s3client setup  
 
 # Single Node Setup on HW
 The single node setup is not support till further notice.
-The guide can however be referred [here](Setup-Guides/Single-node-setup)
-
+The guide can however be referred [here](Single-node-setup)
 
 
 # References
-  * CLI [Help](User-Guides/CLI)
+  * CLI [Help](CLI)
