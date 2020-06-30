@@ -6,9 +6,9 @@
 
 # Re-image server nodes
 ## Pune Lab
-  If you want to reinstall the OS (RHEL 7.7) on the nodes in Pune lab, please follow [this guide](Re-Image-pune-system)  
+  If you want to reinstall the OS (RHEL 7.7) on the nodes in Pune lab, please follow [this guide](ReImage-Pune-System)  
 ## LCO Lab
-  To reinstall OS on LCO lab use [this guide](Re-Image-LCO-system)  
+  To reinstall OS on LCO lab use [this guide](ReImage-LCO-System)  
 
 # Prerequisites
 Also check [these pre-prerequisites](Prerequisites) before starting the list below  
