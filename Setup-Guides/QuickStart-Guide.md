@@ -102,7 +102,7 @@ Before running the commands, please take a look at the known issues:
 
 1. **Deploy Cortx**  
    - **Auto deploy** Cortx in single command **(Recommended)**:  
-     Follow [this guide for auto deploy Cortx](EES-deployment-on-HW-using-auto-deploy-eos) using a single command  
+     Follow [this guide for auto deploy Cortx](Deployment-on-HW_Auto-Deploy) using a single command  
 
      **OR**  
 
