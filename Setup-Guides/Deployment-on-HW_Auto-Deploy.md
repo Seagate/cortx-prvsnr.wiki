@@ -1,13 +1,13 @@
 # Auto deploy on dual nodes  
 Setup guide to deploy 2-node Cortx cluster on hardware using automated command.  
 
-1.  Ensure all [[Prerequisites](https://github.com/Seagate/cortx-prvsnr/wiki/QuickStart-Guide#prerequisites)](Setup-Guides/QuickStart-Guide#prerequisites) are followed.  
+1.  Ensure all [Prerequisites](https://github.com/Seagate/cortx-prvsnr/wiki/QuickStart-Guide#prerequisites) are followed.  
 1.  In order to run end to end auto deployment script successfully the systems need to be in **clean state**   
     * Ensure both the nodes are either:  
       - freshly imaged  
       OR  
       - Cleanly teared down using ./destroy-cortx scirpt with --remove-prvsnr option.  
-        - Check teardown steps [[Teardown-Guide](https://github.com/Seagate/cortx-prvsnr/wiki/Teardown-Guide)]  
+        - Check teardown steps [Teardown-Guide](https://github.com/Seagate/cortx-prvsnr/wiki/Teardown-Guide)  
 1.  Download the auto-deploy-script on primary node:  
     For deploying Master branch build:  
     $ `curl "http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/auto-deploy-eos" -o auto-deploy; chmod a+x auto-deploy`  
