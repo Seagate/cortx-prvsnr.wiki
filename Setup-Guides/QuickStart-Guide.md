@@ -5,10 +5,8 @@
 * [LCO Lab Systems](https://seagatetechnology.sharepoint.com/:x:/r/sites/EOS.Lab/Shared%20Documents/Longmont/LCO%20Lab%20Systems.xlsx?d=we681a5528a8140199d806c778619f267&csf=1&web=1&e=bgU7eD) - source of information about LCO Lab nodes: controller/ipmi credentials.
 
 # Re-image server nodes
-## Pune Lab
-  If you want to reinstall the OS (RHEL 7.7) on the nodes in Pune lab, please follow [this guide](ReImage-Pune-System)  
-## LCO Lab
-  To reinstall OS on LCO lab use [this guide](ReImage-LCO-System)  
+## Pune Lab/LCO Lab
+  If you want to reinstall the OS (RHEL 7.7) on the nodes, please follow the below [Click hear](https://seagatetechnology.sharepoint.com/sites/EOS.Lab/_layouts/15/doc2.aspx?sourcedoc=%7BEC659770-F7A5-4E43-AB0D-FA9111110B4A%7D&file=Reimage%20servers%20using%20Satellite%20Web%20UI.docx&action=default&mobileredirect=true&cid=99e0f6e5-3ad3-4775-b2c2-8d572eaa0f39). 
 
 # Prerequisites
 Also check [these pre-prerequisites](Prerequisites) before starting the list below  
