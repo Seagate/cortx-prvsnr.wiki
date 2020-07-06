@@ -10,11 +10,9 @@ Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
         - Check teardown steps [Teardown-Guide](https://github.com/Seagate/cortx-prvsnr/wiki/Teardown-Guide)  
 1.  Download the auto-deploy-script on primary node:  
     For deploying Master branch build:  
-    $ `curl "http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/auto-deploy-eos" -o auto-deploy; chmod a+x auto-deploy`  
+    $ `curl "https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/auto-deploy?token=APVYY2KO4UAEAGK64R3TXF27BQXGC" -o auto-deploy; chmod a+x auto-deploy`  
     For deploying Cortx-Beta branch build:  
-    $ `curl "http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/Cortx-v1.0.0_Beta/cli/src/auto-deploy-eos" -o auto-deploy; chmod a+x auto-deploy`  
-    For renaming branch:  
-    $ `curl "http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/cortx-rename-work-new/cli/src/auto-deploy" -o auto-deploy; chmod a+x auto-deploy`  
+    $ `curl "https://raw.githubusercontent.com/Seagate/cortx-prvsnr/Cortx-v1.0.0_Beta/cli/src/auto-deploy-eos?token=APVYY2LRVJCLJ2V7I7A47KK7BQXLK" -o auto-deploy; chmod a+x auto-deploy`  
 1.  Gather following details before proceeding further:  
     1.  Secondary node hostname.  
     1.  Secondary node password  
