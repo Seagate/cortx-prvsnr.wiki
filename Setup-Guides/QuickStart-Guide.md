@@ -53,11 +53,11 @@ Also check [these pre-prerequisites](Prerequisites) before starting the list bel
     Based on your findings choose which prerequisite script is to be run:  
 
     - **subscription manager enabled**:   
-      \# `curl http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/raw/master/cli/src/cortx-prereqs.sh | bash -s`   
+      \# `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/Cortx-v1.0.0_Beta/cli/src/cortx-prereqs.sh?token=APVYY2IGD2APTVGDB6QAWV27BQX42 | bash -s`   
       **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.   
 
     - **subscription manager disabled**:   
-      \# `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APVYY2L4LNDY65X2ATNYVAC7AQZOM -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`   
+      \# `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/Cortx-v1.0.0_Beta/cli/src/cortx-prereqs.sh?token=APVYY2IGD2APTVGDB6QAWV27BQX42 -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`   
       **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.  
 
 **NOTE:**  
