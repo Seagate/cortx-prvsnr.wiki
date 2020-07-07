@@ -12,7 +12,7 @@ Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
     For deploying Master branch build:  
     $ `curl "https://raw.githubusercontent.com/Seagate/cortx-prvsnr/master/cli/src/auto-deploy?token=APVYY2PVVBU2LY53KMGFVLK7BVTHE" -o auto-deploy; chmod a+x auto-deploy`  
     For deploying Cortx-Beta branch build:  
-    $ `curl "https://raw.githubusercontent.com/Seagate/cortx-prvsnr/Cortx-v1.0.0_Beta/cli/src/auto-deploy-eos?token=APVYY2LRVJCLJ2V7I7A47KK7BQXLK" -o auto-deploy; chmod a+x auto-deploy`  
+    $ `curl "https://raw.githubusercontent.com/Seagate/cortx-prvsnr/Cortx-v1.0.0_Beta/cli/src/auto-deploy-eos?token=APVYY2PY55A5LAXDTDP5NDC7BVTLM" -o auto-deploy; chmod a+x auto-deploy`  
 1.  Gather following details before proceeding further:  
     1.  Secondary node hostname.  
     1.  Secondary node password  
