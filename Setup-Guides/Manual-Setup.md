@@ -1,50 +1,42 @@
-[[_TOC_]]
+# Target Audience
+This page is for those who are seeing directions to the inner functioning of the Provisioner. On this page an attempt has been made to provide a bare-bones approach to setting-up Provisioner.  
 
-# ⚠️ This is not the page you are looking for
+If you are in hurry consider following instructions at: [[QuickStart-Guide]]  
 
-Most users will want to read [Dual Node Setup on Hardware][dual-node-setup]
-section of the \[not-so-\][QuickStart Guide][] instead.  The instructions there
-use Provisioner CLI scripts (`setup-provisioner`, `deploy-eos`, etc.)
-to deploy the cluster.  The [QuickStart Guide][] page is better maintained
-and is more likely to reflect the latest changes in Provisioner.
+***
 
-This page provides instructions on how to install individual EOS
-components using Salt commands without Provisioner CLI scripts.
-The information on this page might be useful for debugging purposes or
-in case anyone wants to teardown/install a specific component.
-The Salt commands mentioned here will eventually get incorporated into
-one of the Provisioner CLI scripts.
-
-[QuickStart Guide]: ../Setup-Guides/QuickStart-Guide
-[dual-node-setup]: ../Setup-Guides/QuickStart-Guide#dual-node-setup-on-hardware
-
-# Prerequisites
-
-* [Prerequisites Steps](../Setup-Guides/Prerequisites)                                                       
+# Prerequisites  
+* [Prerequisites Steps](QuickStart-Guide#prerequisites)                                                       
 
 # Setup Steps            
-1.  Install and setup Git on the target node
 1.  Point to the supported YUM repos.  
-    *Ref: http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/tree/master/files/etc/yum.repos.d*  
+    *Ref: https://github.com/Seagate/cortx-prvsnr/tree/dev/files/etc/yum.repos.d*  
     **NOTE: Any repos not mentioned at above location should be removed.**  
 1.  Clean yum database  
-    $ `yum clean all`  
-    $ `rm -rf /var/cache/yum`  
+    ```
+    yum clean all  
+    rm -rf /var/cache/yum  
+    ```
     ***Note**: You might be required to downgrade a few packages (like glibc and dependencies), in case there are setup issues.*
-1.  Update hostname:  
+1.  Install and setup Git on the target node [For Dev setup]  
+    $ `yum install -y git`
+1.  Update hostname (if necessary):  
     $ `hostnamectl set-hostname <hostname>`
-1.  Install Provisioner CLI rpm (eos-prvsnr-cli) from the eos release repo on all nodes to be provisioned (requied to setup passwordless `ssh` communication):  
-http://ci-storage.mero.colo.seagate.com/releases/eos/integration/rhel-7.7.1908/7/last_successful  
-    e.g.  
-    $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/rhel-7.7.1908/last_successful/eos-prvsnr-cli-1.0.0-10_gitd2bb181_el7.x86_64.rpm`  
-1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
+1.  Install Provisioner CLI rpm (cortx-prvsnr-cli) from the release repo on all nodes to be provisioned (This rpm is required to setup passwordless `ssh` communication across nodes. Can be neglected for single node setup):  
+    ```    
+    yum install -y yum-utils  
+    yum-config-manager --add-repo "http://ci-storage.mero.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/last_successful/"  
+    yum install -y cortx-prvsnr-cli --nogpgcheck
+    rm -rf /etc/yum.repos.d/ci-storage*
+    ```  
+1.  Modify contents of file `~/.ssh/config` on primary node as suggested below:
     ```
     Host srvnode-1 <node-1 hostname> <node-1 fqdn>
         HostName <node-1 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
         StrictHostKeyChecking no
-        IdentityFile /root/.ssh/id_rsa_prvsnr
+        IdentityFile ~/.ssh/id_rsa_prvsnr
         IdentitiesOnly yes
 
     Host srvnode-2 <node-2 hostname> <node-2 fqdn>
@@ -52,14 +44,17 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/integration/rhel-7.7.1908/7
         User root
         UserKnownHostsFile /dev/null
         StrictHostKeyChecking no
-        IdentityFile /root/.ssh/id_rsa_prvsnr
+        IdentityFile ~/.ssh/id_rsa_prvsnr
         IdentitiesOnly yes
     ```
     Copy `/root/.ssh/config` to other nodes
-1.  Install Provisioner rpm (eos-prvsnr) from the eos release repo:  
-http://ci-storage.mero.colo.seagate.com/releases/eos/components/dev/centos-7.7.1908/provisioner/last_successful  
-    e.g. $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/rhel-7.7.1908/last_successful/eos-prvsnr-1.0.0-10_gitd2bb181_el7.x86_64.rpm`  
-
+1.  Install Provisioner rpm (cortx-prvsnr) from the eos release repo:  
+    ```    
+    yum install -y yum-utils  
+    yum-config-manager --add-repo "http://ci-storage.mero.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/last_successful/"  
+    yum install -y cortx-prvsnr --nogpgcheck
+    rm -rf /etc/yum.repos.d/ci-storage*
+    ```  
     **NOTE:** replace rpm with appropriate rpm file in above command.
 1.  Install SaltStack:  
     $ `yum install -y salt-master salt-minion`  
@@ -84,10 +79,10 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
 1.  Register node into salt-master  
     $ `salt-key -L`  
     $ `salt-key -A -y`  
-1.  Rescan SAS HBA:  
+1.  Rescan SAS HBA (For HW node with attached storage enclosure):  
     $ `yum install sg3_utils -y`  
     $ `rescan-scsi-bus.sh`
-1. Install multipath and configure (if on Hardware)  
+1. Install multipath and configure (For HW node with attached storage enclosure):  
     **On each node**
     1. $ `yum install -y device-mapper-multipath`
     1. $ `mpathconf --enable`
@@ -123,7 +118,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. $ `systemctl start multipathd`
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`  
 
-1.  Identify and register list of storage SCSI devices with Provisioner  
+1.  Identify and register list of storage SCSI devices with Provisioner (For HW node with attached storage enclosure):  
     1.  Select device list for eosnode-1 (use command below to identify the nodes):  
         $ `multipath -ll|grep mpath|sort -k2.2`  
         Sample:  
