@@ -12,22 +12,22 @@ To run
 
 3. Download auto-deploy script from:
 
-`http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-cortx-vm.sh`   
-ex: `wget http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-cortx-vm.sh`
+`http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-vm`   
+ex: `wget http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/auto-deploy-vm`
 
 4. The script supports the following arguments:
 
 ```
-[root@ssc-vm-0375 ~]# sh auto-deploy-cortx-vm.sh -h
+[root@ssc-vm-0375 ~]# sh auto-deploy-vm -h
 Usage:
 
 For Dual Node:
-sh auto-deploy-cortx-vm.sh -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
+sh auto-deploy-vm -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
                 -t <target build url for CORTX> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
                 -i <private_direct_connect_local_ip_address> -I <private_direct_connect_remote_ip_address>]
 
 For Single Node:
-sh auto-deploy-cortx-vm.sh -S -t <target build url for CORTX> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
+sh auto-deploy-vm -S -t <target build url for CORTX> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
                 -i <private_direct_connect_local_ip_address> ]
 
 Required Arguments:
@@ -81,11 +81,11 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 
 For Dual Node:
 ```
-# sh auto-deploy-cortx-vm.sh -s ssc-vm-c-810.colo.seagate.com -p seagate -C cortx-s3-vip-vm-xxx.colo.seagate.com \
+# sh auto-deploy-vm -s ssc-vm-c-810.colo.seagate.com -p seagate -C cortx-s3-vip-vm-xxx.colo.seagate.com \
  -M cortx-mgmt-vip-xxx.colo.seagate.com -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
 
 For Single Node:
 ```
-# sh auto-deploy-cortx-vm.sh -S -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+# sh auto-deploy-vm -S -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
 ```
