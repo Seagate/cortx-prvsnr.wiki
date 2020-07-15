@@ -7,23 +7,37 @@
 	* Ensure that VMs have four interfaces with ip assinged 
 	Ex: lo, eth0, eth1 and eth2
 	* Run eos-eos-prereqs script   
-  \# `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s no-reboot`   
+    ```
+      curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APVYY2IAXQZWNGDSUREAEWK7DAYGC -o cortx-prereqs.sh
+      chmod a+x cortx-prereqs.sh
+      ./cortx-prereqs.sh --disable-sub-mgr
+    ```  
 1. Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo :
     Packages are available here: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
     select the build# directory from this link.  
     **Note**: packages can update in the middle of manual provisioning leading to different packages installed on cluster nodes. Consider numbered builds as possible option.
 
-    **NOTE**: Following command will install eos-provisioner-cli RPM from the build# **1791**
+    **NOTE**: Following command will install latest cortx-prvsnr-cli rpm:  
+    ```
+    BUILD_NUMBER=$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
 
-    \# `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`     
-    **Note** : To install `eos-prvsnr-cli` rpm from different build install, **replace 1791 with the required build number e.g 1800**
-  
+    yum install -y yum-utils  
+    yum-config-manager --add-repo "http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod/"  
+    yum install -y cortx-prvsnr-cli --nogpgcheck
+    rm -rf /etc/yum.repos.d/ci-storage*
+    yum clean all
+    rm -rf /var/cache/yum/
+    ```  
+
 1. Execute setup-provisioner script      
     - **Ensure that the long hostname is set**
     * Setup provisioner using command  
       $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --salt-master=<fqdn of node> <URL to latest build>`  
-    e.g. to install build 1791 run:  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --salt-master=ssc-vm-0177.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/`   
+    E.g. to install build **latest** run:  
+      ```
+      BUILD_NUMBER=$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
+      sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod  
+      ```
   **Use below command until the changes pushed.**   
   $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --salt-master=ssc-vm-xxxx.colo.seagate.com --repo-src=gitlab VM-fixes`   
 1.  Prepare the EOS deployment configuration file: **cluster.sls**
