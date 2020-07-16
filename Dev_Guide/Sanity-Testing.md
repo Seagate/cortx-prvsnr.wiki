@@ -15,7 +15,7 @@ $ `echo "state=active" > /var/cortx/sspl/data/state.txt && PID=$(/sbin/pidof -s 
 
 ### S3 Sanity Testing  
  
-Update the s3client pillar with `Cluster IP`.
+
 
 $ `salt 'srvnode-1' state.apply components.s3clients`  
 
