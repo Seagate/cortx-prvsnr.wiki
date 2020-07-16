@@ -58,7 +58,7 @@ Also check [these pre-prerequisites](Prerequisites) before starting the list bel
         **Steps :**  
                   **Goto**: [GitHub](https://github.com/Seagate/cortx-prvsnr)  
                   **Choose**: The popup option **DEV** OR **BETA**  
-                  **Click**: /cli/src  
+                  **Click**: cli ----> src  
                   **Click**: cortx-prereqs.sh and click **RAW** it will take you to new page, copy the token link for your Prerequisite script.    
 
       \# `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/master/cli/src/cortx-prereqs.sh?token=APVYY2KMSGG3FJBCA73EUZC7B3BYG | bash -s`   
