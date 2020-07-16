@@ -53,6 +53,14 @@ Also check [these pre-prerequisites](Prerequisites) before starting the list bel
     Based on your findings choose which prerequisite script is to be run:  
 
     - **subscription manager enabled**:   
+   
+        ****NOTE :** You need to Generate your own Token for Dav & Beta Build..**
+        **Steps :**  
+                  **Goto**: [GitHub](https://github.com/Seagate/cortx-prvsnr)  
+                  **Choose**: The popup option **DEV** OR **BETA**  
+                  **Click**: /cli/src  
+                  **Click**: cortx-prereqs.sh and click **RAW** it will take you to new page, copy the token link for your Prerequisite script.    
+
       \# `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/master/cli/src/cortx-prereqs.sh?token=APVYY2KMSGG3FJBCA73EUZC7B3BYG | bash -s`   
       **NOTE:**: For Beta build deployment, replace `master` with `Cortx-v1.0.0_Beta` in url above.   
 
