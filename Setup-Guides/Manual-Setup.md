@@ -268,28 +268,19 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt 'srvnode-2' state.apply components.hare`  
     $ `salt 'srvnode-1' state.apply components.hare`  
     $ `salt '*' state.apply components.ha.ees_ha`  
-    1. Bootstrap cluster  
-    $ `salt '*' state.apply components.post_setup`  
     1. Check cluster status  
     ```
-    $ hctl status  
-     Profile: 0x7000000000000001:0x22
-     Data Pools:
-      0x6f00000000000001:0x23
-      Services:
-          eos-demo-0283.mero.colo.seagate.com  (RC)
-          [started   ] hax                  0x7200000000000001:0x6         10.230.162.160@tcp:12345:1:1  
-          [started   ] confd                0x7200000000000001:0x9         10.230.162.160@tcp:12345:2:1  
-          [started   ] ioservice            0x7200000000000001:0xc         10.230.162.160@tcp:12345:2:2  
-          [started   ] s3server             0x7200000000000001:0x16        10.230.162.160@tcp:12345:3:1  
-          [started   ] s3server             0x7200000000000001:0x19        10.230.162.160@tcp:12345:3:2  
-          [started   ] s3server             0x7200000000000001:0x1c        10.230.162.160@tcp:12345:3:3  
-          [started   ] s3server             0x7200000000000001:0x1f        10.230.162.160@tcp:12345:3:4  
+    $ pcs status   
     ```
 1. Setup Management Stack
     1. Setup SSPL  
     $ `salt '*' state.apply components.sspl`  
     1. Setup CSM  
     $ `salt '*' state.apply components.csm`  
+    1. Setup UDS  
+    $ `salt '*' state.apply components.uds`  
+    1. Add SSPL, CSM & UDS to HA  
+    $ `salt '*' state.apply components.post_setup`  
+
 
 The setup is now ready. To validate the setup please refer to [Sanity Tests](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Sanity-Testing) page.
