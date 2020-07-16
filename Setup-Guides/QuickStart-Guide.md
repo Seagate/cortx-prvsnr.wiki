@@ -54,7 +54,7 @@ Also check [these pre-prerequisites](Prerequisites) before starting the list bel
 
     - **subscription manager enabled**:   
    
-        ****NOTE :** You need to Generate your own Token for Dav & Beta Build..**
+        ****NOTE :** You need to Generate your own Token for Dav & Beta Build..**  
         **Steps :**  
                   **Goto**: [GitHub](https://github.com/Seagate/cortx-prvsnr)  
                   **Choose**: The popup option **DEV** OR **BETA**  
