@@ -677,8 +677,10 @@ Teardown the openldap and run deploy-eos again.
 $ `salt '*' state.apply components.misc_pkgs.openldap.teardown`  
 $ `sh /opt/seagate/eos-prvnsr/cli/deploy-eos`  
 
+
+**If OpenLDAP hangs**  
+**Solution:**
 ```
-If OpenLDAP hangs,  
 Kill the process and follow the below steps:  
      salt "*" saltutil.kill_all_jobs
      salt "*" state.apply components.misc_pkgs.openldap.teardown
