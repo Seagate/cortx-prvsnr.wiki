@@ -76,7 +76,7 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 2. You must be root or use `sudo` to run the command.
 3. Ensure the setup is clean and no cortx rpms are installed.
 4. Ensure that `/root/.ssh` directory is empty.
-5. For SSO RedHat VMs currently all ips are assigned by DHCP.
+5. For SSC RedHat VMs currently all ips are assigned by DHCP.
 
 ## Examples
 
