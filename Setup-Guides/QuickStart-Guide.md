@@ -57,7 +57,7 @@ Also check [these pre-prerequisites](Prerequisites) before starting the list bel
         ****NOTE :** You need to Generate your own Token for Dev, Release & Beta Build..**  
         **Steps :**  
                   **Goto**: [GitHub](https://github.com/Seagate/cortx-prvsnr)  
-                  **Choose**: The popup option **DEV** OR **BETA**  OR go to *release* branch for latest released code.
+                  **Choose**: The popup option **DEV** OR **BETA**  OR go to *release* branch for latest released code
                   **Click**: cli ----> src  
                   **Click**: cortx-prereqs.sh and click **RAW** it will take you to new page, copy the token link for your Prerequisite script.    
 
