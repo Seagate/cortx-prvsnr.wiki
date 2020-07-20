@@ -32,7 +32,7 @@
 1. Execute setup-provisioner script      
     - **Ensure that the long hostname is set**
     * Setup provisioner using command  
-      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S <URL to latest build> [--salt-master=<fqdn of node>]`  
+      $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner [--salt-master=<fqdn of node>] -S <URL to latest build>`  
     E.g. to install build **latest** run:  
       ```
       BUILD_NUMBER=$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
