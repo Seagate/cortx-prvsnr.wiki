@@ -9,12 +9,12 @@ To download
 ```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APDJ4PCV4LT3KJLJWYF6AAK7FJAPA' -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh```   
 To run 
 `sh cortx-prereqs.sh` for Cent-OS VMs, `sh cortx-prereqs.sh --disable-sub-mgr` for Rhel VMs   
-**Note:** If above link is not accessible, Generate new one based on the branch use that for deployment   
+**Note:** If above link is not accessible, Generate new one based on the branch, use that for deployment   
 
 3. Download auto-deploy-vm script:   
 To download   
 ```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/auto-deploy-vm?token=APDJ4PEMIW2MRRTSS6PYE6C7FEA22' -o auto-deploy-vm; chmod a+x auto-deploy-vm```   
-**Note:** If above link is not accessible, Generate new one based on the branch use that for deployment   
+**Note:** If above link is not accessible, Generate new one based on the branch, use that for deployment   
 
 4. The script supports the following arguments:
 
