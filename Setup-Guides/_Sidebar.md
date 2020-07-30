@@ -2,7 +2,6 @@
 *  [Home](Home)  
 
 ## Setup-Guides  
-  *  [Cortx-setup-on-VM](Cortx-setup-on-VM)  
   *  [Cortx-setup-on-VM-singlenode](Cortx-setup-on-VM-singlenode)  
   *  [Deployment-on-HW_Auto-Deploy](Deployment-on-HW_Auto-Deploy)  
   *  [Deployment-on-VM_Auto-Deploy](Deployment-on-VM_Auto-Deploy)  
