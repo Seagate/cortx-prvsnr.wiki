@@ -2,7 +2,15 @@
 
 ## General Instructions
 
-1. Provision a VM using either CloudForms for VM web GUI or CloudForms for VM API commands (refer to [this document](https://seagatetechnology.sharepoint.com/sites/EOS.Lab/SitePages/SSC-API-Document.aspx) for the available commands and options)
+1. Provision a VM using either CloudForms for VM web GUI or CloudForms for VM API commands (refer to [this document](https://seagatetechnology.sharepoint.com/sites/EOS.Lab/SitePages/SSC-API-Document.aspx) for the available commands and options). 
+Minimal configuration for the VMs to emulate a real h/w scenario for LDRr1 (for each VM):
+* 2 vCPU (or more)
+* 3 network interfaces (mgmt, public data, direct connect)
+* 8 GB RAM (or more)
+* one virtual OS disk (could be two), at least 10 GB large
+* eight 10 GB (or more) virtual disks per node - note, these are in addition to the OS disk
+* OS: RedHat 7.7 or CentOS
+
 
 2. Download and Run `cortx-prereqs.sh` on Both Nodes   
 To download   
