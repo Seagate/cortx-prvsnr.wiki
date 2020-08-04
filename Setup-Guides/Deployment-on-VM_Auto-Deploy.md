@@ -2,6 +2,8 @@
 
 ## General Instructions
 
+**Note:** Recommended to use VMs created in CloudForms (https://ssc-cloud.colo.seagate.com/ui/service) 
+
 1. Provision a VM using either CloudForms for VM web GUI or CloudForms for VM API commands (refer to [this document](https://seagatetechnology.sharepoint.com/sites/EOS.Lab/SitePages/SSC-API-Document.aspx) for the available commands and options). 
 Minimal configuration for the VMs to emulate a real h/w scenario for LDRr1 (for each VM):
 * 2 vCPU (or more)
@@ -90,14 +92,17 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 
 For Dual Node:
 ```
-# sh auto-deploy-vm -s ssc-vm-c-810.colo.seagate.com -p seagate -C cortx-s3-vip-vm-xxx.colo.seagate.com \
- -M cortx-mgmt-vip-xxx.colo.seagate.com -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+# sh auto-deploy-vm -s ssc-vm-c-810.colo.seagate.com -p seagate -t http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/2708/prod/   
 ```
 
 For Single Node:
 ```
-# sh auto-deploy-vm -S -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com -t http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/2023/
+# sh auto-deploy-vm -S -t http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/2708/prod/   
 ```
+
+## Optional Configuration and S3 sanity test :   
+* salt 'srvnode-1' state.apply components.s3clients
+* sh /opt/seagate/cortx/s3/scripts/s3-sanity-test.sh
 
 ## Known Issues:   
 [[Known-Issues-for-VM-Deployment]]
