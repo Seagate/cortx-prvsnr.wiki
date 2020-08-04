@@ -2,15 +2,15 @@
 
 ## Issues
 
-1. Subscription Manager issue   
+1. **Subscription Manager issue**   
 If found any issues while component deployment, check the log /var/log/seagate/provisioner/auto-deploy-cortx.log   
 Try to found the failed component   
 ex:   
-[INFO    Aug  3 04:35 ]: Installing 'components.sspl'
-srvnode-1:
-  Name: sspl_uploads - Function: pkgrepo.managed - Result: Changed Started: - 04:36:01.788759 Duration: 31.866 ms
-  Name: sspl - Function: pkgrepo.managed - Result: Changed Started: - 04:36:01.820867 Duration: 30.468 ms
-----------
+[INFO    Aug  3 04:35 ]: Installing 'components.sspl'   
+srvnode-1:   
+  Name: sspl_uploads - Function: pkgrepo.managed - Result: Changed Started: - 04:36:01.788759 Duration: 31.866 ms   
+  Name: sspl - Function: pkgrepo.managed - Result: Changed Started: - 04:36:01.820867 Duration: 30.468 ms   
+----------   
           ID: Install cortx-sspl packages
     Function: pkg.installed
         Name: cortx-sspl
@@ -39,7 +39,7 @@ if you see **"This system is not registered with an entitlement server"**, Then 
   ex: salt "*" state.apply component.sspl.teardown
 * Run cortx-prereqs.sh script again(on both nodes)   
 * Run the below command   
-  For single node
+  For single node   
   sh /opt/seagate/cortx/provsioner/cli/src/deploy-vm -S   
   For Dual node   
   sh /opt/seagate/cortx/provsioner/cli/src/deploy-vm -v   
