@@ -14,6 +14,7 @@ The objective shall be to
 *  [Manual Setup](Manual-Setup)
 *  [Teardown Guide](Teardown-Guide)
 *  [Seagate Gallium Storage Controller Configuration](Seagate-Gallium-Storage-Controller-Configuration)
+*  [Known Issues and Work Around for VM Deployment](Known-Issues-for-VM-Deployment)
 
 # Dev Guides
 *  [Provisioner Framework](Framework)
