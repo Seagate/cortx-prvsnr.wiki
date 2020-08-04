@@ -76,17 +76,17 @@ Optional Arguments:
 
 ## Where do I get information about VIPs and private IPs that I can use for VMs?
 
-When provisioning VMs in LCO lab, you must use assigned IP addresses and/or hostnames.
+When provisioning VMs in LCO lab, you may use assigned IP addresses and/or hostnames.
 
 The list is available in this spreadsheet: [CORTX-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/g/personal/pradeep_gothoskar_seagate_com/EVcIzfOMhPZLl_0QAzCcAr0BTqDEMRmbh5lGwVjzrDHn5g?e=4%3AY1MuCV&at=9)
 
-Each developer has 4 hostnames/IP addresses assigned to him/her. The developers **MUST** use the assigned IPs.
+Each developer has 4 hostnames/IP addresses assigned to him/her. The developers may use the assigned IPs.
 
 ## Known caveats and limitations
 1. The command must be run from the primary node in the cluster.
 2. You must be root or use `sudo` to run the command.
 3. Ensure the setup is clean and no cortx rpms are installed.
-4. For SSC RedHat VMs currently all ips are assigned by DHCP.
+4. Ensure all 4 interface IPs are present by using `ip a`. 
 
 ## Examples
 
