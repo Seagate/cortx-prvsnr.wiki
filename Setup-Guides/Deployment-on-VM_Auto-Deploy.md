@@ -100,6 +100,11 @@ For Single Node:
 # sh auto-deploy-vm -S -t http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/2708/prod/   
 ```
 
+**Repo Link:**   
+Choose the build from below link and use it for deployment.     
+http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/
+
+
 ## Optional Configuration and S3 sanity test :   
 * salt 'srvnode-1' state.apply components.s3clients
 * sh /opt/seagate/cortx/s3/scripts/s3-sanity-test.sh
