@@ -1,4 +1,4 @@
-# Known Issues and Work Around for VM-Deployment
+# Known Issues and Workaround for VM-Deployment
 
 ## Issues
 
