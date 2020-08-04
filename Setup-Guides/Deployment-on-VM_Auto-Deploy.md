@@ -109,5 +109,8 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.190
 * salt 'srvnode-1' state.apply components.s3clients
 * sh /opt/seagate/cortx/s3/scripts/s3-sanity-test.sh
 
+## Default LDAP credentials:
+* salt-call pillar.get openldap:iam_admin:secret --output=newline_values_only | xargs salt-call lyveutil.decrypt openldap
+
 ## Known Issues:   
 [[Known-Issues-for-VM-Deployment]]
