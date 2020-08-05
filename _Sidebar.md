@@ -14,7 +14,7 @@
     *  [Software-Updates](Software-Updates)  
     *  [Steps-to-Debug-Mero](Steps-to-Debug-Mero)    
 *  Known-issues  
-    *  [deploy-eos](deploy-eos)  
+    *  [deploy](deploy)  
     *  [setup-provisioner](setup-provisioner)  
 *  Miscellaneous-Guides  
     *  [HW-Setup_Storage-Enclosure](HW-Setup_Storage-Enclosure)  
@@ -45,6 +45,4 @@
     *  [User-Guide-for-Provisioning-EES-stack-using-OVA](User-Guide-for-Provisioning-EES-stack-using-OVA)
     *  [User-Guide-for-Provisioning-EES-stack-using-RE-ISO-on-Hardware](User-Guide-for-Provisioning-EES-stack-using-RE-ISO-on-Hardware)  
 *  __Deprecated__  
-    *  [[Deprecated]-2-node-cluster-setup-(ees)]([Deprecated]-2-node-cluster-setup-(ees))
-    *  [[Deprecated]-old-guide-2-node-setup-hw]([Deprecated]-old-guide-2-node-setup-hw)
-    *  [[Deprecated]-Server-Setup]([Deprecated]-Server-Setup)
+    *  [[Deprecated]-2-node-cluster-setup]([Deprecated]-2-node-cluster-setup)

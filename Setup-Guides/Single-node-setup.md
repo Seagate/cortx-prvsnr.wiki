@@ -1,10 +1,10 @@
-1.  Install Provisioner CLI rpm (**eos-prvsnr-cli**) from from the eos release repo:   
+1.  Install Provisioner CLI rpm (**cortx-prvsnr-cli**) from from the eos release repo:   
 $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
 1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
 
     ```
-    Host eosnode-1 <node-1 hostname> <node-1 fqdn>
+    Host srvnode-1 <node-1 hostname> <node-1 fqdn>
         HostName <node-1 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
@@ -14,20 +14,20 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
     ```
 
 1.  Execute setup-provisioner script  
-    $ `sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S`  
+    $ `sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S`  
 
     **NOTE:** Check --help option in setup-provisioner for detailed usage information 
     
     *  Confirm whether the setup-provisioner has established the master-minion communication successfully:     
         ```
-        $ salt eosnode-1 test.ping  
-        eosnode-1:  
+        $ salt srvnode-1 test.ping  
+        srvnode-1:  
           True  
         ```
-        It should return True for eosnode-1 as shown above. 
+        It should return True for srvnode-1 as shown above. 
 
 1.  Install multipath and configure (if provisioning Hardware)  
-    `$ salt "eosnode-1" state.apply components.system.storage.multipath`  
+    `$ salt "srvnode-1" state.apply components.system.storage.multipath`  
 
     **NOTE**: Checklist  
     * [ ]  Ensure volumes are created on storage and are available for multipath config
@@ -36,12 +36,12 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
 1.  Prepare the EOS deployment configuration file: **cluster.sls**  
     ```
     WIP:  
-    1. Auto-update hostname in /opt/seagate/eos-prvsnr/pillar/components/cluster.sls 
+    1. Auto-update hostname in /opt/seagate/cortx/provisioner/pillar/components/cluster.sls 
     2. Auto-update section ['cluster']['storage_enclosure'] once inband is setup between server and storage.
-    3. Freeze section ['cluster']['eosnode-1']['network'] to use mgmt0 and data0 established using kickstart
+    3. Freeze section ['cluster']['srvnode-1']['network'] to use mgmt0 and data0 established using kickstart
     ```
 
-    E.g. hostname of eosnode, network interface for mgmt and data channels, storage enclosure details etc.  
+    E.g. hostname of server node, network interface for mgmt and data channels, storage enclosure details etc.  
     
       *  Check network interfaces
           *  To get interfaces  
@@ -91,18 +91,18 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
           ```  
 
     *  Update *cluster.sls* to provide above details.  
-        $ `vi /opt/seagate/eos-prvsnr/pillar/components/cluster.sls`  
+        $ `vi /opt/seagate/cortx/provisioner/pillar/components/cluster.sls`  
         
-        **NOTE**: The reference template for single node can be seen at: `/opt/seagate/eos-prvsnr/pillar/components/samples/singlenode.cluster.sls`.  
+        **NOTE**: The reference template for single node can be seen at: `/opt/seagate/cortx/provisioner/pillar/components/samples/singlenode.cluster.sls`.  
 
         A sample *cluster.sls* for single node EOS deployment might look like this: 
         ```
         cluster:
           type: single                           # single/ees/ecs
           node_list:
-            - eosnode-1
-          eosnode-1:
-            hostname: eosnode-1
+            - srvnode-1
+          srvnode-1:
+            hostname: srvnode-1
             is_primary: true
             network:
               mgmt_nw:                  # Management network interfaces
@@ -141,7 +141,7 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
 1.  Provide target build for EOS components  
     By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below:  
     ```  
-    $ cat /opt/seagate/eos-prvsnr/pillar/components/release.sls  
+    $ cat /opt/seagate/cortx/provisioner/pillar/components/release.sls  
     eos_release:
           target_build: integration/centos-7.7.1908/last_successful  
     ```  
@@ -150,7 +150,7 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
     ```
     WIP:
       Release parameter would be accepted as CLI argument for setup-provisioner script as:
-      sh /opt/seagate/eos-prvsnr/cli/setup-provisioner -S --release <build_number>
+      sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S --release <build_number>
     ```
 
 
@@ -161,8 +161,5 @@ $ `yum install -y http://ci-storage.mero.colo.seagate.com/releases/eos/integrati
     1.  Setup network and bond management network (it's crucial to provide correct gateway value in **cluster.sls** for management network to come-up post bonding)
       $ `salt "*" state.apply components.system.network.management`
 
-1. Deploy the single node cluster using `deploy-eos` command  
-$ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -S`  
-
-1. Bootstrap the cluster using `bootstrap-eos` command  
-$ `sh /opt/seagate/eos-prvsnr/cli/bootstrap-eos -S`  
+1. Deploy the single node cluster using `deploy` command  
+$ `sh /opt/seagate/cortx/provisioner/cli/deploy -S`  
