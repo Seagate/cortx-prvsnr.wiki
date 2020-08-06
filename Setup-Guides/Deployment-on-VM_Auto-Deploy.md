@@ -39,7 +39,7 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 
 ## Known caveats and limitations
 1. The command must be run from the primary node in the cluster.
-2. You must be root or use `sudo` to run the command.
+2. You must be root or use `sudo` to run the command, For dual node setup you need to use the root password for deployment.   
 3. Ensure the setup is clean and no cortx rpms are installed.
 4. Ensure all 4 interface IPs are present by using `ip a`. 
 
