@@ -26,54 +26,9 @@ To download
 ```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/auto-deploy-vm?token=APDJ4PEM5FO3RQ2OE7MKYGS7GJG7A' -o auto-deploy-vm; chmod a+x auto-deploy-vm```   
 **Note:** If above link is not accessible, Generate new one based on the branch, use that for deployment   
 
-4. The script supports the following arguments:
-
-```
-[root@ssc-vm-0375 ~]# sh auto-deploy-vm -h
-Usage:
-
-For Dual Node:
-sh auto-deploy-vm -s <secondary node hostname (srvnode-2)> -p <password for sec node> \
-                -t <target build url for CORTX> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
-                -i <private_direct_connect_local_ip_address> -I <private_direct_connect_remote_ip_address>]
-
-For Single Node:
-sh auto-deploy-vm -S -t <target build url for CORTX> [ -C <data_vip_ip_address> -M <mgmt_vip_ip_address> \
-                -i <private_direct_connect_local_ip_address> ]
-
-Required Arguments:
-   -s    <secondary node  FQDN of the secondary node in the dual-node cluster. 
-          hostname>       Only applicable to dual-node provisioning
-
-   -p    <password>       Root password for the secondary node.
-                          Only applicable to dual-node provisioning
-
-   -t    <target build    URL of the CORTX build you'd like to install
-          url for CORTX>
-
-   -S                     Single-node provisioning. Only applicable to single-node deployment
-
-Optional Arguments:
-   -C    <Hostname/IP>    Hostname/IP address for Public Data n/w interface.
-                          This IP will be assigned to the n/w interface
-                          provided with -C option.
-                          If you do not provide this ip, cluster_ip will consider it as null
-
-   -M    <Hostname/IP>    Hostname/IP address for Management n/w interface.
-                          This IP will be assigned to the n/w interface
-                          provided with -M option.
-                          If you do not provide this ip, cluster_ip will consider it as null
-
-   -i    <IP ADDRESS>     IP address for pvt data n/w interface name on node-1.
-                          This IP will be assigned to the eth1 n/w interface.
-                          if you do not provide this ip,pvt_ip_addr will consider as null
-
-   -I    <IP ADDRESS>     IP address for pvt data n/w interface name on node-2,
-                          This IP will be assigned to the eth1 n/w interface name.
-                          if you do not provide this ip,pvt_ip_addr will consider as null
-
-```
-
+4. Use below command for help:   
+   `sh auto-deploy-vm -h`   
+   
 ## Where do I get information about VIPs and private IPs that I can use for VMs?
 
 When provisioning VMs in LCO lab, you may use assigned IP addresses and/or hostnames.
