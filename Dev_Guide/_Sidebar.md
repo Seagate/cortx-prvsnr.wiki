@@ -10,4 +10,3 @@
 *  [Prov_Packages](Prov_Packages)  
 *  [Sanity-Testing](Sanity-Testing)  
 *  [Software-Updates](Software-Updates)  
-*  [Steps-to-Debug-Mero](Steps-to-Debug-Mero)  
