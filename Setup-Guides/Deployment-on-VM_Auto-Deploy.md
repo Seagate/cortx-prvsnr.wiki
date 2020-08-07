@@ -14,6 +14,13 @@ The minimal configuration for the VMs to emulate a real h/w scenario for LDRr1 (
 * eight 10 GB (or more) virtual disks per node - note, these are in addition to the OS disk
 * OS: RedHat 7.7 or CentOS
 
+## Known caveats and limitations:
+* Set root password if not configured already
+* Ensure the VM have 3 network interfaces
+* The command must be run from the primary node in the cluster.
+* You must be root or use `sudo` to run the command.
+* Ensure the setup is clean and no cortx rpms are installed.
+ 
 
 2. Download and Run `cortx-prereqs.sh` on Both Nodes   
 To download   
@@ -37,12 +44,6 @@ When provisioning VMs in LCO lab, you may use assigned IP addresses and/or hostn
 The list is available in this spreadsheet: [CORTX-LCO-VM-StaticIP-List](https://seagatetechnology-my.sharepoint.com/:x:/g/personal/pradeep_gothoskar_seagate_com/EVcIzfOMhPZLl_0QAzCcAr0BTqDEMRmbh5lGwVjzrDHn5g?e=4%3AY1MuCV&at=9)
 
 Each developer has 4 hostnames/IP addresses assigned to him/her. The developers may use the assigned IPs.
-
-## Known caveats and limitations
-1. The command must be run from the primary node in the cluster.
-2. You must be root or use `sudo` to run the command, For dual node setup you need to use the root password for deployment.   
-3. Ensure the setup is clean and no cortx rpms are installed.
-4. Ensure all 4 interface IPs are present by using `ip a`. 
 
 ## Examples
 
@@ -75,3 +76,4 @@ http://ci-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.190
 
 ## Known Issues:   
 [[Known-Issues-for-VM-Deployment]]
+
