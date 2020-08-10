@@ -1,4 +1,4 @@
-# Known EOS deployment issues
+# Known deployment issues
 [[_TOC_]]
 
 ## Known Issue 1: aws s3 ls fails as openldap database does not sync across the nodes
