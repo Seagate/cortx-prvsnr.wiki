@@ -113,7 +113,7 @@
 
      ```
      $ cat /opt/seagate/cortx/provisioner/pillar/components/release.sls | grep target_build
-     target_build: http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1476/  
+     target_build: http://cortx-storage.colo.seagate.com/releases/eos/github/release/prod/  
      ```  
 
    - Ensure all pre requisites services are up and running:  
