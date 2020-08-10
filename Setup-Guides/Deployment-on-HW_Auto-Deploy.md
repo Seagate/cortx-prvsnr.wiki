@@ -58,9 +58,9 @@ Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
     So, -s, -p, -C, -V & -t options are mandetaory. Rest of the options can be skipped depending upon the hardware and default values in cluster.sls and storage_enclosure.sls pillars.  
 
     **Run auto-deploy.**  
-    e.g. for seconday node as sm28-r22.pun.seagate.com, password seagate, cluster ip 172.19.222.27, mgmt vip 10.230.215.45, public network interface name as enp216s0f0, private network interface name enp216sof1, ip address of public network interface (enp216s0f0) is 172.19.22.27, ip address of public network interface (enp216s0f1) as 172.19.22.28, IP addresses of controller A & B as 10.230.10.2, 10.230.10.3 respectively, controller user name as 'manage' and password as '!manage' run following command to install CORTX build no 1846.  
+    e.g. for seconday node as **<FQDN_node_2>**, password seagate, cluster ip 172.19.222.27, mgmt vip 10.230.215.45, public network interface name as enp216s0f0, private network interface name enp216sof1, ip address of public network interface (enp216s0f0) is 172.19.22.27, ip address of public network interface (enp216s0f1) as 172.19.22.28, IP addresses of controller A & B as 10.230.10.2, 10.230.10.3 respectively, controller user name as 'manage' and password as '!manage' run following command to install CORTX build no 1846.  
 
-    $ `auto-deploy -s sm27-r22.pun.seagate.com -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'Seagate123$' --b1 ADMIN --m1 ADSEFGRE --b2 ADMIN --m2 HYEQLPIZ -t http://ci-storage.mero.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/2628/prod/`    
+    $ `auto-deploy -s **<FQDN_node_1>** -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'Seagate123$' --b1 ADMIN --m1 ADSEFGRE --b2 ADMIN --m2 HYEQLPIZ -t http://cortx-storage.mero.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/2628/prod/`    
 
     **Note:** As BMC credentials for PUNE systems are different, you need use optional parameter for password (--m1,--m2). See auto-deploy-cortx help.
 
@@ -72,20 +72,20 @@ Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
 
     Since the script might take some time to finish the logs can be checked at `/var/log/seagate/provisioner/auto-deploy-cortx.log` to monitor the progress separately.  
 
-1.  Check the corosync-pacemake cluster status using `pcs cluster status` command:  
+1.  Check the corosync-pacemaker cluster status using `pcs cluster status` command:  
      ```
       $ pcs cluster status  
       Cluster Status:
         Stack: corosync
-        Current DC: sm27-r22.pun.seagate.com (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
+        Current DC: **<FQDN_node_1>** (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
         Last updated: Mon Mar 16 15:06:24 2020
-        Last change: Mon Mar 16 09:34:37 2020 by root via cibadmin on sm27-r22.pun.seagate.com
+        Last change: Mon Mar 16 09:34:37 2020 by root via cibadmin on **<FQDN_node_1>**
         2 nodes configured
         54 resources configured
 
      PCSD Status:
-       sm27-r22.pun.seagate.com: Online
-       sm28-r22.pun.seagate.com: Online
+       **<FQDN_node_1>**: Online
+       **<FQDN_node_2>**: Online
      ```
       
 1.  Check cortx cluster status in detail with all the services listed using `pcs status`    
@@ -93,74 +93,74 @@ Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
     $ pcs status
     Cluster name: eos_cluster
     Stack: corosync
-    Current DC: sm27-r22.pun.seagate.com (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
+    Current DC: **<FQDN_node_1>** (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
     Last updated: Mon Mar 16 15:09:59 2020
-    Last change: Mon Mar 16 09:34:37 2020 by root via cibadmin on sm27-r22.pun.seagate.com
+    Last change: Mon Mar 16 09:34:37 2020 by root via cibadmin on **<FQDN_node_1>**
 
     2 nodes configured
     54 resources configured
 
-    Online: [ sm27-r22.pun.seagate.com sm28-r22.pun.seagate.com ]
+    Online: [ **<FQDN_node_1>** **<FQDN_node_2>** ]
 
     Full list of resources:
 
         Clone Set: ClusterIP-clone [ClusterIP] (unique)
-            ClusterIP:0        (ocf::heartbeat:IPaddr2):       Started sm27-r22.pun.seagate.com
-            ClusterIP:1        (ocf::heartbeat:IPaddr2):       Started sm28-r22.pun.seagate.com
+            ClusterIP:0        (ocf::heartbeat:IPaddr2):       Started **<FQDN_node_1>**  
+            ClusterIP:1        (ocf::heartbeat:IPaddr2):       Started **<FQDN_node_2>**  
         Clone Set: lnet-clone [lnet]
-            Started: [ sm27-r22.pun.seagate.com sm28-r22.pun.seagate.com ]
+            Started: [ **<FQDN_node_1>** **<FQDN_node_2>** ]
         Resource Group: c1
-            ip-c1      (ocf::heartbeat:IPaddr2):       Started sm27-r22.pun.seagate.com
-            lnet-c1    (ocf::seagate:lnet):    Started sm27-r22.pun.seagate.com
-            consul-c1  (systemd:hare-consul-agent-c1): Started sm27-r22.pun.seagate.com
-            hax-c1     (systemd:hare-hax-c1):  Started sm27-r22.pun.seagate.com
-            mero-confd-c1      (systemd:m0d@0x7200000000000001:0x9):   Started sm27-r22.pun.seagate.com
-            mero-ios-c1        (systemd:m0d@0x7200000000000001:0xc):   Started sm27-r22.pun.seagate.com
+            ip-c1      (ocf::heartbeat:IPaddr2):       Started **<FQDN_node_1>**
+            lnet-c1    (ocf::seagate:lnet):    Started **<FQDN_node_1>**
+            consul-c1  (systemd:hare-consul-agent-c1): Started **<FQDN_node_1>**
+            hax-c1     (systemd:hare-hax-c1):  Started **<FQDN_node_1>**
+            mero-confd-c1      (systemd:m0d@0x7200000000000001:0x9):   Started **<FQDN_node_1>**
+            mero-ios-c1        (systemd:m0d@0x7200000000000001:0xc):   Started **<FQDN_node_1>**
         Resource Group: c2
-            ip-c2      (ocf::heartbeat:IPaddr2):       Started sm28-r22.pun.seagate.com
-            lnet-c2    (ocf::seagate:lnet):    Started sm28-r22.pun.seagate.com
-            consul-c2  (systemd:hare-consul-agent-c2): Started sm28-r22.pun.seagate.com
-            hax-c2     (systemd:hare-hax-c2):  Started sm28-r22.pun.seagate.com
-            mero-confd-c2      (systemd:m0d@0x7200000000000001:0x4f):  Started sm28-r22.pun.seagate.com
-            mero-ios-c2        (systemd:m0d@0x7200000000000001:0x52):  Started sm28-r22.pun.seagate.com
+            ip-c2      (ocf::heartbeat:IPaddr2):       Started **<FQDN_node_2>**
+            lnet-c2    (ocf::seagate:lnet):    Started **<FQDN_node_2>**
+            consul-c2  (systemd:hare-consul-agent-c2): Started **<FQDN_node_2>**
+            hax-c2     (systemd:hare-hax-c2):  Started **<FQDN_node_2>**
+            mero-confd-c2      (systemd:m0d@0x7200000000000001:0x4f):  Started **<FQDN_node_2>**
+            mero-ios-c2        (systemd:m0d@0x7200000000000001:0x52):  Started **<FQDN_node_2>**
         Clone Set: mero-kernel-clone [mero-kernel]
-            Started: [ sm27-r22.pun.seagate.com sm28-r22.pun.seagate.com ]
-        ldap-c1        (systemd:slapd):        Started sm27-r22.pun.seagate.com
-        ldap-c2        (systemd:slapd):        Started sm28-r22.pun.seagate.com
-        s3auth-c1      (systemd:s3authserver): Started sm27-r22.pun.seagate.com
-        s3auth-c2      (systemd:s3authserver): Started sm28-r22.pun.seagate.com
-        els-search-c1  (systemd:elasticsearch):        Started sm27-r22.pun.seagate.com
-        els-search-c2  (systemd:elasticsearch):        Started sm28-r22.pun.seagate.com
-        statsd-c1      (systemd:statsd):       Started sm27-r22.pun.seagate.com
-        statsd-c2      (systemd:statsd):       Started sm28-r22.pun.seagate.com
-        haproxy-c1     (systemd:haproxy):      Started sm27-r22.pun.seagate.com
-        haproxy-c2     (systemd:haproxy):      Started sm28-r22.pun.seagate.com
-        s3backcons-c1  (systemd:s3backgroundconsumer): Started sm27-r22.pun.seagate.com
-        s3backprod-c1  (systemd:s3backgroundproducer): Started sm27-r22.pun.seagate.com
-        s3backcons-c2  (systemd:s3backgroundconsumer): Started sm28-r22.pun.seagate.com
-        s3backprod-c2  (systemd:s3backgroundproducer): Started sm28-r22.pun.seagate.com
-        s3server-c1-1  (systemd:s3server@0x7200000000000001:0x22):     Started sm27-r22.pun.seagate.com
-        s3server-c1-2  (systemd:s3server@0x7200000000000001:0x25):     Started sm27-r22.pun.seagate.com
-        s3server-c1-3  (systemd:s3server@0x7200000000000001:0x28):     Started sm27-r22.pun.seagate.com
-        s3server-c1-4  (systemd:s3server@0x7200000000000001:0x2b):     Started sm27-r22.pun.seagate.com
-        s3server-c1-5  (systemd:s3server@0x7200000000000001:0x2e):     Started sm27-r22.pun.seagate.com
-        s3server-c1-6  (systemd:s3server@0x7200000000000001:0x31):     Started sm27-r22.pun.seagate.com
-        s3server-c1-7  (systemd:s3server@0x7200000000000001:0x34):     Started sm27-r22.pun.seagate.com
-        s3server-c1-8  (systemd:s3server@0x7200000000000001:0x37):     Started sm27-r22.pun.seagate.com
-        s3server-c1-9  (systemd:s3server@0x7200000000000001:0x3a):     Started sm27-r22.pun.seagate.com
-        s3server-c1-10 (systemd:s3server@0x7200000000000001:0x3d):     Started sm27-r22.pun.seagate.com
-        s3server-c1-11 (systemd:s3server@0x7200000000000001:0x40):     Started sm27-r22.pun.seagate.com
-        s3server-c2-1  (systemd:s3server@0x7200000000000001:0x68):     Started sm28-r22.pun.seagate.com
-        s3server-c2-2  (systemd:s3server@0x7200000000000001:0x6b):     Started sm28-r22.pun.seagate.com
-        s3server-c2-3  (systemd:s3server@0x7200000000000001:0x6e):     Started sm28-r22.pun.seagate.com
-        s3server-c2-4  (systemd:s3server@0x7200000000000001:0x71):     Started sm28-r22.pun.seagate.com
-        s3server-c2-5  (systemd:s3server@0x7200000000000001:0x74):     Started sm28-r22.pun.seagate.com
-        s3server-c2-6  (systemd:s3server@0x7200000000000001:0x77):     Started sm28-r22.pun.seagate.com
-        s3server-c2-7  (systemd:s3server@0x7200000000000001:0x7a):     Started sm28-r22.pun.seagate.com
-        s3server-c2-8  (systemd:s3server@0x7200000000000001:0x7d):     Started sm28-r22.pun.seagate.com
-        s3server-c2-9  (systemd:s3server@0x7200000000000001:0x80):     Started sm28-r22.pun.seagate.com
-        s3server-c2-10 (systemd:s3server@0x7200000000000001:0x83):     Started sm28-r22.pun.seagate.com
-        s3server-c2-11 (systemd:s3server@0x7200000000000001:0x86):     Started sm28-r22.pun.seagate.com
+            Started: [ **<FQDN_node_1>** **<FQDN_node_2>** ]
+        ldap-c1        (systemd:slapd):        Started **<FQDN_node_1>**
+        ldap-c2        (systemd:slapd):        Started **<FQDN_node_2>**
+        s3auth-c1      (systemd:s3authserver): Started **<FQDN_node_1>**
+        s3auth-c2      (systemd:s3authserver): Started **<FQDN_node_2>**
+        els-search-c1  (systemd:elasticsearch):        Started **<FQDN_node_1>**
+        els-search-c2  (systemd:elasticsearch):        Started **<FQDN_node_2>**
+        statsd-c1      (systemd:statsd):       Started **<FQDN_node_1>**
+        statsd-c2      (systemd:statsd):       Started **<FQDN_node_2>**
+        haproxy-c1     (systemd:haproxy):      Started **<FQDN_node_1>**
+        haproxy-c2     (systemd:haproxy):      Started **<FQDN_node_2>**
+        s3backcons-c1  (systemd:s3backgroundconsumer): Started **<FQDN_node_1>**
+        s3backprod-c1  (systemd:s3backgroundproducer): Started **<FQDN_node_1>**
+        s3backcons-c2  (systemd:s3backgroundconsumer): Started **<FQDN_node_2>**
+        s3backprod-c2  (systemd:s3backgroundproducer): Started **<FQDN_node_2>**
+        s3server-c1-1  (systemd:s3server@0x7200000000000001:0x22):     Started **<FQDN_node_1>**
+        s3server-c1-2  (systemd:s3server@0x7200000000000001:0x25):     Started **<FQDN_node_1>**
+        s3server-c1-3  (systemd:s3server@0x7200000000000001:0x28):     Started **<FQDN_node_1>**
+        s3server-c1-4  (systemd:s3server@0x7200000000000001:0x2b):     Started **<FQDN_node_1>**
+        s3server-c1-5  (systemd:s3server@0x7200000000000001:0x2e):     Started **<FQDN_node_1>**
+        s3server-c1-6  (systemd:s3server@0x7200000000000001:0x31):     Started **<FQDN_node_1>**
+        s3server-c1-7  (systemd:s3server@0x7200000000000001:0x34):     Started **<FQDN_node_1>**
+        s3server-c1-8  (systemd:s3server@0x7200000000000001:0x37):     Started **<FQDN_node_1>**
+        s3server-c1-9  (systemd:s3server@0x7200000000000001:0x3a):     Started **<FQDN_node_1>**
+        s3server-c1-10 (systemd:s3server@0x7200000000000001:0x3d):     Started **<FQDN_node_1>**
+        s3server-c1-11 (systemd:s3server@0x7200000000000001:0x40):     Started **<FQDN_node_1>**
+        s3server-c2-1  (systemd:s3server@0x7200000000000001:0x68):     Started **<FQDN_node_2>**
+        s3server-c2-2  (systemd:s3server@0x7200000000000001:0x6b):     Started **<FQDN_node_2>**
+        s3server-c2-3  (systemd:s3server@0x7200000000000001:0x6e):     Started **<FQDN_node_2>**
+        s3server-c2-4  (systemd:s3server@0x7200000000000001:0x71):     Started **<FQDN_node_2>**
+        s3server-c2-5  (systemd:s3server@0x7200000000000001:0x74):     Started **<FQDN_node_2>**
+        s3server-c2-6  (systemd:s3server@0x7200000000000001:0x77):     Started **<FQDN_node_2>**
+        s3server-c2-7  (systemd:s3server@0x7200000000000001:0x7a):     Started **<FQDN_node_2>**
+        s3server-c2-8  (systemd:s3server@0x7200000000000001:0x7d):     Started **<FQDN_node_2>**
+        s3server-c2-9  (systemd:s3server@0x7200000000000001:0x80):     Started **<FQDN_node_2>**
+        s3server-c2-10 (systemd:s3server@0x7200000000000001:0x83):     Started **<FQDN_node_2>**
+        s3server-c2-11 (systemd:s3server@0x7200000000000001:0x86):     Started **<FQDN_node_2>**
     Daemon Status:
         corosync: active/enabled
         pacemaker: active/enabled
