@@ -2,5 +2,5 @@
 *  [Home](Home)  
 
 ## Known-issues  
-  *  [deploy-eos](deploy-eos)  
+  *  [Deploy-Stack](Deploy-Stack)  
   *  [setup-provisioner](setup-provisioner)  

@@ -13,7 +13,7 @@
     *  [Software-Updates](Software-Updates)  
     *  [Steps-to-Debug-Mero](Steps-to-Debug-Mero)    
 *  Known-issues  
-    *  [deploy](deploy)  
+    *  [Deploy-Stack](Deploy-Stack)  
     *  [setup-provisioner](setup-provisioner)  
 *  Miscellaneous-Guides  
     *  [HW-Setup_Storage-Enclosure](HW-Setup_Storage-Enclosure)  
