@@ -117,7 +117,7 @@
                    # source should be either an url (starts with 'http://' or 'https://')
                    # or one of special values: 'dir', 'iso'
 	```
-1.  Deploy the EOS cluster components and bootstrap the cluster. 
+1.  Deploy the Cortx cluster components and bootstrap the cluster. 
     * [ ] Ensure that hostname in /opt/seagate/cortx/provisioner/pillar/components/cluster.sls are FQDN
       ```
       [root@<hostname_node_1> components]# grep -i hostname /opt/seagate/cortx/provisioner/pillar/components/cluster.sls
