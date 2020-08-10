@@ -36,6 +36,10 @@ To download
 
 4. Use below command for help:   
    `sh auto-deploy-vm -h`   
+
+**Note:** When deploying the software on RHEL 7.7, you must disable subscription manager. Run the following command on both nodes __prior__ to running `auto-deploy-vm` script:
+
+```sh cortx-prereqs.sh --disable-sub-mgr```
    
 ## Where do I get information about VIPs and private IPs that I can use for VMs?
 
