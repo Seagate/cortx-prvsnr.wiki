@@ -223,7 +223,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1.  Update pillar data  
         `salt "*" saltutil.refresh_pillar`
 
-# Use Salt to Provision EOS Components
+# Use Salt to Provision CORTX Components
 
 1. Setup System  
     $ `salt '*' state.apply components.system`  
