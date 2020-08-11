@@ -26,6 +26,5 @@ $ cp /opt/seagate/cortx/provisioner/srv/components/provisioner/salt_minion/files
     $ `salt-key -L`  
     $ `salt-key -A -y`  
 
-7.  Rescan SAS HBA (For HW node with attached storage enclosure):  
-    $ `yum install sg3_utils -y`  
-    $ `rescan-scsi-bus.sh`
+7.  Check if Salt is configured :  
+    $ `salt '*' test.ping`  
