@@ -3,8 +3,8 @@
 
 2.  Copy Salt config files:  
 ```
-$ cp /opt/seagate/eos-prvsnr/files/etc/salt/master /etc/salt/master
-$ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
+$ cp /opt/seagate/cortx/provisioner/srv/components/provisioner/salt_master/files/master /etc/salt/master
+$ cp /opt/seagate/cortx/provisioner/srv/components/provisioner/salt_minion/files/minion /etc/salt/minion
 ```
 3.  Setup minion_id  
     $ `vim /etc/salt/minion_id`  
