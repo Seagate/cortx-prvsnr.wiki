@@ -1,7 +1,7 @@
 [[_TOC_]]
 
 Before proceeding with Server setup refer to:  
-* [Vagrant Setup](Vagrant_Setup)
+* [Vagrant Setup](https://github.com/Seagate/cortx-prvsnr/wiki/Vagrant-Setup)
 
 # Preparing Config Files
 S3Client provisioning formula refers to the required data in **_pillar/components/s3client.sls_**  
