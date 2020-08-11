@@ -240,12 +240,20 @@ Please check status this issue before doing provisioning.
 **Issue status:** RESOLVED. Upd. from 2020-04-20
 
 
-## Known Issue 9: Puppet periodically cleans up the repos under `/etc/yum.repo.d` directory
+## Known Issue 9: RPM or RPM dependencies fail to install.  
+[Puppet periodically cleans up the repos under `/etc/yum.repo.d` directory]  
 **Problem:**  Puppet periodically cleans up the repos under `/etc/yum.repo.d` directory
 **Description:**  
+RPM or RPM dependencies fail to install.  
+E.g.
+```
+Error: Package: salt-2019.2.0-2.el7.noarch (saltstack)
+           Requires: python36-tornado >= 4.2.1
+```
 This happens on the Puppet managed systems (LCO Lab nodes & SSC VMs).  
 It was found that enabled puppet agent causes `/etc/yum.repo.d` directory to be cleaned at arbitrary moment during deploy.    
 It leads to deploy fail when some random package can't be installed due to missing dependencies - in fact - missing repos.  
+
 **Solution:**   
 Switching to subscription manager based repos will solve it, it's in progress (EOS-7979).  
 There is following workaround available for now:  
