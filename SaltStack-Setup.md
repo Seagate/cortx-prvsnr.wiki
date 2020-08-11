@@ -1,5 +1,6 @@
 1.  Install SaltStack:  
     $ `yum install -y salt-master salt-minion`  
+
 1.  Copy Salt config files:  
 ```
 $ cp /opt/seagate/eos-prvsnr/files/etc/salt/master /etc/salt/master
