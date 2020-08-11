@@ -2,6 +2,7 @@
 
 Before proceeding with Server setup refer to:  
 * [Vagrant Setup](https://github.com/Seagate/cortx-prvsnr/wiki/Vagrant-Setup)
+* [SaltStack Setup]
 
 # Preparing Config Files
 S3Client provisioning formula refers to the required data in **_pillar/components/s3client.sls_**  
