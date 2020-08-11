@@ -45,7 +45,7 @@ vagrant ssh s3client
 ```
 
 ## Synchronize code
-To synchronize code in git repo on host (`~/projects/cortx-prvsnr`) and `/opt/seagate/cortx-prvsnr`:
+To synchronize code in git repo on host (`~/projects/cortx-prvsnr`) and `/opt/seagate/cortx/provisioner`:
 ```
 vagrant rsync
 ```
