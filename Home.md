@@ -32,6 +32,7 @@ The objective shall be to
 
 # Miscellaneous Guides
 * [Vagrant Setup](Vagrant-Setup)
+* [SaltStack Setup](SaltStack-Setup)
 * [HW Setup: Storage Enclosure](HW-Setup_Storage-Enclosure)
 
 # Sprints
