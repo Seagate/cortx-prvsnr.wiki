@@ -26,34 +26,39 @@ Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
     1.  Controller B IP address  
     1.  User name of controller  
     1.  Password for controller user  
-1.  Run auto-deploy-cortx script:  
+1.  Run auto-deploy script:  
     ```
     Usage:  
-    auto-deploy-cortx { -s <node-2 hostname> -p <node-2 password>  
+    auto-deploy { -s <node-2 hostname> -p <node-2 password>  
                       -C <cluster-ip> -V <management VIP>  
                       -t <target build url for CORTX>  
                       [Optional Arguments] }  
+    Required Arguments:
+        -C <cluster-ip>       Shared static virtual IP for Public Data network
+        -V <management VIP>   Shared static virtual IP for Public Management network
+
     Optional Arguments:  
-        -n  <NETWORK IF>    Public n/w interface name (default enp175s0f0)  
-        -N  <NETWORK IF>    Private n/w interface name (default enp175s0f1).  
-                            Network interface for direct connect.  
+        -n  <NETWORK IF>      Public n/w interface name (default enp175s0f0) [Check using command `ip a`]  
+        -N  <NETWORK IF>      Private n/w interface name (default enp175s0f1).  
+                              Network interface for direct connect.  [Check using command `ip a`]  
+        --b1  <BMC USER>      BMC User for Node-1. Default ADMIN
+        --m1  <BMC PASSWORD>  BMC Password for Node-1. Default adminBMC!
+        --b2  <BMC USER>      BMC User for Node-2. Default ADMIN
+        --m2  <BMC PASSWORD>  BMC Password for Node-2. Default adminBMC!
         -i  <IP ADDRESS>    IP address for public n/w interface name on node-1.  
                             This IP will be assigned to the n/w interface  
                             provided for -n option.  
                             Omit this option if ip is already set by DHCP  
+                            [Don't use this option for LCO Lab HW and VMs]
         -I  <IP ADDRESS>    IP address for public n/w interface name on node-2,  
                             This IP will be assigned to the n/w interface name  
                             provided for -N option.  
+                            [Don't use this option for LCO Lab HW and VMs]
                             Omit this option if ip is already set by DHCP.  
         -A  <IP ADDRESS>    IP address of controller A (default 10.0.0.2)
         -B  <IP ADDRESS>    IP address of controller B (default 10.0.0.3)  
         -U  <USER NAME>     User for controller (default 'manage')  
         -P  <PASSWORD>      Password for controller (default 'passwd')  
-      --b1  <BMC USER>      BMC User for Node-1. Default ADMIN
-      --m1  <BMC PASSWORD>  BMC Password for Node-1. Default adminBMC!
-      --b2  <BMC USER>      BMC User for Node-2. Default ADMIN
-      --m2  <BMC PASSWORD>  BMC Password for Node-2. Default adminBMC!
-
     ```
     So, -s, -p, -C, -V & -t options are mandetaory. Rest of the options can be skipped depending upon the hardware and default values in cluster.sls and storage_enclosure.sls pillars.  
 
