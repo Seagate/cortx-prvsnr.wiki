@@ -77,8 +77,7 @@ Also check [these pre-prerequisites](Prerequisites) before starting the list bel
 
 # Known issues
 Before running the commands, please take a look at the known issues:
-* [Known Issues for dual node setup](https://github.com/Seagate/cortx-prvsnr/wiki/deploy-eos)
-
+* [Known Issues for dual node setup ](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack)
 # Dual Node Setup on Hardware
 1. Ensure that the [Prerequisites](QuickStart-Guide#prerequisites) are met and both systems are rebooted.  
 
