@@ -68,7 +68,7 @@ For Single Node:
 
 **Repo Link:**   
 Choose the build from the link below and use it for deployment.     
-http://cortx-storage.mero.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/
+http://cortx-storage.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/
 
 
 ## Optional Configuration and S3 sanity test :   
