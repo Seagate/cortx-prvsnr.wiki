@@ -22,10 +22,12 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 1. Verify provisioner version (0.26.0 and above)
 
   `provisioner --version`
+1. Update required details in `CLONED_REPO_PATH/pillar/components/samples/config.ini`
+   Optional input : `primary_data_ip , secondary_data_ip` remaining data from config.ini is mandatory.
 
-1. Run setup_cluster provisioner cli command
+2. Run setup_cluster provisioner cli command
 
-  `provisioner setup_cluster --console-formatter full --logfile --logfile-filename ./setup.log --source local --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname --ha`
+  `provisioner setup_cluster --console-formatter full --logfile --logfile-filename ./setup.log --source local --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname --config-path CLONED_REPO_PATH/pillar/components/samples/config.ini --ha`
 
   Below are some advanced options:
 
@@ -43,7 +45,8 @@ Salt configuration will have multi-master support to recover/replace a node, if 
   1. `salt '*' pillar.get release` <br />
   1. `salt '*' grains.get node_id`
 
-1. Update below fields in /opt/seagate/cortx/provisioner/cluster.sls
+1. If you have not passed `--config-path` param in command then 
+   Update below fields in /opt/seagate/cortx/provisioner/cluster.sls
         
    cluster IP :
 
