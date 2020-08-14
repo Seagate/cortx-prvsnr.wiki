@@ -1,4 +1,4 @@
-[[_TOC_]]  
+  
   
 ## Check if the bug is known to avoid duplication
 Search for existing issue in JIRA.  

@@ -1,4 +1,4 @@
-[[_TOC_]]
+
 
 # Reference video
 https://drive.google.com/file/d/1Qjjl4u5CEu40Y515Wmm6ehd0vsRDQ7wb/view?ts=5d9abb6f

@@ -2,9 +2,9 @@
   <h1>Table Of Contents:</h1>
 </section>
 
-[[_TOC_]]
 
-# Using SaltStack <sup>[[TOC]](#table-of-contents)</sup>  
+
+# Using SaltStack    
 Provisioning has 3 possible modes of operation that were tried out before arriving on the final approach:
 
 *  Masterless: Salt formulae would be executed on each minion independently in absence of Salt master (using salt-call --local). This had lower overhead and worked fine with single node configuration.  
@@ -15,21 +15,21 @@ With multi-node configuration, the setup still was workable, however, the source
 *  SSH: This is a fallback mechanism and although similar to master-minion setup, requires each node to be configured in roster file.  
 
 
-# High Level <sup>[[TOC]](#table-of-contents)</sup>  
+# High Level    
 The provisioner code is broken down into 3 essential parts:
 *  State files (./srv)
 *  Static configuration data (./pillar)
 *  Command Line Interface (./cli)
 
-## Repo Structure <sup>[[TOC]](#table-of-contents)</sup>  
-An overview of folder structure in eos-prvsnr repo
+## Repo Structure    
+An overview of folder structure in cortx-prvsnr repo
 ### files
 Generic files used by Vagrantfile for Vagrant provisioning.
 
 ### pillar <sup>[[*](https://docs.saltstack.com/en/latest/topics/pillar/index.html)]</sup>
 This is the static data stored as global variables and 
 
-### srv <sup>[[TOC]](#table-of-contents)</sup>  
+### srv    
 #### top.sls
 This is the top level state file referred to by highstate when executing SaltStack state(s).
 
@@ -41,7 +41,7 @@ It has a module to fetch MAC address and IP address data over IPMI and present i
 This directory consists of custom modules.
 The `stx_disks.py` is available as a sample module for reference. 
 
-#### components <sup>[[TOC]](#table-of-contents)</sup>  
+#### components    
 These are the Salt state formulae. They are categorized into components and sub-components under `./src/components`.
 Each EOS component represents a folder. There are other components which are either common (covered under `./srv/components/misc` and `./srv/components/ha`) and system level configurations (covered under `./srv/components/system`)
 Sub-components are sub-directories under `./srv/components/<component>`
@@ -98,15 +98,15 @@ This would consist of:
 
 **Note**: It is not always essential to populate/implement each state file mentioned above.
 
-## Static Configuration Data <sup>[[TOC]](#table-of-contents)</sup>  
+## Static Configuration Data    
 Pillar is an interface for Salt designed to offer global values that can be distributed to minions. [Ref.](https://docs.saltstack.com/en/latest/topics/pillar/)
 
 For EOS and supported components the pillar data is maintained under:
 *  Repo path: `./pillar/components`
-*  Installed path: `/opt/seagate/eos-prvsnr/pillar/components`
+*  Installed path: `/opt/seagate/cortx/provisioner/pillar/components`
 
 It's recommended that the Pillar data should be updated using configure-eos cli, although currently it's possible to update these files manually.
 
-## Command Line Interface [CLI] <sup>[[TOC]](#table-of-contents)</sup>  
+## Command Line Interface [CLI]    
 These are set of helper scripts that support initial setup of Saltstack, configuration info, start/stop component services.  
-More detailed information is available at: [CLI](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/User-Guide/CLI)
+More detailed information is available at: [CLI](CLI)

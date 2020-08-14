@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Boxing-Unboxing-SW_Update-Factory Install  
 
 ## Boxing  

@@ -1,4 +1,4 @@
-[[_TOC_]]
+
 
 # Hardware Checklist                                                      
 1. **Operating System**:                                                                                      

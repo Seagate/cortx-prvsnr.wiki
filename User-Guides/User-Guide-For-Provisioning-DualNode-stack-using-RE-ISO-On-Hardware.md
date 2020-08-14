@@ -1,23 +1,23 @@
-[[_TOC_]]
+
 
 # Introduction
 This page describes set-up of a basic EES configuration on Hardware.
 
 # Steps for single node installation on hardware
 
-  Install CentOS (CentOS-7-x86_64-Minimal-1804.iso) on Hardware Node.
+  Install CentOS (CentOS-7-x86_64-Minimal-1908.iso) on Hardware Node.
 
-  ISO is available at  http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/7.5.1804.isos/
+  ISO is available at http://mirrors.oit.uci.edu/centos/7.7.1908/isos/x86_64/CentOS-7-x86_64-Minimal-1908.iso
 
 ## Modify /etc/hosts entries on Hardware node
 ```
-[root@eosnode-1 ees-prvsnr]# cat /etc/hosts
+[root@srvnode-1 ees-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
 
 # Cluster
-10.237.128.101 eosnode-1
-10.237.128.101 s3.seagate.com sts.seagate.com iam.seagate.com eosnode-1
+10.237.128.101 srvnode-1
+10.237.128.101 s3.seagate.com sts.seagate.com iam.seagate.com srvnode-1
 
 ```
 ## Check hostname
@@ -26,13 +26,13 @@ $ `hostname -f`
 If the hostname doesn't match the expected one, modify it using command:  
 $ `hostnamectl set-hostname <fqdn>`  
 E.g.  
-$ `hostnamectl set-hostname eosnode-1.mero.colo.seagate.com`
+$ `hostnamectl set-hostname srvnode-1.colo.seagate.com`
 
 ## Git clone latest Repo
 ```
-#[root@eosnode-1 ]# cd /opt/seagate  
+#[root@srvnode-1 ]# cd /opt/seagate  
 #rm -rf ees-prvsnr  
-#[root@eosnode-1 seagate]# git clone ssh://git@gitlab.mero.colo.seagate.com:6022/eos/provisioner/ees-prvsnr.git  
+#[root@srvnode-1 seagate]# git clone https://github.com/Seagate/cortx-prvsnr.git  
 ```
 ## Change to required branch
 ```
@@ -40,7 +40,7 @@ $ `hostnamectl set-hostname eosnode-1.mero.colo.seagate.com`
 ```
 ## Verify default gateway
 ```
-#[root@eosnode-1 ees-prvsnr]# ip route | grep default
+#[root@srvnode-1 ees-prvsnr]# ip route | grep default
 default via 10.237.64.1 dev eno1
 ```
 If not present, add using command:
@@ -57,7 +57,7 @@ $  ip addr add 192.168.60.5 dev enp24s0f0
 ```
 ## Update ifcfg-\<interface\> file.
 ```
-[root@eosnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp24s0f0
+[root@srvnode-1 ~]# cat /etc/sysconfig/network-scripts/ifcfg-enp24s0f0
 TYPE=Ethernet
 PROXY_METHOD=none
 BROWSER_ONLY=no
@@ -76,7 +76,7 @@ NAME=enp24s0f0
 UUID=cbaa3349-ee27-4c1e-a8f9-57aa6af90afe
 DEVICE=enp24s0f0
 ONBOOT=yes
-[root@eosnode-1 ~]#
+[root@srvnode-1 ~]#
 ```
 
 ## Update cluster.sls
@@ -94,15 +94,15 @@ e.g Meta Devices lit having all disks of size 50T and Data list with all disks h
 
 Refer EOS-1833 for more information on this.
 
-#[root@eosnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
+#[root@srvnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
 ```
 cluster:
   type: single                         # single/ees/ecs
   node_list:                        # List of nodes to be managed as part of this cluster
-    - eosnode-1                     # minion ID for node-1
-    # - eosnode-2                     # minion ID for node-2
-  eosnode-1:                        # minion ID for node-1. Should match one from node_list above.
-    fqdn: eosnode-1
+    - srvnode-1                     # minion ID for node-1
+    # - srvnode-2                     # minion ID for node-2
+  srvnode-1:                        # minion ID for node-1. Should match one from node_list above.
+    fqdn: srvnode-1
     is_primary: true
     network:
       mgmt_if: eno1                # Management network interfaces for bonding
@@ -118,8 +118,8 @@ cluster:
         - /dev/disk/by-id/dm-name-mpathe
         - /dev/disk/by-id/dm-name-mpathf
 
-  # eosnode-2:                        # minion ID for node-2. Should match one from node_list above.
-  #   fqdn: eosnode-2
+  # srvnode-2:                        # minion ID for node-2. Should match one from node_list above.
+  #   fqdn: srvnode-2
   #   is_primary: false
   #   network:
   #     mgmt_if: mgmt0                # Management network interfaces for bonding
@@ -152,14 +152,14 @@ cluster:
   salt-key -L
   cat /etc/salt/minion_id        -> make sure host entry in this file
   salt-key -A -y
-  salt 'eosnode-1' test.ping
+  salt 'srvnode-1' test.ping
 ```
 ## Install components step by step
 ```
-  # Execute these commands only on eosndoe-1
-  salt 'eosnode-1' state.apply components.misc.build_ssl_cert_rpms
-  # For 2 node cluster, also run it separately on eosnode-2
-  salt 'eosnode-2' state.apply components.misc.build_ssl_cert_rpms
+  # Execute these commands only on sevnode-1
+  salt 'srvnode-1' state.apply components.misc.build_ssl_cert_rpms
+  # For 2 node cluster, also run it separately on srvnode-2
+  salt 'srvnode-2' state.apply components.misc.build_ssl_cert_rpms
   
   salt '*' state.apply components.system
   salt '*' state.apply components.sspl

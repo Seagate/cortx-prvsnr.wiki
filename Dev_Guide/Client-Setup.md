@@ -1,4 +1,4 @@
-[[_TOC_]]
+
 
 Before proceeding with Server setup refer to:  
 * [Vagrant Setup](https://github.com/Seagate/cortx-prvsnr/wiki/Vagrant-Setup)

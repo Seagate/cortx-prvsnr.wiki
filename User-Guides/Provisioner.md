@@ -1,4 +1,3 @@
-[[_TOC_]]
 # Clone or download the latest ees-prvsnr git repository.
 ```
 $ mkdir -p /opt/seagate
