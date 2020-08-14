@@ -21,7 +21,6 @@ The minimal configuration for the VMs to emulate a real h/w scenario for LDRr1 (
 * You must be root or use `sudo` to run the command.
 * Ensure the setup is clean and no cortx rpms are installed.
  
-
 2. Download and Run `cortx-prereqs.sh` on Both Nodes   
 To download   
 ```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APDJ4PE6CS4K3SCQ7TCTQ4C7GJG4O' -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh```   
