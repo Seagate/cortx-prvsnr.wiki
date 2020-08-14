@@ -45,7 +45,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
     `salt '*' pillar.get release` <br />
     `salt '*' grains.get node_id`
 
-NOTE: If you have used `--config-path` in command skip step: 7 (below step)
+NOTE: If you have used `--config-path` in command skip step: 7 (below step)  <br />
 7. If you have not passed `--config-path` param in command then 
    Update below fields in /opt/seagate/cortx/provisioner/cluster.sls
         
