@@ -44,9 +44,9 @@ Setup guide to deploy 2-node Cortx cluster on hardware using automated command.
         -N  <NETWORK IF>      Private n/w interface name (default enp175s0f1).  
                               Network interface for direct connect.  [Check using command `ip a`]  
         --b1  <BMC USER>      BMC User for Node-1. Default ADMIN
-        --m1  <BMC PASSWORD>  BMC Password for Node-1. Default adminBMC!
+        --m1  <BMC PASSWORD>  BMC Password for Node-1. Default
         --b2  <BMC USER>      BMC User for Node-2. Default ADMIN
-        --m2  <BMC PASSWORD>  BMC Password for Node-2. Default adminBMC!
+        --m2  <BMC PASSWORD>  BMC Password for Node-2. Default
         -i  <IP ADDRESS>      IP address for public n/w interface name on node-1.  
                               This IP will be assigned to the n/w interface  
                               provided for -n option.  
