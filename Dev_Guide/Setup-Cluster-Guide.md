@@ -7,7 +7,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
 1. Run eos-install-prereqs script on both nodes
 
-      `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uploads/eos-install-prereqs.sh | bash -s no-reboot`
+      `curl http://cortx-storage.colo.seagate.com/releases/eos/uploads/centos/centos-7.7.1908/prvsnr_uploads/eos-install-prereqs.sh | bash -s no-reboot`
 
 1. Identify primary node and run below commands on primary node
 
