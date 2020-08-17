@@ -49,7 +49,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     local:
         ----------
         Cortx-1.0.0-11-rc6-interim:
-            http://ci-storage.mero.colo.seagate.com/releases/eos/Cortx-1.0.0-11-rc6-interim/
+            http://cortx-storage.colo.seagate.com/releases/eos/Cortx-1.0.0-11-rc6-interim/
     ```
 1.  Trigger update  
     **Command**:  
