@@ -23,8 +23,6 @@
     *  [Salt-Master_Active-Active](Salt-Master_Active-Active)  
     *  [PyPi-Hosted](PyPi-Hosted)
 *  [Provisioner-KnowledgeBase](Provisioner-KnowledgeBase)  
-*  [ReImage-LCO-System](ReImage-LCO-System)  
-*  [ReImage-Pune-System](ReImage-Pune-System)  
 *  Setup-Guides  
     *  [Cortx-setup-on-VM-singlenode](Cortx-setup-on-VM-singlenode)  
     *  [Deployment-on-HW_Auto-Deploy](Deployment-on-HW_Auto-Deploy)  
