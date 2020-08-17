@@ -32,7 +32,7 @@
 **Problem:** 
 Setup-provisioner fails with below error,
 ```
-[root@smc21-m10 ~]# sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=smc22-m10.colo.seagate.com http://ci-storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1652/
+[root@smc21-m10 ~]# sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=smc22-m10.colo.seagate.com http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/
 INFO: Setting up passwordless ssh configuration
 config                                                                                                                                                       100%  520     1.2MB/s   00:00
 ssh passwordless setup done successfully
