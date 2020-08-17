@@ -5,7 +5,7 @@
 ## Provisioning with VirtualBox OVA
 ### Procure VM
 Download the OVA image:-
-http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/centos_7.5.1804_vbox.ova  
+http://cortx-storage.colo.seagate.com/prvsnr/vendor/centos/images/centos_7.5.1804_vbox.ova  
 
 ### Import OVA to VM
 #### Follow the Picture step’s:-
