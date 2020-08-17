@@ -41,7 +41,7 @@ Follow [these steps](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prv
 ## Provisioning with VMware OVA
 ### Procure VM
 Download the OVA image:-
-http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/images/centos_7.5.1804_vmware.ova  
+http://cortx-storage.colo.seagate.com/prvsnr/vendor/centos/images/centos_7.5.1804_vmware.ova  
 
 ### Provision VM
 * Check configuration of VM  
