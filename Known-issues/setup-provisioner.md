@@ -9,8 +9,7 @@
   Installing eos-prvsnr-cli rpm multiple times corrupts the ssh configuration.  
   following message:  
   ```
-  [root@smc21-m10 520478]# sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=smc22-m10.colo.seagate.com http://ci- 
-  storage.mero.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1315/ 
+  [root@smc21-m10 520478]# sh /opt/seagate/eos-prvsnr/cli/setup-provisioner --eosnode-2=smc22-m10.colo.seagate.com http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/
   INFO: Setting up passwordless ssh configuration
   config                                                                                                                                                       
   100%  521     1.3MB/s   00:00
