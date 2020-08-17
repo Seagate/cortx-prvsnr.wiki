@@ -66,6 +66,4 @@ $ `set network-parameters dhcp`
 $ `systemctl stop scsi-network-relay`  
 $ `systemctl disable scsi-network-relay`  
 
-# Reference:  
-https://sites.google.com/a/seagate.com/rss-host-software/home/scsi-network-relay 
  
