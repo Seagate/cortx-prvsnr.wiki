@@ -40,7 +40,6 @@
 *  User-Guides  
     *  [CLI](CLI)
     *  [Provisioner](Provisioner)
-    *  [User-Guide-for-Provisioning-EES-stack-using-OVA](User-Guide-for-Provisioning-EES-stack-using-OVA)
-    *  [User-Guide-for-Provisioning-EES-stack-using-RE-ISO-on-Hardware](User-Guide-for-Provisioning-EES-stack-using-RE-ISO-on-Hardware)  
+    *  [User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware](User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware)  
 *  __Deprecated__  
     *  [[Deprecated]-2-node-cluster-setup]([Deprecated]-2-node-cluster-setup)
