@@ -49,7 +49,7 @@
     yum install -y yum-utils  
     yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/last_successful/"  
     yum install -y cortx-prvsnr --nogpgcheck
-    rm -rf /etc/yum.repos.d/ci-storage*
+    rm -rf /etc/yum.repos.d/cortx-storage*
     ```  
     **NOTE:** replace rpm with appropriate rpm file in above command.
 
