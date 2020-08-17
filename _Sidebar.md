@@ -27,7 +27,7 @@
     *  [Cortx-setup-on-VM-singlenode](Cortx-setup-on-VM-singlenode)  
     *  [Deployment-on-HW_Auto-Deploy](Deployment-on-HW_Auto-Deploy)  
     *  [Deployment-on-VM_Auto-Deploy](Deployment-on-VM_Auto-Deploy)  
-    *  [Dev-QA-Setup](Dev-QA-Setup)  
+    *  [Setup-Cluster-Guide](Setup-Cluster-Guide)
     *  [Manual-Setup](Manual-Setup)  
     *  [Prerequisites](Prerequisites)  
     *  [QuickStart-Guide](QuickStart-Guide)  
