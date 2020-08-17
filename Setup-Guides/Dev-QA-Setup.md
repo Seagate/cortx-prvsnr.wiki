@@ -20,11 +20,6 @@ http://cortx-storage.colo.seagate.com/prvsnr/vendor/centos/images/centos_7.5.180
 ![step_3](uploads/003453542ce7c296349ff04d062a0cdc/step_3.png)![step_4](uploads/8c041e97b54b84aa93685db7ccc232b5/step_4.png)  
 ![step_5](uploads/458b16ba6d1dd645834116f9a91d1439/step_5.png)
 
-
-#### You can also watch the video of the VirtualBox OVA setup!  
-
-https://drive.google.com/drive/folders/1FYhBOGnqKqBChcWQfxRoCNPgmGnN6scn 
-
 ### Provision VM
 * Check configuration of VM  
 $ `lsblk -a`  
