@@ -34,7 +34,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
     1.  Copy config.ini file to some location:   
         E.g. `~`  
         ```
-        $ cp ~/projects/cortx-prvsnr/pillar/components/samples/config.ini ~/.config.ini
+        $ cp ~/projects/cortx-prvsnr/pillar/components/samples/config.ini ~/config.ini
         ```
         Update required details in `~/config.ini`  
         Optional input : `primary_data_ip , secondary_data_ip` remaining data from config.ini is mandatory.
