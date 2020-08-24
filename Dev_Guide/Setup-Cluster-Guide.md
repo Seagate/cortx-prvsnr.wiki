@@ -43,7 +43,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         ```
         $ provisioner setup_cluster --console-formatter full \  
           --logfile --logfile-filename ./setup.log \  
-          --source local --local_repo ~/projects/cortx-prvsnr \  
+          --source local --local-repo ~/projects/cortx-prvsnr \  
           --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
           --config-path ~/config.ini --ha  
         ```
@@ -55,7 +55,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         ```
         $ provisioner setup_cluster --console-formatter full \  
           --logfile --logfile-filename ./setup.log \  
-          --source local --local_repo ~/projects/cortx-prvsnr \  
+          --source local --local-repo ~/projects/cortx-prvsnr \  
           --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
           --config-path ~/config.ini --ha \  
           --taget-build 'http://<CI-Server>/releases/cortx/github/integration-custom-ci/release/custom-build-88/'
