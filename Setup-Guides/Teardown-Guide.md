@@ -77,7 +77,7 @@ Components that will be removed are:
 destroy now supports tearing down specific group states:  
 Provisioner has grouped up following components states:   
 1. iopath-states: lustre, motr, s3server, hare  
-2. ha-states: corosync-pacemaker, ees_ha  
+2. ha-states: corosync-pacemaker, iostack-ha  
 3. ctrlpath-states: sspl, csm   
 
 * To teardown only cortx proprietary components i.e. motr, s3server, hare, sspl & csm, execute  
@@ -87,7 +87,7 @@ Provisioner has grouped up following components states:
   **NOTE: It is recommended to use it only if you understand the group-states inter-dependencies**  
   1. To teardown only ctrlpath states (sspl, csm) run:  
       $ `sh /opt/seagate/cortx/provisioner/cli/destroy --ctrlpath-states`  
-  1. To teardown only ha states (corosync-pacemaker, ees_ha) run:  
+  1. To teardown only ha states (corosync-pacemaker, iostack-ha) run:  
       $ `sh /opt/seagate/cortx/provisioner/cli/destroy --ha-states`   
   1. To teardown only iopath states (lustre, motr, s3server, hare) run:  
       $ `sh /opt/seagate/cortx/provisioner/cli/destroy --iopath-states`  
@@ -143,7 +143,7 @@ Provisioner has grouped up following components states:
   $ `salt '*' state.apply components.sspl.teardown`
 
 * Remove Data stack  
-  $ `salt '*' state.apply components.ha.ees_ha.teardown`
+  $ `salt '*' state.apply components.ha.iostack-ha.teardown`
 
   $ `salt '*' state.apply components.hare.teardown`
 

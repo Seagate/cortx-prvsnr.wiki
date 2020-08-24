@@ -267,7 +267,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. Setup Hare  
     $ `salt 'srvnode-2' state.apply components.hare`  
     $ `salt 'srvnode-1' state.apply components.hare`  
-    $ `salt '*' state.apply components.ha.ees_ha`  
+    $ `salt '*' state.apply components.ha.iostack-ha`  
     1. Check cluster status  
     ```
     $ pcs status   

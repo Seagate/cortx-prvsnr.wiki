@@ -146,9 +146,9 @@
   - reset the failed services for all failed services listed in prev command:  
     systemctl reset-failed <failed - service >
   ```
-  Rerun the ees_ha component again:  
+  Rerun the iostack-ha component again:  
   ```
-  salt '*' state.apply components.ha.ees_ha
+  salt '*' state.apply components.ha.iostack-ha
   ```
 
 **Issue status:** RESOLVED. Upd. from 2020-04-21  
@@ -203,7 +203,7 @@
   pcs cluster destroy
   salt 'eosnode-2' state.apply components.ha.corosync-pacemaker
   salt 'eosnode-1' state.apply components.ha.corosync-pacemaker
-  salt '*' state.apply components.ha.ees_ha.teardown  
+  salt '*' state.apply components.ha.iostack-ha.teardown  
   ```
   Run following commands on both the nodes  
   - unmount /var/mero if mounted  
@@ -213,8 +213,8 @@
   - reset the failed services for all failed services listed in prev command:  
     systemctl reset-failed <failed - service >  
   
-  Rerun the ees_ha component again:  
-  $ `salt '*' state.apply components.ha.ees_ha`  
+  Rerun the iostack-ha component again:  
+  $ `salt '*' state.apply components.ha.iostack-ha`  
 
   Run deploy-eos command to continue installing the rest of the components  
   $ `sh /opt/seagate/eos-prvsnr/cli/deploy-eos -v`  
@@ -363,10 +363,10 @@ $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uplo
 **Issue status:** PRESUMABLY RESOLVED. Upd. from 2020-04-21  
 
 
-## Known Issue 12: deploy-eos fails to provision ees_ha component  
-**Problem:** deploy-eos fails to provision ees_ha component    
+## Known Issue 12: deploy-eos fails to provision iostack-ha component  
+**Problem:** deploy-eos fails to provision iostack-ha component    
 **Description:**  
-  deploy-eos fails to provision ees_ha component and errors out with following error  
+  deploy-eos fails to provision iostack-ha component and errors out with following error  
   ```
   ----------
           ID: start EES HA cluster
@@ -390,7 +390,7 @@ $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uplo
   On some systems it is observed that the partitions are not getting updated across nodes  
   Update the partition using parprobe and retry:  
   $ `salt '*' cmd.run "partprobe /dev/disk/by-id/dm-name-mpath*"`  
-  $ `salt '*' state.apply components.ha.ees_ha.teardown && salt '*' state.apply components.ha.ees_ha`  
+  $ `salt '*' state.apply components.ha.iostack-ha.teardown && salt '*' state.apply components.ha.iostack-ha`  
   To continue with sspl and csm components run deploy-eos again:  
   $ `deploy-eos --ctrlpath-states`  
 
@@ -446,10 +446,10 @@ Failed:    2
   It is safe to ignore it.  
   Just ensure that the `pcs status` is showing all services as started.  
 
-## Known Issue 14: deploy-eos fails to provision ees_ha  
-**Problem:** deploy-eos fails to provision ees_ha.     
+## Known Issue 14: deploy-eos fails to provision iostack-ha  
+**Problem:** deploy-eos fails to provision iostack-ha.     
 **Description:**  
-This is not a bug, but cleanup issue. ees_ha don't clean up hare-consul-agent during teardown  
+This is not a bug, but cleanup issue. iostack-ha don't clean up hare-consul-agent during teardown  
   ```
          ID: start EES HA cluster
     Function: cmd.run
@@ -480,10 +480,10 @@ This is not a bug, but cleanup issue. ees_ha don't clean up hare-consul-agent du
  
   ```  
 **Solution:**  
-  clean up the service - hare-consul-agent on both nodes, teardown ees_ha and rerun it again.  
+  clean up the service - hare-consul-agent on both nodes, teardown iostack-ha and rerun it again.  
    $ `salt '*' service.stop hare-consul-agent`  
-   $ `salt '*' state.apply components.ha.ees_ha.teardown`  
-   $ `salt '*' state.apply components.ha.ees_ha`  
+   $ `salt '*' state.apply components.ha.iostack-ha.teardown`  
+   $ `salt '*' state.apply components.ha.iostack-ha`  
 
 ## Known Issue 15: deploy-eos fails to provision openldap on eosnode-2
 **Problem:** deploy-eos fails to provision openldap on eosnode-2  
