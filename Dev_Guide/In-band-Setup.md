@@ -23,7 +23,7 @@ address = 10.0.0.1/24
 mc-a-address = 10.0.0.2 
 mc-b-address = 10.0.0.3 
 fix-addresses = false 
-stream-id = 1 
+node-id = 1 
 ```
  
 #### EOS Node 2 
@@ -33,7 +33,7 @@ address = 10.0.0.1/24
 mc-a-address = 10.0.0.2 
 mc-b-address = 10.0.0.3 
 fix-addresses = false 
-stream-id = 2 
+node-id = 2 
 ```
  
 1. Start and Enable service: 
