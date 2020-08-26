@@ -9,6 +9,7 @@
     *  [Framework](Framework)  
     *  [In-band-Setup](In-band-Setup)  
     *  [Prov_Packages](Prov_Packages)  
+    *  [Release-Process](Release-Process)  
     *  [Sanity-Testing](Sanity-Testing)  
     *  [Software-Updates](Software-Updates)  
     *  [Steps-to-Debug-Mero](Steps-to-Debug-Mero)    
