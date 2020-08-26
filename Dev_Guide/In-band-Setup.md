@@ -1,9 +1,6 @@
 
 
 # 5U84 Side
-1. Enable In-band SES capability
-![Inband-1](uploads/4ce3a406909ffbba8ecc76d1db40526a/Inband-1.png)
-
 1. Set static IPS for IP over SES to each controller
 ![Inband-2](uploads/ba4f031787fcd57eb12910cfad6d4795/Inband-2.png)
 
