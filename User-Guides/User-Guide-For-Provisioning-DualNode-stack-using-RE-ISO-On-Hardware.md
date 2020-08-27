@@ -1,7 +1,8 @@
-
+# [**DEPRECATED**]
+This doc is old-n-outdated and is maintained for reference purposes only
 
 # Introduction
-This page describes set-up of a basic EES configuration on Hardware.
+This page describes set-up of a basic Cortx dual-node configuration on hardware.
 
 # Steps for single node installation on hardware
 
@@ -11,7 +12,7 @@ This page describes set-up of a basic EES configuration on Hardware.
 
 ## Modify /etc/hosts entries on Hardware node
 ```
-[root@srvnode-1 ees-prvsnr]# cat /etc/hosts
+[root@srvnode-1 cortx-prvsnr]# cat /etc/hosts
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
 
@@ -31,20 +32,21 @@ $ `hostnamectl set-hostname srvnode-1.colo.seagate.com`
 ## Git clone latest Repo
 ```
 #[root@srvnode-1 ]# cd /opt/seagate  
-#rm -rf ees-prvsnr  
+#rm -rf cortx-prvsnr  
 #[root@srvnode-1 seagate]# git clone https://github.com/Seagate/cortx-prvsnr.git  
 ```
 ## Change to required branch
 ```
-# git checkout -B ees1.0.0-PI.2-sprint6 tags/ees1.0.0-PI.2-sprint6
+# git checkout -B main origin/main
 ```
-## Verify default gateway
-```
-#[root@srvnode-1 ees-prvsnr]# ip route | grep default
-default via 10.237.64.1 dev eno1
-```
-If not present, add using command:
-$ `route add default gw 10.237.128.1 dev ens33`
+
+~~## Verify default gateway~~  
+  
+>~~$ ip route | grep default~~  
+>~~default via 10.237.64.1 dev eno1~~  
+  
+If not present, add using command:  
+~~$ `route add default gw 10.237.128.1 dev ens33`~~
 
 ## Configure Mellanox switch interface
 **Prerequisite:** 
@@ -94,10 +96,10 @@ e.g Meta Devices lit having all disks of size 50T and Data list with all disks h
 
 Refer EOS-1833 for more information on this.
 
-#[root@srvnode-1 ees-prvsnr]# cat pillar/components/cluster.sls
+#[root@srvnode-1 cortx-prvsnr]# cat pillar/components/cluster.sls
 ```
 cluster:
-  type: single                         # single/ees/ecs
+  type: single                         # single/dual/cluster
   node_list:                        # List of nodes to be managed as part of this cluster
     - srvnode-1                     # minion ID for node-1
     # - srvnode-2                     # minion ID for node-2
@@ -147,7 +149,7 @@ cluster:
 ## Setup Repo prior running salt commands
 ```
   yum clean all
-  cd /opt/seagate/ees-prvsnr/
+  cd /opt/seagate/cortx/provisioner/
   /usr/bin/sh ./files/scripts/setup/bootstrap.sh
   salt-key -L
   cat /etc/salt/minion_id        -> make sure host entry in this file
@@ -162,14 +164,44 @@ cluster:
   salt 'srvnode-2' state.apply components.misc.build_ssl_cert_rpms
   
   salt '*' state.apply components.system
-  salt '*' state.apply components.sspl
-  salt '*' state.apply components.eoscore
-  salt '*' state.apply components.halon
+  salt '*' state.apply components.system.storage
+  salt '*' state.apply components.system.network
+  salt '*' state.apply components.system.network.data.public
+  salt '*' state.apply components.system.network.data.direct
+  salt '*' state.apply components.misc_pkgs.rsyslog
+  salt '*' state.apply components.system.firewall
+  salt '*' state.apply components.system.logrotate
+  salt '*' state.apply components.system.ntp
+
+  salt '*' state.apply components.misc_pkgs.ssl_certs
+  salt '*' state.apply components.ha.haproxy
+  salt '*' state.apply components.misc_pkgs.openldap
+  salt '*' state.apply components.misc_pkgs.rabbitmq
+  salt '*' state.apply components.misc_pkgs.nodejs
+  salt '*' state.apply components.misc_pkgs.elasticsearch
+  salt '*' state.apply components.misc_pkgs.kibana
+  salt '*' state.apply components.misc_pkgs.statsd
+
+  # Only if dual node - Start
+  salt 'srvnode-1' state.apply components.sync.software.openldap
+  salt 'srvnode-2' state.apply components.sync.software.openldap
+  salt 'srvnode-1' state.apply components.sync.software.rabbitmq
+  salt 'srvnode-2' state.apply components.sync.software.rabbitmq
+  # Only if dual node - End
+
+  salt '*' state.apply components.lustre
+  salt '*' state.apply components.motr
+  salt '*' state.apply components.hare
   salt '*' state.apply components.s3server
-  salt '*' state.apply components.post_setup
-  watch -d hctl mero status
+  salt '*' state.apply components.sspl
+  salt '*' state.apply components.csm
+  
+  # Bootstrap Node
+  hctl bootstrap --mkfs /var/lib/hare/cluster.yaml
+
 ```
-## Haproxy found in Failed state - EOS-1805
+
+## If Haproxy found in Failed state
 run below commands
 ```
 setsebool -P haproxy_connect_any=1
