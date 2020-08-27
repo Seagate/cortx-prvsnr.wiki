@@ -36,8 +36,8 @@
     *  [Teardown-Guide](Teardown-Guide)  
 *  [Sprints-planning-and-exit-info](Sprints-planning-and-exit-info)  
 *  User-Guides  
-  *  [Client-Setup](Client-Setup)
-  *  [Setup-Cluster-Guide](Setup-Cluster-Guide)
-  *  [User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware](User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware)  
+    *  [Client-Setup](Client-Setup)
+    *  [Setup-Cluster-Guide](Setup-Cluster-Guide)
+    *  [User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware](User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware)  
 *  __Deprecated__  
     *  [[Deprecated]-2-node-cluster-setup]([Deprecated]-2-node-cluster-setup)
