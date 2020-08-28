@@ -694,3 +694,25 @@ Kill the process and follow the below steps:
      salt "*" state.apply components.misc_pkgs.openldap.teardown
      /opt/seagate/cortx/provisioner/cli/deploy
 ```
+
+## Known Issue 19: auto-deploy fails during provisioning of storage component ([EOS-12289](https://jts.seagate.com/browse/EOS-12289)).     
+**Problem:** auto-deploy/deploy command fails during provisioning of components.system.storage    
+**Description:**  
+Even after fresh OS install (re-image) the `lsblk` lists volumes with LVM configuration from previous deploy as shown in the image below:
+
+/Users/529209/Desktop/lsblk-LVM old volumes.png
+
+**Solution:**   
+The metadata of LVM partitions created on metadata volumes is stored on the volume itself, so even if the OS is reinstalled if the LVM data is not removed from the volume it would appear again when the same volumes from storage enclosure are used from previous deployment. 
+
+The solution is to cleanup/teardown the LVM configuration before reinstalling the OS.
+Please follow the following steps until the way to fix this in Provisioner is identified.
+
+1. Run following storage teardown command before reimage:
+   `salt '*' state.apply components.system.storage.teardown`
+2. Unmap the volumes from storage enclosure
+3. Re-image the node(s)
+4. Reconfigure the volumes (Optional) and map them to all the initiators
+5. Before starting the autodeploy check 'lsblk -S | grep sas' and ensure that it matches with the volumes.
+6. run `lsblk` to check if previous LVM partitions are seen (If yes, don't proceed and contact Provisioning team else proceed to the next step, )
+7. Run auto-deploy
