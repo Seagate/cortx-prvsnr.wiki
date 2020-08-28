@@ -695,12 +695,20 @@ Kill the process and follow the below steps:
      /opt/seagate/cortx/provisioner/cli/deploy
 ```
 
-## Known Issue 19: auto-deploy fails during provisioning of storage component ([EOS-12289](https://jts.seagate.com/browse/EOS-12289)).     
-**Problem:** auto-deploy/deploy command fails during provisioning of components.system.storage    
-**Description:**  
-Even after fresh OS install (re-image) the `lsblk` lists volumes with LVM configuration from previous deploy as shown in the image below:
+## Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component ([EOS-12289](https://jts.seagate.com/browse/EOS-12289)).     
 
-/Users/529209/Desktop/lsblk-LVM old volumes.png
+**Problem:** auto-deploy/deploy command fails during provisioning of components.system.storage    
+
+**Description:**  
+Even after fresh OS install (re-image) the `lsblk` lists volumes with LVM configuration from previous deploy as shown below:
+
+```
+[root@smcxx-mxx ~]# lsblk | grep "vg_metadata_srvnode--2-lv_main_swap"
+    ├─vg_metadata_srvnode--2-lv_main_swap    253:28   0  29.2T  0 lvm   
+    ├─vg_metadata_srvnode--2-lv_main_swap    253:28   0  29.2T  0 lvm   
+[root@smcxx-mxx ~]# 
+
+```
 
 **Solution:**   
 The metadata of LVM partitions created on metadata volumes is stored on the volume itself, so even if the OS is reinstalled if the LVM data is not removed from the volume it would appear again when the same volumes from storage enclosure are used from previous deployment. 
