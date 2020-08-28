@@ -724,3 +724,17 @@ Please follow the following steps until the way to fix this in Provisioner is id
 5. Before starting the autodeploy check 'lsblk -S | grep sas' and ensure that it matches with the volumes.
 6. run `lsblk` to check if previous LVM partitions are seen (If yes, don't proceed and contact Provisioning team else proceed to the next step, )
 7. Run auto-deploy
+
+## Known Issue 20: Beta RC10 deployment fails while provisioning nodejs component.     
+
+**Problem:** auto-deploy/deploy command fails during provisioning of components.misc_pkgs.nodejs component    
+
+**Description:**  
+The failure is due to the reason that one of the internal server (ci-storage) where repos and third party components are stored has been renamed to Cortx-storage.
+
+**Solution:**
+Run following command after nodejs provisioning fails from the primary node:
+ 
+`curl "http://cortx-storage.colo.seagate.com/releases/cortx/uploads/rhel/rhel-7.7.1908/prvsnr_uploads/rc-10-fix.sh" | bash -s `
+ 
+This will add the patch to update the references to ci-storage and continue the deployment.
