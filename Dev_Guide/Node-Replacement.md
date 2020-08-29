@@ -7,7 +7,7 @@
     E.g. `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APVYY2OF7AGVE4OKNBKL4CS7J47QC -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
 1.  copy key to replacement node:
     ```
-    scp -F /dev/null -r /root/.ssh/* smc50-m08.colo.seagate.com:/root/.ssh/
+    scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
     ```
 1.  On successful reboot after above step, bootstrap provisiner  
     ```
