@@ -48,69 +48,66 @@ Salt configuration will have multi-master support to recover/replace a node, if 
           --config-path ~/config.ini --ha  
         ```
 
-      Below are some advanced options:
+        Below are some advanced options:
 
-      i. --target-build: Specify build to use for setup. Default is last_successful. 
-        E.g.: 
-        ```
-        $ provisioner setup_cluster --console-formatter full \  
-          --logfile --logfile-filename ./setup.log \  
-          --source local --local-repo ~/projects/cortx-prvsnr \  
-          --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
-          --config-path ~/config.ini --ha \  
-          --taget-build 'http://<CI-Server>/releases/cortx/github/integration-custom-ci/release/custom-build-88/'
-        ```
+        1.  --target-build: Specify build to use for setup. Default is last_successful. 
+            E.g.: 
+            ```
+            $ provisioner setup_cluster --console-formatter full \  
+              --logfile --logfile-filename ./setup.log \  
+              --source local --local-repo ~/projects/cortx-prvsnr \  
+              --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+              --config-path ~/config.ini --ha \  
+              --taget-build 'http://<CI-Server>/releases/cortx/github/integration-custom-ci/release/custom-build-88/'
+            ```
 
-      ii. --update: Update current configuration. 
+        1.  --update: Update current configuration. 
 
-      iii. --local-repo: Cloned repository path.  
-      (Specify if `local repo is undefined` error occurs)
+        1.  --local-repo: Cloned repository path.  
+        (Specify if `local repo is undefined` error occurs)
 
     1.  Once setup_cluster command is executed successfully, verify salt master setup on both nodes
         ```
         $ salt '*' test.ping  
         $ salt '*' pillar.get release  
-        $ salt '*' grains.get node_id  
+        $ salt '*' grains.get node_id  c
         ```
 
-    NOTE: If you have used `--config-path` in command skip step: 7 (below step)  
-    1.  If you have **not** passed `--config-path` param in command then 
+        NOTE: If you have used `--config-path` in command skip step: 7 (below step)  
+    1.  If you have **not** passed `--config-path` param in command only then proceed, else skip this step  
       Update below fields in /opt/seagate/cortx/provisioner/cluster.sls
-        cluster IP :
-        `provisioner pillar_set cluster/cluster_ip \"CLUSTER_IP\"`
+        cluster IP:  
+        `provisioner pillar_set cluster/cluster_ip \"CLUSTER_IP\"`  
 
-        mgmt_vip :
-        `provisioner pillar_set cluster/mgmt_vip \"MGMT_IP\"`
+        mgmt_vip:  
+        `provisioner pillar_set cluster/mgmt_vip \"MGMT_IP\"`  
 
-        bmc : 
+        bmc:  
         `provisioner pillar_set cluster/srvnode-1/bmc/secret \"BMC_SECRET\"`  
         `provisioner pillar_set cluster/srvnode-1/bmc/user \"BMC_USER\"`  
         `provisioner pillar_set cluster/srvnode-2/bmc/secret \"BMC_SECRET\"`  
-        `provisioner pillar_set cluster/srvnode-2/bmc/user \"BMC_USER\"`
+        `provisioner pillar_set cluster/srvnode-2/bmc/user \"BMC_USER\"`  
 
-        data interface :
+        data interface:  
         `provisioner pillar_set cluster/srvnode-1/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`  
-        `provisioner pillar_set cluster/srvnode-2/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`
+        `provisioner pillar_set cluster/srvnode-2/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`  
 
-        data interface ip :
+        data interface ip:  
         `provisioner pillar_set cluster/srvnode-1/network/data_nw/ipaddr \"DATA_NW_IP\"`  
-        `provisioner pillar_set cluster/srvnode-2/network/data_nw/ipaddr \"DATA_NW_IP\"`
+        `provisioner pillar_set cluster/srvnode-2/network/data_nw/ipaddr \"DATA_NW_IP\"`  
           
-      Update below fields in storage_enclosure.sls
+        Update below fields in storage_enclosure.sls
+        primary ip:  
+        `provisioner pillar_set storage_enclosure/controller/primary_mc/ip \"PRIMARY_MC_IP\"`  
+        secondary ip:  
+        `provisioner pillar_set storage_enclosure/controller/secondary_mc/ip \"SECONDARY_MC_IP\"`  
+        controller secret key :  
+        `provisioner pillar_set storage_enclosure/controller/secret \"CONROLLER_SECRET\"`  
 
-        primary ip:
-        `provisioner pillar_set storage_enclosure/controller/primary_mc/ip \"PRIMARY_MC_IP\"`
-
-        secondary ip :
-        `provisioner pillar_set storage_enclosure/controller/secondary_mc/ip \"SECONDARY_MC_IP\"`
-
-        controller secret key :
-        `provisioner pillar_set storage_enclosure/controller/secret \"CONROLLER_SECRET\"`
-
-        controller user name:
-        `provisioner pillar_set storage_enclosure/controller/user \"CONTROLLER_USERNAME\"`
+        controller user name:  
+        `provisioner pillar_set storage_enclosure/controller/user \"CONTROLLER_USERNAME\"`  
         
-    1.  Run deploy command to deploy cortx software stack.
+    1.  Run deploy command to deploy cortx software stack:  
       `./opt/seagate/cortx/provisioner/cli/src/deploy -v`
 
 
