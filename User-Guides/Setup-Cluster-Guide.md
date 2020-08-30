@@ -74,7 +74,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         salt '*' test.ping  
         salt '*' pillar.get release  
         salt '*' grains.get node_id  
-        salt '*' grains.get node_id  
+        salt '*' grains.get cluster_id  
         ```
 
         NOTE: If you have used `--config-path` in command skip step: 7 (below step)  
