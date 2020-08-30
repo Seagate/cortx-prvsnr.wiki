@@ -13,17 +13,17 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
     1.  Clone provisioner repository  
         ```
-        $ mkdir -p ~/projects;cd ~/projects  
-        $ git clone --branch release https://github.com/Seagate/cortx-prvsnr.git  
-        $ cd cortx-prvsnr  
+        mkdir -p ~/projects;cd ~/projects  
+        git clone --branch release https://github.com/Seagate/cortx-prvsnr.git  
+        cd cortx-prvsnr  
         ```  
 
     1.  Install provisioner api  
         ```
-        $ yum install python3  
-        $ pip3 install ~/projects/cortx-prvsnr/api/python  
-        $ sh ~/projects/cortx-prvsnr/api/python/provisioner/srv/salt/provisioner/files/post_setup.sh  
-        $ source /etc/profile.d/set_path_env
+        yum install python3  
+        pip3 install ~/projects/cortx-prvsnr/api/python  
+        sh ~/projects/cortx-prvsnr/api/python/provisioner/srv/salt/provisioner/files/post_setup.sh  
+        source /etc/profile.d/set_path_env
         ```  
 
     1.  Verify provisioner version (0.26.0 and above)
@@ -34,14 +34,17 @@ Salt configuration will have multi-master support to recover/replace a node, if 
     1.  Copy config.ini file to some location:   
         E.g. `~`  
         ```
-        $ cp ~/projects/cortx-prvsnr/pillar/components/samples/config.ini ~/config.ini
+        cp ~/projects/cortx-prvsnr/pillar/components/samples/config.ini ~/config.ini
         ```
         Update required details in `~/config.ini`  
-        Optional input : `primary_data_ip , secondary_data_ip` remaining data from config.ini is mandatory.
+        ```
+        vi ~/config.ini
+        ```
+        **Optional input** : `primary_data_ip , secondary_data_ip` remaining data from config.ini is mandatory.
 
     1.  Run setup_cluster provisioner cli command
         ```
-        $ provisioner setup_cluster --console-formatter full \  
+        provisioner setup_cluster --console-formatter full \  
           --logfile --logfile-filename ./setup.log \  
           --source local --local-repo ~/projects/cortx-prvsnr \  
           --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
@@ -53,7 +56,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         1.  --target-build: Specify build to use for setup. Default is last_successful. 
             E.g.: 
             ```
-            $ provisioner setup_cluster --console-formatter full \  
+            provisioner setup_cluster --console-formatter full \  
               --logfile --logfile-filename ./setup.log \  
               --source local --local-repo ~/projects/cortx-prvsnr \  
               --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
@@ -68,9 +71,10 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
     1.  Once setup_cluster command is executed successfully, verify salt master setup on both nodes
         ```
-        $ salt '*' test.ping  
-        $ salt '*' pillar.get release  
-        $ salt '*' grains.get node_id  c
+        salt '*' test.ping  
+        salt '*' pillar.get release  
+        salt '*' grains.get node_id  
+        salt '*' grains.get node_id  
         ```
 
         NOTE: If you have used `--config-path` in command skip step: 7 (below step)  
@@ -127,12 +131,4 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 1.  At least one node must be in healthy state (salt master should be running)
 
 ## Steps: Run Replace Node
-1.  Run replace_node provisioner cli command on healthy node
-    ```
-    $ provisioner replace_node --node-id <SRVNODE1/[SRVNODE2]>
-    ```
-
-1.  Once the command is executed successfully check salt setup on the failed node:
-    ```
-    salt '*' test.ping
-    ```
+Refer Wiki: [Node-Replacement](Node-Replacement)
