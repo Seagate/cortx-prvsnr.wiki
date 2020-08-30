@@ -72,6 +72,8 @@ Salt configuration will have multi-master support to recover/replace a node, if 
     1.  Once setup_cluster command is executed successfully, verify salt master setup on both nodes
         ```
         salt '*' test.ping  
+        salt "*" service.stop puppet
+        salt "*" service.disable puppet
         salt '*' pillar.get release  
         salt '*' grains.get node_id  
         salt '*' grains.get cluster_id  
