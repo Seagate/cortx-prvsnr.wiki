@@ -1,10 +1,12 @@
 
 
 # 5U84 Side
-1. Set static IPS for IP over SES to each controller
+1. Set static IPS for IP over SES to each controller and Apply.
 ![Inband-2](uploads/ba4f031787fcd57eb12910cfad6d4795/Inband-2.png)
 
-1. Apply and logout
+2. Make sure that LUN# '0' is not assigned to any of the volumes.
+
+
 
 # Server Side
 
