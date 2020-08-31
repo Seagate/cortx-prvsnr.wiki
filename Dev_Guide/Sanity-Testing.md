@@ -6,6 +6,7 @@
 $ `csm_test -f /opt/seagate/cortx/csm/test/test_data/args.yaml -t /opt/seagate/cortx/csm/test/plans/self_test.pln`  
 ##### Check this url in Browser:  
 `https://sm27-r22.pun.seagate.com:28100/#/login`  
+`https://<ip>:28100/#/preboarding/welcome`
 **NOTE: Replace the sm27-r22.pun with your hostname in the url above**.   
 
 ### SSPL Sanity Testing
