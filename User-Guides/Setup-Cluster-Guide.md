@@ -114,13 +114,15 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         `provisioner pillar_set storage_enclosure/controller/user \"CONTROLLER_USERNAME\"`  
         
     1.  Run deploy command to deploy cortx software stack:  
-      `./opt/seagate/cortx/provisioner/cli/src/deploy -v`
+      `/opt/seagate/cortx/provisioner/cli/src/deploy -v`
 
 
 ## Known issues:  
-~~1. Execution hung at firewall configuration, rerun the command to resolve issue.
+~~1.  Execution hung at firewall configuration, rerun the command to resolve issue.
   Reason: Gluster is stable with salt=30001 version but with this version minion node stops responding sometimes. 
         Glusterfs will be replaced with rsync soon.~~
+
+1.  Known Issue 19: [LVM issue](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#known-issue-19-lvm-issue---auto-deploy-fails-during-provisioning-of-storage-component-eos-12289)
   
 **NOTE:** Only local repo option is supported for provisioner installation, rpm's are not yet supported.
 
