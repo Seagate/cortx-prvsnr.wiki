@@ -69,7 +69,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         1.  --local-repo: Cloned repository path.  
         (Specify if `local repo is undefined` error occurs)
 
-    1.  Once setup_cluster command is executed successfully, verify salt master setup on both nodes
+    1.  Once setup_cluster command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
         ```
         salt '*' test.ping  
         salt "*" service.stop puppet
@@ -77,6 +77,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         salt '*' pillar.get release  
         salt '*' grains.get node_id  
         salt '*' grains.get cluster_id  
+        salt '*' grains.get roles  
         ```
 
         NOTE: If you have used `--config-path` in command skip step: 7 (below step)  
