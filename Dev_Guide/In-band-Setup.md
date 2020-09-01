@@ -6,7 +6,7 @@
 
 2. Make sure that LUN# '0' is not assigned to any of the volumes.
 
-
+**NOTE**: Ensure LUN0 is not mapped to any volume, as it would be used for in-band communication
 
 # Server Side
 
