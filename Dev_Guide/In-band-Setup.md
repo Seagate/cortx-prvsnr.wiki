@@ -21,7 +21,7 @@ $ `salt "*" state.apply components.system.inband`
 #### EOS Node 1 
 ```
 # Default settings for the first host and array 
-address = 10.0.0.1/24 
+address = 10.0.0.4/24 
 mc-a-address = 10.0.0.2 
 mc-b-address = 10.0.0.3 
 fix-addresses = false 
@@ -31,7 +31,7 @@ node-id = 1
 #### EOS Node 2 
 ```
 # Default settings for the first host and array 
-address = 10.0.0.1/24 
+address = 10.0.0.5/24 
 mc-a-address = 10.0.0.2 
 mc-b-address = 10.0.0.3 
 fix-addresses = false 
