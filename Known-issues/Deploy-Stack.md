@@ -725,6 +725,40 @@ Please follow the following steps until the way to fix this in Provisioner is id
 6. run `lsblk` to check if previous LVM partitions are seen (If yes, don't proceed and contact Provisioning team else proceed to the next step, )
 7. Run auto-deploy
 
+### Manual Fix in case the node has been reimaged
+1.  Use command to identify the partitioned volumes (in absense of mpath configuration):
+    ```
+    [root@smc50-m08 ~]# ls -1 /dev/disk/by-id/scsi-*
+    ```
+1.  Look for volumes with extention -part1 and -part2
+    Select it's parent volume
+    E.g. in command output below, select the first entry
+    ```
+    /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000
+    /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000-part1
+    /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000-part2
+    ```
+1.  Ensure this volume is partitioned using command
+    E.g.
+    ```
+    [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 print
+    Model: SEAGATE 5565 (scsi)
+    Disk /dev/sdb: 63.9TB
+    Sector size (logical/physical): 512B/4096B
+    Partition Table: gpt
+    Disk Flags:
+    Number  Start   End     Size    File system  Name     Flags
+    1      1049kB  1000GB  1000GB  ext4         primary
+    2      1001GB  63.9TB  62.9TB               primary  lvm
+    ```
+1.  Once confirmed, remove the partitions on the identified volume
+    E.g.
+    ```
+    [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 rm 2
+    [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 rm 1
+    ```
+    Run partprobe on both nodes to refresh the listing
+
 ## Known Issue 20: Beta RC10 deployment fails while provisioning nodejs component.     
 
 **Problem:** auto-deploy/deploy command fails during provisioning of components.misc_pkgs.nodejs component    
