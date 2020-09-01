@@ -726,6 +726,44 @@ Please follow the following steps until the way to fix this in Provisioner is id
 7. Run auto-deploy
 
 ### Manual Fix in case the node has been reimaged
+1.  Check if volume_group from previous deployment is present
+    ```
+    [root@smc50-m08 ~]# vgdisplay |grep vg_metadata_srvnode-
+    WARNING: Not using lvmetad because duplicate PVs were found.
+    WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+    WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+    WARNING: Not using device /dev/sdq2 for PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4.
+    WARNING: Not using device /dev/sdy2 for PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB.
+    WARNING: PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4 prefers device /dev/sda2 because device is used by LV.
+    WARNING: PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB prefers device /dev/sdi2 because device is used by LV.
+    VG Name               vg_metadata_srvnode-2
+    VG Name               vg_metadata_srvnode-1
+    ```
+1.  Remove volume_groups
+    ```
+        [root@smc50-m08 ~]# vgremove vg_metadata_srvnode-2 --force
+      WARNING: Not using lvmetad because duplicate PVs were found.
+      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+      WARNING: Not using device /dev/sdq2 for PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4.
+      WARNING: Not using device /dev/sdy2 for PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB.
+      WARNING: PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4 prefers device /dev/sda2 because device is used by LV.
+      WARNING: PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB prefers device /dev/sdi2 because device is used by LV.
+      Logical volume "lv_main_swap" successfully removed
+      Logical volume "lv_raw_metadata" successfully removed
+      Volume group "vg_metadata_srvnode-2" successfully removed
+    [root@smc50-m08 ~]# vgremove vg_metadata_srvnode-1 --force
+      WARNING: Not using lvmetad because duplicate PVs were found.
+      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+      WARNING: Not using device /dev/sdq2 for PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4.
+      WARNING: Not using device /dev/sdy2 for PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB.
+      WARNING: PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4 prefers device /dev/sda2 because device is used by LV.
+      WARNING: PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB prefers device /dev/sdi2 because device was seen first.
+      Logical volume "lv_main_swap" successfully removed
+      Logical volume "lv_raw_metadata" successfully removed
+      Volume group "vg_metadata_srvnode-1" successfully removed
+    ```
 1.  Use command to identify the partitioned volumes (in absense of mpath configuration):
     ```
     [root@smc50-m08 ~]# ls -1 /dev/disk/by-id/scsi-*
