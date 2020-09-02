@@ -796,6 +796,10 @@ Please follow the following steps until the way to fix this in Provisioner is id
     [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 rm 1
     ```
     Run partprobe on both nodes to refresh the listing
+1.  Reboot the nodes to be sure the configuration is refreshed:
+    ```
+    [root@smc50-m08 ~]# shutdown -r now
+    ```
 
 ## Known Issue 20: Beta RC10 deployment fails while provisioning nodejs component.     
 
