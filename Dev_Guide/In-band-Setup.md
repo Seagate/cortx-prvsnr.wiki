@@ -4,7 +4,10 @@
 1. Set static IPS for IP over SES to each controller and Apply.
 ![Inband-2](uploads/ba4f031787fcd57eb12910cfad6d4795/Inband-2.png)
 
-2. Make sure that LUN# '0' is not assigned to any of the volumes.
+1. Ensure that the In-Band SES checkbox is **unchecked**
+![Inband-1](https://seagatetechnology-my.sharepoint.com/:i:/g/personal/ivan_poddubnyy_seagate_com/EXke6Ngw-DVDoFeNyUbrHTMB2fiwJ_q8o_JM7e7xeOlqHg?e=04dDCS)
+
+1. Make sure that LUN# '0' is not assigned to any of the volumes.
 
 **NOTE**: Ensure LUN0 is not mapped to any volume, as it would be used for in-band communication
 
