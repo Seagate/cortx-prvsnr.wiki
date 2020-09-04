@@ -8,6 +8,9 @@
 ### Follow this before re-imaging system..  
 https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged  
 
+### Steps for Enabling In-band..  
+https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
+
 # Re-image server nodes
 ## Pune Lab/LCO Lab
   If you want to reinstall the OS (RHEL 7.7) on the nodes, please follow the below [Click here](https://seagatetechnology.sharepoint.com/sites/EOS.Lab/_layouts/15/doc2.aspx?sourcedoc=%7BEC659770-F7A5-4E43-AB0D-FA9111110B4A%7D&file=Reimage%20servers%20using%20Satellite%20Web%20UI.docx&action=default&mobileredirect=true&cid=99e0f6e5-3ad3-4775-b2c2-8d572eaa0f39). 
