@@ -53,7 +53,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
         Below are some advanced options:
 
-        1.  --target-build: Specify build to use for setup. Default is last_successful. 
+        1.  [**Recommended**] --target-build: Specify build to use for setup. Default is last_successful. 
             E.g.: 
             ```
             provisioner setup_cluster --console-formatter full \  
@@ -61,7 +61,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
               --source local --local-repo ~/projects/cortx-prvsnr \  
               --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
               --config-path ~/config.ini --ha \  
-              --taget-build 'http://<CI-Server>/releases/cortx/github/integration-custom-ci/release/custom-build-88/'
+              --target-build 'http://<CI-Server>/releases/cortx/github/integration-custom-ci/release/custom-build-88/'
             ```
 
         1.  --update: Update current configuration. 
