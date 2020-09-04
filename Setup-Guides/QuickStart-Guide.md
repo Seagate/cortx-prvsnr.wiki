@@ -5,7 +5,7 @@
 * [LCO Lab Systems](https://seagatetechnology.sharepoint.com/:x:/r/sites/EOS.Lab/Shared%20Documents/Longmont/LCO%20Lab%20Systems.xlsx?d=we681a5528a8140199d806c778619f267&csf=1&web=1&e=bgU7eD) - source of information about LCO Lab nodes: controller/ipmi credentials.
 
 # Note  
-### Follow this before re-imaging system..  
+### Follow this before re-imaging system.. [ CHECK THIS "Known Issue 19: LVM issue" ]
 https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged  
 
 ### Steps for Enabling In-band..  
