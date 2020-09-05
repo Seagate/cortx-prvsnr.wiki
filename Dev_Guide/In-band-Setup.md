@@ -48,6 +48,7 @@ systemctl start scsi-network-relay
 
 ```
 2. Check services up and running
+
 `systemctl status scsi-network-relay`
 
 3. Check cluster private ips are able to ping from your node
@@ -57,6 +58,7 @@ ping 10.0.0.3
 ```
 
 4. If you are not able to ping, then restart the service
+
 `systemctl restart scsi-network-relay`
 
 ## Connecting Over SOCKv5 Proxy
