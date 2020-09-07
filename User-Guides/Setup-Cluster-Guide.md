@@ -119,14 +119,18 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
 
 ## Known issues:  
-~~1.  Execution hung at firewall configuration, rerun the command to resolve issue.
-  Reason: Gluster is stable with salt=30001 version but with this version minion node stops responding sometimes. 
-        Glusterfs will be replaced with rsync soon.~~
-
-1.  Known Issue 19: [LVM issue](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#known-issue-19-lvm-issue---auto-deploy-fails-during-provisioning-of-storage-component-eos-12289)
-  
+1.  Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)  
 **NOTE:** Only local repo option is supported for provisioner installation, rpm's are not yet supported.
 
+1.  Pillar data changes after node reboot
+Reason: GlusterFS service doesn't automatically start after node reboot.
+Solution: Restart Gluster services and re-mount shared volumes:
+```
+salt "*" service.start glusterd.service
+salt "*" service.start glusterfsd.service
+salt "*" service.start glusterfssharedstorage.service
+salt "*" cms.run "mount -a"
+```
 
 # Node Replacement  
 
