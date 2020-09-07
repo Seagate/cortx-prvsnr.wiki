@@ -726,76 +726,94 @@ Please follow the following steps until the way to fix this in Provisioner is id
 7. Run auto-deploy
 
 ### Manual Fix in case the node has been reimaged
-1.  Check if volume_group from previous deployment is present
+1.  Remove volume_groups, if present  
+    NOTE: To check vggroup presence, use command: `vgdisplay | grep vg_metadata_srvnode-`  
+
     ```
-    [root@smc50-m08 ~]# vgdisplay |grep vg_metadata_srvnode-
-    WARNING: Not using lvmetad because duplicate PVs were found.
-    WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
-    WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
-    WARNING: Not using device /dev/sdq2 for PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4.
-    WARNING: Not using device /dev/sdy2 for PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB.
-    WARNING: PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4 prefers device /dev/sda2 because device is used by LV.
-    WARNING: PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB prefers device /dev/sdi2 because device is used by LV.
-    VG Name               vg_metadata_srvnode-2
-    VG Name               vg_metadata_srvnode-1
-    ```
-1.  Remove volume_groups
-    ```
-        [root@smc50-m08 ~]# vgremove vg_metadata_srvnode-2 --force
+    [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-1) && vgremove vg_metadata_srvnode-1 --force
       WARNING: Not using lvmetad because duplicate PVs were found.
       WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
       WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
-      WARNING: Not using device /dev/sdq2 for PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4.
-      WARNING: Not using device /dev/sdy2 for PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB.
-      WARNING: PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4 prefers device /dev/sda2 because device is used by LV.
-      WARNING: PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB prefers device /dev/sdi2 because device is used by LV.
-      Logical volume "lv_main_swap" successfully removed
-      Logical volume "lv_raw_metadata" successfully removed
-      Volume group "vg_metadata_srvnode-2" successfully removed
-    [root@smc50-m08 ~]# vgremove vg_metadata_srvnode-1 --force
+      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device is used by LV.
+      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
+      VG Name               vg_metadata_srvnode-1
       WARNING: Not using lvmetad because duplicate PVs were found.
       WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
       WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
-      WARNING: Not using device /dev/sdq2 for PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4.
-      WARNING: Not using device /dev/sdy2 for PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB.
-      WARNING: PV jd6OJV-MEjt-R2nm-Bkca-wxa3-FU6Q-vYzfj4 prefers device /dev/sda2 because device is used by LV.
-      WARNING: PV 0wd2Lq-O2vW-P0Wc-tDEJ-taJB-rjss-dTfgPB prefers device /dev/sdi2 because device was seen first.
+      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device is used by LV.
+      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
       Logical volume "lv_main_swap" successfully removed
       Logical volume "lv_raw_metadata" successfully removed
-      Volume group "vg_metadata_srvnode-1" successfully removed
+      Volume group "vg_metadata_srvnode-1" successfully removed  
+
+    [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-2) && vgremove vg_metadata_srvnode-2 --force
+      WARNING: Not using lvmetad because duplicate PVs were found.
+      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device was seen first.
+      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
+      VG Name               vg_metadata_srvnode-2
+      WARNING: Not using lvmetad because duplicate PVs were found.
+      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device was seen first.
+      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
+      Logical volume "lv_main_swap" successfully removed
+      Logical volume "lv_raw_metadata" successfully removed
+      Volume group "vg_metadata_srvnode-2" successfully removed  
+    ```  
+
+1.  Remove partitions from volumes  
     ```
-1.  Use command to identify the partitioned volumes (in absense of mpath configuration):
-    ```
-    [root@smc50-m08 ~]# ls -1 /dev/disk/by-id/scsi-*
-    ```
-1.  Look for volumes with extention -part1 and -part2
-    Select it's parent volume
-    E.g. in command output below, select the first entry
-    ```
-    /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000
-    /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000-part1
-    /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000-part2
-    ```
-1.  Ensure this volume is partitioned using command
-    E.g.
-    ```
-    [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 print
-    Model: SEAGATE 5565 (scsi)
-    Disk /dev/sdb: 63.9TB
-    Sector size (logical/physical): 512B/4096B
-    Partition Table: gpt
-    Disk Flags:
-    Number  Start   End     Size    File system  Name     Flags
-    1      1049kB  1000GB  1000GB  ext4         primary
-    2      1001GB  63.9TB  62.9TB               primary  lvm
-    ```
-1.  Once confirmed, remove the partitions on the identified volume
-    E.g.
-    ```
-    [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 rm 2
-    [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 rm 1
-    ```
-    Run partprobe on both nodes to refresh the listing
+    partprobe
+    for partition in $( ls -1 /dev/disk/by-id/scsi-*|grep part1|cut -d- -f3 ); do
+        if parted /dev/disk/by-id/scsi-${partition} print; then 
+            parted /dev/disk/by-id/scsi-${partition} rm 2
+            parted /dev/disk/by-id/scsi-${partition} rm 1
+        fi
+    done
+    ```  
+    **NOTE**: The above is automation for the following 4 steps:  
+    1.  Use command to identify the partitioned volumes (in absense of mpath configuration):
+        ```  
+        [root@smc50-m08 ~]# ls -1 /dev/disk/by-id/scsi-*  
+        ```  
+    1.  Look for volumes with extention -part1 and -part2  
+        Select it's parent volume  
+        E.g. in command output below, select the first entry  
+        ```  
+        /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000
+        /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000-part1
+        /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000-part2
+        ```  
+    1.  Ensure this volume is partitioned using command  
+        E.g.  
+        ```
+        [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 print
+        Model: SEAGATE 5565 (scsi)
+        Disk /dev/sdb: 63.9TB
+        Sector size (logical/physical): 512B/4096B
+        Partition Table: gpt
+        Disk Flags:
+        Number  Start   End     Size    File system  Name     Flags
+        1      1049kB  1000GB  1000GB  ext4         primary
+        2      1001GB  63.9TB  62.9TB               primary  lvm
+        ```  
+    1.  Once confirmed, remove the partitions on the identified volume  
+        E.g.  
+        ```
+        [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 rm 2
+        [root@smc50-m08 ~]# parted /dev/disk/by-id/scsi-3600c0ff00050efcdddc4ab5e01000000 rm 1
+        ```  
+        Run partprobe on both nodes to refresh the listing  
 1.  Reboot the nodes to be sure the configuration is refreshed:
     ```
     [root@smc50-m08 ~]# shutdown -r now
