@@ -129,7 +129,8 @@ Solution: Restart Gluster services and re-mount shared volumes:
 salt "*" service.start glusterd.service
 salt "*" service.start glusterfsd.service
 salt "*" service.start glusterfssharedstorage.service
-salt "*" cms.run "mount -a"
+salt "*" cmd.run "mount -a"
+salt "*" saltutil.refresh_pillar
 ```
 
 # Node Replacement  
