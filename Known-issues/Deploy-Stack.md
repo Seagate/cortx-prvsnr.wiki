@@ -727,49 +727,60 @@ Please follow the following steps until the way to fix this in Provisioner is id
 
 ### Manual Fix in case the node has been reimaged
 1.  Remove volume_groups, if present  
-    NOTE: To check vggroup presence, use command: `vgdisplay | grep vg_metadata_srvnode-`  
-
     ```
-    [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-1) && vgremove vg_metadata_srvnode-1 --force
-      WARNING: Not using lvmetad because duplicate PVs were found.
-      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
-      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
-      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
-      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
-      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device is used by LV.
-      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
-      VG Name               vg_metadata_srvnode-1
-      WARNING: Not using lvmetad because duplicate PVs were found.
-      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
-      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
-      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
-      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
-      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device is used by LV.
-      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
-      Logical volume "lv_main_swap" successfully removed
-      Logical volume "lv_raw_metadata" successfully removed
-      Volume group "vg_metadata_srvnode-1" successfully removed  
-
-    [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-2) && vgremove vg_metadata_srvnode-2 --force
-      WARNING: Not using lvmetad because duplicate PVs were found.
-      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
-      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
-      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
-      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
-      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device was seen first.
-      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
-      VG Name               vg_metadata_srvnode-2
-      WARNING: Not using lvmetad because duplicate PVs were found.
-      WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
-      WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
-      WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
-      WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
-      WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device was seen first.
-      WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
-      Logical volume "lv_main_swap" successfully removed
-      Logical volume "lv_raw_metadata" successfully removed
-      Volume group "vg_metadata_srvnode-2" successfully removed  
-    ```  
+    for vggroup in $(vgdisplay | grep vg_metadata_srvnode-|tr -s ' '|cut -d' ' -f 4); do
+        vgremove --force ${vggroup}
+    done
+    ```
+    **Note**: The above automation carries out the following steps:  
+    1.  To check presense of vgroup  
+        ```
+        vgdisplay | grep vg_metadata_srvnode-|tr -s ' '|cut -d' ' -f 4
+        ```   
+    1.  Remove vgroup for srvnode-1  
+        ```
+        [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-1) && vgremove vg_metadata_srvnode-1 --force
+          WARNING: Not using lvmetad because duplicate PVs were found.
+          WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+          WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+          WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+          WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+          WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device is used by LV.
+          WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
+          VG Name               vg_metadata_srvnode-1
+          WARNING: Not using lvmetad because duplicate PVs were found.
+          WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+          WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+          WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+          WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+          WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device is used by LV.
+          WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
+          Logical volume "lv_main_swap" successfully removed
+          Logical volume "lv_raw_metadata" successfully removed
+          Volume group "vg_metadata_srvnode-1" successfully removed  
+        ```
+    1.  Remove vgroup for srvnode-2  
+        ```
+        [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-2) && vgremove vg_metadata_srvnode-2 --force
+          WARNING: Not using lvmetad because duplicate PVs were found.
+          WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+          WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+          WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+          WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+          WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device was seen first.
+          WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
+          VG Name               vg_metadata_srvnode-2
+          WARNING: Not using lvmetad because duplicate PVs were found.
+          WARNING: Use multipath or vgimportclone to resolve duplicate PVs?
+          WARNING: After duplicates are resolved, run "pvscan --cache" to enable lvmetad.
+          WARNING: Not using device /dev/sdr2 for PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p.
+          WARNING: Not using device /dev/sdz2 for PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH.
+          WARNING: PV H6OE0a-kcpF-jvvb-ddO1-CSqN-0c0d-RTIn6p prefers device /dev/sdb2 because device was seen first.
+          WARNING: PV fiSRUo-iIVs-Hhuw-Xp8n-u1A9-2h1t-CvUTdH prefers device /dev/sdj2 because device was seen first.
+          Logical volume "lv_main_swap" successfully removed
+          Logical volume "lv_raw_metadata" successfully removed
+          Volume group "vg_metadata_srvnode-2" successfully removed  
+        ```  
 
 1.  Remove partitions from volumes  
     ```
