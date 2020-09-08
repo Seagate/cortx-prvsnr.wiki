@@ -729,6 +729,7 @@ Please follow the following steps until the way to fix this in Provisioner is id
 1.  Remove volume_groups, if present  
     ```
     for vggroup in $(vgdisplay | grep vg_metadata_srvnode-|tr -s ' '|cut -d' ' -f 4); do
+        echo "Removing volume group ${vggroup}"
         vgremove --force ${vggroup}
     done
     ```
@@ -787,7 +788,9 @@ Please follow the following steps until the way to fix this in Provisioner is id
     partprobe
     for partition in $( ls -1 /dev/disk/by-id/scsi-*|grep part1|cut -d- -f3 ); do
         if parted /dev/disk/by-id/scsi-${partition} print; then 
+            echo "Removing partition 2 from /dev/disk/by-id/scsi-${partition}"
             parted /dev/disk/by-id/scsi-${partition} rm 2
+            echo "Removing partition 1 from /dev/disk/by-id/scsi-${partition}"
             parted /dev/disk/by-id/scsi-${partition} rm 1
         fi
     done
