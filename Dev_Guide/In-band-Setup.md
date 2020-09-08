@@ -18,10 +18,10 @@ Execute command on primary node:
 $ `salt "*" state.apply components.system.inband`  
 
 ## Manually
-1. Install package scsi-network-relay from ftp://hst.lcd.colo.seagate.com/scsi-network-relay or http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/misc/scsi-network-relay-1.1.0-47.x86_64.rpm  
+1. Install package scsi-network-relay from ftp://hst.lcd.colo.seagate.com/scsi-network-relay or http://ci-storage.mero.colo.seagate.com/releases/cortx/uploads/misc/scsi-network-relay-1.1.0-47.x86_64.rpm  
  
 1. Create file `/etc/scsi-network-relay.conf` on both nodes with contents as under: 
-#### EOS Node 1 
+#### Server Node 1 
 ```
 # Default settings for the first host and array 
 address = 10.0.0.4/24 
@@ -31,7 +31,7 @@ fix-addresses = false
 node-id = 1 
 ```
  
-#### EOS Node 2 
+#### Server Node 2 
 ```
 # Default settings for the first host and array 
 address = 10.0.0.5/24 
@@ -39,14 +39,15 @@ mc-a-address = 10.0.0.2
 mc-b-address = 10.0.0.3 
 fix-addresses = false 
 node-id = 2 
-```
- 
-1. Start and Enable service: 
-```
+```  
+
+#### On Both Nodes  
+1. Start and Enable service:  
+```  
 systemctl enable scsi-network-relay 
 systemctl start scsi-network-relay 
 
-```
+```  
 2. Check services up and running
 ```
 systemctl status scsi-network-relay
@@ -56,12 +57,12 @@ systemctl status scsi-network-relay
 ```
 Ping 10.0.0.2
 ping 10.0.0.3
-```
+```  
 
 4. If you are not able to ping, then restart the service
 ```
 systemctl restart scsi-network-relay
-```
+```  
 
 ## Connecting Over SOCKv5 Proxy
 ### On User System Bash Terminal  
