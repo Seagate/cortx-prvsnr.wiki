@@ -13,7 +13,7 @@
 
 ### Steps for Cortx-Stack Deployment:
 
-1. Install cortx-prvsnr-cli rpm from build url:<br/>
+1. Install the latest version of cortx-prvsnr-cli rpm from build url:<br/>
     `yum install http://cortx-storage.colo.seagate.com/releases/iso_mount/cortx_iso/cortx-prvsnr-cli-1.0.0-2092_git43b7558_el7.x86_64.rpm`
 
 2. Run below command to fulfuill the pre-requisites:<br/>
