@@ -794,6 +794,7 @@ Please follow the following steps until the way to fix this in Provisioner is id
             parted /dev/disk/by-id/scsi-${partition} rm 1
         fi
     done
+    partprobe
     ```  
     **NOTE**: The above is automation for the following 4 steps:  
     1.  Use command to identify the partitioned volumes (in absense of mpath configuration):
