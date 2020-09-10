@@ -69,6 +69,8 @@ systemctl restart scsi-network-relay
 Use command: `ssh -D 4000 -q -C -N root@<system_fqdn>`  
 Example: `ssh -D 4000 -q -C -N root@sm10-r20.pun.seagate.com`  
 
+
+
 ### In Firefox Settings - Configure
 ![firefox_settings](uploads/bb578dcd6b3d3acdad7ceddf75205052/firefox_settings.JPG)
 
