@@ -21,6 +21,7 @@ https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
     $ `curl "https://raw.githubusercontent.com/Seagate/cortx-prvsnr/release/cli/src/auto-deploy?token=APVYY2PZEFTWXPP2OHD74TC7DHDCW" -o auto-deploy; chmod a+x auto-deploy`  
     For deploying Cortx-Beta branch build:  
     $ `curl "https://raw.githubusercontent.com/Seagate/cortx-prvsnr/Cortx-v1.0.0_Beta/cli/src/auto-deploy-eos?token=APVYY2PY55A5LAXDTDP5NDC7BVTLM" -o auto-deploy; chmod a+x auto-deploy`  
+
 1.  Gather following details before proceeding further:  
     1.  Secondary node hostname.  
     1.  Secondary node password  
@@ -34,7 +35,54 @@ https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
     1.  Controller B IP address  
     1.  User name of controller  
     1.  Password for controller user  
-1.  Run auto-deploy script:  
+
+1.  Run `cortx-prereqs.sh` script:
+    ```
+    Usage:
+         ./cortx-prereqs.sh [-t <target build url>] [--disable-sub-mgr] [-h|--help]
+
+    OPTION:
+    --disable-sub-mgr     For RHEL. To install prerequisites by disabling
+                          subscription manager (usually, not recommended).
+                          If this option is not provided it is expected that
+                          either the system is not RHEL or system is already
+                          registered with subscription manager.
+    -t                    target build url pointed to release bundle base directory,
+                          if specified the following directory structure is assumed:
+                          <base_url>/
+                               rhel7.7 or centos7.7   <- OS ISO is mounted here
+                               3rd_party              <- CORTX 3rd party ISO is mounted here
+                               cortx_iso              <- CORTX ISO (main) is mounted here
+
+
+    ```
+    `-t` option should be used to provide a path to a hosted ISOs (i.e., available over `http://`) in case internal Seagate's yum repos are not accessible.
+
+    For example, the address of the web server hosting the ISOs is `10.10.10.10` and the `base_url` is `/sgt/cortx`.
+    In this case, the `cortx-prereqs.sh` will look like this:
+
+    ```
+    cortx-prereqs.sh -t http://10.10.10.10/sgt/cortx
+    ```
+
+    **Note:** You don't need to specify the exact path to each directory (rhel7.7, 3rd_party, cortx_iso), only base_url is required. However, on the web-server side, the following should be done:
+
+    * Inside web-server's root, the following directories should be created (assuming `sgt/cortx` in this example):
+
+    ```
+    sgt/cortx/rhel7.7
+    sgt/cortx/3rd_party
+    sgt/cortx/cortx_iso
+    ```
+
+    * The respective ISO files should be loopback-mounted to these directories
+    * The web-server's configuration should be set to export these directories over `http`
+
+    **Note:** `file://` structure is NOT currently supported.
+
+    Refer to this document - [Cortx-Deployment-with-custom-url-(Hosted-ISO)](https://github.com/Seagate/cortx-prvsnr/wiki/Cortx-Deployment-with-custom-url-(Hosted-ISO)) - to read more about using provisioner with the hosted ISOs (common in non-Seagate environments).
+
+1.  Run `auto-deploy` script:  
     ```
     Usage:  
     auto-deploy { -s <node-2 hostname> -p <node-2 password>  
