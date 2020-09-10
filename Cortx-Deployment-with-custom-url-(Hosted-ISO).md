@@ -55,7 +55,7 @@
 
     For more info about auto-deploy command:
 
-        $ /opt/seagate/cortx/provisioner/cli/src/auto-deploy -h
+        $ /opt/seagate/cortx/provisioner/cli/auto-deploy -h
         Usage:
         auto-deploy { -s <secondary node hostname (srvnode-2)> -p <password for sec node>
         -C <cluster-ip> -V <management VIP>
