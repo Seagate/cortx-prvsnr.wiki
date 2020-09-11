@@ -5,16 +5,17 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
 ### Cortx software stack deployment steps:
 
-1.  Run eos-install-prereqs script on both nodes
+1.  Run cortx-prereqs script on both nodes
 
     `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APVYY2MPH7JJKSOU6RSSYCK7INI6U -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
 
 2.  Identify primary node and run below commands on primary node
 
-    1.  Install latest provisioner api  
+    1.  Install latest provisioner api from the build location 
         ```
-        $ yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/2805/prod/python36-cortx-prvsnr-0.33.0-1.0.0.x86_64.rpm
+        $ yum install http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/2795/prod/$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/2795/prod/|grep python36-cortx-prvsnr| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)
         ```  
+        Note : To install python36-cortx-prvsnr rpm from different build install, replace 2795 with the required build numbe
 
     2.  Verify provisioner version (0.26.0 and above)
         ```
@@ -55,7 +56,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
                                 the path to a CORTX dependencies ISO (default: None)
         --url-cortx STR       Cortx repo url (default: None)
         --url-cortx-deps STR  Cortx dependencies url (default: None)
-        --target-build STR    Cortex integration release version repo URL/pathE.g.
+        --target-build STR    Cortex integration release version repo URL/path E.g.
                                 (default: http://cortx-storage.colo.seagate.com/releas
                                 es/eos/github/release/rhel-7.7.1908/last_successful/)
         --update              update initial configuration (default: False)
