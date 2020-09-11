@@ -15,6 +15,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
         ```
         $ mkdir ~/projects/ && cd ~/projects
         $ git clone https://github.com/Seagate/cortx-prvsnr.git
+        $ pip3 install -U cortx-prvsnr/api/python
         ```  
         
     2.  Verify provisioner version (0.26.0 and above)
