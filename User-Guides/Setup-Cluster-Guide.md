@@ -11,12 +11,12 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
 2.  Identify primary node and run below commands on primary node
 
-    1.  Install latest provisioner api from the build location 
+    1.  Install provisioner api 
         ```
-        $ yum install http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/2795/prod/$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/2795/prod/|grep python36-cortx-prvsnr| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)
+        $ mkdir ~/projects/ && cd ~/projects
+        $ git clone https://github.com/Seagate/cortx-prvsnr.git
         ```  
-        Note : To install python36-cortx-prvsnr rpm from different build install, replace 2795 with the required build numbe
-
+        
     2.  Verify provisioner version (0.26.0 and above)
         ```
         $ provisioner --version
