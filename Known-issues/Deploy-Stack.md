@@ -728,6 +728,7 @@ Please follow the following steps until the way to fix this in Provisioner is id
 ### Manual Fix in case the node has been reimaged
 1.  Remove volume_groups, if present  
     ```
+    swapoff -a
     for vggroup in $(vgdisplay | grep vg_metadata_srvnode-|tr -s ' '|cut -d' ' -f 4); do
         echo "Removing volume group ${vggroup}"
         vgremove --force ${vggroup}
