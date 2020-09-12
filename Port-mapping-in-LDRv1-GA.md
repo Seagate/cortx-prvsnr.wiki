@@ -1,6 +1,6 @@
 ## Enable and Disable Ports in LDRv1 GA
 
-The following ports are disabled in GA and blocked from external client. 
+The following ports are disabled and blocked from any external client. 
 
 Port 80  - S3 IO 
 
