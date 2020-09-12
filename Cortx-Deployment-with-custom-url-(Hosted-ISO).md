@@ -10,6 +10,7 @@
     Use: `lsblk -S|grep SEAGATE` command
 7. Ensure metadata volume-groups and lvms's are not present on both the server<br/>
     Follow: [https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged) to fix
+8. Identify the primary node.
 
 ### Steps for Cortx-Stack Deployment:
 
