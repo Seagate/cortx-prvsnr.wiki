@@ -18,7 +18,7 @@ Execute command on primary node:
 $ `salt "*" state.apply components.system.inband`  
 
 ## Manually
-1. Install package scsi-network-relay from ftp://hst.lcd.colo.seagate.com/scsi-network-relay or http://ci-storage.mero.colo.seagate.com/releases/cortx/uploads/misc/scsi-network-relay-1.1.0-47.x86_64.rpm  
+1. Install package scsi-network-relay from ftp://hst.lcd.colo.seagate.com/scsi-network-relay  
  
 1. Create file `/etc/scsi-network-relay.conf` on both nodes with contents as under: 
 #### Server Node 1 
