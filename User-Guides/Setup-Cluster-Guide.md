@@ -3,6 +3,19 @@
 `setup_cluster` CLI command will setup Salt and Provisioner on the nodes.
 Salt configuration will have multi-master support to recover/replace a node, if failed. 
 
+# Before You Start  
+Checklist:
+  - [ ]  Do you have the right Management VIP for the setup?  
+  - [ ]  Do you have the right Cluster IP for the setup?  
+  - [ ]  Do you see the LUNs on execution of this command: lsblk -S?  
+  - [ ]  Do both the systems on your setup have valid hostnames, are the hostnames accessible: ping <hostname>?  
+  - [ ]  Do you have valid Username/Password for BMC on both server nodes? Have you tested them?  
+  - [ ]  Do you have IPs for both storage controllers? (for inband these should be 10.0.0.2 & 10.0.0.3)?  
+  - [ ]  Do you have the username and password for the controllers?  
+  - [ ]  Have you checked if the controllers are accessible with the data that your have collected?  
+  - [ ]  ssh <controller_username>@<controller_a_ip> (use controller password)  
+  - [ ]  ssh <controller_username>@<controller_b_ip> (use controller password)  
+
 # Steps: Setup Cluster:  
 
 1.  Run eos-install-prereqs script on both nodes
