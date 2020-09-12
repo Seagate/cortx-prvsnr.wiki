@@ -13,10 +13,10 @@
 
 ### Steps for Cortx-Stack Deployment:
 
-1. Install the latest version of cortx-prvsnr-cli rpm from build url:<br/>
+1. Install the latest version of cortx-prvsnr-cli rpm from build url **on both the nodes**:<br/>
     `yum install http://cortx-storage.colo.seagate.com/releases/iso_mount/cortx_iso/cortx-prvsnr-cli-1.0.0-2092_git43b7558_el7.x86_64.rpm`
 
-2. Run below command to fulfuill the pre-requisites:<br/>
+2. Run below command to fulfill the pre-requisites **on both the nodes**:<br/>
     `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t <build-url>`
 
     E.g: `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/iso_mount`
@@ -47,7 +47,7 @@
     E.g:
     `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/iso_mount --disable-sub-mgr`
 
-3. Run below command to deploy cortx compoennts stack:<br/>
+3. Run below command to deploy cortx components stack only **on the primary node**:<br/>
     `sh /opt/seagate/cortx/provisioner/cli/auto-deploy -s <node-2-hostname> -p <'root-user-password'> -C <cluster-ip> -V <management-VIP> -n <public-n/w-interface> -N <private-n/w-interface> -i <node-1-public-interface-ip> -I <node-2-public-interface-ip> -A <controller-A-ip> -B <controller-B-ip> -U <controller-user> -P <'controller-password'> --m1 <'node-1-bmc-password'> --m2 <'node-2-bmc-password'> -t <build-url> --bundle`
 
     E.g 
@@ -106,7 +106,7 @@
         -b manage -m 'admin!'
         -t http://cortx-storage.colo.seagate.com/releases/iso_mount --bundle
 
-4. Once the auto-deploy command is successfully executed, check cortx cluster status in detail with all the services listed using `pcs status`
+4. Once the auto-deploy command is successfully executed, check cortx cluster status from the **primary node** in detail with all the services listed using `pcs status`
 
         $ pcs status
         Cluster name: cortx_cluster
