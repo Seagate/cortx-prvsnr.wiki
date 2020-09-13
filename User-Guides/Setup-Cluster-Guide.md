@@ -34,7 +34,7 @@ Checklist:
     1.  Install provisioner api  
         ```
         yum install python3  
-        pip3 install ~/projects/cortx-prvsnr/api/python  
+        pip3 install -U ~/projects/cortx-prvsnr/api/python  
         sh ~/projects/cortx-prvsnr/api/python/provisioner/srv/salt/provisioner/files/post_setup.sh  
         source /etc/profile.d/set_path_env
         ```  
