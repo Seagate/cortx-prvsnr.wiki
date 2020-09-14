@@ -16,7 +16,7 @@
     ```
 1.  On successful reboot after above step, bootstrap provisiner  
     ```
-    provisioner replace_node --node-id srvnode-2
+    provisioner replace_node --node-id srvnode-2 --console
     ```
 1.  Test success of bootstrap from srvnode-1 (live node):  
     ```
