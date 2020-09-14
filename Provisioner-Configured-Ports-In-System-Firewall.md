@@ -22,6 +22,9 @@ sudo salt '*' firewall-cmd --zone=public-data-zone --remove-port=9080/tcp
 **Note:**  
 These commands are executed on command-line as run-time implementation and they are only **effective until server reboot**.  
 
+
+#### Current Active Ports:
+
 Also, adding a list of all the ports and their associated services currently active and open in Provisioner firewalld.
 
 **Service - Consul**
