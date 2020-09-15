@@ -2,6 +2,16 @@
 Setup guide to deploy 2-node Cortx cluster on hardware using automated command.  
 
 # Note  
+```
+[root@sm11-r21 ~]# lsblk | grep srvnode
+  ├─vg_metadata_srvnode--2-lv_main_swap    253:2    0   2.8T  0 lvm
+  └─vg_metadata_srvnode--2-lv_raw_metadata 253:3    0   2.7T  0 lvm
+  ├─vg_metadata_srvnode--1-lv_main_swap    253:4    0   2.8T  0 lvm
+  └─vg_metadata_srvnode--1-lv_raw_metadata 253:5    0   2.7T  0 lvm
+
+If it shows less then 5TB the build will not work.  
+```
+
 ### Follow this before re-imaging system.. [ CHECK THIS "Known Issue 19: LVM issue" ]
 https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged  
 
