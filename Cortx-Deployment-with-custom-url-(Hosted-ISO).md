@@ -15,12 +15,16 @@
 ### Steps for Cortx-Stack Deployment:
 
 1. Install the latest version of cortx-prvsnr-cli rpm from build url **on both the nodes**:<br/>
-    `yum install http://cortx-storage.colo.seagate.com/releases/iso_mount/cortx_iso/cortx-prvsnr-cli-1.0.0-2092_git43b7558_el7.x86_64.rpm`
+    `yum install http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/cortx_iso/cortx-prvsnr-cli-1.0.0-2092_git43b7558_el7.x86_64.rpm`
 
 2. Run below command to fulfill the pre-requisites **on both the nodes**:<br/>
-    `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t <build-url>`
+    `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t <base-url-bundled-iso>`
 
-    E.g: `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/iso_mount`
+    E.g: `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/` <br/>
+    here, below ISO's are mounted to base-url: http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/
+    1. http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/3rd_party/
+    2. http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/cortx_iso/
+    3. http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/rhel7.7/
 
     fore more info about cortx Prerequisite script:
 
@@ -42,18 +46,22 @@
                                 3rd_party              <- CORTX 3rd party ISO is mounted here
                                 cortx_iso              <- CORTX ISO (main) is mounted here
 
-    #### NOTE: To deploy cortx stack successfully on RHEL servers the subscription manager either needs to be enabled (with standard HA license enabled) or completely disabled. 
+    #### NOTE: 
+    1. We need to pass base-url of the mounted iso to -t parameter
+    2. To deploy cortx stack successfully on RHEL servers the subscription manager either needs to be enabled (with standard HA license enabled) or completely disabled. 
     
     * To disable subsciption manager, use `--disable-sub-mgr` parameter to above command.<br/>
     E.g:
-    `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/iso_mount --disable-sub-mgr`
+    `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/ --disable-sub-mgr`
 
 3. Run below command to deploy cortx components stack only **on the primary node**:<br/>
-    `sh /opt/seagate/cortx/provisioner/cli/auto-deploy -s <node-2-hostname> -p <'root-user-password'> -C <cluster-ip> -V <management-VIP> -n <public-n/w-interface> -N <private-n/w-interface> -i <node-1-public-interface-ip> -I <node-2-public-interface-ip> -A <controller-A-ip> -B <controller-B-ip> -U <controller-user> -P <'controller-password'> --m1 <'node-1-bmc-password'> --m2 <'node-2-bmc-password'> -t <build-url> --bundle`
+    `sh /opt/seagate/cortx/provisioner/cli/auto-deploy -s <node-2-hostname> -p <'root-user-password'> -C <cluster-ip> -V <management-VIP> -n <public-n/w-interface> -N <private-n/w-interface> -i <node-1-public-interface-ip> -I <node-2-public-interface-ip> -A <controller-A-ip> -B <controller-B-ip> -U <controller-user> -P <'controller-password'> --m1 <'node-1-bmc-password'> --m2 <'node-2-bmc-password'> -t <**base-url-bundled-iso**> --bundle`
 
     E.g 
-    `sh /opt/seagate/cortx/provisioner/cli/auto-deploy -s sm27-r19.pun.seagate.com -p 'seagate1' -C 172.19.219.26 -V 10.237.65.68 -n enp175s0f0 -N enp175s0f1 -i 172.19.19.26 -I 172.19.19.27 -A 10.237.66.36 -B 10.237.66.116 -U manage -P 'Seagate123$' --m1 'ADMIN' --m2 'ADMIN' -t http://cortx-storage.colo.seagate.com/releases/iso_mount --bundle`
+    `sh /opt/seagate/cortx/provisioner/cli/auto-deploy -s sm27-r19.pun.seagate.com -p 'seagate1' -C 172.19.219.26 -V 10.237.65.68 -n enp175s0f0 -N enp175s0f1 -i 172.19.19.26 -I 172.19.19.27 -A 10.237.66.36 -B 10.237.66.116 -U manage -P 'Seagate123$' --m1 'ADMIN' --m2 'ADMIN' -t http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/ --bundle`
 
+    Note: --bundle parameter is necessary along with the -t parameter for mounted iso deployment.
+ 
     For more info about auto-deploy command:
 
         $ /opt/seagate/cortx/provisioner/cli/auto-deploy -h
@@ -105,7 +113,7 @@
         -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1
         -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'S34gate123!'
         -b manage -m 'admin!'
-        -t http://cortx-storage.colo.seagate.com/releases/iso_mount --bundle
+        -t http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/ --bundle
 
 4. Once the auto-deploy command is successfully executed, check cortx cluster status from the **primary node** in detail with all the services listed using `pcs status`
 
