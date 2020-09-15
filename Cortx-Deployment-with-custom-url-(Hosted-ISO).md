@@ -21,6 +21,7 @@
     `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t <base-url-bundled-iso>`
 
     E.g: `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/` <br/>
+
     here, below ISO's are mounted to base-url: http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/
     1. http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/3rd_party/
     2. http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/cortx_iso/
