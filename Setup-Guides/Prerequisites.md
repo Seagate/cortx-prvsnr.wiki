@@ -46,5 +46,5 @@ Connectivity to internet to be able to download and install third party open sou
 
 # Controller is provisioned
 1. Ensure the storage controller attached to the servers is configured correctly with pools and volumes.  
-   Refer [this](Setup-Guides/Seagate-Gallium-Storage-Controller-Configuration) guide to create pools and volumes
+   Refer [this](https://seagatetechnology.sharepoint.com/:w:/r/sites/eos.devops/_layouts/15/Doc.aspx?sourcedoc=%7B11DEDBFA-52AA-429C-8730-5C73E177C8E0%7D&file=Storage%20controller%20(Gallium)%20setup%20(WebUI).docx&action=default&mobileredirect=true) guide to create pools and volumes
    
