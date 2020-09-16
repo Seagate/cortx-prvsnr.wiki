@@ -52,3 +52,5 @@
 *  The data integrity has to be ensured  
 *  It has to be ensures that the HA cluster has failed over and all the services are healthy after fail-over  
 *  In case, something fails during fail-over the deploy-replacement, there should be clear demarcated stages to help isolate what has broken  
+*  What happens of user hit's **CTRL+C**?
+*  What happens, if srvnode-1 reboots during the replacement process?
