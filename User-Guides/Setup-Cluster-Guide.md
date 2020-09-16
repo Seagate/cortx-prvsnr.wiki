@@ -130,38 +130,38 @@ Checklist:
         ```
 
         NOTE: If you have used `--config-path` in command skip step: 7 (below step)  
-    1.  If you have **not** passed `--config-path` param in command only then proceed, else skip this step  
-      Update below fields in /opt/seagate/cortx/provisioner/cluster.sls
-        cluster IP:  
-        `provisioner pillar_set cluster/cluster_ip \"CLUSTER_IP\"`  
+    1.  ~~If you have **not** passed `--config-path` param in command only then proceed, else skip this step  
+      Update below fields in /opt/seagate/cortx/provisioner/cluster.sls  
+        cluster IP:~~  
+        ~~`provisioner pillar_set cluster/cluster_ip \"CLUSTER_IP\"`~~  
 
-        mgmt_vip:  
-        `provisioner pillar_set cluster/mgmt_vip \"MGMT_IP\"`  
+        ~~mgmt_vip:~~  
+        ~~`provisioner pillar_set cluster/mgmt_vip \"MGMT_IP\"`~~  
 
-        bmc:  
-        `provisioner pillar_set cluster/srvnode-1/bmc/secret \"BMC_SECRET\"`  
-        `provisioner pillar_set cluster/srvnode-1/bmc/user \"BMC_USER\"`  
-        `provisioner pillar_set cluster/srvnode-2/bmc/secret \"BMC_SECRET\"`  
-        `provisioner pillar_set cluster/srvnode-2/bmc/user \"BMC_USER\"`  
+        ~~bmc:~~  
+        ~~`provisioner pillar_set cluster/srvnode-1/bmc/secret \"BMC_SECRET\"`~~  
+        ~~`provisioner pillar_set cluster/srvnode-1/bmc/user \"BMC_USER\"`~~  
+        ~~`provisioner pillar_set cluster/srvnode-2/bmc/secret \"BMC_SECRET\"`~~  
+        ~~`provisioner pillar_set cluster/srvnode-2/bmc/user \"BMC_USER\"`~~  
 
-        data interface:  
-        `provisioner pillar_set cluster/srvnode-1/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`  
-        `provisioner pillar_set cluster/srvnode-2/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`  
+        ~~data interface:~~  
+        ~~`provisioner pillar_set cluster/srvnode-1/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`~~  
+        ~~`provisioner pillar_set cluster/srvnode-2/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`~~  
 
-        data interface ip:  
-        `provisioner pillar_set cluster/srvnode-1/network/data_nw/ipaddr \"DATA_NW_IP\"`  
-        `provisioner pillar_set cluster/srvnode-2/network/data_nw/ipaddr \"DATA_NW_IP\"`  
+        ~~data interface ip:~~  
+        ~~`provisioner pillar_set cluster/srvnode-1/network/data_nw/ipaddr \"DATA_NW_IP\"`~~  
+        ~~`provisioner pillar_set cluster/srvnode-2/network/data_nw/ipaddr \"DATA_NW_IP\"`~~  
           
-        Update below fields in storage_enclosure.sls
-        primary ip:  
-        `provisioner pillar_set storage_enclosure/controller/primary_mc/ip \"PRIMARY_MC_IP\"`  
-        secondary ip:  
-        `provisioner pillar_set storage_enclosure/controller/secondary_mc/ip \"SECONDARY_MC_IP\"`  
-        controller secret key :  
-        `provisioner pillar_set storage_enclosure/controller/secret \"CONROLLER_SECRET\"`  
+        ~~Update below fields in storage_enclosure.sls~~
+        ~~primary ip:~~  
+        ~~`provisioner pillar_set storage_enclosure/controller/primary_mc/ip \"PRIMARY_MC_IP\"`~~  
+        ~~secondary ip:~~  
+        ~~`provisioner pillar_set storage_enclosure/controller/secondary_mc/ip \"SECONDARY_MC_IP\"`~~  
+        controller secret key :~~  
+        ~~`provisioner pillar_set storage_enclosure/controller/secret \"CONROLLER_SECRET\"`~~  
 
-        controller user name:  
-        `provisioner pillar_set storage_enclosure/controller/user \"CONTROLLER_USERNAME\"`  
+        ~~controller user name:~~  
+        ~~`provisioner pillar_set storage_enclosure/controller/user \"CONTROLLER_USERNAME\"`~~  
         
     1.  Run deploy command to deploy cortx software stack:  
       `/opt/seagate/cortx/provisioner/cli/src/deploy -v`
