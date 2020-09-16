@@ -73,7 +73,6 @@ Checklist:
         yum install python3  
         pip3 install -U ~/projects/cortx-prvsnr/api/python  
         sh ~/projects/cortx-prvsnr/api/python/provisioner/srv/salt/provisioner/files/post_setup.sh  
-        source /etc/profile.d/set_path_env
         ```  
 
     1.  Verify provisioner version (0.26.0 and above)
