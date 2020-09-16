@@ -65,7 +65,8 @@ systemctl restart scsi-network-relay
 ```  
 
 ## Connecting Over SOCKv5 Proxy
-### On User System Bash Terminal  
+### Setup Proxy over SOCKS protocol
+#### On User System Bash Terminal  
 Use command: `ssh -D 4000 -q -C -N root@<system_fqdn>`  
 Example: `ssh -D 4000 -q -C -N root@sm10-r20.pun.seagate.com`  
 
