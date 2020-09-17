@@ -10,7 +10,42 @@
     Use: `lsblk -S|grep SEAGATE` command
 7. Ensure metadata volume-groups and lvms's are not present on both the server<br/>
     Follow: [https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged) to fix
-8. Identify the primary node.
+8. RedHat and HA subscriptions should be enabled on both the systems.
+     Run following command to check if subscription manager is enabled  
+      ```
+      $ subscription-manager list | grep Status: | awk '{ print $2 }' && subscription-manager status | grep "Overall Status:" | awk '{ print $3 }'
+      Subscribed  
+      Current
+      $  
+      ```     
+      If above output is seen then subscription manager is enabled. Check if HA license now in next step.    
+      Run following command to check if High availability license is also enabled:  
+      ```     
+      $ subscription-manager repos --list | grep rhel-ha-for-rhel-7-server-rpms
+       Repo ID:   rhel-ha-for-rhel-7-server-rpms  
+      ```
+9. Identify the primary node.
+10. Host the bundled ISO's over http on the new system
+   ```
+   1. Download the ISO's
+
+   wget http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1/cortx_iso/cortx-release-1.0.0-RC1.iso
+   wget http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1/3rd_party/cortx-prereqs-1.0.0-RC1.iso
+
+   2. Mount the ISO's
+
+   mkdir /var/www/html/{3rd_party,cortx_iso/}
+   mount -o loop cortx-prereqs-1.0.0-RC1.iso  /var/www/html/3rd_party/
+   mount -o loop cortx-release-1.0.0-RC1.iso /var/www/html/cortx_iso/
+
+   3. Install and configure https to host the ISO's
+
+   yum install httpd -y 
+   mv /etc/httpd/conf.d/welcome.conf /etc/httpd/conf.d/welcome.conf_backup
+   systemctl restart httpd
+
+   4. Verify whether the ISO is hosted by visiting http://HOSTNAME_OF_SERVER
+   ```
 
 ### Steps for Cortx-Stack Deployment:
 
@@ -51,10 +86,6 @@
     1. We need to pass base-url of the mounted iso to -t parameter
     2. To deploy cortx stack successfully on RHEL servers the subscription manager either needs to be enabled (with standard HA license enabled) or completely disabled. 
     
-    * To disable subsciption manager, use `--disable-sub-mgr` parameter to above command.<br/>
-    E.g:
-    `sh /opt/seagate/cortx/provisioner/cli/cortx-prereqs.sh -t http://cortx-storage.colo.seagate.com/releases/cortx_builds/RC1_iso_mount/ --disable-sub-mgr`
-
 3. Run below command to deploy cortx components stack only **on the primary node**:<br/>
     `sh /opt/seagate/cortx/provisioner/cli/auto-deploy -s <node-2-hostname> -p <'root-user-password'> -C <cluster-ip> -V <management-VIP> -n <public-n/w-interface> -N <private-n/w-interface> -i <node-1-public-interface-ip> -I <node-2-public-interface-ip> -A <controller-A-ip> -B <controller-B-ip> -U <controller-user> -P <'controller-password'> --m1 <'node-1-bmc-password'> --m2 <'node-2-bmc-password'> -t <**base-url-bundled-iso**> --bundle`
 
