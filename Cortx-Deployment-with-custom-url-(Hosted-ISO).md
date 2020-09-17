@@ -25,7 +25,7 @@
        Repo ID:   rhel-ha-for-rhel-7-server-rpms  
       ```
 9. Identify the primary node.
-10. Host the bundled ISO's over http on the new system
+10. Host the bundled ISO's over http on the new system apart from the systems that needs to be configured 
    ```
    1. Download the ISO's
 
