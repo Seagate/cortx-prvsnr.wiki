@@ -55,8 +55,8 @@ systemctl status scsi-network-relay
 
 3. Check cluster private ips are able to ping from your node
 ```
-ping 10.0.0.2
-ping 10.0.0.3
+ping -c1 10.0.0.2
+ping -c1 10.0.0.3
 ```  
 
 4. If you are not able to ping, then restart the service
