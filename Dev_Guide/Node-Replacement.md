@@ -39,7 +39,7 @@
         ```
 1.  Again from healthy node (srvnode-1), execute `deploy-replacement` script for replacement node (srvnode-2).
     ```
-    /opt/seagate/cortx/provisioner/cli/src/deploy-replacement -Ssrvnode-2
+    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
     ```
     This would be **stage two**, which would cover the rest of the process  
 1.  Wait for process to complete
