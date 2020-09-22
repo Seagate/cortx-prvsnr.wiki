@@ -24,7 +24,7 @@
     ```
 1.  From healthy node (srvnode-1), execute `deploy-replacement` script (srvnode-2).
     ```
-    /opt/seagate/cortx/provisioner/cli/src/deploy-replacement -Ssrvnode-2
+    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
     ```
     This would be **stage one**, which would cover:
     1.  Setup multipath on replacement node from srvnode-1 (live node) 
