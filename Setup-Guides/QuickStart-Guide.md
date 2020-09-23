@@ -15,7 +15,7 @@ Also check [these pre-prerequisites](Prerequisites) before starting the list bel
   * [x] Ensure that **RHEL 7.7 OS is installed** and the kernel version is **3.10.0-1062.el7.x86_64**  
     Use: `lsb_release -a` command.
   * [x] Ensure that **direct network connection is done** between 2 servers nodes for private data network.   
-  * [x] Ensure *(XXX How?)* that **SAS connections** from controllers to servers are **NOT cross connected**.
+  * [x] Ensure that **SAS connections** from controllers to servers are **NOT cross connected**. Please follow [this document](https://seagatetechnology.sharepoint.com/:w:/r/sites/eos.devops/_layouts/15/doc2.aspx?sourcedoc=%7B0043C622-C96A-41B7-B636-AA0539FEDA2C%7D&file=Deployment%20Within%20Seagate%20Labs.docx&action=default&mobileredirect=true&DefaultItemOpen=1) to disabled ports on LSI HBA. **The ports must be re-enabled after completing provisioning**.
   * [x] Ensure that pools and volumes are created on controller and are mapped to both the servers.
     This can be done via controller web-interface *(XXX Link?)* on "Mappings" page.  
 
