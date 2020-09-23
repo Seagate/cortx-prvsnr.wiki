@@ -72,8 +72,7 @@ Checklist:
     1.  Install provisioner api  
         ```
         yum install -y python3 
-        pip3 install -U ~/projects/cortx-prvsnr/api/python  
-        sh ~/projects/cortx-prvsnr/api/python/provisioner/srv/salt/provisioner/files/post_setup.sh  
+        pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python 
         ```  
 
     1.  Verify provisioner version (0.26.0 and above)
