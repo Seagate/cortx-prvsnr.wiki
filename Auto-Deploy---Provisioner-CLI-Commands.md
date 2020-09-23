@@ -117,7 +117,7 @@ Checklist:
         ```
 
     **NOTE:** This command will ask for nodes password during initial cluster setup.
-              Also you need link's to 3rd_part and cortx_iso mounted ISO
+              Also you need link's to 3rd_party and cortx mounted ISO
 
     1.  Once auto_deploy command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
         ```
