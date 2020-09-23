@@ -37,15 +37,15 @@ Software update refers to just yum package update and doesn't consider or is sup
 1.  Set update repo  
     **Command**:  
     ```
-    [user@host ~]# provisioner set_eosupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
+    [user@host ~]# provisioner set_swupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
     ```
     **Example**:  
     ```
-    [user@host ~]# provisioner set_eosupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/" build_2382
+    [user@host ~]# provisioner set_swupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/" build_2382
     ```
     **Verify the repo is set correctly**:  
     ```
-    [user@host ~]# salt-call pillar.get eos_release:update:repos
+    [user@host ~]# salt-call pillar.get release:update:repos
     local:
         ----------
         Cortx-1.0.0-11-rc6-interim:
@@ -54,7 +54,7 @@ Software update refers to just yum package update and doesn't consider or is sup
 1.  Trigger update  
     **Command**:  
     ```
-    [user@host ~]# provisioner eos_update --logstream rsyslog --loglevel INFO
+    [user@host ~]# provisioner sw_update --logstream rsyslog --loglevel INFO
     ```
 1.  Take snapshot of new rpms:  
     ```
