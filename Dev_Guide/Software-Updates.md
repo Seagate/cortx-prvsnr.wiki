@@ -14,7 +14,7 @@ Software update refers to just yum package update and doesn't consider or is sup
 1.  **Turn off** ***hctl* maintenance mode**
 1.  Run HA upgrade script:  
     ```
-    /opt/seagate/eos/hare/libexec/build-ees-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml /var/lib/hare/build-ees-ha-csm-args.yaml
+    /opt/seagate/cortx/hare/libexec/build-ees-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml /var/lib/hare/build-ees-ha-csm-args.yaml
     ```
 
 >**In case of any error**:
@@ -32,7 +32,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
 1.  Take snapshot of installed rpms:  
     ```
-    [user@host ~]# (rpm -qa|grep eos) |tee before_update.txt
+    [user@host ~]# (rpm -qa|grep cortx) |tee before_update.txt
     ```
 1.  Set update repo  
     **Command**:  
@@ -41,7 +41,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
     **Example**:  
     ```
-    [user@host ~]# provisioner set_swupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/" build_2382
+    [user@host ~]# provisioner set_swupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/last_successful/" build_2382
     ```
     **Verify the repo is set correctly**:  
     ```
@@ -49,7 +49,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     local:
         ----------
         Cortx-1.0.0-11-rc6-interim:
-            http://cortx-storage.colo.seagate.com/releases/eos/Cortx-1.0.0-11-rc6-interim/
+            http://cortx-storage.colo.seagate.com/releases/cortx/Cortx-1.0.0-11-rc6-interim/
     ```
 1.  Trigger update  
     **Command**:  
@@ -58,7 +58,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
 1.  Take snapshot of new rpms:  
     ```
-    [user@host ~]# (rpm -qa|grep eos) |tee after_update.txt
+    [user@host ~]# (rpm -qa|grep cortx) |tee after_update.txt
     ```
 1.  Check cluster status  
     ```
@@ -68,23 +68,23 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
     [user@host ~]# diff before_update.txt after_update.txt
     1a2
-    > eos-core-1.0.0-366_git65ca4ad0e_3.10.0_1062.el7.x86_64
+    > cortx-core-1.0.0-366_git65ca4ad0e_3.10.0_1062.el7.x86_64
     4c5
-    < eos-prvsnr-1.0.0-309_gitd4fabec_el7.x86_64
+    < cortx-prvsnr-1.0.0-309_gitd4fabec_el7.x86_64
     ---
-    > eos-hare-1.0.0-641_git3aa5c9d.el7.x86_64
+    > cortx-hare-1.0.0-641_git3aa5c9d.el7.x86_64
     7d7
-    < eos-s3server-1.0.0-865_git83c3bc2e_el7.x86_64
+    < cortx-s3server-1.0.0-865_git83c3bc2e_el7.x86_64
     9,10d8
-    < eos-s3iamcli-1.0.0-865_git83c3bc2e.noarch
-    < eos-hare-1.0.0-639_git3aa5c9d.el7.x86_64
+    < cortx-s3iamcli-1.0.0-865_git83c3bc2e.noarch
+    < cortx-hare-1.0.0-639_git3aa5c9d.el7.x86_64
     11a10,11
-    > eos-prvsnr-1.0.0-310_gitb0273ad_el7.x86_64
-    > eos-s3iamcli-1.0.0-869_git44b1198a.noarch
+    > cortx-prvsnr-1.0.0-310_gitb0273ad_el7.x86_64
+    > cortx-s3iamcli-1.0.0-869_git44b1198a.noarch
     15c15
-    < eos-core-1.0.0-364_git932e52fb4_3.10.0_1062.el7.x86_64
+    < cortx-core-1.0.0-364_git932e52fb4_3.10.0_1062.el7.x86_64
     ---
-    > eos-s3server-1.0.0-869_git44b1198a_el7.x86_64
+    > cortx-s3server-1.0.0-869_git44b1198a_el7.x86_64
     ```
 
 # Software Rollback
