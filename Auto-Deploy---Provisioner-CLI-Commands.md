@@ -61,12 +61,9 @@ Checklist:
 
 1.  Identify primary node and run below commands on primary node
 
-    1.  Clone provisioner repository  
-        ```
-        mkdir -p ~/projects;cd ~/projects  
-        yum install git -y  
-        git clone --branch release https://github.com/Seagate/cortx-prvsnr.git  
-        cd cortx-prvsnr  
+    1.  Install git using yum  
+        ```  
+        yum install git -y    
         ```  
 
     1.  Install provisioner api  
