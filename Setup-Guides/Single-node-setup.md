@@ -1,5 +1,5 @@
-1.  Install Provisioner CLI rpm (**cortx-prvsnr-cli**) from from the eos release repo:   
-$ `yum install -y http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/$(curl -s http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/last_successful/|grep eos-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
+1.  Install Provisioner CLI rpm (**cortx-prvsnr-cli**) from from the cortx release repo:   
+$ `yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/last_successful/$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/last_successful/|grep cortx-prvsnr-cli-1.0.0| sed 's/<\/*[^>]*>//g'|cut -d' ' -f1)`  
 
 1.  Modify contents of file `/root/.ssh/config` on primary node as suggested below:
 
@@ -33,7 +33,7 @@ $ `yum install -y http://cortx-storage.colo.seagate.com/releases/eos/integration
     * [ ]  Ensure volumes are created on storage and are available for multipath config
     * [ ]  Ensure SAS cabling is in place and functional
 
-1.  Prepare the EOS deployment configuration file: **cluster.sls**  
+1.  Prepare the CORTX deployment configuration file: **cluster.sls**  
     ```
     WIP:  
     1. Auto-update hostname in /opt/seagate/cortx/provisioner/pillar/components/cluster.sls 
@@ -95,7 +95,7 @@ $ `yum install -y http://cortx-storage.colo.seagate.com/releases/eos/integration
         
         **NOTE**: The reference template for single node can be seen at: `/opt/seagate/cortx/provisioner/pillar/components/samples/singlenode.cluster.sls`.  
 
-        A sample *cluster.sls* for single node EOS deployment might look like this: 
+        A sample *cluster.sls* for single node CORTX deployment might look like this: 
         ```
         cluster:
           type: single                           # single/ees/ecs
@@ -138,11 +138,11 @@ $ `yum install -y http://cortx-storage.colo.seagate.com/releases/eos/integration
         ```
         **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
 
-1.  Provide target build for EOS components  
+1.  Provide target build for CORTX components  
     By defualt the target build is last_successful, it is mentioned in the release.sls file as shown below:  
     ```  
     $ cat /opt/seagate/cortx/provisioner/pillar/components/release.sls  
-    eos_release:
+    cortx_release:
           target_build: integration/centos-7.7.1908/last_successful  
     ```  
     If you want to change the target build, update this file to provide the build of your choice against *target_build* field in this file  
