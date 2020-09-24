@@ -25,7 +25,7 @@ If you are in hurry consider following instructions at: [[QuickStart-Guide]]
 1.  Install Provisioner CLI rpm (cortx-prvsnr-cli) from the release repo on all nodes to be provisioned (This rpm is required to setup passwordless `ssh` communication across nodes. Can be neglected for single node setup):  
     ```    
     yum install -y yum-utils  
-    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/last_successful/"  
+    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/cortx/github/master/rhel-7.7.1908/last_successful/"  
     yum install -y cortx-prvsnr-cli --nogpgcheck
     rm -rf /etc/yum.repos.d/cortx-storage*
     ```  
@@ -48,10 +48,10 @@ If you are in hurry consider following instructions at: [[QuickStart-Guide]]
         IdentitiesOnly yes
     ```
     Copy `/root/.ssh/config` to other nodes
-1.  Install Provisioner rpm (cortx-prvsnr) from the eos release repo:  
+1.  Install Provisioner rpm (cortx-prvsnr) from the cortx release repo:  
     ```    
     yum install -y yum-utils  
-    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/last_successful/"  
+    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/cortx/github/master/rhel-7.7.1908/last_successful/"  
     yum install -y cortx-prvsnr --nogpgcheck
     rm -rf /etc/yum.repos.d/cortx-storage*
     ```  
@@ -60,8 +60,8 @@ If you are in hurry consider following instructions at: [[QuickStart-Guide]]
     $ `yum install -y salt-master salt-minion`  
 1.  Copy Salt config files:  
 ```
-$ cp /opt/seagate/eos-prvsnr/files/etc/salt/master /etc/salt/master
-$ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
+$ cp /opt/seagate/cortx/provisioner/files/etc/salt/master /etc/salt/master
+$ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
 ```
 1.  Setup minion_id  
     $ `vim /etc/salt/minion_id`  
@@ -119,7 +119,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`  
 
 1.  Identify and register list of storage SCSI devices with Provisioner (For HW node with attached storage enclosure):  
-    1.  Select device list for eosnode-1 (use command below to identify the nodes):  
+    1.  Select device list for srvnode-1 (use command below to identify the nodes):  
         $ `multipath -ll|grep mpath|sort -k2.2`  
         Sample:  
         ```
@@ -169,7 +169,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
           gateway_ip: 10.230.160.1              # Gateway IP of network
         ```  
         Update both sections for ees cluster
-    1.  Update **/opt/seagate/eos-prvsnr/pillar/components/cluster.sls**  
+    1.  Update **/opt/seagate/cortx/provisioner/pillar/components/cluster.sls**  
         ```
         cluster:  
             cluster_ip: 172.19.220.10         <------------ Update with static ip for public data network provided by infra team  
@@ -178,7 +178,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
             node_list:  
                 - srvnode-1  
                 - srvnode-2  
-            eosnode-1:  
+            srvnode-1:  
               hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
               is_primary: true  
               bmc:
@@ -203,7 +203,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
                       roaming_ip:               # Keep blank will be populated by provisioner  
                       gateway_ip: null         # Gateway IP of network, leave it default value
         ```  
-    1.  Update **/opt/seagate/eos-prvsnr/pillar/components/storage_enclosure.sls**  
+    1.  Update **/opt/seagate/cortx/provisioner/pillar/components/storage_enclosure.sls**  
         ```
         storage_enclosure:
           id: storage_node_1            # equivalent to fqdn for server node
@@ -219,7 +219,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
             user: manage          <-------- Controller access user
             secret: '!passwd'     <-------- Controller access secret
         ```
-    1.  Update **/opt/seagate/eos-prvsnr/pillar/components/release.sls**  
+    1.  Update **/opt/seagate/cortx/provisioner/pillar/components/release.sls**  
     1.  Update pillar data  
         `salt "*" saltutil.refresh_pillar`
 
@@ -260,7 +260,7 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
 1. Setup IO path components
     1. Setup Lustre Client  
     $ `salt '*' state.apply components.misc_pkgs.lustre`  
-    1. Setup EOS Core  
+    1. Setup CORTX Core  
     $ `salt '*' state.apply components.motr`  
     1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
@@ -283,4 +283,4 @@ $ cp /opt/seagate/eos-prvsnr/files/etc/salt/minion /etc/salt/minion
     $ `salt '*' state.apply components.post_setup`  
 
 
-The setup is now ready. To validate the setup please refer to [Sanity Tests](http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Dev_Guide/Sanity-Testing) page.
+The setup is now ready.
