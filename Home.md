@@ -5,7 +5,7 @@ The purpose of this repository is to provide a provisioning framework for CORTX 
 The objective shall be to
 *  Provision an environment (Dev, QA, Lab, Production) with minimal user intervention
 *  To maintain modularity/granularity of stages in Provisioning, so as to help enhancements, maintainability, and training with minimal collateral impacts
-*  To act as a single source of truth, reducing the confusion of resource references (which is why the reliance would be on Readme.md and GitLab Wiki docs)
+*  To act as a single source of truth, reducing the confusion of resource references (which is why the reliance would be on Readme.md and Github Wiki docs)
 
 # Setup Guides
 *  [Deployment on HW: auto deploy](Deployment-on-HW_Auto-Deploy)
