@@ -80,21 +80,43 @@ Checklist:
         $ provisioner --version
         ```
     
-    1.  Copy config.ini file to some location:   
+    1.  Create config.ini file to some location:   
         E.g. `~`  
-        ```
-        cp ~/projects/cortx-prvsnr/pillar/components/samples/generic_config.ini ~/config.ini
-        ```
-        Update storage type in ~/config.ini
-        ```
-          [storage_enclosure] 
-          type=5U84
-        ```
-        Update required details in `~/config.ini`  
         ```
         vi ~/config.ini
         ```
-        **Optional input** : `primary_data_ip , secondary_data_ip` remaining data from config.ini is mandatory.
+        Update required details in `~/config.ini` use sample config.ini 
+        ```
+        vi ~/config.ini
+        ```
+        Sample config.ini
+        ```
+        [cluster]
+        cluster_ip=172.19.222.12
+        mgmt_vip=10.237.65.63
+
+        [storage_enclosure]
+        type=5U84
+        controller.primary_mc.ip=10.237.66.68
+        controller.secondary_mc.ip=10.237.65.123
+        controller.user=manage
+        controller.secret='!manage'
+
+        [srvnode-1]
+        hostname=iu12-r22.pun.seagate.com
+        network.data_nw.public_ip_addr=172.19.22.12
+        network.data_nw.iface=enp24s0f0, enp24s0f1
+        bmc.user=ADMIN
+        bmc.secret='ADMIN1'
+
+        [srvnode-2]
+        hostname=iu10-r22.pun.seagate.com
+        network.data_nw.public_ip_addr=172.19.22.10
+        network.data_nw.iface=enp24s0f0, enp24s0f1
+        bmc.secret='ADMIN1'
+        bmc.user=ADMIN
+        ```
+        **Optional input** : `public_ip_addr ` remaining data from config.ini is mandatory.
 
     1.  Run auto_deploy provisioner cli command
         ```
