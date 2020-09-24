@@ -115,8 +115,8 @@ Before running the commands, please take a look at the known issues:
    - Deploy Cortx manually **(manual)**:  
      Follow [This guide to Deploy Cortx manually](Manual-Setup) using old steps 
 
-# Teardown EOS  
-  Follow [this guide](Teardown-Guide) to teardown EOS components.  
+# Teardown CORTX  
+  Follow [this guide](Teardown-Guide) to teardown CORTX components.  
 
 # Cortx Setup on Virtual Machines
   Follow [this guide to setup Cortx on dual node VM](Cortx-setup-on-VM)
