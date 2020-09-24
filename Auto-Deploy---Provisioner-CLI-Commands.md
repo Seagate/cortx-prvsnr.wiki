@@ -1,4 +1,4 @@
-# Auto Deploy - Provisioner CLI Commands
+# Auto Deploy - Provisioner CLI Commands for HW
 
 `auto_deploy` CLI command will setup Salt ,Provisioner and deploy all components on both nodes.
 Salt configuration will have multi-master support to recover/replace a node, if failed. 
