@@ -80,7 +80,7 @@ Checklist:
         pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python 
         ``` 
 
-    1.  Verify provisioner version (0.26.0 and above)
+    1.  Verify provisioner version (0.36.0 and above)
         ```
         $ provisioner --version
         ```
