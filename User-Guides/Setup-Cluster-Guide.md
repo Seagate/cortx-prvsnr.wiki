@@ -69,10 +69,17 @@ Checklist:
         cd cortx-prvsnr  
         ```  
 
-    1.  Install provisioner api  
+    1.  Install provisioner api 
+        For latest main branch:
         ```
         yum install -y python3 
         pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python 
+        ```  
+
+        For latest cortx-1.0 branch:
+        ```
+        yum install -y python3 
+        pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python 
         ```  
 
     1.  Verify provisioner version (0.26.0 and above)
