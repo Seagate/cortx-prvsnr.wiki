@@ -54,7 +54,7 @@ Software update refers to just yum package update and doesn't consider or is sup
 1.  Trigger update  
     **Command**:  
     ```
-    [user@host ~]# provisioner sw_update --logstream rsyslog --loglevel INFO
+    [user@host ~]# provisioner sw_update 
     ```
 1.  Take snapshot of new rpms:  
     ```
