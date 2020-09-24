@@ -1,9 +1,9 @@
 ## Setup Cortx on single node setup (VM)  
 
-**NOTE:** These steps for deploying eos stack on single node VM without HA
+**NOTE:** These steps for deploying cortx stack on single node VM without HA
 1. Ensure below Prerequisites are met.
 	* Ensure that `hostname -f` returns **long hostname** (FQDN) e.g. ssc-vm-XXXX.colo.seagate.com & **NOT** ssc-vm-XXXX  
-    Use `hostnamectl set-hostname <fqdn>` command to change it. Check is incorporated to `eos-install-prereqs.sh`
+    Use `hostnamectl set-hostname <fqdn>` command to change it. Check is incorporated to `cortx-prereqs.sh`
 	* Ensure that VMs have four interfaces with ip assinged 
 	Ex: lo, eth0, eth1 and eth2
 	* Run cortx-prereqs script   
@@ -12,17 +12,17 @@
       chmod a+x cortx-prereqs.sh
       ./cortx-prereqs.sh --disable-sub-mgr
     ```  
-1. Install Provisioner CLI rpm (**cortx/provisioner-cli**) from from the eos release repo :
-    Packages are available here: http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908  
+1. Install Provisioner CLI rpm (**cortx/provisioner-cli**) from from the cortx release repo :
+    Packages are available here: http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908  
     select the build# directory from this link.  
     **Note**: packages can update in the middle of manual provisioning leading to different packages installed on cluster nodes. Consider numbered builds as possible option.
 
     **NOTE**: Following command will install latest cortx-prvsnr-cli rpm:  
     ```
-    BUILD_NUMBER=$(curl -s http://cortx-storage.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
+    BUILD_NUMBER=$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
 
     yum install -y yum-utils  
-    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod/"  
+    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod/"  
     yum install -y cortx-prvsnr-cli --nogpgcheck
     rm -rf /etc/yum.repos.d/cortx-storage*
     yum clean all
@@ -35,8 +35,8 @@
       $ `sh /opt/seagate/cortx/provisioner/cli/setup-provisioner [--salt-master=<fqdn of node>] -S <URL to latest build>`  
     E.g. to install build **latest** run:  
       ```
-      BUILD_NUMBER=$(curl -s http://cortx-storage.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
-      sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S http://cortx-storage.colo.seagate.com/releases/eos/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod  
+      BUILD_NUMBER=$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
+      sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod  
       ```
   **Use below command until the changes pushed.**   
   $ `sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S --salt-master=ssc-vm-xxxx.colo.seagate.com --repo-src=gitlab VM-fixes`   
@@ -108,11 +108,11 @@
 1.  Prepare the release file: **release.sls**
 	`/opt/seagate/cortx/provisioner/pillar/components/release.sls`
 	```
-	eos_release:
+	cortx_release:
     target_build: VM-fixes         <---------- If require change this target_build to custom build 
-				ex: http://cortx-storage.colo.seagate.com/releases/eos/integration/centos-7.7.1908/1791/
+				ex: http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/1791/
     update:
-        base_dir: /opt/seagate/eos/updates
+        base_dir: /opt/seagate/cortx/updates
         repos: {}  # dictionary with (release, source) pairs,
                    # source should be either an url (starts with 'http://' or 'https://')
                    # or one of special values: 'dir', 'iso'
@@ -125,7 +125,7 @@
       [root@<hostname_node_1> components]# 
       ```
     - Run deploy  
-    if you want install full eos-stack use below command   
+    if you want install full cortx-stack use below command   
     $ `sh /opt/seagate/cortx/provisioner/cli/src/deploy-vm -S`   
     if you want install io-states only then use below command   
     $ `sh /opt/seagate/cortx/provisioner/cli/src/deploy-vm -S –system-states --prereq-states --iopath-states`      
