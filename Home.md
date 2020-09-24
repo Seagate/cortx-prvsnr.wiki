@@ -28,7 +28,6 @@ The objective shall be to
 
 # Known issues
 * [setup-provisioner](setup-provisioner)
-* [deploy-eos](deploy-eos)
 
 # Miscellaneous Guides
 * [Vagrant Setup](Vagrant-Setup)
