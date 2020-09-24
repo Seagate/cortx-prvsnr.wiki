@@ -133,7 +133,7 @@ https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
     **Run auto-deploy.**  
     e.g. for seconday node as **<FQDN_node_2>**, password seagate, cluster ip 172.19.222.27, mgmt vip 10.230.215.45, public network interface name as enp216s0f0, private network interface name enp216sof1, ip address of public network interface (enp216s0f0) is 172.19.22.27, ip address of public network interface (enp216s0f1) as 172.19.22.28, IP addresses of controller A & B as 10.230.10.2, 10.230.10.3 respectively, controller user name as 'manage' and password as '!manage' run following command to install CORTX build no 1846.  
 
-    $ `auto-deploy -s **<FQDN_node_1>** -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'Seagate123$' --b1 ADMIN --m1 ADSEFGRE --b2 ADMIN --m2 HYEQLPIZ -t http://cortx-storage.mero.colo.seagate.com/releases/eos/github/master/rhel-7.7.1908/2628/prod/`    
+    $ `auto-deploy -s **<FQDN_node_1>** -p 'seagate' -C 172.19.222.27 -V 10.230.215.45 -n enp216s0f0 -N enp216s0f1 -i 172.19.22.27 -I 172.19.22.28 -A 10.230.10.2 -B 10.230.10.3 -U manage -P 'Seagate123$' --b1 ADMIN --m1 ADSEFGRE --b2 ADMIN --m2 HYEQLPIZ -t http://cortx-storage.mero.colo.seagate.com/releases/cortx/github/master/rhel-7.7.1908/2628/prod/`    
 
     **Note:** As BMC credentials for PUNE systems are different, you need use optional parameter for password (--m1,--m2). See auto-deploy-cortx help.
 
@@ -164,7 +164,7 @@ https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
 1.  Check cortx cluster status in detail with all the services listed using `pcs status`    
     ```
     $ pcs status
-    Cluster name: eos_cluster
+    Cluster name: cortx_cluster
     Stack: corosync
     Current DC: **<FQDN_node_1>** (version 1.1.20-5.el7-3c4c782f70) - partition with quorum
     Last updated: Mon Mar 16 15:09:59 2020
