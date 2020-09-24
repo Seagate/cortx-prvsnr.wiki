@@ -119,9 +119,9 @@ Checklist:
         ```
         provisioner auto_deploy srvnode-1:hostname-of-node1 srvnode-2:hostname-of-node2 \
         --console-formatter full --logfile --logfile-filename ./setup.log  --source rpm \
-        --url-cortx http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/cortx_iso/ \
+        --url-cortx http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/ \
         --url-cortx-deps http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/3rd_party/  \
-        --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/cortx_iso/' \
+        --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/' \
         --config-path ~/config.ini  
         ```
 
@@ -129,9 +129,9 @@ Checklist:
         ```
         provisioner auto_deploy srvnode-1:iu12-r22.pun.seagate.com srvnode-2:iu10-r22.pun.seagate.com \
         --console-formatter full --logfile --logfile-filename ./setup.log  --source rpm \
-        --url-cortx http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/cortx_iso/ \
+        --url-cortx http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/ \
         --url-cortx-deps http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/3rd_party/  \
-        --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/cortx_iso/' \
+        --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/' \
         --config-path ~/config.ini
         ```
 
