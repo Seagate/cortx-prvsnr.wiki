@@ -111,7 +111,7 @@ Provisioner has grouped up following components states:
 
     ```
     $ cat /opt/seagate/cortx/provisioner/pillar/components/release.sls | grep target_build
-    target_build: http://cortx-storage.colo.seagate.com/releases/eos/github/release/prod/  
+    target_build: http://cortx-storage.colo.seagate.com/releases/cortx/github/release/prod/  
     ```  
 
   - Ensure all pre requisites services are up and running:  
