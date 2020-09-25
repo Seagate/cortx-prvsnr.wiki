@@ -74,7 +74,7 @@ Checklist:
     1.  Install provisioner api  
         Ensure Python3.6 is installed  
         ```  
-        yum install -y python3
+        yum install -y python3 git
         ```
 
         For latest **main** branch:  
