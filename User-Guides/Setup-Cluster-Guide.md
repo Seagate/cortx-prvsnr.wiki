@@ -206,7 +206,7 @@ Checklist:
         ~~`provisioner pillar_set storage_enclosure/controller/user \"CONTROLLER_USERNAME\"`~~  
         
     1.  Run deploy command to deploy cortx software stack:  
-      `/opt/seagate/cortx/provisioner/cli/src/deploy -v`
+      `/opt/seagate/cortx/provisioner/cli/deploy -v`
 
 
 ## Known issues:  
