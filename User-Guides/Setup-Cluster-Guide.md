@@ -141,12 +141,11 @@ Checklist:
         1.  [**Recommended**] --target-build: Specify build to use for setup. Default is last_successful. 
             E.g.: 
             ```
-            provisioner setup_cluster --console-formatter full \  
-              --logfile --logfile-filename ./setup.log \  
-              --source local --local-repo ~/projects/cortx-prvsnr \  
+            provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
               --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
               --config-path ~/config.ini --ha \  
-              --target-build 'http://<CI-Server>/releases/cortx/github/integration-custom-ci/release/custom-build-88/'
+              --iso-cortx <path to cortx-1.0 ISO> \
+              --iso-cortx-deps <path to cortx-prereq ISO>
             ```
 
         1.  --update: Update current configuration. 
