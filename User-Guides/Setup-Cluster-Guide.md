@@ -86,13 +86,44 @@ Checklist:
         ```
     
     1.  Copy config.ini file to some location:   
-        E.g. `~`  
-        ```
-        cp ~/projects/cortx-prvsnr/pillar/components/samples/generic_config.ini ~/config.ini
-        ```
-        Update required details in `~/config.ini`  
+        
+        Create a INI file `~/config.ini` as below  
         ```
         vi ~/config.ini
+        ```
+        Contents:  
+        ```
+        [cluster]
+        cluster_ip=172.19.10.10
+        mgmt_vip=10.10.10.11
+
+        [storage_enclosure]
+        type=RBOD
+        controller.primary_mc.ip=10.0.0.1
+        controller.secondary_mc.ip=10.0.0.2
+        controller.user=manage
+        controller.secret='!manage'
+
+        [srvnode-1]
+        hostname=srvnodes-1.localhost
+        network.data_nw.public_ip_addr=172.19.0.21
+        network.data_nw.iface=enp175s0f0, enp175s0f1
+        bmc.user=ADMIN
+        bmc.secret='adminBMC!'
+
+        [srvnode-2]
+        hostname=srvnodes-2.localhost
+        network.data_nw.public_ip_addr=172.19.0.21
+        network.data_nw.iface=enp175s0f0, enp175s0f1
+        bmc.secret='adminBMC!'
+        bmc.user=ADMIN
+
+        [srvnode-3]
+        hostname=srvnodes-3.localhost
+        network.data_nw.public_ip_addr=172.19.0.22
+        network.data_nw.iface=enp175s0f0, enp175s0f1
+        bmc.secret='adminBMC!'
+        bmc.user=ADMIN
         ```
         **Optional input** : `primary_data_ip , secondary_data_ip` remaining data from config.ini is mandatory.
 
