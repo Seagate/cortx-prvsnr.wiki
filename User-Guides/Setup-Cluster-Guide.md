@@ -22,8 +22,15 @@ Checklist:
 # Steps: Setup Cluster:  
 
 1.  Run eos-install-prereqs script on both nodes
+    For **main** branch  
+    ```
+    curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/main/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr
+    ```
 
-    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/main/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
+    For **cortx-1.0** branch  
+    ```
+    curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr
+    ```
 
 1.  If deploying on a HW setup with mellanox cards, check if the drivers are installed:  
     ```
