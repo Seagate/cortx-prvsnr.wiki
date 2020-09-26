@@ -11,7 +11,7 @@ $ `csm_test -f /opt/seagate/cortx/csm/test/test_data/args.yaml -t /opt/seagate/c
 
 ### SSPL Sanity Testing
   
-$ `echo "state=active" > /var/cortx/sspl/data/state.txt && PID=$(/sbin/pidof -s /usr/bin/sspl_ll_d) && kill -s SIGHUP $PID && sh /opt/seagate/cortx/sspl/sspl_test/run_tests.sh`    
+$ sh /opt/seagate/cortx/sspl/sspl_test/run_tests.sh    
   
 
 ### S3 Sanity Testing  
