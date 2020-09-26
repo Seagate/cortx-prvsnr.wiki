@@ -136,9 +136,8 @@ Checklist:
 
     1.  Run setup_cluster provisioner cli command
         ```
-        provisioner setup_cluster --console-formatter full \  
+        provisioner setup_cluster --console-formatter human \  
           --logfile --logfile-filename ./setup.log \  
-          --source local --local-repo ~/projects/cortx-prvsnr \  
           --srvnode1 <fqdn1/hostname> --srvnode2 <fqdn2/hostname> \  
           --config-path ~/config.ini --ha  
         ```
