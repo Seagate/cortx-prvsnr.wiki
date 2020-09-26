@@ -21,7 +21,7 @@ Checklist:
 
 # Steps: Setup Cluster:  
 
-1.  Run eos-install-prereqs script on both nodes  
+1.  Run **cortx-prereqs** script on both nodes  
     For **main** branch  
     ```
     curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/main/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr
