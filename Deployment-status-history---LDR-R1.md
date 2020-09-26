@@ -10,8 +10,8 @@
     Issues faced:  
      1. [EOS-13687](https://jts.seagate.com/browse/EOS-13687) Logrotate component failure during deployment  
         Update: **Fixed**   
-     2. cortx-ha failed at init stage.  
-        Root Cause: An HA fix related to failback needed reloading consul in ha_init. This was tested using RPM and things worked fine. However we did not test with clean deployment. In a clean deployment we discovered that ha_init happens first and then consul is installed, hence reloading consul failed during ha_init. Fix is to check if consul is installed or not before reloading consul in ha_init.  
+     2. cortx-ha failed at init stage.   
+        Root Cause: An HA fix related to failback needed reloading consul in ha_init. This was tested using RPM and things worked fine. However we did not test with clean deployment. In a clean deployment we discovered that ha_init happens first and then consul is installed, hence reloading consul failed during ha_init. Fix is to check if consul is installed or not before reloading consul in ha_init.   
         Update: **Fixed in build #104**  
 
 ## Date: Sept 26 2020  
