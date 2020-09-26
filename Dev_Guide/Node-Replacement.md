@@ -8,7 +8,7 @@
 1.  Power-up the replacement node
 1.  Install OS on the replacement node
 1.  Assign a root password to the new node
-1.  Execute script `cortx-prereqs.sh` on the replacement node to install the required drivers
+1.  Execute script `cortx-prereqs.sh` on the replacement node to install the required drivers  
     E.g. `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
 1.  copy key to replacement node from healthy node:
     ```
