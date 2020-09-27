@@ -22,8 +22,7 @@
 
    Deployment failed on sm26/27-r19  
    Issues:  
-    1. iostack-ha failed with "Non unique IP provided" 
-       **EOS-13695**
+    1. [EOS-13695](https://jts.seagate.com/browse/EOS-13695)iostack-ha failed with "Non unique IP provided" 
        The patch for "support different interfaces on the nodes" introduced the regression in CDF update code, so that interface names would become like "enp179s0f1:enp179s0f1" instead of "enp179s0f1:c1" or "enp179s0f1:c2".
 
        Solution: fix the code in the sed expression.
