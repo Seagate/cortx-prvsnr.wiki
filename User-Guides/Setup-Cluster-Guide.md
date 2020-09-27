@@ -77,12 +77,20 @@ Checklist:
         yum install -y python3 git
         ```
 
-        For latest **main** branch:  
+        **For M5 testing**:
+        ```
+        mkdir -p /root/projects
+        git clone --branch pre-cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git
+        cd cortx-prvsnr
+        pip install -U /root/projects/cortx-prvsnr/api/python
+        ```
+
+        ~~For latest **main** branch:~~  
         ```
         pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python 
         ```  
 
-        For latest **cortx-1.0** branch:  
+        ~~For latest **cortx-1.0** branch:~~  
         ```
         pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python 
         ```  
@@ -150,9 +158,16 @@ Checklist:
             provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
               --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
               --config-path ~/config.ini --ha \  
-              --iso-cortx <path to cortx-1.0 ISO> \
-              --iso-cortx-deps <path to cortx-prereq ISO>
+              --target-build http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/custom-build-<#>/
             ```
+
+            
+            ~~`provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
+              --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+              --config-path ~/config.ini --ha \  
+              --iso-cortx <path to cortx-1.0 ISO> \
+              --iso-cortx-deps <path to cortx-prereq ISO>`~~ 
+
 
         1.  --update: Update current configuration. 
 
