@@ -1,4 +1,4 @@
-# Replace Secondary Node
+# Replace Node
 1.  Recover cluster on live node (**srvnode-1**) to enable a healthy fail-over, in case it has not already happened:  
     ```
     pcs resouce cleanup --all
@@ -14,11 +14,18 @@
     ```
     scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
     ```
-1.  On successful reboot after above step, bootstrap provisiner  
+1.  **Replacing secondary node**  
+    On successful reboot after above step, bootstrap provisiner  
     ```
     provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
+    ```  
+    **OR**  
+    **Replacing primary node**  
+    On successful reboot after above step, bootstrap provisiner  
     ```
-1.  Test success of bootstrap from srvnode-1 (live node):  
+    provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
+    ```  
+1.  Test success of bootstrap from live node:  
     ```
     salt '*' test.ping
     ```
