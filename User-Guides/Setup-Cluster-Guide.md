@@ -79,7 +79,7 @@ Checklist:
 
         **For M5 testing**:
         ```
-        mkdir -p /root/projects
+        mkdir -p /root/projects; cd /root/projects
         git clone --branch pre-cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git; cd cortx-prvsnr
         pip3 install -U ./api/python
         ```
