@@ -48,6 +48,10 @@
     pcs status
     ```
 
+## Consider Cleaning-up  
+Reset replacement node flag, if everything looks ok:  
+`provisioner pillar_set cluster/replace_node/minion_id \"\"`  
+
 # Cases To Be Considered
 *  The data integrity has to be ensured  
 *  It has to be ensures that the HA cluster has failed over and all the services are healthy after fail-over  
