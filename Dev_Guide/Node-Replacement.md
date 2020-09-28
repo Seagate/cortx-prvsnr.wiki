@@ -29,7 +29,7 @@
     ```
     salt '*' test.ping
     ```
-1.  From healthy node (srvnode-1), execute `deploy-replacement` script (srvnode-2).
+1.  From healthy node (srvnode-1), execute `deploy-replacement` script (srvnode-2).  
     **Healthy node**: srvnode-1  
     **Replaced node**: srvnode-2  
     ```
