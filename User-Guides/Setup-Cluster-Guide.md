@@ -151,6 +151,7 @@ Checklist:
             E.g.: 
             ```
             provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
+              --source local --local-repo ~/projects/cortx-prvsnr \
               --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
               --config-path ~/config.ini --ha \  
               --target-build http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/custom-build-<#>/
