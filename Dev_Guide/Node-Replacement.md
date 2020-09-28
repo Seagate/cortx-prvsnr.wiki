@@ -30,24 +30,40 @@
     salt '*' test.ping
     ```
 1.  From healthy node (srvnode-1), execute `deploy-replacement` script (srvnode-2).
+    **Healthy node**: srvnode-1  
+    **Replaced node**: srvnode-2  
     ```
     /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
+    ```  
+    **OR**  
+    **Healthy node**: srvnode-2  
+    **Replaced node**: srvnode-1  
     ```
-    This would be **stage one**, which would cover:
+    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-1
+    ```  
+    This would be **stage one**, which would cover:  
     1.  Setup multipath on replacement node from srvnode-1 (live node) 
         ```
-        salt srvnode-2 state.apply components.system.storage.multipath.prepare
-        salt srvnode-2 state.apply components.system.storage.multipath.install
-        salt srvnode-2 state.apply components.system.storage.multipath.config
+        salt srvnode-2/1 state.apply components.system.storage.multipath.prepare
+        salt srvnode-2/1 state.apply components.system.storage.multipath.install
+        salt srvnode-2/1 state.apply components.system.storage.multipath.config
         ```
     1.  Reboot the replacement node (srvnode-2):
         ```
-        salt srvnode-2 system.reboot
+        salt srvnode-2/1 system.reboot
         ```
-1.  Again from healthy node (srvnode-1), execute `deploy-replacement` script for replacement node (srvnode-2).
+1.  Again from healthy node, execute `deploy-replacement` script for replacement node.  
+    **Healthy node**: srvnode-1  
+    **Replaced node**: srvnode-2  
     ```
     /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
-    ```
+    ```  
+    **OR**  
+    **Healthy node**: srvnode-2  
+    **Replaced node**: srvnode-1  
+    ```  
+    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-1
+    ```  
     This would be **stage two**, which would cover the rest of the process  
 1.  Wait for process to complete
 1.  Once the process is complete check the HA status and ensure all services are started on respective nodes:
