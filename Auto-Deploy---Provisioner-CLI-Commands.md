@@ -65,6 +65,11 @@ Checklist:
         ```  
         yum install git -y    
         ```  
+    1. Clone provisioner repository
+        ```
+        mkdir -p ~/projects;cd ~/projects  
+        git clone --branch release https://github.com/Seagate/cortx-prvsnr.git  
+        cd cortx-prvsnr  
 
     1.  Install provisioner api  
         ```
@@ -125,26 +130,19 @@ Checklist:
 
     1.  Run auto_deploy provisioner cli command
         ```
-        provisioner auto_deploy srvnode-1:hostname-of-node1 srvnode-2:hostname-of-node2 \
-        --console-formatter full --logfile --logfile-filename ./setup.log  --source rpm \
-        --url-cortx http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/ \
-        --url-cortx-deps http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/3rd_party/  \
-        --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/' \
-        --config-path ~/config.ini  
+        provisioner auto_deploy --console-formatter full --logfile --logfile-filename ./setup.log \ 
+        --source local --local-repo ~/projects/cortx-prvsnr srvnode-1:<fqdn:primary_hostname> srvnode-2:<fqdn:secondary_hostname> \
+        --config-path ~/config.ini --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
         ```
 
         Example:
         ```
-        provisioner auto_deploy srvnode-1:iu12-r22.pun.seagate.com srvnode-2:iu10-r22.pun.seagate.com \
-        --console-formatter full --logfile --logfile-filename ./setup.log  --source rpm \
-        --url-cortx http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/ \
-        --url-cortx-deps http://cortx-storage.colo.seagate.com/releases/cortx_builds/2896/3rd_party/  \
-        --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/' \
-        --config-path ~/config.ini
+        provisioner auto_deploy --console-formatter full --logfile --logfile-filename ./setup.log \ 
+        --source local --local-repo ~/projects/cortx-prvsnr srvnode-1:iu12-r22.pun.seagate.com srvnode-2:iu10-r22.pun.seagate.com \
+        --config-path ~/config.ini --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
         ```
 
     **NOTE:** This command will ask for nodes password during initial cluster setup.
-              Also you need link's to 3rd_party and cortx mounted ISO
 
     1.  Once auto_deploy command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
         ```
