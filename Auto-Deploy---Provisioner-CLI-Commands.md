@@ -20,7 +20,7 @@ Checklist:
 
 1.  Run cortx-prereqs script on both nodes
 
-    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APVYY2MPH7JJKSOU6RSSYCK7INI6U -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
+    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
 
 1.  If deploying on a HW setup with mellanox cards, check if the drivers are installed:  
     ```
