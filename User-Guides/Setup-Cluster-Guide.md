@@ -82,7 +82,7 @@ Checklist:
         mkdir -p /root/projects
         git clone --branch pre-cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git
         cd cortx-prvsnr
-        pip install -U /root/projects/cortx-prvsnr/api/python
+        pip3 install -U /root/projects/cortx-prvsnr/api/python
         ```
 
         ~~For latest **main** branch:~~  
