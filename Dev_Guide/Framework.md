@@ -167,7 +167,7 @@ support_bundle:
 ```
 
 ## setup.yaml File Sections Explained
-* **The root node (<component>)**: is the name of the component. This has to be same as the name mentioned in `/opt/seagate/cortx/<component>/conf/setup.yaml`.  
+* **The root node (\<component\>)**: is the name of the component. This has to be same as the name mentioned in `/opt/seagate/cortx/<component>/conf/setup.yaml`.  
 * **Sub-sections** for <**component**> root node:  
     * **post_install**:  This section is called after the component rpm is installed from config .sls  
         **script**:  Script to be executed provided by component pertaining to this section  
@@ -191,3 +191,5 @@ support_bundle:
         **args**:  A list of arguments (in yaml format) for the script mentioned against **script**  
 
 **support_bundle**: This is a special section used by [cortx-manager](https://github.com/Seagate/cortx-manager) to locate the script provided by the component for generating component specific support_bundle  
+
+**NOTE**: Any section left blank in `setup.yaml` would be neglected. `refresh_config` as of the time of writing is only called in `deploy_replacement` script on request by the components.  
