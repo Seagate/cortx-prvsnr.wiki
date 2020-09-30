@@ -8,15 +8,15 @@ These are disabled by default by the Provisioner.
 #### Enable Ports:
 However, if the user wishes to open these ports for their requirement, as a workaround, the below commands can be executed on run-time.
 ```
-sudo salt '*' firewall-cmd --zone=public-data-zone --add-port=80/tcp
-sudo salt '*' firewall-cmd --zone=public-data-zone --add-port=9080/tcp
+sudo salt '*' cmd.run "firewall-cmd --zone=public-data-zone --add-port=80/tcp"
+sudo salt '*' cmd.run "firewall-cmd --zone=public-data-zone --add-port=9080/tcp"
 ```  
 
 #### Disable Ports:
 In order to disable the ports without rebooting, the following CLI commands can be executed:  
 ```
-sudo salt '*' firewall-cmd --zone=public-data-zone --remove-port=80/tcp
-sudo salt '*' firewall-cmd --zone=public-data-zone --remove-port=9080/tcp
+sudo salt '*' cmd.run "firewall-cmd --zone=public-data-zone --remove-port=80/tcp"
+sudo salt '*' cmd.run "firewall-cmd --zone=public-data-zone --remove-port=9080/tcp"
 ```
 
 **Note:**  
