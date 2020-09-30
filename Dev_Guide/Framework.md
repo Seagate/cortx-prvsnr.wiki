@@ -74,22 +74,29 @@ As of writing the components directory looks like:
 
 Each component/sub-component directory should consist of:  
 A sls (Salt state) file or directory with collection of state files each addressing execution steps in entirety (attempting to following single responsibility principle).
-*  **init**: Represents highstate of the component module and defines the execution sequence of the state files..  
+
+*  **init**: Represents highstate of the component module and defines the execution sequence of the state files.
+
 *  **prepare**: This is a preparatory step that sets up the platform before initiating the setup. It shall consist of tasks such as
-Package repo setup
-Ensuring any stray files/configs are cleaned, if essential
-Updating cache for package repositories
-Temporary supporting/dependency service stoppages, if need be  
-*  **install**: Installation of component and its requisite packages. It is expected that the component package to include all the required dependencies. However, in absence of component package's ability to have all requisites installed, provisioner would address such installation from this file/directory.  
-Packages types to be installed include:  
-  *  RPM/DEB
-  *  PIP
-  *  Custom build requirements from source tar  
-*  **config**: Any configurations required for base (factory/field) setup of the component shall be covered in this file/directory. In ideal world, this would be a simple call to component provided ***init*** file. This state file should also allow for correcting any deviations caused by user over-rides.  
-This would consist of:  
-  *  Copying configuration files to target directories
-  *  Modifying the config to suit the target node environment
-  *  Execute initialization and configuration scripts  
+   * Package repo setup
+   * Ensuring any stray files/configs are cleaned, if essential
+   * Updating cache for package repositories
+   * Temporary supporting/dependency service stoppages, if need be
+
+*  **install**: Installation of component and its requisite packages. It is expected that the component package to include all the required dependencies. However, in absence of component package's ability to have all requisites installed, provisioner would address such installation from this file/directory.
+
+   Packages types to be installed include:
+   *  RPM/DEB
+   *  PIP
+   *  Custom build requirements from source tar
+
+*  **config**: Any configurations required for base (factory/field) setup of the component shall be covered in this file/directory. In ideal world, this would be a simple call to component provided ***init*** file. This state file should also allow for correcting any deviations caused by user over-rides.
+
+   This would consist of:
+   *  Copying configuration files to target directories
+   *  Modifying the config to suit the target node environment
+   *  Execute initialization and configuration scripts
+
 *  **start**: Start component services
 *  **stop**: Stop component services
 *  **housekeeping**: Any expected clean-up activities for junk files created during setup and if required, during operation phase.  
