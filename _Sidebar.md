@@ -10,12 +10,14 @@
     *  [Node-Replacement](Node-Replacement)  
     *  [Prov_Packages](Prov_Packages)  
     *  [Release-Process](Release-Process)  
+    *  [SaltStack-Setup](SaltStack-Setup)  
     *  [Sanity-Testing](Sanity-Testing)  
     *  [Software-Updates](Software-Updates)  
     *  [Steps-to-Debug-Mero](Steps-to-Debug-Mero)    
 *  Known-issues  
     *  [Deploy-Stack](Deploy-Stack)  
     *  [setup-provisioner](setup-provisioner)  
+    *  [Known-Issues-for-VM-Deployment](Known-Issues-for-VM-Deployment)  
 *  Miscellaneous-Guides  
     *  [HW-Setup_Storage-Enclosure](HW-Setup_Storage-Enclosure)  
     *  [Vagrant-Setup](Vagrant-Setup)  
@@ -29,6 +31,7 @@
     *  [Deployment-on-VM_Auto-Deploy](Deployment-on-VM_Auto-Deploy)  
     *  [Manual-Setup](Manual-Setup)  
     *  [Prerequisites](Prerequisites)  
+    *  [Provisioner-Configured-Ports-In-System-Firewall](Provisioner-Configured-Ports-In-System-Firewall)  
     *  [QuickStart-Guide](QuickStart-Guide)  
     *  [ReImage-LCO-System](ReImage-LCO-System)  
     *  [ReImage-Pune-System](ReImage-Pune-System)  
@@ -37,6 +40,7 @@
     *  [Teardown-Guide](Teardown-Guide)  
 *  [Sprints-planning-and-exit-info](Sprints-planning-and-exit-info)  
 *  User-Guides  
+    *  [Auto-Deploy-Provisioner-CLI-Commands](Auto-Deploy-Provisioner-CLI-Commands)  
     *  [Client-Setup](Client-Setup)
     *  [Setup-Cluster-Guide](Setup-Cluster-Guide)
     *  [User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware](User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware)  

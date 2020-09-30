@@ -4,7 +4,7 @@
 1. Set static IPS for IP over SES to each controller and Apply.
 ![Inband-2](uploads/ba4f031787fcd57eb12910cfad6d4795/Inband-2.png)
 
-1. Ensure that the In-Band SES checkbox is **checked**
+1. Ensure that the In-Band SES checkbox is **unchecked**
 ![](uploads/ba4f031787fcd57eb12910cfad6d4795/Inband-1.png)
 
 1. Make sure that LUN# '0' is not assigned to any of the volumes.
