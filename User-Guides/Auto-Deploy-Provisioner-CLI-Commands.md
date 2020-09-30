@@ -111,6 +111,7 @@ Checklist:
         controller.secondary_mc.ip=10.237.65.123
         controller.user=manage
         controller.secret='!manage'
+        controller.type=
 
         [srvnode-1]
         hostname=iu12-r22.pun.seagate.com
