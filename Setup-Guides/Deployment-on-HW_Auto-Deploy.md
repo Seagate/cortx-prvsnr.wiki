@@ -15,7 +15,7 @@ If it shows less then 5TB the build will not work.
 ### Follow this before re-imaging system.. [ CHECK THIS "Known Issue 19: LVM issue" ]
 https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged  
 
-### Steps for Enabling In-band..  
+### Steps for Enabling In-band [Not for Beta builds]  
 https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
 
 
