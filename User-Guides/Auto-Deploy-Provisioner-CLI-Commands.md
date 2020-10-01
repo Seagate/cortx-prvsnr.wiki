@@ -15,6 +15,8 @@ Checklist:
   - [ ]  Have you checked if the controllers are accessible with the data that your have collected?  
   - [ ]  ssh <controller_username>@<controller_a_ip> (use controller password)  
   - [ ]  ssh <controller_username>@<controller_b_ip> (use controller password)  
+  - [ ]  Have you setup In-band?  
+  - [ ]  Have you disabled cross-connect using lsiutil?  
 
 # Steps: Auto Deploy:  
 
