@@ -18,7 +18,7 @@ https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the
 ### Steps for Enabling In-band [Not for Beta builds]  
 https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
 
-
+### Steps to Deploy Dual Node Cluster  
 1.  Ensure all [Prerequisites](https://github.com/Seagate/cortx-prvsnr/wiki/QuickStart-Guide#prerequisites) are followed.  
 1.  In order to run end to end auto deployment script successfully the systems need to be in **clean state**   
     * Ensure both the nodes are either:  
