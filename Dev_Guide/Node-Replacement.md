@@ -23,7 +23,7 @@
     **Replacing primary node**  
     On successful reboot after above step, bootstrap provisiner  
     ```
-    provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
+    provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
     ```  
 1.  Test success of bootstrap from live node:  
     ```
