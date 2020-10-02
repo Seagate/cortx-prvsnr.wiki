@@ -1,4 +1,5 @@
 # Replace Node
+
 1.  Recover cluster on live node (**srvnode-1**) to enable a healthy fail-over, in case it has not already happened:  
     ```
     pcs resouce cleanup --all
@@ -8,23 +9,27 @@
 1.  Power-up the replacement node
 1.  Install OS on the replacement node
 1.  Assign a root password to the new node
-1.  Execute script `cortx-prereqs.sh` on the replacement node to install the required drivers  
-    E.g. `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
+1.  Execute script `cortx-prereqs.sh` on the replacement node to install the required drivers
+
+    E.g.
+
+    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
+
 1.  copy key to replacement node from healthy node:
     ```
     scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
     ```
-1.  **Replacing secondary node**  
-    On successful reboot after above step, bootstrap provisiner  
-    ```
-    provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
-    ```  
-    **OR**  
-    **Replacing primary node**  
-    On successful reboot after above step, bootstrap provisiner  
-    ```
-    provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
-    ```  
+1.  On successful reboot after above step, bootstrap provisioner
+    * **Replacing secondary node**  
+      ```
+      provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
+      ```  
+      **OR**  
+    * **Replacing primary node**  
+      On successful reboot after above step, bootstrap provisiner  
+      ```
+      provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
+      ```  
 1.  Test success of bootstrap from live node:  
     ```
     salt '*' test.ping
@@ -77,7 +82,7 @@ Reset replacement node flag, if everything looks ok:
 
 # Cases To Be Considered
 *  The data integrity has to be ensured  
-*  It has to be ensures that the HA cluster has failed over and all the services are healthy after fail-over  
+*  It has to be ensured that the HA cluster has failed over and all the services are healthy after fail-over  
 *  In case, something fails during fail-over the deploy-replacement, there should be clear demarcated stages to help isolate what has broken  
 *  What happens of user hit's **CTRL+C**?
 *  What happens, if srvnode-1 reboots during the replacement process?
