@@ -16,13 +16,13 @@ Software update refers to just yum package update and doesn't consider or is sup
 
     `/opt/seagate/cortx/hare/libexec/build-ees-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml /var/lib/hare/build-ees-ha-csm-args.yaml`
 
->**In case of any error**:
->1. rollback all yum updates (using yum history)
->1. If error happened during cluster maintenance enablement
->   1. Call hctl to turn off maintenance mode in the background (no wait for the result since it may lead to nodes reboot)
->1. Otherwise:
->   1. if configs for salt-master and/or minion are changed back due to that yum rollback - restart them
->   1. turn off pacemaker maintenance mode
+> **In case of any error**:
+> 1. rollback all yum updates (using yum history)
+> 1. If error happened during cluster maintenance enablement
+>    1. Call hctl to turn off maintenance mode in the background (no wait for the result since it may lead to nodes reboot)
+> 1. Otherwise:
+>    1. if configs for salt-master and/or minion are changed back due to that yum rollback - restart them
+>    2. turn off pacemaker maintenance mode
 
 ## Software Update Using Provisioner CLI
 1.  Check cluster status  
