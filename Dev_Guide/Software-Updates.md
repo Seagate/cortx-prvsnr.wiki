@@ -12,10 +12,9 @@ Software update refers to just yum package update and doesn't consider or is sup
 1.  If salt-minions configs are changed as well, then restart salt-minion service
 1.  Update Cortx components
 1.  **Turn off** ***hctl* maintenance mode**
-1.  Run HA upgrade script:  
-    ```
-    /opt/seagate/cortx/hare/libexec/build-ees-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml /var/lib/hare/build-ees-ha-csm-args.yaml
-    ```
+1.  Run HA upgrade script:
+
+    `/opt/seagate/cortx/hare/libexec/build-ees-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml /var/lib/hare/build-ees-ha-csm-args.yaml`
 
 >**In case of any error**:
 >1.  rollback all yum updates (using yum history)
@@ -40,9 +39,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     [user@host ~]# provisioner set_swupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
     ```
     **Example**:  
-    ```
-    [user@host ~]# provisioner set_swupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/last_successful/" build_2382
-    ```
+    `[user@host ~]# provisioner set_swupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/last_successful/" build_2382`
     **Verify the repo is set correctly**:  
     ```
     [user@host ~]# salt-call pillar.get release:update:repos
@@ -94,26 +91,40 @@ Rollback is designed to be only reverting the packages changes effected by rpm u
 Please find below the steps that might be used to rollback the cluster to the state before sw update was triggered.
 
 ## Steps to Software Rollback
->**Note** (*All commands are to be run on primary node*)  
-Before the update please explore last yum transaction ids for each node and **remember** (later it would be also possible but will require more exploration of the yum history):  
-  `salt '*' cmd.run "yum history | grep ID -A 5"`  
+>**Note** (*All commands are to be run on primary node*)
+>
+>Before the update please explore last yum transaction ids for each node and **remember** (later it would be also possible but will require more exploration of the yum history):
+>
+>  `salt '*' cmd.run "yum history | grep ID -A 5"`  
 
 1.  Turn on maintenence mode:
-  $ `hctl node [--verbose] maintenance --all --timeout-sec=600`
+    ```
+    hctl node [--verbose] maintenance --all --timeout-sec=600
+    ```
 
 1.  Do yum rollback to stored ids  
-  `salt <node1> cmd.run "yum history rollback -y <ID>"`  
+    ```
+    salt <node1> cmd.run "yum history rollback -y <ID>"
+    ```
 
-1.  Apply salt-master possibly changed configuration  
-    `salt-run salt.cmd state.apply components.provisioner.salt_master.config`  
-    Check that salt-master is running and all minions are connected  
-    *Salt-master might be restarted during the previous step, so minions need time to reconnect to check list of connected minions*  
+1.  Apply salt-master possibly changed configuration
+
+    `salt-run salt.cmd state.apply components.provisioner.salt_master.config`
+
+    Check that salt-master is running and all minions are connected
+
+    *Salt-master might be restarted during the previous step, so minions need time to reconnect to check list of connected minions*
+
     `salt-run manage.up`  
 
-1. Apply salt-minions possibly changed configuration  
-    `salt '*' state.apply components.provisioner.salt_minion.config`  
-    salt-minions might be restarted during that, so check they are re-connected  
-    `salt-run manage.up`  
+1. Apply salt-minions possibly changed configuration
 
-1. Turn off maintenence mode  
-  `hctl node [--verbose] unmaintenance --all --timeout-sec=600`
+    `salt '*' state.apply components.provisioner.salt_minion.config`
+
+    salt-minions might be restarted during that, so check they are re-connected
+
+    `salt-run manage.up`
+
+1. Turn off maintenence mode
+
+   `hctl node [--verbose] unmaintenance --all --timeout-sec=600`
