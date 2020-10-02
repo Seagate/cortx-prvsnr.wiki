@@ -33,14 +33,20 @@ Software update refers to just yum package update and doesn't consider or is sup
     ```
     [user@host ~]# (rpm -qa|grep cortx) |tee before_update.txt
     ```
-1.  Set update repo  
-    **Command**:  
+1.  Set update repo
+
+    **Command**:
+
     ```
     [user@host ~]# provisioner set_swupdate_repo --source "<URL> or <Path to ISO file>" <Release_Tag>
     ```
-    **Example**:  
+
+    **Example**:
+
     `[user@host ~]# provisioner set_swupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/last_successful/" build_2382`
-    **Verify the repo is set correctly**:  
+
+    **Verify the repo is set correctly**:
+
     ```
     [user@host ~]# salt-call pillar.get release:update:repos
     local:
@@ -48,6 +54,7 @@ Software update refers to just yum package update and doesn't consider or is sup
         Cortx-1.0.0-11-rc6-interim:
             http://cortx-storage.colo.seagate.com/releases/cortx/Cortx-1.0.0-11-rc6-interim/
     ```
+
 1.  Trigger update  
     **Command**:  
     ```
