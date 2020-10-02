@@ -1,6 +1,7 @@
 # Auto Deploy - Provisioner CLI Commands for HW
 
-`auto_deploy` CLI command will setup Salt ,Provisioner and deploy all components on both nodes.
+`auto_deploy` CLI command will setup Salt, Provisioner and deploy all components on both nodes.
+
 Salt configuration will have multi-master support to recover/replace a node, if failed. 
 
 # Before You Start  
@@ -67,11 +68,12 @@ Checklist:
         ```  
         yum install git -y    
         ```  
-    1. Clone provisioner repository
+    1.  Clone provisioner repository
         ```
         mkdir -p ~/projects;cd ~/projects  
         git clone --branch cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git  
-        cd cortx-prvsnr  
+        cd cortx-prvsnr
+        ``` 
 
     1.  Install provisioner api  
         ```
@@ -133,16 +135,24 @@ Checklist:
 
     1.  Run auto_deploy provisioner cli command
         ```
-        provisioner auto_deploy --console-formatter full --logfile --logfile-filename ./setup.log \ 
-        --source local --local-repo ~/projects/cortx-prvsnr srvnode-1:<fqdn:primary_hostname> srvnode-2:<fqdn:secondary_hostname> \
-        --config-path ~/config.ini --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
+        provisioner auto_deploy --console-formatter full --logfile \
+          --logfile-filename ./setup.log --source local \
+          --local-repo ~/projects/cortx-prvsnr \
+          srvnode-1:<fqdn:primary_hostname> \
+          srvnode-2:<fqdn:secondary_hostname> \
+          --config-path ~/config.ini --ha \
+          --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
         ```
 
         Example:
         ```
-        provisioner auto_deploy --console-formatter full --logfile --logfile-filename ./setup.log \ 
-        --source local --local-repo ~/projects/cortx-prvsnr srvnode-1:iu12-r22.pun.seagate.com srvnode-2:iu10-r22.pun.seagate.com \
-        --config-path ~/config.ini --ha --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
+        provisioner auto_deploy --console-formatter full --logfile \
+          --logfile-filename ./setup.log --source local \
+          --local-repo ~/projects/cortx-prvsnr \
+          srvnode-1:iu12-r22.pun.seagate.com \
+          srvnode-2:iu10-r22.pun.seagate.com \
+          --config-path ~/config.ini --ha \
+          --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
         ```
 
     **NOTE:** This command will ask for nodes password during initial cluster setup.
@@ -159,57 +169,61 @@ Checklist:
         ``` 
         
     2.  Verify cortx cluster status:  
-      ```
-      pcs status
-      ```
+        ```
+        pcs status
+        ```
 
 # Deployment based on component groups:
 If provisioner setup is completed and you want to deploy in stages based on component group
 
 1. Deploy using component groups
-    1. system component group
-    ```
-    provisioner deploy_dual --states system
-    ```
-    2. prereq component group
-    ```
-    provisioner deploy_dual --states prereq
-    ```
-    3. sync component group
-    ```
-    provisioner deploy_dual --states sync
-    ```
-    4. iopath component group
-    ```
-    provisioner deploy_dual --states iopath
-    ```
-    5. ha component group
-    ```
-    provisioner deploy_dual --states ha
-    ```
-    6. controlpath component group
-    ```
-    provisioner deploy_dual --states controlpath
-    ```
-    7. backup component group
-    ```
-    provisioner deploy_dual --states backup
-    ```
+   1. system component group
+      ```
+      provisioner deploy_dual --states system
+      ```
+   2. prereq component group
+      ```
+      provisioner deploy_dual --states prereq
+      ```
+   3. sync component group
+      ```
+      provisioner deploy_dual --states sync
+      ```
+   4. iopath component group
+      ```
+      provisioner deploy_dual --states iopath
+      ```
+   5. ha component group
+      ```
+      provisioner deploy_dual --states ha
+      ```
+   6. controlpath component group
+      ```
+      provisioner deploy_dual --states controlpath
+      ```
+   7. backup component group
+      ```
+      provisioner deploy_dual --states backup
+      ```
 
 ## Known issues:  
-1.  Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)  
-**NOTE:** Only local repo option is supported for provisioner installation, rpm's are not yet supported.
+1. Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)
 
-1.  Pillar data changes after node reboot
-Reason: GlusterFS service doesn't automatically start after node reboot.
-Solution: Restart Gluster services and re-mount shared volumes:
-```
-salt "*" service.start glusterd.service
-salt "*" service.start glusterfsd.service
-salt "*" service.start glusterfssharedstorage.service
-salt "*" cmd.run "mount -a"
-salt "*" saltutil.refresh_pillar
-```
+   **NOTE:** Only local repo option is supported for provisioner installation, rpm's are not yet supported.
+
+1. Pillar data changes after node reboot
+
+   Reason: GlusterFS service doesn't automatically start after node reboot.
+
+   Solution: Restart Gluster services and re-mount shared volumes:
+
+   ```
+   salt "*" service.start glusterd.service
+   salt "*" service.start glusterfsd.service
+   salt "*" service.start glusterfssharedstorage.service
+   salt "*" cmd.run "mount -a"
+   salt "*" saltutil.refresh_pillar
+   ```
 
 # Node Replacement  
 
