@@ -5,6 +5,7 @@
 Salt configuration will have multi-master support to recover/replace a node, if failed. 
 
 # Before You Start  
+
 Checklist:
   - [ ]  Do you have the right Management VIP for the setup?  
   - [ ]  Do you have the right Cluster IP for the setup?  
@@ -174,9 +175,11 @@ Checklist:
         ```
 
 # Deployment based on component groups:
+
 If provisioner setup is completed and you want to deploy in stages based on component group
 
 1. Deploy using component groups
+
    1. system component group
       ```
       provisioner deploy_dual --states system
