@@ -79,6 +79,7 @@ A sls (Salt state) file or directory with collection of state files each address
 
 *  **prepare**: This is a preparatory step that sets up the platform before initiating the setup. It shall consist of tasks such as
    * Package repo setup
+   * Performs pre-setup validations for the component being setup
    * Ensuring any stray files/configs are cleaned, if essential
    * Updating cache for package repositories
    * Temporary supporting/dependency service stoppages, if need be
