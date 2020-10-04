@@ -1,6 +1,6 @@
 # Replace Node
 
-1.  Recover cluster on live node (**srvnode-1**) to enable a healthy fail-over, in case it has not already happened:  
+1.  In case it has not already happened, recover cluster on live node (**srvnode-1**) to enable a healthy fail-over:  
     ```
     pcs resouce cleanup --all
     ```  
@@ -12,13 +12,13 @@
 1.  Execute script `cortx-prereqs.sh` on the replacement node to install the required drivers
 
     E.g.
-
     `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
 
 1.  copy key to replacement node from healthy node:
     ```
     scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
     ```
+
 1.  On successful reboot after above step, bootstrap provisioner
     * **Replacing secondary node**  
       ```
@@ -30,10 +30,18 @@
       ```
       provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
       ```  
+
+1.  **If the factory (initial) deployment was using ISO file(s), mount the ISOs**:
+    ```
+    salt $(salt-call pillar.get cluster:replace_node:minion_id --output=newline_values_only) mount.mount /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party.iso True iso9660  
+    salt $(salt-call pillar.get cluster:replace_node:minion_id --output=newline_values_only) mount.mount /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso.iso True iso9660  
+    ```  
+
 1.  Test success of bootstrap from live node:  
     ```
     salt '*' test.ping
     ```
+
 1.  From healthy node (srvnode-1), execute `deploy-replacement` script (srvnode-2).  
     **Healthy node**: srvnode-1  
     **Replaced node**: srvnode-2  
