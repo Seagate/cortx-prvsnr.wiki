@@ -77,18 +77,17 @@ Checklist:
         yum install -y python3 git
         ```
 
-        **For M5 testing**:
-        ```
-        mkdir -p /root/projects; cd /root/projects
-        git clone --branch pre-cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git; cd cortx-prvsnr
-        pip3 install -U ./api/python
-        ```
+        **For M5 testing**:  
+        ~~`mkdir -p /root/projects; cd /root/projects`~~  
+        ~~`git clone --branch pre-cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git; cd cortx-prvsnr`~~  
+        ~~`pip3 install -U ./api/python`~~  
+        
 
-        ~~For latest **main** branch:~~  
-        ~~`pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python`~~  
+        For latest **main** branch:  
+        `pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python`  
 
-        ~~For latest **cortx-1.0** branch:~~  
-        ~~`pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python`~~    
+        For latest **cortx-1.0** branch:  
+        `pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python`  
 
     1.  Verify provisioner version (0.26.0 and above)
         ```
@@ -127,48 +126,48 @@ Checklist:
         network.data_nw.iface=enp175s0f0, enp175s0f1
         bmc.secret='adminBMC!'
         bmc.user=ADMIN
-
-        [srvnode-3]
-        hostname=srvnodes-3.localhost
-        network.data_nw.public_ip_addr=172.19.0.22
-        network.data_nw.iface=enp175s0f0, enp175s0f1
-        bmc.secret='adminBMC!'
-        bmc.user=ADMIN
         ```
         **Optional input** : `primary_data_ip , secondary_data_ip` remaining data from config.ini is mandatory.
 
-    1.  Run setup_cluster provisioner cli command
+      1.  Obtain ISO files for latest Cortx packages and 3rd party dependency package bundle from Cortx RE team.
+          Download the ISO files to `~/projects`  
+          ```
+          cd ~/projects  
+          wget <Cortx_pkgs_iso_link>  
+          wget <3rd_party_dependency_pkgs_iso_link>  
+          ```  
+      1.  Run setup_cluster provisioner cli command using hosted repo  
         ```
-        provisioner setup_cluster --console-formatter human \  
+        provisioner autodeploy --console-formatter human \  
           --logfile --logfile-filename ./setup.log \  
           --srvnode1 <fqdn1/hostname> --srvnode2 <fqdn2/hostname> \  
-          --config-path ~/config.ini --ha  
-        ```
+          --config-path ~/config.ini --ha \  
+          --iso-cortx ./cortx-1.0-<build_number>.iso
+          --iso-cortx-deps ./<3rd_party>.iso
+        ```  
 
-        Below are some advanced options:
-
-        1.  [**Recommended**] --target-build: Specify build to use for setup. Default is last_successful. 
-            E.g.: 
-            ```
-            provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
-              --source local --local-repo ~/projects/cortx-prvsnr \
-              --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
-              --config-path ~/config.ini --ha \  
-              --target-build http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/custom-build-<#>/
-            ```
-
+          Below are some advanced options:  
+          1.  **--target-build**: Specify build to use for setup. Default is last_successful.  
+              **NOTE**: If this option is used, the ISO parameters shouldn't be used.  
+              E.g.:  
+              ```
+              provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
+                --source local --local-repo ~/projects/cortx-prvsnr \
+                --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+                --config-path ~/config.ini --ha \  
+                --target-build http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/custom-build-<#>/
+              ```
             
-            ~~`provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
-              --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
-              --config-path ~/config.ini --ha \  
-              --iso-cortx <path to cortx-1.0 ISO> \
-              --iso-cortx-deps <path to cortx-prereq ISO>`~~ 
+              ~~`provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
+                --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+                --config-path ~/config.ini --ha \  
+                --iso-cortx <path to cortx-1.0 ISO> \
+                --iso-cortx-deps <path to cortx-prereq ISO>`~~ 
 
+          1.  **--rediscover**: Update current connectivity configuration. 
 
-        1.  --update: Update current configuration. 
-
-        1.  --local-repo: Cloned repository path.  
-        (Specify if `local repo is undefined` error occurs)
+          1.  **--local-repo**: Cloned repository path.  
+          (Specify if `local repo is undefined` error occurs)
 
     1.  Once setup_cluster command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
         ```
@@ -180,41 +179,8 @@ Checklist:
         salt '*' grains.get cluster_id  
         salt '*' grains.get roles  
         ```
-
         NOTE: If you have used `--config-path` in command skip step: 7 (below step)  
-    1.  ~~If you have **not** passed `--config-path` param in command only then proceed, else skip this step  
-      Update below fields in /opt/seagate/cortx/provisioner/cluster.sls  
-        cluster IP:~~  
-        ~~`provisioner pillar_set cluster/cluster_ip \"CLUSTER_IP\"`~~  
 
-        ~~mgmt_vip:~~  
-        ~~`provisioner pillar_set cluster/mgmt_vip \"MGMT_IP\"`~~  
-
-        ~~bmc:~~  
-        ~~`provisioner pillar_set cluster/srvnode-1/bmc/secret \"BMC_SECRET\"`~~  
-        ~~`provisioner pillar_set cluster/srvnode-1/bmc/user \"BMC_USER\"`~~  
-        ~~`provisioner pillar_set cluster/srvnode-2/bmc/secret \"BMC_SECRET\"`~~  
-        ~~`provisioner pillar_set cluster/srvnode-2/bmc/user \"BMC_USER\"`~~  
-
-        ~~data interface:~~  
-        ~~`provisioner pillar_set cluster/srvnode-1/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`~~  
-        ~~`provisioner pillar_set cluster/srvnode-2/network/data_nw/iface [\"FIRST_DATA_INTERFACE\",\"SECOND_DATA_INTERFACE\"]`~~  
-
-        ~~data interface ip:~~  
-        ~~`provisioner pillar_set cluster/srvnode-1/network/data_nw/ipaddr \"DATA_NW_IP\"`~~  
-        ~~`provisioner pillar_set cluster/srvnode-2/network/data_nw/ipaddr \"DATA_NW_IP\"`~~  
-          
-        ~~Update below fields in storage_enclosure.sls~~
-        ~~primary ip:~~  
-        ~~`provisioner pillar_set storage_enclosure/controller/primary_mc/ip \"PRIMARY_MC_IP\"`~~  
-        ~~secondary ip:~~  
-        ~~`provisioner pillar_set storage_enclosure/controller/secondary_mc/ip \"SECONDARY_MC_IP\"`~~  
-        controller secret key :~~  
-        ~~`provisioner pillar_set storage_enclosure/controller/secret \"CONROLLER_SECRET\"`~~  
-
-        ~~controller user name:~~  
-        ~~`provisioner pillar_set storage_enclosure/controller/user \"CONTROLLER_USERNAME\"`~~  
-        
     1.  Run deploy command to deploy cortx software stack:  
       `/opt/seagate/cortx/provisioner/cli/src/deploy -v`
 
