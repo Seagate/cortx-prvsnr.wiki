@@ -8,9 +8,9 @@
 Provisioning has 3 possible modes of operation that were tried out before arriving on the final approach:
 
 *  Masterless: Salt formulae would be executed on each minion independently in absence of Salt master (using salt-call --local). This had lower overhead and worked fine with single node configuration.  
-With multi-node configuration, the setup still was workable, however, the source of Salt formulae (ees-prvsnr repo) required replication on each node. Also, assigning role to each node independently becomes challenging.  
+With multi-node configuration, the setup still was workable, however, the source of Salt formulae (cortx-prvsnr repo) required replication on each node. Also, assigning role to each node independently becomes challenging.  
 
-*  Master-Minion: Primary EES node is elected as Salt master and minions installed on primary and non-primary nodes are connected to the master. This configuration allows better source code management, centralized control and possibility to remotely trigger execution using delegation (salt-syndic).  
+*  Master-Minion: Primary node is elected as Salt master and minions installed on primary and non-primary nodes are connected to the master. This configuration allows better source code management, centralized control and possibility to remotely trigger execution using delegation (salt-syndic).  
 
 *  SSH: This is a fallback mechanism and although similar to master-minion setup, requires each node to be configured in roster file.  
 
@@ -43,25 +43,34 @@ The `stx_disks.py` is available as a sample module for reference.
 
 #### components    
 These are the Salt state formulae. They are categorized into components and sub-components under `./src/components`.
-Each EOS component represents a folder. There are other components which are either common (covered under `./srv/components/misc` and `./srv/components/ha`) and system level configurations (covered under `./srv/components/system`)
+Each Cortx component represents a folder. There are other components which are either common (covered under `./srv/components/misc` and `./srv/components/ha`) and system level configurations (covered under `./srv/components/system`)
 Sub-components are sub-directories under `./srv/components/<component>`
 As of writing the components directory looks like:  
 ├───srv  
 │   ├───components  
 │   │   ├───csm  
-│   │   ├───eoscore  
+│   │   ├───motr  
 │   │   ├───ha  
 │   │   │   ├───corosync-pacemaker  
-│   │   │   ├───haproxy  
-│   │   │   └───keepalived  
-│   │   ├───halon  
-│   │   ├───misc  
-│   │   │   ├───build_ssl_cert_rpms  
+│   │   │   ├───haproxy   
+│   │   │   ├───cortx-ha   
+│   │   │   ├───iostack-ha  
+│   │   │   ├───ctrlstack-ha   
+│   │   ├───hare  
+│   │   ├───misc_pkgs  
+│   │   │   ├───consul
+│   │   │   ├───elasticsearch  
+│   │   │   ├───ipmi  
+│   │   │   ├───kibana  
+│   │   │   ├───rabbitmq
+│   │   │   ├───rsyslogs  
+│   │   │   ├───ssl_certs  
+│   │   │   ├───statsd  
 │   │   │   └───openldap  
 │   │   ├───nfs  
 │   │   ├───performance_testing  
 │   │   │   └───cosbench  
-│   │   ├───post_setup  
+│   │   ├───provisioner  
 │   │   ├───s3client  
 │   │   │   ├───awscli  
 │   │   │   └───s3cmd  
@@ -69,7 +78,13 @@ As of writing the components directory looks like:
 │   │   ├───sspl  
 │   │   └───system  
 │   │       ├───logrotate  
-│   │       ├───ntp  
+│   │       ├───chrony  
+│   │       ├───firewall  
+│   │       ├───logrotate  
+│   │       ├───network  
+|   │       |   ├───data  
+|   │       |   ├───ipsec  
+|   |       |   └───mgmt  
 │   │       └───storage  
 
 Each component/sub-component directory should consist of:  
@@ -109,11 +124,11 @@ A sls (Salt state) file or directory with collection of state files each address
 ## Static Configuration Data    
 Pillar is an interface for Salt designed to offer global values that can be distributed to minions. [Ref.](https://docs.saltstack.com/en/latest/topics/pillar/)
 
-For EOS and supported components the pillar data is maintained under:
+For Cortx and supported components the default pillar data is maintained under:
 *  Repo path: `./pillar/components`
 *  Installed path: `/opt/seagate/cortx/provisioner/pillar/components`
 
-It's recommended that the Pillar data should be updated using configure-eos cli, although currently it's possible to update these files manually.
+It's recommended that the Pillar data should be updated using `provisioner pillar_set` cli, although it's possible to update these files manually.
 
 ## Command Line Interface [CLI]    
 These are set of helper scripts that support initial setup of Saltstack, configuration info, start/stop component services.  
