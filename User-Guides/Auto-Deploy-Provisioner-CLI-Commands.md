@@ -136,7 +136,7 @@ Checklist:
         **If using remote hosted repos**:  
         ```
         provisioner auto_deploy --console-formatter full --logfile \
-          --logfile-filename ./setup.log --source rpm \
+          --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
           --config-path ~/config.ini --ha \
           --dist-type bundle \  
           --target-build '<path to base url for hosted repo>' \  
@@ -153,7 +153,7 @@ Checklist:
         ```  
         ```  
         provisioner auto_deploy --console-formatter full --logfile \
-          --logfile-filename ./setup.log --source iso \
+          --logfile-filename /var/log/seagate/provisioner/setup.log --source iso \
           --config-path ~/config.ini --ha \
           --dist-type cortx \  
           --iso-cortx /root/projects/cortx-1.0-<build_number>.iso \  
