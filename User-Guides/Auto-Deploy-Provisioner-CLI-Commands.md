@@ -70,11 +70,9 @@ Checklist:
         yum install git -y    
         ```  
     1.  Clone provisioner repository
-        ```
-        mkdir -p ~/projects;cd ~/projects  
-        git clone --branch cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git  
-        cd cortx-prvsnr
-        ``` 
+        ~~`mkdir -p ~/projects;cd ~/projects`~~  
+        ~~`git clone --branch cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git`~~  
+        ~~`cd cortx-prvsnr`~~  
 
     1.  Install provisioner api  
         ```
@@ -134,27 +132,35 @@ Checklist:
         ```
         **Optional input** : `public_ip_addr ` remaining data from config.ini is mandatory.
 
-    1.  Run auto_deploy provisioner cli command
+    1.  Run auto_deploy provisioner cli command  
+        **If using remote hosted repos**:  
         ```
         provisioner auto_deploy --console-formatter full --logfile \
-          --logfile-filename ./setup.log --source local \
-          --local-repo ~/projects/cortx-prvsnr \
-          srvnode-1:<fqdn:primary_hostname> \
-          srvnode-2:<fqdn:secondary_hostname> \
+          --logfile-filename ./setup.log --source rpm \
           --config-path ~/config.ini --ha \
-          --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
+          --dist-type bundle \  
+          --target-build '<path to base url for hosted repo>' \  
+          srvnode-1:<fqdn:primary_hostname> \
+          srvnode-2:<fqdn:secondary_hostname>
         ```
 
-        Example:
-        ```
+        **If using ISO(s)**:  
+        Obtain the ISO files from Cortx RE and downlaod them:  
+        ```  
+        mkdir -p ~/projects; cd ~/projects  
+        wget <Cortx_pkgs_iso_link>  
+        wget <3rd_party_dependency_pkgs_iso_link>  
+        ```  
+        ```  
         provisioner auto_deploy --console-formatter full --logfile \
-          --logfile-filename ./setup.log --source local \
-          --local-repo ~/projects/cortx-prvsnr \
-          srvnode-1:iu12-r22.pun.seagate.com \
-          srvnode-2:iu10-r22.pun.seagate.com \
+          --logfile-filename ./setup.log --source iso \
           --config-path ~/config.ini --ha \
-          --target-build 'http://cortx-storage.colo.seagate.com/releases/cortx/github/Cortx-1.0.0-RC3/'  
-        ```
+          --dist-type cortx \  
+          --iso-cortx ./cortx-1.0-<build_number>.iso \  
+          --iso-cortx-deps ./<3rd_party>.iso \  
+          srvnode-1:<fqdn:primary_hostname> \
+          srvnode-2:<fqdn:secondary_hostname>
+        ```  
 
     **NOTE:** This command will ask for nodes password during initial cluster setup.
 
