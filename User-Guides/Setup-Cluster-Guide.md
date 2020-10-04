@@ -137,14 +137,14 @@ Checklist:
           wget <3rd_party_dependency_pkgs_iso_link>  
           ```  
       1.  Run setup_cluster provisioner cli command using hosted repo  
-        ```
-        provisioner autodeploy --console-formatter human \  
-          --logfile --logfile-filename ./setup.log \  
-          --srvnode1 <fqdn1/hostname> --srvnode2 <fqdn2/hostname> \  
-          --config-path ~/config.ini --ha \  
-          --iso-cortx ./cortx-1.0-<build_number>.iso
-          --iso-cortx-deps ./<3rd_party>.iso
-        ```  
+          ```
+          provisioner autodeploy --console-formatter human \  
+            --logfile --logfile-filename ./setup.log \  
+            --srvnode1 <fqdn1/hostname> --srvnode2 <fqdn2/hostname> \  
+            --config-path ~/config.ini --ha \  
+            --iso-cortx ./cortx-1.0-<build_number>.iso
+            --iso-cortx-deps ./<3rd_party>.iso
+          ```  
 
           Below are some advanced options:  
           1.  **--target-build**: Specify build to use for setup. Default is last_successful.  
