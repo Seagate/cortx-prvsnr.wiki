@@ -156,8 +156,8 @@ Checklist:
           --logfile-filename ./setup.log --source iso \
           --config-path ~/config.ini --ha \
           --dist-type cortx \  
-          --iso-cortx ./cortx-1.0-<build_number>.iso \  
-          --iso-cortx-deps ./<3rd_party>.iso \  
+          --iso-cortx /root/projects/cortx-1.0-<build_number>.iso \  
+          --iso-cortx-deps /root/projects/<3rd_party>.iso \  
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
         ```  
