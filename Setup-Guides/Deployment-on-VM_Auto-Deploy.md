@@ -55,14 +55,14 @@ For Dual Node:
 # sh auto-deploy-vm -s ssc-vm-c-810.colo.seagate.com -p seagate \
 -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com \
 -i 192.168.252.125 -I 192.168.253.125 \
--t http://cortx-storage.mero.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/2708/prod/   
+-t http://cortx-storage.colo.seagate.com/releases/cortx/github/cortx-1.0/rhel-7.7.1908/189/prod/   
 ```
 
 For Single Node:
 ```
 # sh auto-deploy-vm -S -C cortx-s3-vip-vm-xxx.colo.seagate.com \
 -M cortx-mgmt-vip-xxx.colo.seagate.com -i 192.168.252.125 \
--t http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/2708/prod/   
+-t http://cortx-storage.colo.seagate.com/releases/cortx/github/cortx-1.0/rhel-7.7.1908/189/prod/   
 ```
 
 **Repo Link:**   
