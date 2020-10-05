@@ -66,8 +66,8 @@ For Single Node:
 ```
 
 **Repo Link:**   
-Choose the build from the link below and use it for deployment.     
-http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/
+Choose the latest build from the link below and use it for deployment.     
+http://cortx-storage.colo.seagate.com/releases/cortx/github/cortx-1.0/rhel-7.7.1908/
 
 
 ## Optional Configuration and S3 sanity test :   
