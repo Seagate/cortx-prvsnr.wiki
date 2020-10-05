@@ -30,7 +30,7 @@ To run
 
 3. Download auto-deploy-vm script:   
 To download   
-```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/auto-deploy-vm?token=APDJ4PEM5FO3RQ2OE7MKYGS7GJG7A' -o auto-deploy-vm; chmod a+x auto-deploy-vm```   
+```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/pre-cortx-1.0/cli/src/auto-deploy-vm' -o auto-deploy-vm; chmod a+x auto-deploy-vm```   
 **Note:** If above link is not accessible, Generate new one based on the branch, use that for deployment   
 
 4. Use below command for help:   
