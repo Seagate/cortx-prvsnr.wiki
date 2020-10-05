@@ -31,12 +31,6 @@
       provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
       ```  
 
-1.  **If the factory (initial) deployment was using ISO file(s), mount the ISOs**:
-    ```
-    mount -t iso9660 /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party.iso /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party  
-    mount -t iso9660 /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso.iso /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso  
-    ```  
-
 1.  Test success of bootstrap from live node:  
     ```
     salt '*' test.ping
