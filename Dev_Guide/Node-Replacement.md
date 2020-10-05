@@ -33,8 +33,8 @@
 
 1.  **If the factory (initial) deployment was using ISO file(s), mount the ISOs**:
     ```
-    salt $(salt-call pillar.get cluster:replace_node:minion_id --output=newline_values_only) mount.mount /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party.iso True iso9660  
-    salt $(salt-call pillar.get cluster:replace_node:minion_id --output=newline_values_only) mount.mount /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso.iso True iso9660  
+    mount -t iso9660 /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party.iso /var/lib/seagate/cortx/provisioner/local/cortx_repos/3rd_party  
+    mount -t iso9660 /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso.iso /var/lib/seagate/cortx/provisioner/local/cortx_repos/cortx_iso  
     ```  
 
 1.  Test success of bootstrap from live node:  
