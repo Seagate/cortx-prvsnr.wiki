@@ -69,7 +69,7 @@ Checklist:
         ```  
         yum install git -y    
         ```  
-    1.  Clone provisioner repository
+    1.  Clone provisioner repository  
         ~~`mkdir -p ~/projects;cd ~/projects`~~  
         ~~`git clone --branch cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git`~~  
         ~~`cd cortx-prvsnr`~~  
