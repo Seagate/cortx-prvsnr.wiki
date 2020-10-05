@@ -143,6 +143,9 @@ Checklist:
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
         ```
+        
+        **NOTE** target-build should be link to base url for hosted 3rd_party and cortx_iso
+                 e.g. `http://cortx-storage.colo.seagate.com/releases/cortx_builds/173/`
 
         **If using ISO(s)**:  
         Obtain the ISO files from Cortx RE and downlaod them:  
