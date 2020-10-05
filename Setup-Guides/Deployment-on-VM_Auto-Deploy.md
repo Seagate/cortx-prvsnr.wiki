@@ -23,7 +23,7 @@ The minimal configuration for the VMs to emulate a real h/w scenario for LDRr1 (
  
 2. Download and Run `cortx-prereqs.sh` on Both Nodes   
 To download   
-```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APDJ4PE6CS4K3SCQ7TCTQ4C7GJG4O' -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh```   
+```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/pre-cortx-1.0/cli/src/cortx-prereqs.sh' -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh```   
 To run 
 `sh cortx-prereqs.sh` for Cent-OS VMs, `sh cortx-prereqs.sh --disable-sub-mgr` for Rhel VMs   
 **Note:** If above link is not accessible, Generate new one based on the branch, use that for deployment   
