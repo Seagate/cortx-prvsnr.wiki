@@ -11,7 +11,7 @@
 
 ### Boxing Procedure  
 1.  Ensure all prerequisites are met.  
-1.  Execute unboxing script as root user:  
+1.  Execute boxing script as root user:  
     $ `sh /opt/seagate/cortx/provisioner/cli/factory_ops/boxing/init`  
     
     This will:  
