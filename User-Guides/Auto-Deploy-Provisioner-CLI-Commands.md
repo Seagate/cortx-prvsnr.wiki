@@ -221,7 +221,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 ## Known issues:  
 1. Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)
 
-   ~~ **NOTE:** Only local repo option is supported for provisioner installation, rpm's are not yet supported. ~~
+   ~~**NOTE:** Only local repo option is supported for provisioner installation, rpm's are not yet supported.~~
 
 1. Pillar data changes after node reboot
 
