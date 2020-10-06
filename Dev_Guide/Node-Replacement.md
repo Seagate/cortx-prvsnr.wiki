@@ -9,6 +9,17 @@
 1.  Power-up the replacement node
 1.  Install OS on the replacement node
 1.  Assign a root password to the new node
+1.  Follow this checklist:  
+    * [ ] Check if the following values on new node are same as values on old node
+        * [ ] BMC IP
+        * [ ] BMC username
+        * [ ] BMC password
+    * [ ] Ensure the LUNs are mapped and available
+        * [ ] Execute command: `rescan-scsi-bus.sh`  
+        * [ ] Execute Comamnd: `lsblk -S|grep sas`  
+        * [ ] Ensure same number of disks are seen in output of above command on both nodes  
+        * [ ] If the LUNs are absent, try mapping any unmapped disk volumes (Refer CLI docs for volume mappings)  
+              **NOTE**: Do not remove or remap any existing LUNs
 1.  Execute script `cortx-prereqs.sh` on the replacement node to install the required drivers
 
     E.g.
