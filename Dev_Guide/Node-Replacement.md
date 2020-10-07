@@ -18,7 +18,8 @@
 1.  Install OS on the replacement node
 1.  Assign a root password to the new node
 1.  Follow this checklist:  
-    * [ ] Check if the following values on new node are same as values on old node
+    * [ ] Check if the following values on new node are same as values on old node  
+        If values are NOT same, we need to manually configure them.
         * [ ] BMC IP
         * [ ] BMC username
         * [ ] BMC password  
