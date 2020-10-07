@@ -13,11 +13,12 @@
     * [ ] Check if the following values on new node are same as values on old node
         * [ ] BMC IP
         * [ ] BMC username
-        * [ ] BMC password
+        * [ ] BMC password  
+        * [ ] Check if old IPs of eno1 are reflected in new node or not. If NO, then follow 'Add IP' step mentioned below.
         * [ ] Add IP of old node for eno1 interface to new node and delete old IP of eno1 from new node  
               **Example Command**: ip a add old-node-IP/22 dev eno1  
               **Exmaple Command**: ip a del new-node-IP/22 dev eno1
-        * [ ] Set hostname using command: hostnamectl set-hostname <old-Node's hostname>
+        * [ ] Set hostname using command: hostnamectl set-hostname old-Node's-hostname
         * [ ] Make sure you are able to access the replaced node with old node's hostname  
               **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC steps)
         
@@ -32,7 +33,7 @@
         `lvdisplay | grep -e "LV Path" | grep -e 'lv_main_swap'`  
         Reference Output:  
         ```  
-        LV Path                /dev/vg_metadata_srvnode-1/lv_main_swap  
+        LV Path                /dev/vg_metadata_srvnode-1/lv_main_swap              
         LV Path                /dev/vg_metadata_srvnode-2/lv_main_swap  
         ```  
     * [ ] Check if SWAP and raw metadata volumes are available after reimage  
