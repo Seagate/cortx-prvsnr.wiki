@@ -60,21 +60,23 @@
 1.  Execute script `cortx-prereqs.sh` on the replacement node to install the required drivers
 
     E.g.
-    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
+    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
+
+**NOTE** All the below steps need to be run on Healthy Node.
 
 1.  copy key to replacement node from healthy node:
     ```
     scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
     ```
 
-1.  On successful reboot after above step, bootstrap provisioner
+1.  On successful reboot after cortx-prereq step & above step, bootstrap provisioner
     * **Replacing secondary node**  
       ```
       provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
       ```  
       **OR**  
     * **Replacing primary node**  
-      On successful reboot after above step, bootstrap provisiner  
+      On successful reboot after cortx-prereq step & above step, bootstrap provisiner  
       ```
       provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
       ```  
