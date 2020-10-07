@@ -51,8 +51,8 @@
         `lvdisplay | grep -e "LV Path" | grep -e 'lv_raw_metadata'`  
         Reference Output:  
         ```  
-        LV Path                /dev/vg_metadata_srvnode-1/lv_main_swap  
-        LV Path                /dev/vg_metadata_srvnode-2/lv_main_swap  
+         LV Path                /dev/vg_metadata_srvnode-2/lv_raw_metadata  
+         LV Path                /dev/vg_metadata_srvnode-1/lv_raw_metadata
         ```  
     **NOTE**: If these lv partitions are not found try:  
     1. Command: `rescan-scsi-bus.sh`  
