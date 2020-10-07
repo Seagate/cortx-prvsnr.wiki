@@ -88,11 +88,10 @@
     ```
     salt '*' test.ping
     ```
-1.  For non iso deployment cluster, execute following command before deploy-replacement:  
+1.  For `--source local` deployment in factory scenario, execute following command before deploy-replacement:  
     ```
     ln -s /usr/local/bin/provisioner /usr/bin/provisioner
     ```
-
 1.  Execute following command on healthy node.  
     If healthy node is srvnode-1, then execute on srvnode-1  
     **Healthy node**: srvnode-1  
