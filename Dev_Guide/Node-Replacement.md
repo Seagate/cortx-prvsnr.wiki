@@ -1,6 +1,6 @@
 # Replace Node
 
-1.  In case it has not already happened, recover cluster on live node (**srvnode-1**) to enable a healthy fail-over:  
+1.  In case failover has not already happened, recover cluster on live node (**srvnode-1**) to enable a healthy fail-over:  
     ```
     pcs resouce cleanup --all
     ```  
