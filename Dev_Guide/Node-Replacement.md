@@ -15,11 +15,11 @@
         * [ ] BMC username
         * [ ] BMC password
         * [ ] Add IP of old node for eno1 interface to new node and delete old IP of eno1 from new node  
-              *Example Command**: ip a add <old node IP>/22 dev eno1  
+              **Example Command**: ip a add <old node IP>/22 dev eno1  
               **Exmaple Command**: ip a del <new node IP>/22 dev eno1
         * [ ] Set hostname using - hostnamectl set-hostname <old-Node's hostname>
         * [ ] Make sure you are able to access the replaced node with old node's hostname  
-              **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC related)
+              **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC steps)
         
     * [ ] Ensure the LUNs are mapped and available
         * [ ] Execute command: `rescan-scsi-bus.sh`  
