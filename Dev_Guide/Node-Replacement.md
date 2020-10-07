@@ -117,6 +117,17 @@
         ```
         salt srvnode-2/1 system.reboot
         ```
+1.  Wait for node to come up  
+    1.  Ping test: `ping <replacement_node_fqdn>`  
+    1.  SSH online test: `ssh <id_of_replacement_node>` "exit"  
+    1.  Salt online test:  
+        ```
+        $ salt "*" test.ping  
+        srvnode-2:
+            True
+        srvnode-1:
+            True
+        ```  
 1.  Again from healthy node, execute `deploy-replacement` script for replacement node.  
     If healthy node is srvnode-1, then execute on srvnode-1
     **Healthy node**: srvnode-1  
