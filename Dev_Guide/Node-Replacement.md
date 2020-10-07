@@ -1,5 +1,5 @@
 # Replace Node
-**Section-1 Pre-Requisits**
+**Section-1 Pre-Requisits**  
 **IMPORTANT PRE-CONDITIONs** - Before we start node replacement:  
 * [ ] Make sure that cluster is properly deployed - check pcs status, hctl status  
 * [ ] All services are Up and running fine.  
