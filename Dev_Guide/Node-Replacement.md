@@ -98,7 +98,7 @@
     /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
     ```  
     **OR**  
-    If healthy node is srvnode-2, then execute on srvnode-2 
+    If healthy node is srvnode-2, then execute on srvnode-2  
     **Healthy node**: srvnode-2  
     **Replaced node**: srvnode-1  
     ```
@@ -116,12 +116,14 @@
         salt srvnode-2/1 system.reboot
         ```
 1.  Again from healthy node, execute `deploy-replacement` script for replacement node.  
+    If healthy node is srvnode-1, then execute on srvnode-1
     **Healthy node**: srvnode-1  
     **Replaced node**: srvnode-2  
     ```
     /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
     ```  
     **OR**  
+    If healthy node is srvnode-2, then execute on srvnode-2
     **Healthy node**: srvnode-2  
     **Replaced node**: srvnode-1  
     ```  
