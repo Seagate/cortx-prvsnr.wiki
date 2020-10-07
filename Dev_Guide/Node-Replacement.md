@@ -7,7 +7,7 @@
 * [ ] CSM preboarding & onboarding process is completed.  
 * [ ] Health view page is visible to user.  
 
-1.  In case failover has not already happened, recover cluster on live node to enable a healthy fail-over:  
+1.  In case failover has not already happened, recover cluster on **Live Node** to enable a healthy fail-over:  
     ```
     pcs resouce cleanup --all
     ```  
