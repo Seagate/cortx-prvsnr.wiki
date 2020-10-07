@@ -16,10 +16,10 @@
         * [ ] BMC password  
         * [ ] Set hostname using command: hostnamectl set-hostname old-Node's-hostname
         * [ ] Make sure you are able to access the replaced node with old node's hostname  
-        * [ ] Check if old IPs of eno1 are reflected in new node or not. If NO, then follow 'Add IP' step mentioned below.
+        * [ ] Check if old IPs of eno1 are reflected in new node or not. If **NOT**, then follow 'Add IP' step mentioned below.
         * [ ] Add IP of old node for eno1 interface to new node and delete old IP of eno1 from new node  
               **Example Command**: ip a add old-node-IP/22 dev eno1  
-              **Exmaple Command**: ip a del new-node-IP/22 dev eno1
+              **Exmaple Command**: ip a del new-node-IP/22 dev eno1  
               **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC steps)
         
     * [ ] Ensure the LUNs are mapped and available
