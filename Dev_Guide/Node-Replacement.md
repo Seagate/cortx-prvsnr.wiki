@@ -98,14 +98,14 @@
     **Healthy node**: srvnode-1  
     **Replaced node**: srvnode-2  
     ```
-    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
+    /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-2
     ```  
     **OR**  
     If healthy node is srvnode-2, then execute on srvnode-2  
     **Healthy node**: srvnode-2  
     **Replaced node**: srvnode-1  
     ```
-    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-1
+    /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-1
     ```  
     This would be **stage one**, which would cover:  
     1.  Setup multipath on replacement node from srvnode-1 (live node) 
@@ -123,14 +123,14 @@
     **Healthy node**: srvnode-1  
     **Replaced node**: srvnode-2  
     ```
-    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-2
+    /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-2
     ```  
     **OR**  
     If healthy node is srvnode-2, then execute on srvnode-2
     **Healthy node**: srvnode-2  
     **Replaced node**: srvnode-1  
     ```  
-    /opt/seagate/cortx/provisioner/cli/src/replace_node/deploy-replacement -Ssrvnode-1
+    /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-1
     ```  
     This would be **stage two**, which would cover the rest of the process  
 1.  Wait for process to complete
