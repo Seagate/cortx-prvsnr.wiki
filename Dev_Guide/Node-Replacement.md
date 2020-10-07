@@ -1,6 +1,13 @@
 # Replace Node
+**IMPORTANT PRE-CONDITIONs** - Before we start node replacement:  
+* [ ] Make sure that cluster is properly deployed - check pcs status, hctl status  
+* [ ] All services are Up and running fine.  
+* [ ] I/Os are started from client.  
+* [ ] Verify config.ini is correct.  
+* [ ] CSM preboarding & onboarding process is completed.  
+* [ ] Health view page is visible to user.  
 
-1.  In case failover has not already happened, recover cluster on live node (**srvnode-1**) to enable a healthy fail-over:  
+1.  In case failover has not already happened, recover cluster on live node to enable a healthy fail-over:  
     ```
     pcs resouce cleanup --all
     ```  
