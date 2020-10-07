@@ -38,7 +38,7 @@
         * [ ] Ensure same number of disks are seen in output of above command on both nodes  
         * [ ] If the LUNs are absent, try mapping any unmapped disk volumes (Refer CLI docs for volume mappings)  
               **NOTE**: Do not remove or remap any existing LUNs
-    * [ ] Check if SWAP and raw metadata volumes are available on replaced node after reimage  
+    * [ ] Check if SWAP volumes are available on replaced node after reimage  
         Run command:  
         `lvdisplay | grep -e "LV Path" | grep -e 'lv_main_swap'`  
         Reference Output:  
@@ -46,7 +46,7 @@
         LV Path                /dev/vg_metadata_srvnode-1/lv_main_swap              
         LV Path                /dev/vg_metadata_srvnode-2/lv_main_swap  
         ```  
-    * [ ] Check if SWAP and raw metadata volumes are available on replaced node after reimage  
+    * [ ] Check if raw metadata volumes are available on replaced node after reimage  
         Run Command:  
         `lvdisplay | grep -e "LV Path" | grep -e 'lv_raw_metadata'`  
         Reference Output:  
