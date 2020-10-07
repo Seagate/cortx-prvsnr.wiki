@@ -32,7 +32,6 @@
               **Example Command**: ip a add old-node-IP/22 dev eno1  
               **Exmaple Command**: ip a del new-node-IP/22 dev eno1  
               **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC steps)
-    * [ ] If Live node has in-band configuration, the replacement node is required to have the same configured accordingly  
     * [ ] Ensure the LUNs are mapped and available on replaced node
         * [ ] Execute command: `rescan-scsi-bus.sh` **NOTE: This needs to be done on new node only**  
         * [ ] Execute Comamnd: `lsblk -S|grep sas`  
@@ -62,6 +61,8 @@
 
     E.g.
     `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
+1.  If Live node has in-band configuration, the replacement node is required to have the same configured accordingly  
+    Ensure, necessary configurations are made before you proceed further  
   
 ## **Section-2 Replacement Process**
 
