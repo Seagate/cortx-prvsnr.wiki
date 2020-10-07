@@ -69,14 +69,11 @@ Checklist:
         ```  
         yum install git -y    
         ```  
-    1.  Clone provisioner repository  
-        ~~`mkdir -p ~/projects;cd ~/projects`~~  
-        ~~`git clone --branch cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git`~~  
-        ~~`cd cortx-prvsnr`~~  
-
     1.  Install provisioner api  
         ```
-        yum install -y python3  
+        yum install -y python3
+        python3 -m venv venv_cortx
+        source venv_cortx/bin/activate
         ```  
         For latest **main** branch:  
         ```
