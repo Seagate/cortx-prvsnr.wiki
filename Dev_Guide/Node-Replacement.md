@@ -23,7 +23,7 @@
               **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC steps)
         
     * [ ] Ensure the LUNs are mapped and available
-        * [ ] Execute command: `rescan-scsi-bus.sh` ( This needs to be done on new node only)  
+        * [ ] Execute command: `rescan-scsi-bus.sh` **NOTE: This needs to be done on new node only**  
         * [ ] Execute Comamnd: `lsblk -S|grep sas`  
         * [ ] Ensure same number of disks are seen in output of above command on both nodes  
         * [ ] If the LUNs are absent, try mapping any unmapped disk volumes (Refer CLI docs for volume mappings)  
