@@ -32,8 +32,8 @@
               **Example Command**: ip a add old-node-IP/22 dev eno1  
               **Exmaple Command**: ip a del new-node-IP/22 dev eno1  
               **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC steps)
-        
-    * [ ] Ensure the LUNs are mapped and available on replaced node.
+    * [ ] If Live node has in-band configuration, the replacement node is required to have the same configured accordingly  
+    * [ ] Ensure the LUNs are mapped and available on replaced node
         * [ ] Execute command: `rescan-scsi-bus.sh` **NOTE: This needs to be done on new node only**  
         * [ ] Execute Comamnd: `lsblk -S|grep sas`  
         * [ ] Ensure same number of disks are seen in output of above command on both nodes  
