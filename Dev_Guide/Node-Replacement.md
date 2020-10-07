@@ -62,7 +62,7 @@
     E.g.
     `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
 1.  If Live node has in-band configuration, the replacement node is required to have the same configured accordingly  
-    Ensure, necessary configurations are made before you proceed further  
+    Ensure, necessary configurations are made before you proceed further <sup>**Ref**: [In-band-Setup](https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup)</sup>  
   
 ## **Section-2 Replacement Process**
 
