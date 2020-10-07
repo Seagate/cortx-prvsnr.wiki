@@ -62,7 +62,7 @@
     E.g.
     `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
 
-**NOTE** All the below steps need to be run on Healthy Node.
+**NOTE** All the below steps need to be executed on Healthy Node.
 
 1.  copy key to replacement node from healthy node:
     ```
