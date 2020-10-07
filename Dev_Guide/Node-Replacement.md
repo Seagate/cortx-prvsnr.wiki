@@ -80,7 +80,6 @@
       ```  
       **OR**  
     * **Replacing primary node**  
-      On successful reboot after cortx-prereq step & above step, bootstrap provisiner  
       ```
       provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
       ```  
