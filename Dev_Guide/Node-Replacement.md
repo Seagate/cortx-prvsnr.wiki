@@ -73,6 +73,10 @@
     ```
     salt '*' test.ping
     ```
+1.  For non iso deployment cluster, execute following command before deploy-replacement:  
+    ```
+    ln -s /usr/local/bin/provisioner /usr/bin/provisioner
+    ```
 
 1.  From healthy node (srvnode-1), execute `deploy-replacement` script (srvnode-2).  
     **Healthy node**: srvnode-1  
