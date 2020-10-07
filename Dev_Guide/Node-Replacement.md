@@ -12,7 +12,8 @@
     pcs resouce cleanup --all
     ```  
     **NOTE**: This might take time. It is advisable to wait upto 15 minutes.
-1.  Make all required connections from replacement node to the storage enclosure and the live node. Ensure the cabling is as per the designed specifications.
+1.  Make all required connections from replacement node to the storage enclosure and to the live node.  
+    Ensure the cabling is as per the designed specifications.
 1.  Power-up the replacement node
 1.  Install OS on the replacement node
 1.  Assign a root password to the new node
