@@ -91,6 +91,7 @@ Checklist:
         ```
     
     1.  Create config.ini file to some location:   
+        **IMPORTANT NOTE: Please check every details in this file correctly according to your node. Verify interface names are correct as per your node**
         E.g. `~`  
         ```
         vi ~/config.ini
