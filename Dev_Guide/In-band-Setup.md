@@ -19,7 +19,9 @@ $ `salt "*" state.apply components.system.inband`
 
 ## Manually
 1. Install package scsi-network-relay from ftp://hst.lcd.colo.seagate.com/scsi-network-relay  
-   Or curl -O http://cortx-storage.colo.seagate.com/prvsnr/scsi-network-relay-1.1.0-47.x86_64.rpm
+   Or curl -O http://cortx-storage.colo.seagate.com/prvsnr/scsi-network-relay-1.1.0-47.x86_64.rpm  
+1. Install the driver using command: yum install -y scsi-network-relay-1.1.0-47.x86_64.rpm
+
  
 1. Create file `/etc/scsi-network-relay.conf` on both nodes with contents as under: 
 #### Server Node 1 
