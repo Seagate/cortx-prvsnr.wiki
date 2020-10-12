@@ -68,12 +68,19 @@
 
 **NOTE**: All the below steps need to be executed on Healthy Node.
 
-1.  copy key to replacement node from healthy node:
+1.  On successful reboot after cortx-prereq step, copy key to replacement node from healthy node:
     ```
     scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
     ```
 
-1.  On successful reboot after cortx-prereq step & above step, bootstrap provisioner
+1.  Stop Management VIP before proceeding:  
+    ```
+    pcs resource disable kibana-vip --force
+    ```  
+    Wait for resource to stop:  
+    `kibana-vip (ocf::heartbeat:IPaddr2):       Stopped (disabled)`  
+
+1.  Bootstrap provisioner
     * **Replacing secondary node**  
       ```
       provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
