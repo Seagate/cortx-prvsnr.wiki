@@ -95,10 +95,19 @@
     ```
     salt '*' test.ping
     ```
+
 1.  For `--source local` deployment in factory scenario, execute following command before deploy-replacement:  
     ```
     ln -s /usr/local/bin/provisioner /usr/bin/provisioner
     ```
+
+1.  Re-enable the management VIP:  
+    ```
+    pcs resource enable kibana-vip --force
+    ```
+    Wait for resource to stop: `pcs status|grep kibana-vip`  
+    `kibana-vip (ocf::heartbeat:IPaddr2):       started `  
+
 1.  Execute following command on healthy node.  
     If healthy node is srvnode-1, then execute on srvnode-1  
     **Healthy node**: srvnode-1  
