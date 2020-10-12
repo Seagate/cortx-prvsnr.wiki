@@ -77,7 +77,7 @@
     ```
     pcs resource disable kibana-vip --force
     ```  
-    Wait for resource to stop:  
+    Wait for resource to stop: `pcs status|grep kibana-vip`  
     `kibana-vip (ocf::heartbeat:IPaddr2):       Stopped (disabled)`  
 
 1.  Bootstrap provisioner
