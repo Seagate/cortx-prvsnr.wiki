@@ -65,10 +65,6 @@ Checklist:
         ```
         **Sample config.ini for dual node VM**
         ```
-        [cluster]
-        cluster_ip=192.168.17.114
-        mgmt_vip=10.230.255.164
-
         [storage_enclosure]
         type=other
 
