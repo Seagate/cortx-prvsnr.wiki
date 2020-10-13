@@ -23,8 +23,12 @@ Checklist:
 
     1.  Install git using yum
         ```  
-        yum install git -y    
+        yum install git -y
         ```  
+    1.  If you want to install build older than #270 (build < 270 ) then perform below step on both nodes:
+        ```  
+        yum install firewalld -y
+        ```
     1.  Install provisioner api  
         ```
         yum install -y python3
