@@ -7,9 +7,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 # Before You Start  
 
 Checklist:
-  - [ ]  Do you have the right Management VIP for the setup?  
-  - [ ]  Do you have the right Cluster IP for the setup?  
-  - [ ]  Do you see the LUNs on execution of this command: lsblk -S?  
+  - [ ]  Do you see the devices on execution of this command: lsblk ?  
   - [ ]  Do both the systems on your setup have valid hostnames, are the hostnames accessible: ping <hostname>?  
   - [ ]  Do you have IPs' assigned to all NICs eth0, eth1 and eth2?  
   
