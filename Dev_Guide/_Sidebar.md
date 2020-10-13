@@ -13,4 +13,5 @@
 *  [SaltStack-Setup](SaltStack-Setup)  
 *  [Sanity-Testing](Sanity-Testing)  
 *  [Software-Updates](Software-Updates)  
-*  [Steps-to-Debug-Mero](Steps-to-Debug-Mero)    
+*  [Steps-to-Debug-Mero](Steps-to-Debug-Mero)  
+*  [Validation Framework](Validation-Framework)  
