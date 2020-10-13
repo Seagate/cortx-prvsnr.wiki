@@ -48,6 +48,3 @@
     *  [Auto-Deploy-Provisioner-CLI-Commands](Auto-Deploy-Provisioner-CLI-Commands)  
     *  [Client-Setup](Client-Setup)
     *  [Setup-Cluster-Guide](Setup-Cluster-Guide)
-    *  [User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware](User-Guide-For-Provisioning-DualNode-stack-using-RE-ISO-On-Hardware)  
-*  __Deprecated__  
-    *  [[Deprecated]-2-node-cluster-setup]([Deprecated]-2-node-cluster-setup)
