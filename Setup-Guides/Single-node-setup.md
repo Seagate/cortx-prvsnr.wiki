@@ -98,7 +98,7 @@ $ `yum install -y http://cortx-storage.colo.seagate.com/releases/cortx/integrati
         A sample *cluster.sls* for single node CORTX deployment might look like this: 
         ```
         cluster:
-          type: single                           # single/ees/ecs
+          type: single                           # single/dual/3_node/generic  
           node_list:
             - srvnode-1
           srvnode-1:

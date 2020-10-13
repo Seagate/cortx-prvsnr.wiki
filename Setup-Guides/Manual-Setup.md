@@ -168,12 +168,12 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
             netmask: 255.255.255.0
           gateway_ip: 10.230.160.1              # Gateway IP of network
         ```  
-        Update both sections for ees cluster
+        Update both sections for dual cluster
     1.  Update **/opt/seagate/cortx/provisioner/pillar/components/cluster.sls**  
         ```
         cluster:  
-            cluster_ip: 172.19.220.10         <------------ Update with static ip for public data network provided by infra team  
-            type: ees                           # single/ees/ecs  
+            cluster_ip: 172.19.200.100         <------------ Update with static ip for public data network provided by infra team  
+            type: dual                           # single/dual/3_node/generic  
             mgmt_vip:                          <------------ Update with static ip for public network provided by infra team 
             node_list:  
                 - srvnode-1  

@@ -23,7 +23,7 @@ vagrant box add http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/vag
 ```
 
 ## Start VagrantBox
-The ees setup comes with Vagrantfile configured to create a 2 node Vagrant setup. However, due to [limitation with iterations in Vagrantfile](https://www.vagrantup.com/docs/vagrantfile/tips.html), each node needs to be initialized independently:
+The setup comes with Vagrantfile configured to create a 2 node Vagrant setup. However, due to [limitation with iterations in Vagrantfile](https://www.vagrantup.com/docs/vagrantfile/tips.html), each node needs to be initialized independently:
 ```
 vagrant up srvnode-1 srvnode-2
 ```

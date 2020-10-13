@@ -98,12 +98,12 @@
   deploy-eos fails with following error:  
   ```
   ----------
-  ID: start EES HA cluster
+  ID: start IOStack HA cluster
     Function: cmd.run
     Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
     Result: False
-    Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/
-    hare/build-ees-ha-args.yaml" run
+    Comment: Command "/opt/seagate/eos/hare/libexec/build-ha /var/lib/hare/cluster.yaml /var/lib/
+    hare/build-ha-args.yaml" run
     Started: 06:16:07.483593
     Duration: 8516.062 ms
     Changes:   
@@ -162,12 +162,12 @@
   deploy-eos fails with following error:  
   ```
   ----------
-  ID: start EES HA cluster
+  ID: start IOStack HA cluster
     Function: cmd.run
     Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
     Result: False
-    Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/
-    hare/build-ees-ha-args.yaml" run
+    Comment: Command "/opt/seagate/eos/hare/libexec/build-ha /var/lib/hare/cluster.yaml /var/lib/
+    hare/build-ha-args.yaml" run
     Started: 06:16:07.483593
     Duration: 8516.062 ms
     Changes:   
@@ -369,11 +369,11 @@ $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uplo
   deploy-eos fails to provision iostack-ha component and errors out with following error  
   ```
   ----------
-          ID: start EES HA cluster
+          ID: start IOStack HA cluster
     Function: cmd.run
         Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
       Result: False
-     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml" run
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ha /var/lib/hare/cluster.yaml /var/lib/hare/build-ha-args.yaml" run
      Started: 13:40:15.729859
     Duration: 14.716 ms
      Changes:   
@@ -383,7 +383,7 @@ $ `curl http://ci-storage.mero.colo.seagate.com/releases/eos/uploads/prvsnr_uplo
               retcode:
                   1
               stderr:
-                  build-ees-ha: ERROR: meta-data volume /dev/disk/by-id/dm-name-mpatho2 is not available
+                  build-ha: ERROR: meta-data volume /dev/disk/by-id/dm-name-mpatho2 is not available
               stdout:
   ```  
 **Solution:**  
@@ -406,7 +406,7 @@ eosnode-2:
     Function: cmd.run
         Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/sspl/conf/setup.yaml', 'sspl:ha')
       Result: False
-     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha-sspl /var/lib/hare/build-ees-ha-args.yaml" run
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ha-sspl /var/lib/hare/build-ha-args.yaml" run
      Started: 06:20:54.631085
     Duration: 28.53 ms
      Changes:   
@@ -416,14 +416,14 @@ eosnode-2:
               retcode:
                   1
               stderr:
-                  [sm21-r22.pun.seagate.com] build-ees-ha-sspl: No active Consul instance found
+                  [sm21-r22.pun.seagate.com] build-ha-sspl: No active Consul instance found
               stdout:
 ----------
           ID: Post install for CSM
     Function: cmd.run
         Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/csm/conf/setup.yaml', 'csm:ha')
       Result: False
-     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha-csm /var/lib/hare/build-ees-ha-csm-args.yaml" run
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ha-csm /var/lib/hare/build-ha-csm-args.yaml" run
      Started: 06:20:54.659825
     Duration: 23.967 ms
      Changes:   
@@ -433,7 +433,7 @@ eosnode-2:
               retcode:
                   1
               stderr:
-                  [sm21-r22.pun.seagate.com] build-ees-ha-csm: No active Consul instance found
+                  [sm21-r22.pun.seagate.com] build-ha-csm: No active Consul instance found
               stdout:
 
 Summary for eosnode-2
@@ -451,11 +451,11 @@ Failed:    2
 **Description:**  
 This is not a bug, but cleanup issue. iostack-ha don't clean up hare-consul-agent during teardown  
   ```
-         ID: start EES HA cluster
+         ID: start IOStack HA cluster
     Function: cmd.run
         Name: __slot__:salt:setup_conf.conf_cmd('/opt/seagate/eos/hare/conf/setup-ha.yaml', 'hare:init')
       Result: False
-     Comment: Command "/opt/seagate/eos/hare/libexec/build-ees-ha /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml" run
+     Comment: Command "/opt/seagate/eos/hare/libexec/build-ha /var/lib/hare/cluster.yaml /var/lib/hare/build-ha-args.yaml" run
      Started: 05:48:51.207723
     Duration: 9916.546 ms
      Changes:

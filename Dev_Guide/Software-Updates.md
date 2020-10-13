@@ -14,7 +14,7 @@ Software update refers to just yum package update and doesn't consider or is sup
 1.  **Turn off** ***hctl* maintenance mode**
 1.  Run HA upgrade script:
 
-    `/opt/seagate/cortx/hare/libexec/build-ees-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ees-ha-args.yaml /var/lib/hare/build-ees-ha-csm-args.yaml`
+    `/opt/seagate/cortx/hare/libexec/build-ha-update /var/lib/hare/cluster.yaml /var/lib/hare/build-ha-args.yaml /var/lib/hare/build-ha-csm-args.yaml`
 
 > **In case of any error**:
 > 1. rollback all yum updates (using yum history)

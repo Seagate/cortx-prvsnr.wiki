@@ -19,7 +19,7 @@ These files require customization for every node for node and release specific d
 ## **Issue.** Error `ModuleNotFoundError: No module named 's3iamcli'` while creating iam account 
 
 ```
-[root@ees-node1 ees-prvsnr]# s3iamcli CreateAccount -n cloud -e cloud@seagate.com
+[root@srvnode1 cortx-prvsnr]# s3iamcli CreateAccount -n cloud -e cloud@seagate.com
 Traceback (most recent call last):
   File "/bin/s3iamcli", line 5, in <module>
     from s3iamcli.main import S3IamCli
@@ -27,11 +27,11 @@ ModuleNotFoundError: No module named 's3iamcli'
 ```
 ### Solution 
 ```
-[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python3
+[root@srvnode1 cortx-prvsnr]# ls -l /usr/bin/python3
 lrwxrwxrwx. 1 root root 9 Jun 19 00:22 /usr/bin/python3 -> python3.6
-[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python
+[root@srvnode1 cortx-prvsnr]# ls -l /usr/bin/python
 lrwxrwxrwx. 1 root root 7 Mar 22 02:04 /usr/bin/python -> python2
-[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python*
+[root@srvnode1 cortx-prvsnr]# ls -l /usr/bin/python*
 lrwxrwxrwx. 1 root root     7 Mar 22 02:04 /usr/bin/python -> python2
 lrwxrwxrwx. 1 root root     9 Mar 22 02:04 /usr/bin/python2 -> python2.7
 -rwxr-xr-x. 1 root root  7216 Apr 11  2018 /usr/bin/python2.7
@@ -42,11 +42,11 @@ lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3
 -rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6
 -rwxr-xr-x. 2 root root 11408 Apr 25 17:05 /usr/bin/python3.6m  
 
-[root@ees-node1 ees-prvsnr]# rm /usr/bin/python3
+[root@srvnode1 cortx-prvsnr]# rm /usr/bin/python3
 rm: remove symbolic link ‘/usr/bin/python3’? y  
 
-[root@ees-node1 ees-prvsnr]# ln -s /usr/bin/python3.4 /usr/bin/python3
-[root@ees-node1 ees-prvsnr]# ls -l /usr/bin/python*
+[root@srvnode1 cortx-prvsnr]# ln -s /usr/bin/python3.4 /usr/bin/python3
+[root@srvnode1 cortx-prvsnr]# ls -l /usr/bin/python*
 lrwxrwxrwx. 1 root root     7 Mar 22 02:04 /usr/bin/python -> python2
 lrwxrwxrwx. 1 root root     9 Mar 22 02:04 /usr/bin/python2 -> python2.7
 -rwxr-xr-x. 1 root root  7216 Apr 11  2018 /usr/bin/python2.7
@@ -60,7 +60,7 @@ lrwxrwxrwx. 1 root root    18 Jun 19 00:22 /usr/bin/python36 -> /usr/bin/python3
 
 ## **Issue.** Error `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)` while CreateAccount
 ```
-[root@ees-node1 .sgs3iamcli]# s3iamcli createaccount -n s3user1 -e s3user1@seagate.com
+[root@srvnode1 .sgs3iamcli]# s3iamcli createaccount -n s3user1 -e s3user1@seagate.com
 Enter Ldap User Id: sgiamadmin
 Enter Ldap password:
 [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:600)
@@ -213,7 +213,7 @@ $ tail -f /var/log/eos/sspl/sspl.log
 $ var/log/seagate/s3/s3server.INFO  
 
 `Debug Mero`  
- http://gitlab.mero.colo.seagate.com/eos/provisioner/ees-prvsnr/wikis/Steps-to-Debug-Mero
+ http://gitlab.mero.colo.seagate.com/eos/provisioner/cortx-prvsnr/wikis/Steps-to-Debug-Mero
 
 `Note:` Find m0reportbug      
 $ m0reportbug -b  

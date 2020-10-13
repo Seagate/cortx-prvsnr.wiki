@@ -60,7 +60,7 @@
 		   mgmt_vip:                           # Management VIP for CSM
 		   search_domains:                     # Do not update
 		   dns_servers:                        # Do not update
-		   type: single                        # single/ees/cluster
+		   type: single                        # single/dual/3_node/generic
 		   node_list:
 		   	 - srvnode-1
 		   srvnode-1:

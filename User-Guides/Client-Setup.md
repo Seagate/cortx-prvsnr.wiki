@@ -31,7 +31,7 @@ release:
 ```  
 **OR**  
 Run script to set the release tag:  
-$ `python <prvsnr source>/utils/configure-eos.py --release ees1.0.0-PI.1-sprint2`  
+$ `provisioner pillar_set release/target_build \"<URL_for_build_repo>\"`  
 
 # Setup S3Client
 Execute Salt formula to setup:  
