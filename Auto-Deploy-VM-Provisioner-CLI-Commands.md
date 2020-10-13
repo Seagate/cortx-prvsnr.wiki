@@ -29,6 +29,7 @@ Checklist:
         ```  
         yum install firewalld -y
         ```
+        **NOTE** firewalld version should be **0.6.3-8.el7**
     1.  Install provisioner api  
         ```
         yum install -y python3
