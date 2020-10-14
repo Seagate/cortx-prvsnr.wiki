@@ -105,7 +105,7 @@
     ```
     pcs resource enable kibana-vip --force
     ```
-    Wait for resource to stop: `pcs status|grep kibana-vip`  
+    Wait for resource to start: `pcs status|grep kibana-vip`  
     `kibana-vip (ocf::heartbeat:IPaddr2):       started `  
 
 1.  Execute following command on healthy node.  
