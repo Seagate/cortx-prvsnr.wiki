@@ -139,16 +139,77 @@ In place validations for each components modules can and shall be performed usin
     Enclosure volumes are accessible from both servers
     - `lsblk -S`
     - `ls -1 /dev/disk/by-id/scsi-*`
-*  Enclosure volumes are mapped to both controller
+*  Enclosure volumes are mapped to both controller  
+    (Should be 16 for cross-connect setup with 8 volumes per storage mapping)  
     ```
-    salt '*' cmd.run "multipath -ll | grep prio=50 | wc -l"
-    srvnode-1:
+    $ multipath -ll | grep prio=50 | wc -l
       16
-    srvnode-2:
+    $ multipath -ll | grep prio=10 | wc -l
       16
+    ```  
+    If not found, instruct user to run `rescan_scsi_bus.sh`  
+*  LVM check  
     ```
-    If not found, instruct user to run `rescan_scsi_bus.sh`
+    $ lvscan | grep metadata | grep ACTIVE | wc -l
+    4
+    ```  
+    2 for SWAP (one from each node) and 2 for metadata (one for each node)  
+*  Network interface check  
+    ```
+    $ ip a | grep inet | egrep -v 'inet6|127.0.0.1'
+    inet 192.168.10.10/20 brd 10.230.255.255 scope global noprefixroute dynamic eth0
+    inet 192.168.20.10/20 brd 192.168.15.255 scope global noprefixroute dynamic eth1
+    inet 192.168.30.10/20 brd 192.168.31.255 scope global noprefixroute dynamic eth2
+    ```
 
 ## Software Check
-*  Verify rpm
-   `yum verify-rpm *cortx*`
+*  Verify rpm  
+    ```
+    yum verify-rpm *cortx*
+    ```  
+*  Cluster resource status  
+    ```
+    $ hctl node status --full|jq .
+    {
+      "resources": {
+        "statistics": {
+          "started": 71,
+          "stopped": 0,
+          "starting": 2
+        }
+      },
+      "nodes": [
+        {
+          "name": "srvnode-1",
+          "online": true,
+          "standby": false,
+          "unclean": false,
+          "resources_running": 39
+        },
+        {
+          "name": "srvnode-2",
+          "online": true,
+          "standby": false,
+          "unclean": false,
+          "resources_running": 34
+        }
+      ]
+    }
+    ```  
+*  Virtual IP
+    *  Cluster VIP on public data network
+    ```
+    $ pcs status | grep kibana-vip
+     kibana-vip (ocf::heartbeat:IPaddr2):       Started srvnode-1
+
+    $ salt-call pillar.get cluster:cluster_ip --output=newline_values_only
+    172.16.200.11
+    ```
+    *  Management VIP on management network
+    ```
+    $ pcs status | grep ClusterIP:
+     ClusterIP:0        (ocf::heartbeat:IPaddr2):       Started srvnode-1
+     ClusterIP:1        (ocf::heartbeat:IPaddr2):       Started srvnode-2
+    $ salt-call pillar.get cluster:mgmt_vip --output=newline_values_only
+     10.100.200.11
+    ```
