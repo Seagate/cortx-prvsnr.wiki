@@ -8,7 +8,7 @@
 	Ex: lo, eth0, eth1 and eth2
 	* Run cortx-prereqs script   
     ```
-      curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/dev/cli/src/cortx-prereqs.sh?token=APVYY2IAXQZWNGDSUREAEWK7DAYGC -o cortx-prereqs.sh
+      curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/pre-cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh
       chmod a+x cortx-prereqs.sh
       ./cortx-prereqs.sh --disable-sub-mgr
     ```  
