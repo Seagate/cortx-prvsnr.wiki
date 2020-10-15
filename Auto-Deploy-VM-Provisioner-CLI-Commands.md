@@ -163,7 +163,7 @@ Checklist:
 
 If provisioner setup is completed and you want to deploy in stages based on component group
 
-1. Deploy using component groups
+1. Deploy dual node vm using component groups
 
    1. system component group
       ```
@@ -184,6 +184,24 @@ If provisioner setup is completed and you want to deploy in stages based on comp
    5. controlpath component group
       ```
       provisioner deploy_dual --states controlpath
+      ```
+1. Deploy single node vm using component groups
+
+   1. system component group
+      ```
+      provisioner deploy_vm --states system --setup-type single
+      ```
+   2. prereq component group
+      ```
+      provisioner deploy_vm --states prereq --setup-type single
+      ```
+   3. iopath component group
+      ```
+      provisioner deploy_vm --states iopath --setup-type single
+      ```
+   4. controlpath component group
+      ```
+      provisioner deploy_dual --states controlpath --setup-type single
       ```
 
 ## Known issues:  
