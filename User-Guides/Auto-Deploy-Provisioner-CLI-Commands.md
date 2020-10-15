@@ -141,7 +141,7 @@ Checklist:
         ```
         
         **NOTE** : target-build should be link to url for hosted Single ISO
-                 e.g. `http://cortx-storage.colo.seagate.com/releases/cortx_builds/173/`
+        e.g. `http://cortx-storage.colo.seagate.com/releases/cortx_builds/173/`
 
         **If using ISO(s)**:  
         Obtain the ISO files from Cortx RE and downlaod them:  
