@@ -82,6 +82,12 @@ Checklist:
         ~~`git clone --branch pre-cortx-1.0 https://github.com/Seagate/cortx-prvsnr.git; cd cortx-prvsnr`~~  
         ~~`pip3 install -U ./api/python`~~  
         
+        Setup Python3 virtual environment for bootstrap  
+        ```
+        yum install -y python3
+        python3 -m venv venv_cortx
+        source venv_cortx/bin/activate
+        ```
 
         For latest **main** branch:  
         `pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python`  
