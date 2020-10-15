@@ -135,12 +135,12 @@ Checklist:
           --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
           --config-path ~/config.ini --ha \
           --dist-type bundle \  
-          --target-build '<path to url for hosted ISO>' \  
+          --target-build '<path to base url for hosted repo>' \  
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
         ```
         
-        **NOTE** : target-build should be link to url for hosted Single ISO
+        **NOTE** : target-build should be link to base url for hosted repo OR Single ISO
         e.g. `http://cortx-storage.colo.seagate.com/releases/cortx_builds/173/`
 
         **If using ISO(s)**:  
