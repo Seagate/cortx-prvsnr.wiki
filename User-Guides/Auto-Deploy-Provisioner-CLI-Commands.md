@@ -114,6 +114,7 @@ Checklist:
 
         [srvnode-1]
         hostname=iu12-r22.pun.seagate.com
+        network.mgmt_nw.iface=eno1
         network.data_nw.public_ip_addr=172.19.22.12
         network.data_nw.iface=enp24s0f0, enp24s0f1
         bmc.user=ADMIN
@@ -121,6 +122,7 @@ Checklist:
 
         [srvnode-2]
         hostname=iu10-r22.pun.seagate.com
+        network.mgmt_nw.iface=eno1
         network.data_nw.public_ip_addr=172.19.22.10
         network.data_nw.iface=enp24s0f0, enp24s0f1
         bmc.secret='ADMIN1'
