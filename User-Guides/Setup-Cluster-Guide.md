@@ -156,19 +156,21 @@ Checklist:
           1.  **--target-build**: Specify build to use for setup. Default is last_successful.  
               **NOTE**: If this option is used, the ISO parameters shouldn't be used.  
               E.g.:  
-              ```
+              ```  
               provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
-                --source local --local-repo ~/projects/cortx-prvsnr \
-                --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+                --source rpm --dist-type bundle \
                 --config-path ~/config.ini --ha \  
-                --target-build http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/custom-build-<#>/
+                --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+                --target-build <base_url_from_cortx_RE_team>  /
               ```
             
-              ~~`provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
-                --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+              ```
+              provisioner setup_cluster --logfile --logfile-filename ./setup.log \  
+                --source rpm --dist-type cortx \
                 --config-path ~/config.ini --ha \  
-                --iso-cortx <path to cortx-1.0 ISO> \
-                --iso-cortx-deps <path to cortx-prereq ISO>`~~ 
+                --srvnode1 fqdn1/hostname --srvnode2 fqdn2/hostname \  
+                --iso-cortx <path to cortx-1.0 ISO>
+               ```  
 
           1.  **--rediscover**: Update current connectivity configuration. 
 
