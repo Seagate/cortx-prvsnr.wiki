@@ -141,24 +141,22 @@ Checklist:
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
         ```
-        
         **NOTE** : target-build should be link to base url for hosted repo OR Single ISO
-        e.g. `http://cortx-storage.colo.seagate.com/releases/cortx_builds/173/`
 
         **If using ISO(s)**:  
-        Obtain the ISO files from Cortx RE and downlaod them:  
+        Obtain the Cortx single ISO file from Cortx RE and downlaod them:  
         ```  
         mkdir -p ~/projects; cd ~/projects  
         wget <Cortx_pkgs_iso_link>  
         wget <3rd_party_dependency_pkgs_iso_link>  
         ```  
+        
         ```  
         provisioner auto_deploy --console-formatter full --logfile \
           --logfile-filename /var/log/seagate/provisioner/setup.log --source iso \
           --config-path ~/config.ini --ha \
           --dist-type cortx \  
-          --iso-cortx /root/projects/cortx-1.0-<build_number>.iso \  
-          --iso-cortx-deps /root/projects/<3rd_party>.iso \  
+          --iso-cortx /root/projects/cortx-1.0-<build_number>-single.iso
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
         ```  
