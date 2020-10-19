@@ -46,5 +46,6 @@
 *  [Sprints-planning-and-exit-info](Sprints-planning-and-exit-info)  
 *  User-Guides  
     *  [Auto-Deploy-Provisioner-CLI-Commands](Auto-Deploy-Provisioner-CLI-Commands)  
+    *  [Auto-Deploy-VM-Provisioner-CLI-Commands](Auto-Deploy-VM-Provisioner-CLI-Commands)  
     *  [Client-Setup](Client-Setup)
     *  [Setup-Cluster-Guide](Setup-Cluster-Guide)
