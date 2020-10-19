@@ -16,6 +16,41 @@
 
 *  Any script not in _validation/scripts/utils_ should serve the only purpose of making calls to the util scripts (**should serve as an orchestrator**). Any specific code logic should be avoided as much as possible. (**centralization** to avoid regression bugs and enable maintainable code)  
 
+## Input/Output Checks
+### Input Format
+Ideally the input should be a method call with zero parameters.  
+If it is necessary to have parameters, there should be only one.  
+The single parameter shall be a dictionary of all the parameters necessary by the method, with keys as the argument names and values as the potential arguments to the method (This would be in-line with Python **kwargs)  
+E.g. 
+```
+def foo(
+        args = {
+            "arg_1": "value_for_arg_1",
+            "arg_2": "value_for_arg_2"
+        }
+    ):
+    pass
+```
+
+
+### Output Format
+Output shall always be a single JSON format string  
+```
+{
+  "check": "",  
+  "retcode": "",  
+  "stdout": "",  
+  "stderr": "",  
+}
+```  
+
+**Legend**:  
+**_check_**: This is the check that has been performed by the callee. It could be the command executed or a short string describing check performed  
+**_retcode_**: Return code either from shell for an executed command or a preferable code decided by the callee module to help understand the area of failure  
+**_stdout_**: The stdout from shell command or a string that describes a success scenario  
+**_stderr_**: The stderr from shell command or a string that describes a failure scenario  
+
+
 ## Proposed directory structure:
 At a high level the directory structure would consist of:
 *  **messages**: Directory for messages. It would consist of:
