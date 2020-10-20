@@ -1,5 +1,7 @@
 # Using auto-deploy to automatically provision single-node or dual-node VM
 
+NOTE: This method is deprecated, please use these steps: [Auto-Deploy-VM-Provisioner-CLI-Commands](Auto-Deploy-VM-Provisioner-CLI-Commands).
+
 ## General Instructions
 
 **Note:** Recommended to use VMs created in CloudForms (https://ssc-cloud.colo.seagate.com/ui/service) 
