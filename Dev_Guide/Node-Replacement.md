@@ -144,6 +144,12 @@
         srvnode-1:
             True
         ```  
+
+1.  If the original setup was in-band consider setting up inband (skip for out-of-band)  
+    ```
+    salt "*" state.apply components.system.inband
+    ```  
+
 1.  Again from healthy node, execute `deploy-replacement` script for replacement node.  
     If healthy node is srvnode-1, then execute on srvnode-1
     **Healthy node**: srvnode-1  
