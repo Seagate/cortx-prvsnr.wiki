@@ -33,8 +33,8 @@
 * [Provisioner-KnowledgeBase](Provisioner-KnowledgeBase)
 * Setup-Guides
   * [Cortx-setup-on-VM-singlenode](Cortx-setup-on-VM-singlenode)
-  * [Deployment-on-HW-Auto-Deploy](Deployment-on-HW_Auto-Deploy)
-  * [Deployment-on-VM-Auto-Deploy](Deployment-on-VM_Auto-Deploy)
+  * [Auto Deploy HW: Provisioner CLI Commands](Auto-Deploy-Provisioner-CLI-Commands).
+  * [Auto Deploy VM: Provisioner CLI Commands](Auto-Deploy-VM-Provisioner-CLI-Commands)
   * [Manual-Setup](Manual-Setup)
   * [Prerequisites](Prerequisites)
   * [Provisioner-Configured-Ports-In-System-Firewall](Provisioner-Configured-Ports-In-System-Firewall)
