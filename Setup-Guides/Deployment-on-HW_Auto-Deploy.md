@@ -1,6 +1,8 @@
 # Auto deploy on dual nodes  
 Setup guide to deploy 2-node Cortx cluster on hardware using automated command.  
 
+NOTE: This method is deprecated, please use these steps: [Auto-Deploy-Provisioner-CLI-Commands](Auto-Deploy-Provisioner-CLI-Commands).
+
 # Note  
 ```
 [root@sm11-r21 ~]# lsblk | grep srvnode
