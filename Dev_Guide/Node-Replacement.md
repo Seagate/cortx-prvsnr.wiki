@@ -135,7 +135,7 @@
         ```
 1.  Wait for node to come up  
     1.  Ping test: `ping <replacement_node_fqdn>`  
-    1.  SSH online test: `ssh <id_of_replacement_node>` "exit"  
+    1.  SSH online test: `ssh <id_of_replacement_node> "exit"`  
     1.  Salt online test:  
         ```
         $ salt "*" test.ping  
