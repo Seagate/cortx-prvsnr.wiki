@@ -138,10 +138,18 @@ Checklist:
         --dist-type bundle --target-build http://cortx-storage.colo.seagate.com/releases/cortx_builds/rhel-7.7.1908/253/
         ```    
 
-        **NOTE** : target-build should be link to base url for hosted 3rd_party and cortx_iso
+        **NOTE** : 
+        1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos
                  e.g. `http://cortx-storage.colo.seagate.com/releases/cortx_builds/173/`
+        
+        2. For `--target_build` use builds from below url based on OS:
+        ```
+        centos-7.8.2003: http://cortx-storage.colo.seagate.com/releases/cortx_builds/centos-7.8.2003/
+        centos-7.7.1908: http://cortx-storage.colo.seagate.com/releases/cortx_builds/centos-7.7.1908/
+        rhel-7.7.1908: http://cortx-storage.colo.seagate.com/releases/cortx_builds/rhel-7.7.1908/
+        ```
 
-    **NOTE:** This command will ask for nodes password during initial cluster setup.
+        3. This command will ask for nodes password during initial cluster setup.
 
     1.  Once auto_deploy_vm command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
         ```
