@@ -8,8 +8,10 @@ The objective shall be to
 *  To act as a single source of truth, reducing the confusion of resource references (which is why the reliance would be on Readme.md and Github Wiki docs)
 
 # Setup Guides
-*  [Deployment on HW: auto deploy](Deployment-on-HW_Auto-Deploy)
-*  [Deployment on VM: auto deploy](Deployment-on-VM_Auto-Deploy)
+*  [Auto Deploy HW: Provisioner CLI Commands](Auto-Deploy-Provisioner-CLI-Commands).
+   * Old/deprecated method: [Deployment on HW: auto deploy](Deployment-on-HW_Auto-Deploy)
+*  [Auto Deploy VM: Provisioner CLI Commands](Auto-Deploy-VM-Provisioner-CLI-Commands)
+   * Old/deprecated method: [Deployment on VM: auto deploy](Deployment-on-VM_Auto-Deploy)
 *  [QuickStart Guide](QuickStart-Guide)
 *  [Manual Setup](Manual-Setup)
 *  [Teardown Guide](Teardown-Guide)
