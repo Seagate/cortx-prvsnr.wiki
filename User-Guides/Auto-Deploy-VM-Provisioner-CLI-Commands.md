@@ -118,7 +118,7 @@ Checklist:
         ```
         provisioner auto_deploy_vm srvnode-1:ssc-vm-c-1002.colo.seagate.com srvnode-2:ssc-vm-c-1003.colo.seagate.com \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-        --ha --dist-type bundle --target-build http://cortx-storage.colo.seagate.com/releases/cortx_builds/rhel-7.7.1908/253/
+        --ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team>
         ```
 
     1.  Run auto_deploy_vm provisioner cli command for **single** node vm:
@@ -135,18 +135,17 @@ Checklist:
         ```
         provisioner auto_deploy_vm srvnode-1:ssc-vm-c-1002.colo.seagate.com \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-        --dist-type bundle --target-build http://cortx-storage.colo.seagate.com/releases/cortx_builds/rhel-7.7.1908/253/
+        --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team>
         ```    
 
         **NOTE** : 
-        1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos
-                 e.g. `http://cortx-storage.colo.seagate.com/releases/cortx_builds/173/`
+        1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos  
         
-        2. For `--target_build` use builds from below url based on OS:
+        2. For `--target_build` use builds from below url based on OS:  
         ```
-        centos-7.8.2003: http://cortx-storage.colo.seagate.com/releases/cortx_builds/centos-7.8.2003/
-        centos-7.7.1908: http://cortx-storage.colo.seagate.com/releases/cortx_builds/centos-7.7.1908/
-        rhel-7.7.1908: http://cortx-storage.colo.seagate.com/releases/cortx_builds/rhel-7.7.1908/
+        centos-7.8.2003: <build_url>/centos-7.8.2003/
+        centos-7.7.1908: <build_url>/centos-7.7.1908/
+        rhel-7.7.1908: <build_url>/rhel-7.7.1908/
         ```
 
         3. This command will ask for nodes password during initial cluster setup.
@@ -214,19 +213,3 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 
 ## Known issues:  
 1. Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)
-
-   ~~**NOTE:** Only local repo option is supported for provisioner installation, rpm's are not yet supported.~~
-
-1. Pillar data changes after node reboot
-
-   Reason: GlusterFS service doesn't automatically start after node reboot.
-
-   Solution: Restart Gluster services and re-mount shared volumes:
-
-   ```
-   salt "*" service.start glusterd.service
-   salt "*" service.start glusterfsd.service
-   salt "*" service.start glusterfssharedstorage.service
-   salt "*" cmd.run "mount -a"
-   salt "*" saltutil.refresh_pillar
-   ```
