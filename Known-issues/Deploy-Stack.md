@@ -834,6 +834,8 @@ Please follow the following steps until the way to fix this in Provisioner is id
     ```
     [root@smc50-m08 ~]# shutdown -r now
     ```
+**NOTE: ** If this method fails, you could try [an alternative approach](https://github.com/Seagate/cortx-prvsnr/wiki/Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes)
+
 
 ## Known Issue 20: Beta RC10 deployment fails while provisioning nodejs component.     
 
