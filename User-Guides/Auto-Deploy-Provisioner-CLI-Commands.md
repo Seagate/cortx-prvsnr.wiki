@@ -9,9 +9,10 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 Checklist:
   - [ ]  Do you have the right Management VIP for the setup?  
   - [ ]  Do you have the right Cluster IP for the setup?  
-  - [ ]  Do you see the LUNs on execution of this command: lsblk -S?  
+  - [ ]  Do you have the IP address for public data network for each server (replace `enp175s0f0` with proper interface name): `ip a | grep inet | grep enp175s0f0 | egrep -v 'secondary|inet6'`? 
+  - [ ]  Do you see the LUNs on the execution of this command: lsblk -S?  
   - [ ]  Do both the systems on your setup have valid hostnames, are the hostnames accessible: ping <hostname>?  
-  - [ ]  Do you have valid Username/Password for BMC on both server nodes? Have you tested them?  
+  - [ ]  Do you have a valid Username/Password for BMC on both server nodes? Have you tested them?  
   - [ ]  Do you have IPs for both storage controllers? (for inband these should be 10.0.0.2 & 10.0.0.3)?  
   - [ ]  Do you have the username and password for the controllers?  
   - [ ]  Have you checked if the controllers are accessible with the data that your have collected?  
