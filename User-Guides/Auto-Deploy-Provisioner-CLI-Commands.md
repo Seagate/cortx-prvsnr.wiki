@@ -19,7 +19,8 @@ Checklist:
   - [ ]  ssh <controller_username>@<controller_a_ip> (use controller password)  
   - [ ]  ssh <controller_username>@<controller_b_ip> (use controller password)  
   - [ ]  Have you setup In-band?  
-  - [ ]  Have you disabled cross-connect using lsiutil?  
+  - [ ]  Have you disabled cross-connect using lsiutil?
+  - [ ]  Are you reinstalling the existing setup? If so, have you applied a workaround to clean up the existing LVM metadata on the enclosure volumes ([method 1](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged), [method 2](https://github.com/Seagate/cortx-prvsnr/wiki/Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes))?
 
 # Steps: Auto Deploy:  
 
