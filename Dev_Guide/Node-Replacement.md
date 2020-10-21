@@ -1,4 +1,6 @@
 # Replace Node
+
+
 ## **Section-1 Pre-Requisits**  
 **IMPORTANT PRE-CONDITIONs** - Before we start node replacement:  
 * [ ] Make sure that cluster is properly deployed - check pcs status, hctl status  
@@ -63,7 +65,8 @@
     `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`  
 1.  If Live node has in-band configuration, the replacement node is required to have the same configured accordingly  
     Ensure, necessary configurations are made before you proceed further <sup>**Ref**: [In-band-Setup](https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup)</sup>  
-  
+
+
 ## **Section-2 Replacement Process**
 
 **NOTE**: All the below steps need to be executed on Healthy Node.
@@ -170,6 +173,25 @@
     ```
     pcs status
     ```
+
+### Manual Commands  
+In case of issues during the deploy-replacement script and there is a need to continue manually  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --removenode-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --system-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --prereq-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --iopath-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --ctrlpath-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --sync-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --ha-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --restore-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --addnode-states  
+1.  Recover **CSM Admin user**  
+    ```
+    . /opt/seagate/cortx/provisioner/cli/common_utils/utility_scripts.sh
+    ensure_healthy_cluster
+    python3 /opt/seagate/cortx/provisioner/cli/csm_admin_user.py -c /usr/bin/consul -n <srvnode-id> --syncpass  
+    ```
+
 
 ## Consider Cleaning-up  
 Reset replacement node flag, if everything looks ok:  
