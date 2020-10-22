@@ -157,7 +157,6 @@ Checklist:
         provisioner auto_deploy --console-formatter full --logfile \
           --logfile-filename /var/log/seagate/provisioner/setup.log --source iso \
           --config-path ~/config.ini --ha \
-          --dist-type cortx \  
           --iso-cortx /root/projects/cortx-1.0-<build_number>-single.iso
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
