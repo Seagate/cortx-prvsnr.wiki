@@ -1,3 +1,9 @@
+* * *
+
+**NOTE:** Architectural docs have been moved to source code repository, at [docs/Architecture](https://github.com/Seagate/cortx-prvsnr/tree/pre-cortx-1.0/docs/Architecture) folder.  This is a stale copy, please do not edit it!
+
+* * *
+
 # Framework of Southbound API
 Southbound API is an interface expected by Provisioner. This interface provides a mechanism for interaction across Provisioner and interacting components.
 The basis of such interactions would be a setup.yaml file that is maintained by each participating component under `/opt/seagate/cortx/<component>/conf/setup.yaml`
