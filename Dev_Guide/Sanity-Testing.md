@@ -20,6 +20,12 @@ $ sh /opt/seagate/cortx/sspl/sspl_test/run_tests.sh
 
 $ `salt 'srvnode-1' state.apply components.s3clients`  
 
+As Per the changes to remove s3 hostname entries in /etc/host. s3-sanity script has been modified to take a endpoint as a parameter. if sanity is to be executed on the s3server node, just pass 127.0.0.1 as a endpoint like
+
+        ./s3-sanity-test.sh -e 127.0.0.1
+
+In case of remote execution specify hostname you want to point to as a parameter. make sure you make that entry in /etc/host.
+
 $ `/opt/seagate/cortx/s3/scripts/s3-sanity-test.sh`
 
 
