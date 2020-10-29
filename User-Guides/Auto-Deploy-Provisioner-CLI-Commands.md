@@ -157,12 +157,12 @@ Checklist:
         provisioner auto_deploy --console-formatter full --logfile \
           --logfile-filename /var/log/seagate/provisioner/setup.log --source iso \
           --config-path ~/config.ini --ha \
-          --iso-cortx /root/projects/cortx-1.0-<build_number>-single.iso
+          --iso-cortx /root/projects/cortx-1.0-<build_number>-single.iso \
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
         ```  
 
-    **NOTE:** This command will ask for nodes password during initial cluster setup.
+    **NOTE:** This command will ask for nodes password during the initial cluster setup.
 
     1.  Once auto_deploy command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
         ```
