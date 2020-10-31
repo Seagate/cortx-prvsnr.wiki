@@ -192,10 +192,34 @@ In case of issues during the deploy-replacement script and there is a need to co
     python3 /opt/seagate/cortx/provisioner/cli/csm_admin_user.py -c /usr/bin/consul -n <srvnode-id> --syncpass  
     ```
 
-
 ## Consider Cleaning-up  
 Reset replacement node flag, if everything looks ok:  
 `provisioner pillar_set cluster/replace_node/minion_id \"\"`  
+
+## Troubleshooting Guide
+### Issue: RabbitMQ fails to add node to cluster  
+If there's an issue with SSPL service startup and the issue turns out to be the following in RabbitMQ:  
+```
+$ systemctl status rabbitmq-server -l | grep "inconsistent_cluster,"
+{"init terminating in do_boot",{rabbit,failure_during_boot,{error,{inconsistent_cluster,"Node 'rabbit@srvnode-2' thinks it's clustered with node 'rabbit@srvnode-1', but 'rabbit@srvnode-1' disagrees"}}}}
+```
+**Solution**:  
+Follow these steps to reset rabbitmq-server cluster:
+```
+hctl node maintenance --all
+salt "*" service.start rabbitmq-server
+salt "*" cmd.run "rabbitmqctl stop_app"
+salt "*" cmd.run "rabbitmqctl reset"
+salt "*" cmd.run "rm -rf /var/lib/rabbitmq/mnesia/*"
+
+salt "srvnode-1" cmd.run "rabbitmqctl start_app"
+salt "srvnode-1" cmd.run "rabbitmqctl set_cluster_name rabbitmq-cluster"
+
+salt "srvnode-2" cmd.run "rabbitmqctl join_cluster rabbit@srvnode-1"
+salt "srvnode-2" cmd.run "rabbitmqctl start_app"
+hctl node unmaintenance --all
+```
+
 
 # Cases To Be Considered
 *  The data integrity has to be ensured  
