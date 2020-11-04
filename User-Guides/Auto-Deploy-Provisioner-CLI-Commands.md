@@ -180,6 +180,11 @@ Checklist:
         pcs status
         ```
 
+    3.  Get build details:
+        ```
+        provisioner get_release_version
+        ```
+
 # Deployment based on component groups:
 
 If provisioner setup is completed and you want to deploy in stages based on component group
