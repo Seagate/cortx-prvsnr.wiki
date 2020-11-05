@@ -32,7 +32,8 @@
     ```
     dhclient <mgmt_nic>
     ```
-    where 
+    where:
+ 
     <mgmt_nic> is the name of the Management NIC (e.g., `eno1`)
 
     * If using static IP addresses, manually edit the respective `/etc/sysconfig/network-scripts/ifcfg-<interface>` for the Management and Public Data NICs and set correct IP addresses and netmasks. You can use the following template:
@@ -51,11 +52,17 @@
     ```
  
     where:
+
     <interface_name> - the name of the interface (e.g., `eno1`, `enp175s0f0`, etc.)
+
     <ip_address> - IP address
+
     <subnet_mask> - subnet mask
+
     <route> - set to "yes" for Management NIC, set to "no" for Public Data NIC
+
     <mtu> - set to "1500" for Management NIC, set to "9000" for Public Data NIC
+
     <firewall_zone> - set to "public" for Management NIC, set to "public-data-zone" for Public Data NIC
 
     * If static IP addresses are used, BMC interface should be configured manually using BMC WebUI console or `ipmitool`. Example of using `ipmitool`:
@@ -68,8 +75,11 @@
     ```
     
     where:
+
     <BMC_ip_address> - IP address of the BMC interface
+
     <BMC_subnet_mask> - Subnet mask of the BMC interface
+
     <BMC_gateway> - gateway information for BMC interface
 
     It's recommended to verify basic network connectivity (e.g., ping) for each interface before continuing. 
