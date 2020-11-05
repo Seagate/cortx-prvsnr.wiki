@@ -19,7 +19,61 @@
     Ensure the cabling is as per the designed specifications.
 1.  Power-up the replacement node for reimage/ installation of OS
 1.  Install OS on the replacement node
+    * Obtain CORTX OS ISO image from Seagate Support
+    * Using your favorite program, create USB stick with the content of this ISO. For example, on Linux you can run:
+    ```
+    dd if=cortx-os-1.0.0-<version>.iso of=/dev/<usb_disk> bs=1m
+    ```
+    (replace <version> and <usb_disk> with the correct values)
 1.  Assign a root password to the new node
+1.  Adjust network settings
+    * If using IP addresses provided via DHCP, update MAC addresses for the Management, BMC, and Public Data NICs on the DHCP server
+    * If using IP addresses provided via DHCP, update `/etc/resolv.conf`. Run:
+    ```
+    dhclient <mgmt_nic>
+    ```
+    where 
+    <mgmt_nic> is the name of the Management NIC (e.g., `eno1`)
+
+    * If using static IP addresses, manually edit the respective `/etc/sysconfig/network-scripts/ifcfg-<interface>` for the Management and Public Data NICs and set correct IP addresses and netmasks. You can use the following template:
+    ```
+    DEVICE="<interface_name>"
+    USERCTL="no"
+    TYPE="Ethernet"
+    BOOTPROTO="none"
+    ONBOOT="yes"
+    IPADDR="<ip_address>"
+    NETMASK="<subnet_mask>"
+    DEFROUTE="<route>"
+    MTU="<mtu>"
+    NM_CONTROLLED="no"
+    ZONE=<firewall_zone>
+    ```
+ 
+    where:
+    <interface_name> - the name of the interface (e.g., `eno1`, `enp175s0f0`, etc.)
+    <ip_address> - IP address
+    <subnet_mask> - subnet mask
+    <route> - set to "yes" for Management NIC, set to "no" for Public Data NIC
+    <mtu> - set to "1500" for Management NIC, set to "9000" for Public Data NIC
+    <firewall_zone> - set to "public" for Management NIC, set to "public-data-zone" for Public Data NIC
+
+    * If static IP addresses are used, BMC interface should be configured manually using BMC WebUI console or `ipmitool`. Example of using `ipmitool`:
+    ```
+    ipmitool lan set 1 ipsrc static
+    ipmitool lan set 1 ipaddr <BMC_ip_address>
+    ipmitool lan set 1 netmask <BMC_subnet_mask>
+    ipmitool lan set 1 defgw ipaddr <BMC_gateway>
+    ipmitool lan set 1 arp respond on
+    ```
+    
+    where:
+    <BMC_ip_address> - IP address of the BMC interface
+    <BMC_subnet_mask> - Subnet mask of the BMC interface
+    <BMC_gateway> - gateway information for BMC interface
+
+    It's recommended to verify basic network connectivity (e.g., ping) for each interface before continuing. 
+
 1.  Follow this checklist:  
     * [ ] Check if the following values on new node are same as values on old node  
           If values are NOT same, we need to manually configure them.  
