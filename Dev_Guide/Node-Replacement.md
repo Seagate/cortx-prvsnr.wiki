@@ -24,7 +24,8 @@
     ```
     dd if=cortx-os-1.0.0-<version>.iso of=/dev/<usb_disk> bs=1m
     ```
-    (replace <version> and <usb_disk> with the correct values)
+    (replace `<version>` and `<usb_disk>` with the correct values)
+    * Boot the server from USB stick. The installation will start automatically, no user input is required.
 1.  Assign a root password to the new node
 1.  Adjust network settings
     * If using IP addresses provided via DHCP, update MAC addresses for the Management, BMC, and Public Data NICs on the DHCP server
