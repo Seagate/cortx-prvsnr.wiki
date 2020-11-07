@@ -13,5 +13,6 @@
   *  [ReImage-LCO-System](ReImage-LCO-System)  
   *  [ReImage-Pune-System](ReImage-Pune-System)  
   *  [Seagate-Gallium-Storage-Controller-Configuration](Seagate-Gallium-Storage-Controller-Configuration)  
+  *  [Setup-Cluster-Guide](Setup-Cluster-Guide-[UNMAINTAINED---DO-NOT-USE])
   *  [Single-node-setup](Single-node-setup)  
   *  [Teardown-Guide](Teardown-Guide)  
