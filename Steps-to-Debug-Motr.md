@@ -30,7 +30,7 @@ Menton  Numbers of Cores(cpuinfo) in each Nodes.
 Mention Number of disks and its utilization[fdisk -l output]    
  
 ## Log files
-Execute  “mero/utils/m0reportbug --a -b” to  collect the m0reportbug-data.tar.xz  m0reportbug-traces.tar.xz  m0reportbug-cores.tar.xz files.  
+Execute  “motr/utils/m0reportbug --a -b” to  collect the m0reportbug-data.tar.xz  m0reportbug-traces.tar.xz  m0reportbug-cores.tar.xz files.  
 Attach the following or store on a shared location.  
 Share the location of log files.    
 
