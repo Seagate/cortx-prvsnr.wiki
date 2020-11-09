@@ -13,7 +13,7 @@
   * [SaltStack-Setup](SaltStack-Setup)
   * [Sanity-Testing](Sanity-Testing)
   * [Software-Updates](Software-Updates)
-  * [Steps-to-Debug-Mero](Steps-to-Debug-Mero)
+  * [Steps-to-Debug-Motr](Steps-to-Debug-Motr)
 * Framework
   * [Architectural-Overview](Architectural-Overview)
   * [CLI](CLI)
