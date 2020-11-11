@@ -45,7 +45,7 @@ pvremove -ffy /dev/mapper/mpathX2
 
 This will destroy metadata for LVM's physical volume.
 
-5. If you are getting the error "Device /dev/disk/by-id/dm-name-mpathX2 excluded by a filter.", run following command:
+5. If you are here for [Known Issue #21](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#known-issue-21-storage-component-fails-with-error-device-devdiskby-iddm-name-mpathx2-excluded-by-a-filter) then also run the following command:
 
 ```
 wipefs -a /dev/disk/by-id/dm-name-mpathX2
