@@ -850,3 +850,36 @@ Run following command after nodejs provisioning fails from the primary node:
 `curl "http://cortx-storage.colo.seagate.com/releases/cortx/uploads/rhel/rhel-7.7.1908/prvsnr_uploads/rc-10-fix.sh" | bash -s `
  
 This will add the patch to update the references to ci-storage and continue the deployment.
+
+
+## Known Issue 21: Storage component fails with error "Device /dev/disk/by-id/dm-name-mpathX2 excluded by a filter."     
+
+**Problem:** 
+Storage component fails during auto-deploy command with following error:
+```
+----------
+          ID: Make pv_metadata
+    Function: lvm.pv_present
+        Name: /dev/disk/by-id/dm-name-mpatha2
+      Result: False
+     Comment: An exception occurred in this state: Traceback (most recent call last):
+                File "/usr/lib/python3.6/site-packages/salt/state.py", line 2154, in call
+                  *cdata["args"], **cdata["kwargs"]
+                File "/usr/lib/python3.6/site-packages/salt/loader.py", line 2087, in wrapper
+                  return f(*args, **kwargs)
+                File "/usr/lib/python3.6/site-packages/salt/states/lvm.py", line 63, in pv_present
+                  changes = __salt__["lvm.pvcreate"](name, **kwargs)
+                File "/usr/lib/python3.6/site-packages/salt/modules/linux_lvm.py", line 281, in pvcreate
+                  raise CommandExecutionError(out.get("stderr"))
+              salt.exceptions.CommandExecutionError:   Device /dev/disk/by-id/dm-name-mpatha2 excluded by a filter.
+     Started: 09:49:55.957013
+    Duration: 364.78 ms
+     Changes:   
+----------
+```    
+
+**Description:**  
+The failure is due to the reason that the system was previously used for deployment and the metadata device being used still has the old metadata.
+**Solution:**
+ 
+Follow the steps mentioned [here](https://github.com/Seagate/cortx-prvsnr/wiki/Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes)
