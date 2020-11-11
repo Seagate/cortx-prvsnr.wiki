@@ -45,6 +45,12 @@ pvremove -ffy /dev/mapper/mpathX2
 
 This will destroy metadata for LVM's physical volume.
 
+5. If you are getting the error "Device /dev/disk/by-id/dm-name-mpathX2 excluded by a filter.", run following command:
+
+```
+wipefs -a /dev/disk/by-id/dm-name-mpathX2
+```
+
 5. Overwrite the first 255 blocks on both partitions. Run:
 
 ```
