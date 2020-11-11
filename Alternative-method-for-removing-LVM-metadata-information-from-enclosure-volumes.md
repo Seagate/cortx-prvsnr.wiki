@@ -51,7 +51,7 @@ This will destroy metadata for LVM's physical volume.
 wipefs -a /dev/disk/by-id/dm-name-mpathX2
 ```
 
-5. Overwrite the first 255 blocks on both partitions. Run:
+6. Overwrite the first 255 blocks on both partitions. Run:
 
 ```
 dd if=/dev/zero of=/dev/mapper/mpathX2 bs=512 count=255
@@ -59,7 +59,7 @@ dd if=/dev/zero of=/dev/mapper/mpathX1 bs=512 count=255
 dd if=/dev/zero of=/dev/mapper/mpathX bs=512 count=255
 ```
 
-6. Kill the partitions. Run:
+7. Kill the partitions. Run:
 
 ```
 parted -s /dev/mapper/mpathX rm 2
@@ -67,7 +67,7 @@ parted -s /dev/mapper/mpathX rm 1
 parted -s /dev/mapper/mpathX mklabel gpt
 ```
 
-7. If you only see the second variation (i.e., there are no mpath devices, only swap devices are present). For each `"swap"` device run:
+8. If you only see the second variation (i.e., there are no mpath devices, only swap devices are present). For each `"swap"` device run:
 
 ```
 dd if=/dev/zero of=/dev/sdX2 bs=512 count=255
@@ -75,7 +75,7 @@ dd if=/dev/zero of=/dev/sdX1 bs=512 count=255
 dd if=/dev/zero of=/dev/sdX bs=512 count=255
 ```
 
-8. Destroy the partitions. Run (for each `"swap"` device):
+9. Destroy the partitions. Run (for each `"swap"` device):
 
 ```
 parted -s /dev/sdX mklabel gpt
@@ -98,16 +98,16 @@ Note: It's ok to perform steps 7-8 even if you performed steps 4-6.
 
 **IF you really want to confirm that partitions are gone**
 
-9. Edit the following files:
+10. Edit the following files:
 
 ```
 /boot/efi/EFI/redhat/grub.cfg 
 /boot/efi2/EFI/redhat/grub.cfg
 ```
 
-10. Search for the word `"metadata"` (it should appear 4 times)
+11. Search for the word `"metadata"` (it should appear 4 times)
 
-11. Completely remove the following portion of the lines (total in 2 places):
+12. Completely remove the following portion of the lines (total in 2 places):
 
 ```
 rd.lvm.lv=vg_metadata_srvnode-1/lv_main_swap rd.lvm.lv=vg_metadata_srvnode-2/lv_main_swap
@@ -115,6 +115,6 @@ rd.lvm.lv=vg_metadata_srvnode-1/lv_main_swap rd.lvm.lv=vg_metadata_srvnode-2/lv_
 
 (hint: it's total of 90 symbols starting from `"r"` in `"rd.lvm.lv=vg_metadata_srvnode-1"`)
 
-12. Save both files and reboot the server. 
+13. Save both files and reboot the server. 
 
-13. Repeat steps 1-3 and check for the presence of the partitions.
+14. Repeat steps 1-3 and check for the presence of the partitions.
