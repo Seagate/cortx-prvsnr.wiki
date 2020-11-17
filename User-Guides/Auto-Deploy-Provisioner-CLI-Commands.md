@@ -116,7 +116,7 @@ bmc.secret='<bmc_secret>'
 
 1.  Verify the installation with 'pcs' command. Refer below for example.
 
-    ```
+`
 [root@smcxx-xx ~]# pcs status
 Cluster name: cortx_cluster
 Stack: corosync
@@ -206,8 +206,8 @@ Full list of resources:
 Daemon Status:
   corosync: active/enabled
   pacemaker: active/enabled
-  pcsd: active/enabled
-    ```
+  pcsd: active/enabled 
+`
 
 
 1.  Using `lsiutil`, re-enable cross-connect
