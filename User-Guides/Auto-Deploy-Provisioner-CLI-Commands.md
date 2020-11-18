@@ -20,7 +20,7 @@ Checklist:
   - [ ]  Have you checked if the controllers are accessible with the data that you have collected?  
   - [ ]  Did you check connectivity to Controller-A? `ssh <controller_username>@<controller_a_ip>` (use controller password)  
   - [ ]  Did you check connectivity to Controller-B? `ssh <controller_username>@<controller_b_ip>` (use controller password)   
-  - [ ]  Have you disabled cross-connect using `lsiutil`?
+  - [ ]  Have you disabled cross-connect using `lsiutil` (refer to [this document]() for the usage instructions)?
   - [ ]  Are you reinstalling the existing setup? If so, have you applied a workaround to clean up the existing LVM metadata on the enclosure volumes ([method 1](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged), [method 2](https://github.com/Seagate/cortx-prvsnr/wiki/Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes))?
 
 # Using `provisioner auto_deploy` CLI 
@@ -255,7 +255,7 @@ This is the **primary deployment method** for CORTX software.
         pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python 
         ``` 
 
-1.  Create `config.ini` file. Refer to [this section](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands/_edit#configini-example) for an example.
+1.  Create `config.ini` file. Refer to [this section](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands/#configini-example) for an example.
 
 1.  Download `config.ini` to the primary server (Server-A), for example, to `/root`
 
@@ -269,9 +269,9 @@ This is the **primary deployment method** for CORTX software.
        srvnode-1:<fqdn:primary_hostname> \
        srvnode-2:<fqdn:secondary_hostname>
     ```
-    **NOTE:** `--target-build` should be link to base url for hosted repo OR Single ISO
+    **NOTE:** `--target-build` should be link to base url to hosted repo.
 
-1.  Verify the installation. Refer to [this section](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands/_edit#cluster-installation-verification) for the list of commands. 
+1.  Verify the installation. Refer to [this section](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands/#cluster-installation-verification) for the list of commands. 
 
 1.  Using `lsiutil`, re-enable cross-connect
 
@@ -318,7 +318,17 @@ This is the **primary deployment method** for CORTX software.
         ```
         pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python 
         ``` 
+1. Setup provisioned. Run:
+   ```
+        yum install -y python36-m2crypto salt salt-master salt-minion python36-cortx-prvsnr
+   ```
 
+1.  Create `config.ini` file. Refer to [this section](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands/#configini-example) for an example.
+
+1.  Download `config.ini` to the primary server (Server-A), for example, to `/root`
+
+1. Configure setup using `config.ini` (steps TBD)
+ 
 1. Deploy using component groups:
 
    1. system component group
