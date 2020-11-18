@@ -65,37 +65,7 @@ This is the **primary deployment method** for CORTX software.
     /opt/isos/cortx-prep-<version>.sh
     ```
 
-1.  Create `config.ini` file. Refer below for an example. Replace the values based on corresponding setup.
-
-    ```
-    cat config.ini
-    
-    [cluster]
-    cluster_ip=172.19.x.x
-    mgmt_vip=10.237.x.x
-    
-    [storage_enclosure]
-    type=5U84
-    controller.primary_mc.ip=10.0.0.2
-    controller.secondary_mc.ip=10.0.0.3
-    controller.user=manage
-    controller.secret='<controller_secret>'
-    controller.type=gallium
-    
-    [srvnode-1]
-    hostname=<srvnode-1_hostname>
-    network.data_nw.public_ip_addr=172.19.x.x
-    network.data_nw.iface=enp175s0f0, enp175s0f1
-    bmc.user=bmcadmin
-    bmc.secret='<bmc_secret>' 
-    
-    [srvnode-2]
-    hostname=<srvnode-2_hostname>
-    network.data_nw.public_ip_addr=172.19.x.x
-    network.data_nw.iface=enp175s0f0, enp175s0f1
-    bmc.user=bmcadmin
-    bmc.secret='<bmc_secret>'
-    ```
+1.  Create `config.ini` file. Refer to [this section](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands/#configini-example) for an example.
 
 1.  Download `config.ini` to the primary server (Server-A), for example, to `/root`
 
@@ -111,9 +81,9 @@ This is the **primary deployment method** for CORTX software.
     ```
     Replace `<version>` with the correct version.
 
-    **NOTE:** This command will ask for nodes password during the initial cluster setup.
+    **NOTE:** This command will ask for nodes' passwords during the initial cluster setup.
 
-1.  Verify the installation with `pcs` command. Refer below for example.
+1.  Verify the installation. Refer to [this section](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands/#cluster-installation-verification) for the list of commands. Refer below for an example of `pcs status` output.
 
     ```
     [root@smcxx-xx ~]# pcs status
