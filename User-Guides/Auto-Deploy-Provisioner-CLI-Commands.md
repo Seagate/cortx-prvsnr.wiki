@@ -22,6 +22,42 @@ Checklist:
   - [ ]  Did you check connectivity to Controller-B? `ssh <controller_username>@<controller_b_ip>` (use controller password)   
   - [ ]  Have you disabled cross-connect using `lsiutil` (refer to [this document]() for the usage instructions)?
   - [ ]  Are you reinstalling the existing setup? If so, have you applied a workaround to clean up the existing LVM metadata on the enclosure volumes ([method 1](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged), [method 2](https://github.com/Seagate/cortx-prvsnr/wiki/Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes))?
+  - [ ]  Do both HW nodes have Mellanox drivers installed? (If having Mellanox cards for high-speed data network)?
+    ```
+    $ rpm -qa|grep mlnx
+    libibverbs-41mlnx1-OFED.4.7.0.0.2.47329.x86_64
+    libmlx5-41mlnx1-OFED.4.7.0.3.3.47329.x86_64
+    libmlx4-41mlnx1-OFED.4.7.3.0.3.47329.x86_64
+    ibsim-0.7mlnx1-0.11.g85c342b.47329.x86_64
+    mlnx-ofa_kernel-4.7-OFED.4.7.3.2.9.1.g457f064.rhel7u7.x86_64
+    kmod-knem-1.1.3.90mlnx1-OFED.4.7.2.0.7.1.gec1f2f8.rhel7u7.x86_64
+    kmod-kernel-mft-mlnx-4.13.3-1.rhel7u7.x86_64
+    mlnx-fw-updater-4.7-3.2.9.0.x86_64
+    dapl-2.1.10mlnx-OFED.3.4.2.1.0.47329.x86_64
+    libibverbs-devel-41mlnx1-OFED.4.7.0.0.2.47329.x86_64
+    librxe-41mlnx1-OFED.4.4.2.4.6.47329.x86_64
+    librxe-devel-static-41mlnx1-OFED.4.4.2.4.6.47329.x86_64
+    librdmacm-devel-41mlnx1-OFED.4.7.3.0.6.47329.x86_64
+    dapl-devel-2.1.10mlnx-OFED.3.4.2.1.0.47329.x86_64
+    libmlx5-devel-41mlnx1-OFED.4.7.0.3.3.47329.x86_64
+    ibacm-41mlnx1-OFED.4.3.3.0.0.47329.x86_64
+    libibverbs-devel-static-41mlnx1-OFED.4.7.0.0.2.47329.x86_64
+    kmod-mlnx-ofa_kernel-4.7-OFED.4.7.3.2.9.1.g457f064.rhel7u7.x86_64
+    mlnx-ofa_kernel-devel-4.7-OFED.4.7.3.2.9.1.g457f064.rhel7u7.x86_64
+    knem-1.1.3.90mlnx1-OFED.4.7.2.0.7.1.gec1f2f8.rhel7u7.x86_64
+    librdmacm-41mlnx1-OFED.4.7.3.0.6.47329.x86_64
+    libibcm-41mlnx1-OFED.4.1.0.1.0.47329.x86_64
+    libmlx4-devel-41mlnx1-OFED.4.7.3.0.3.47329.x86_64
+    libibcm-devel-41mlnx1-OFED.4.1.0.1.0.47329.x86_64
+    dapl-utils-2.1.10mlnx-OFED.3.4.2.1.0.47329.x86_64
+    librdmacm-utils-41mlnx1-OFED.4.7.3.0.6.47329.x86_64
+    srptools-41mlnx1-5.47329.x86_64
+    libibverbs-utils-41mlnx1-OFED.4.7.0.0.2.47329.x86_64
+    mlnx-ethtool-5.1-1.47329.x86_64
+    dapl-devel-static-2.1.10mlnx-OFED.3.4.2.1.0.47329.x86_64
+    mlnx-iproute2-5.2.0-1.47329.x86_64
+    mlnx-ofed-all-4.7-3.2.9.0.rhel7.7.noarch
+    ```
 
 # Using `provisioner auto_deploy` CLI 
 
