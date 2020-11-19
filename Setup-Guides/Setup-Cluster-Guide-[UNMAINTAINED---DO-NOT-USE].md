@@ -36,7 +36,7 @@ Checklist:
 
 1.  If deploying on a HW setup with mellanox cards, check if the drivers are installed:  
     ```
-    [root@sm27-r22 lsiutil]# rpm -qa|grep mlnx
+    [root@srvnode-1 lsiutil]# rpm -qa|grep mlnx
         libibverbs-41mlnx1-OFED.4.7.0.0.2.47329.x86_64
         libmlx5-41mlnx1-OFED.4.7.0.3.3.47329.x86_64
         libmlx4-41mlnx1-OFED.4.7.3.0.3.47329.x86_64
