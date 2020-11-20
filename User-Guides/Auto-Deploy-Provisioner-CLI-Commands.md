@@ -89,6 +89,8 @@ This is the **primary deployment method** for CORTX software.
     ```
     Replace `<version>` with the correct version. 
 
+    **Note.** Please ensure that only one ISO file of each type (single and os) is located there.
+
 1.  Log in to [future] primary server (Server-A) and change permissions of `/opt/isos/cortx-prep-<version>.sh`. Run:
 
     ```
