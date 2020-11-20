@@ -12,7 +12,7 @@
 ### Boxing Procedure  
 1.  Ensure all prerequisites are met.  
 1.  Execute boxing script as root user:  
-    $ `sh /opt/seagate/cortx/provisioner/cli/factory_ops/boxing/init`  
+    $ `sh /opt/seagate/cortx/provisioner/cli/factory_ops/boxing/init` --serial <serial-number>
     
     This will:  
     1. Put the cluster in maintenance mode   
@@ -77,7 +77,7 @@
     **2. The details printed above and in the file as same, it will be required for printing and pasting it on actual shipping units.**  
     **3. These details will be required during unboxing command.**  
 
-1.  This is end of the boxing. Please power-off the storage controllers (Currentlty they just are reset due to lab access restrictions)  
+1.  This is end of the boxing. Please power-off the storage controllers (Currently they just are reset due to lab access restrictions)  
  
 ## Unboxing  
 
@@ -113,10 +113,10 @@
 1.  Execute unboxing script as root user: 
 
     If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
-        $ `/opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Data network VIP> -M <Management Network VIP>`  
+        $ `/opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP>`  
 
     If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
-        $ `/opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Data network VIP> -M <Management Network VIP> --Ia <public data network ip for server A> --Ib <public data network ip for server B>`  
+        $ `/opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP> --Ia <public data network ip for server A> --Ib <public data network ip for server B>`  
 
 
 1.  At the end of unboxing the command waits for the confirmation from user.    
