@@ -88,17 +88,15 @@
 1.  Follow this checklist:  
     * [ ] Check if the following values on new node are same as values on old node  
           If values are NOT same, we need to manually configure them.  
-
-        * [ ] BMC IP
-        * [ ] BMC username
+        * [ ] BMC IP  
+        * [ ] BMC username  
         * [ ] BMC password  
-        * [ ] Set hostname on replaced node using command: hostnamectl set-hostname old-Node's-hostname
+        * [ ] Hostname  
+          If required, set hostname on replaced node using command: `hostnamectl set-hostname <old-Node's-hostname>`  
+        * [ ] Management network IP  
+          If management network IP is not the same, then get help from your network team to ensure the new (replacement node) is assigned the same IP for management network, as the old node being replaced  
         * [ ] Make sure that you are able to access the replaced node with old node's hostname  
-        * [ ] Check if old IPs of eno1 are reflected in new node or not. If **NOT**, then follow 'Add IP' step mentioned below.
-        * [ ] ~Add IP of old node for eno1 interface to new node and delete old IP of eno1 from new node~  
-              ~**Example Command**: ip a add old-node-IP/22 dev eno1~  
-              ~**Exmaple Command**: ip a del new-node-IP/22 dev eno1~  
-    **NOTE**: In node replacement process where ever the replaced node will reboot, you have to repeat above steps (except BMC steps)
+        
     * [ ] Ensure the LUNs are mapped and available on replaced node
         * [ ] Execute command: `rescan-scsi-bus.sh` **NOTE: This needs to be done on new node only**  
         * [ ] Execute Comamnd: `lsblk -S|grep sas`  
