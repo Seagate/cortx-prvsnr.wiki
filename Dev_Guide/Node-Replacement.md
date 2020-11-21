@@ -300,19 +300,16 @@ $ systemctl status rabbitmq-server -l | grep "inconsistent_cluster,"
 Follow these steps to reset rabbitmq-server cluster:
 ```
 hctl node maintenance --all
-salt "*" service.start rabbitmq-server
-salt "*" cmd.run "rabbitmqctl stop_app"
-salt "*" cmd.run "rabbitmqctl reset"
+salt "*" service.stop rabbitmq-server
 salt "*" cmd.run "rm -rf /var/lib/rabbitmq/mnesia/*"
-
+salt "*" service.start rabbitmq-server
 salt "srvnode-1" cmd.run "rabbitmqctl start_app"
 salt "srvnode-1" cmd.run "rabbitmqctl set_cluster_name rabbitmq-cluster"
-
+salt "srvnode-2" cmd.run "rabbitmqctl stop_app"
 salt "srvnode-2" cmd.run "rabbitmqctl join_cluster rabbit@srvnode-1"
 salt "srvnode-2" cmd.run "rabbitmqctl start_app"
 hctl node unmaintenance --all
 ```
-
 
 # Cases To Be Considered
 *  The data integrity has to be ensured  
