@@ -109,7 +109,7 @@
 1.  Use the temporary user generated during boxing to log into node-1 (primary node)  
 1.  Update user password  
 1.  Sudo as root user  
-    $ `sudo su`  
+    `$ sudo su`  
 1.  Execute unboxing script as root user: 
 
     If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
