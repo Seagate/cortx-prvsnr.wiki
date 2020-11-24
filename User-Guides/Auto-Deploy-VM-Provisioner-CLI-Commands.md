@@ -109,8 +109,8 @@ Checklist:
         provisioner auto_deploy_vm --console-formatter full --logfile \
           --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
           --config-path ~/config.ini --ha \
-          --dist-type bundle \  
-          --target-build '<path to base url for hosted repo>' \  
+          --dist-type bundle \
+          --target-build '<path to base url for hosted repo>' \
           srvnode-1:<fqdn:primary_hostname> \
           srvnode-2:<fqdn:secondary_hostname>
         ```
