@@ -164,6 +164,11 @@
 
 **NOTE**: All the below steps need to be executed on Healthy Node.
 
+1.  Copy /etc/hosts file to replacement node from healthy node:
+    ```
+    scp -F /dev/null -r /etc/hosts <target_node_fqdn>:/etc/hosts
+    ```
+
 1.  On successful reboot after cortx-prereq step, copy key to replacement node from healthy node:
     ```
     scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
