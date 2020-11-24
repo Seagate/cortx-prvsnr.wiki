@@ -12,7 +12,7 @@
 ### Boxing Procedure  
 1.  Ensure all prerequisites are met.  
 1.  Execute boxing script as root user:  
-    $ `sh /opt/seagate/cortx/provisioner/cli/factory_ops/boxing/init` --serial SERIAL_NUMBER
+    # `sh /opt/seagate/cortx/provisioner/cli/factory_ops/boxing/init` --serial SERIAL_NUMBER
     
     This will:  
     1. Put the cluster in maintenance mode   
