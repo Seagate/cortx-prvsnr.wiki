@@ -113,10 +113,10 @@
 1.  Execute unboxing script as root user: 
 
     If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
-        $ `/opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP>`  
+        # `sh /opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP>`  
 
     If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
-        $ `/opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP> --Ia <public data network ip for server A> --Ib <public data network ip for server B>`  
+        # `sh /opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP> --Ia <public data network ip for server A> --Ib <public data network ip for server B>`  
 
 
 1.  At the end of unboxing the command waits for the confirmation from user.    
