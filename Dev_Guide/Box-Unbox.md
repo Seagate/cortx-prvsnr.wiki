@@ -12,7 +12,7 @@
 ### Boxing Procedure  
 1.  Ensure all prerequisites are met.  
 1.  Execute boxing script as root user:  
-    `# sh /opt/seagate/cortx/provisioner/cli/factory_ops/boxing/init` --serial SERIAL_NUMBER
+    `# sh /opt/seagate/cortx/provisioner/cli/factory_ops/boxing/init --serial SERIAL_NUMBER`
     
     This will:  
     1. Put the cluster in maintenance mode   
@@ -114,12 +114,60 @@
 
     If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
         `# sh /opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP>`  
+1. Make a choice for the type of network settings suitable for the target environment:
+    ```
+    1. DHCP
+    2. Static
+    3. Quit
+    Choose a network configuration for management network: 
+    ```
+    **NOTE**: The type of network settings would also be applied to Public Data Network and BMC network
 
-    If public data network interfaces are already assigned the static ip addresses (check prerequisite step)   
-        `# sh /opt/seagate/cortx/provisioner/cli/factory_ops/unboxing/init -C <Cluster IP> -M <Management Network VIP> --Ia <public data network ip for server A> --Ib <public data network ip for server B>`  
+    #### DHCP Selected
+    If you select DHCP, the setup would continue to setup the Management (Lower Bandwidth), Public Data (Higher Bandwidth for data IO) and BMC networks to connect to DHCP server for configurations.  
+    During the process the script would pause for user inputs to proceed.  
 
+    #### Static Selected
+    On selecting DHCP, the following information would be requested from the user:
+    1.  **Management Network**
+        ```
+        Management IP for ${mgmt_if_1} on Server-A:
+        Management IP for ${mgmt_if_2} on Server-B:
+        Gateway IP for Management interfaces on both nodes:
+        DNS search domain for both nodes:
+        DNS server IP for both nodes:
+        Netmask for Management interfaces on both nodes [255.255.252.0]:
+        ```  
+        These are self explanatory.  
+        **NOTE**: Even though default Netmask value would be set if the user fails to provide one, it is advised to provide a value that conforms to the environment network.  
 
-1.  At the end of unboxing the command waits for the confirmation from user.    
+        Before applying these values, user would be presented with the inputs for verification with a confirmation prompt.  
+
+    1.  **Public Data Network**
+        ```
+        Public Data IP for ${data_if_1} on Server-A:
+        Public Data IP for ${data_if_2} on Server-B:
+        Gateway IP for Public Data interfaces on both nodes [Optional]:
+        Netmask for Public Data interfaces on both nodes [255.255.252.0]:
+        ```
+        **NOTE**: Gateway is optional if the network is internal on a closed subnet.  
+        The Netmask has same advisory as Management network.  
+
+        Before applying these values, user would be presented with the inputs for verification with a confirmation prompt.  
+
+    1.  **BMC Network**
+        ```
+        BMC IP for Server-A:
+        BMC IP for Server-B:
+        Gateway IP for BMC interfaces on both nodes:
+        Netmask for BMC network on both servers [255.255.252.0]:
+        ```
+        **NOTE**: The advisory is same as management network, although the BMCs could be managed over an entirely different network in some environments.  
+
+        Before applying these values, user would be presented with the inputs for verification with a confirmation prompt.  
+
+    Post setting up of the Networks as mentioned above the unboxing shall proceed with the rest of the Software configuration related activities.  
+1.  At the end of unboxing the command waits for the confirmation from user.  
     ```
     **********************************************************   
     Please validate the following:   
@@ -180,7 +228,7 @@
     **NOTE:** It's normal if some resources are listed under Failed resource Actions section, it happens when cluster is reconfigured/restarted.  
     Run following command to cleanup the Failed resource Actions
 
-    $ `sudo pcs resource cleanup`  
+    $ `sudo pcs resource cleanup --all`  
 
     Check pcs status again to confirm that the resources are cleaned up from Failed resource Action section.
 
