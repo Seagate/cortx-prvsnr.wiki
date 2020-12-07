@@ -12,8 +12,9 @@
   * [Release-Process](Release-Process)
   * [SaltStack-Setup](SaltStack-Setup)
   * [Sanity-Testing](Sanity-Testing)
-  * [Software-Updates](Software-Updates)
-  * [Steps-to-Debug-Motr](Steps-to-Debug-Motr)
+  * [Software-Updates](Software-Updates)  
+  * [Software-Upgrade-Manual](Software-Upgrade-Manual)  
+  * [Steps-to-Debug-Motr](Steps-to-Debug-Motr)  
 * Framework
   * [Architectural-Overview](Architectural-Overview)
   * [CLI](CLI)
