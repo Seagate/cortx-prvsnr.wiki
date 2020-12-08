@@ -128,7 +128,7 @@
     During the process the script would pause for user inputs to proceed.  
 
     #### Static Selected
-    On selecting DHCP, the following information would be requested from the user:
+    On selecting Static, the following information would be requested from the user:
     1.  **Management Network**
         ```
         Management IP for ${mgmt_if_1} on Server-A:
