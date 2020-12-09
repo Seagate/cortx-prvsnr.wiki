@@ -163,3 +163,7 @@ Manually run the following salt states
     pcs resource cleanup --all
     pcs status
     ```  
+1.  Create new backup
+    ```
+    provisioner deploy --states backup
+    ```
