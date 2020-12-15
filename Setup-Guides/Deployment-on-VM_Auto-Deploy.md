@@ -14,7 +14,7 @@ The minimal configuration for the VMs to emulate a real h/w scenario for LDRr1 (
 * 8 GB RAM (or more)
 * one virtual OS disk (could be two), at least 10 GB large
 * eight 10 GB (or more) virtual disks per node - note, these are in addition to the OS disk
-* OS: RedHat 7.7 or CentOS
+* OS: RedHat 7.8 or CentOS 7.8
 
 ## Known caveats and limitations:
 * Set root password if not configured already
@@ -27,7 +27,7 @@ The minimal configuration for the VMs to emulate a real h/w scenario for LDRr1 (
 To download   
 ```curl 'https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh' -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh```   
 To run 
-`sh cortx-prereqs.sh` for Cent-OS VMs, `sh cortx-prereqs.sh --disable-sub-mgr` for Rhel VMs   
+`sh cortx-prereqs.sh` for Cent-OS VMs, `sh cortx-prereqs.sh --disable-sub-mgr -t <URL to Cortx release repository>` for Rhel VMs   
 **Note:** If above link is not accessible, Generate new one based on the branch, use that for deployment   
 
 3. Download auto-deploy-vm script:   
@@ -39,8 +39,7 @@ To download
    `sh auto-deploy-vm -h`   
 
 **Note:** When deploying the software on RHEL 7.7, you must disable subscription manager. Run the following command on both nodes __prior__ to running `auto-deploy-vm` script:
-
-```sh cortx-prereqs.sh --disable-sub-mgr```
+```sh cortx-prereqs.sh --disable-sub-mgr -t <URL to Cortx release repository>```
    
 ## Where do I get information about VIPs and private IPs that I can use for VMs?
 
@@ -54,7 +53,7 @@ Each developer has 4 hostnames/IP addresses assigned to him/her. The developers 
 
 For Dual Node:
 ```
-# sh auto-deploy-vm -s ssc-vm-c-810.colo.seagate.com -p seagate \
+# sh auto-deploy-vm -s <FQDN of server node VM> -p <password> \
 -C cortx-s3-vip-vm-xxx.colo.seagate.com -M cortx-mgmt-vip-xxx.colo.seagate.com \
 -i 192.168.252.125 -I 192.168.253.125 \
 -t http://cortx-storage.colo.seagate.com/releases/cortx/github/cortx-1.0/rhel-7.7.1908/189/prod/   
