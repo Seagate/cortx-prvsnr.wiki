@@ -13,16 +13,16 @@
       ./cortx-prereqs.sh --disable-sub-mgr
     ```  
 1. Install Provisioner CLI rpm (**cortx/provisioner-cli**) from from the cortx release repo :
-    Packages are available here: http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908  
+    Check with Cortx RE team for the package location
     select the build# directory from this link.  
     **Note**: packages can update in the middle of manual provisioning leading to different packages installed on cluster nodes. Consider numbered builds as possible option.
 
     **NOTE**: Following command will install latest cortx-prvsnr-cli rpm:  
     ```
-    BUILD_NUMBER=$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
+    BUILD_NUMBER=$(curl -s <location of cortx packages>| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
 
     yum install -y yum-utils  
-    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod/"  
+    yum-config-manager --add-repo "<URL of Cortx release packages>"  
     yum install -y cortx-prvsnr-cli --nogpgcheck
     rm -rf /etc/yum.repos.d/cortx-storage*
     yum clean all
@@ -36,7 +36,7 @@
     E.g. to install build **latest** run:  
       ```
       BUILD_NUMBER=$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
-      sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/${BUILD_NUMBER}/prod  
+      sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S <location of cortx packages>  
       ```
   **Use below command until the changes pushed.**   
   $ `sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S --salt-master=ssc-vm-xxxx.colo.seagate.com --repo-src=gitlab VM-fixes`   
@@ -110,7 +110,6 @@
 	```
 	cortx_release:
     target_build: VM-fixes         <---------- If require change this target_build to custom build 
-				ex: http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/1791/
     update:
         base_dir: /opt/seagate/cortx/updates
         repos: {}  # dictionary with (release, source) pairs,
