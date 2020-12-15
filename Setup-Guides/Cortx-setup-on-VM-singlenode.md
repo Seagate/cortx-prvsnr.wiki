@@ -10,7 +10,7 @@
     ```
       curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/pre-cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh
       chmod a+x cortx-prereqs.sh
-      ./cortx-prereqs.sh --disable-sub-mgr
+      ./cortx-prereqs.sh --disable-sub-mgr -t <URL of cortx packages>
     ```  
 1. Install Provisioner CLI rpm (**cortx/provisioner-cli**) from from the cortx release repo :
     Check with Cortx RE team for the package location
@@ -19,7 +19,7 @@
 
     **NOTE**: Following command will install latest cortx-prvsnr-cli rpm:  
     ```
-    BUILD_NUMBER=$(curl -s <location of cortx packages>| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
+    BUILD_NUMBER=$(curl -s <URL of cortx packages>| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
 
     yum install -y yum-utils  
     yum-config-manager --add-repo "<URL of Cortx release packages>"  
