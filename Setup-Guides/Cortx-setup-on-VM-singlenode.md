@@ -19,10 +19,8 @@
 
     **NOTE**: Following command will install latest cortx-prvsnr-cli rpm:  
     ```
-    BUILD_NUMBER=$(curl -s <URL of cortx packages>| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
-
     yum install -y yum-utils  
-    yum-config-manager --add-repo "<URL of Cortx release packages>"  
+    yum-config-manager --add-repo "<URL of Cortx release packages>/cortx_iso"  
     yum install -y cortx-prvsnr-cli --nogpgcheck
     rm -rf /etc/yum.repos.d/cortx-storage*
     yum clean all
@@ -35,7 +33,6 @@
       $ `sh /opt/seagate/cortx/provisioner/cli/setup-provisioner [--salt-master=<fqdn of node>] -S <URL to latest build>`  
     E.g. to install build **latest** run:  
       ```
-      BUILD_NUMBER=$(curl -s http://cortx-storage.colo.seagate.com/releases/cortx/github/release/rhel-7.7.1908/| grep -o -E 'href="([^"#]+)"' | cut -d'"' -f2 | sort -gr | head -1 | cut -d/ -f1)
       sh /opt/seagate/cortx/provisioner/cli/setup-provisioner -S <location of cortx packages>  
       ```
   **Use below command until the changes pushed.**   
