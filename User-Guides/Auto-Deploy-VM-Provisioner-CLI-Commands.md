@@ -15,7 +15,7 @@ Checklist:
 
 1.  Run cortx-prereqs script on both nodes
 
-    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr`
+    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr -t <URL to Cortx R1 stack release repo>`
 
 1.  Identify primary node and run below commands on primary node
 
@@ -33,24 +33,25 @@ Checklist:
         sudo passwd root
         ```
     1.  Install provisioner api  
-        ```
-        yum install -y python3
-        python3 -m venv venv_cortx
-        source venv_cortx/bin/activate
+        **Prod Environment**  
         ```  
-        For latest **main** branch:  
-        ```
-        pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python 
+        yum install -y yum-utils  
+        yum-config-manager --add-repo "<URL to Cortx R1 stack release repo>/cortx_iso/"
+        yum install -y python36-cortx-prvsnr --nogpgcheck
+        rm -rf /etc/yum.repos.d/*cortx_iso_.repo
+        yum clean all
+        rm -rf /var/cache/yum/
         ```  
 
-        For latest **cortx-1.0** branch:  
-        ```
-        pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@cortx-1.0#subdirectory=api/python 
-        ``` 
-        Append `/usr/local/bin/` to path:
-        ```
-         export PATH=$PATH:/usr/local/bin/
-        ```
+        **Dev Environment**  
+        `yum install -y python3`  
+        `python3 -m venv venv_cortx`  
+        `source venv_cortx/bin/activate`  
+
+        For latest **main** branch:  
+        `pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python`  
+        Append `/usr/local/bin/` to path:  
+        `export PATH=$PATH:/usr/local/bin/`  
 
     1.  Verify provisioner version (0.36.0 and above)
         ```
