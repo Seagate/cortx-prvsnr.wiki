@@ -5,6 +5,8 @@
 *  Dev_Guide  
     *  [Box-Unbox](Box-Unbox)  
     *  [Client-Setup](Client-Setup)  
+    *  [Cluster-Config](Cluster-Config)  
+    *  [Dependency-Graph](Dependency-Graph)  
     *  [In-band-Setup](In-band-Setup)  
     *  [Node-Replacement](Node-Replacement)  
     *  [Prov_Packages](Prov_Packages)  
@@ -34,7 +36,6 @@
 *  Setup-Guides  
     *  [Cortx-setup-on-VM-singlenode](Cortx-setup-on-VM-singlenode)  
     *  [Deployment-on-HW_Auto-Deploy](Deployment-on-HW_Auto-Deploy)  
-    *  [Deployment-on-VM_Auto-Deploy](Deployment-on-VM_Auto-Deploy)  
     *  [Manual-Setup](Manual-Setup)  
     *  [Prerequisites](Prerequisites)  
     *  [Provisioner-Configured-Ports-In-System-Firewall](Provisioner-Configured-Ports-In-System-Firewall)  

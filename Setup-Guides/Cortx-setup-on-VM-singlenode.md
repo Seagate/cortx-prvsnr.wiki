@@ -1,3 +1,8 @@
+# [DEPRECATED: Do not use]
+This page is old and the procedure has been deprecated.  
+Kindly consider refering  instead to:  
+https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-VM-Provisioner-CLI-Commands
+
 ## Setup Cortx on single node setup (VM)  
 
 **NOTE:** These steps for deploying cortx stack on single node VM without HA

@@ -6,6 +6,8 @@
 * Dev Guide
   * [Box-Unbox](Box-Unbox)
   * [Client-Setup](Client-Setup)
+  * [Cluster-Config](Cluster-Config)  
+  * [Dependency-Graph](Dependency-Graph)  
   * [In-band-Setup](In-band-Setup)
   * [Node-Replacement](Node-Replacement)
   * [Prov-Packages](Prov_Packages)
