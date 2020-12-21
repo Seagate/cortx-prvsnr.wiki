@@ -166,12 +166,12 @@
 
 1.  Copy /etc/hosts file to replacement node from healthy node:
     ```
-    scp -F /dev/null -r /etc/hosts <target_node_fqdn>:/etc/hosts
+    scp -F /dev/null -r /etc/hosts -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no" <target_node_fqdn>:/etc/hosts
     ```
 
 1.  On successful reboot after cortx-prereq step, copy key to replacement node from healthy node:
     ```
-    scp -F /dev/null -r /root/.ssh/* <target_node_fqdn>:/root/.ssh/
+    scp -F /dev/null -r /root/.ssh/* -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no" <target_node_fqdn>:/root/.ssh/
     ```
 
 1.  Stop Management VIP before proceeding:  
