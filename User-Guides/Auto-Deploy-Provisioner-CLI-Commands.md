@@ -79,6 +79,8 @@ This is the **primary deployment method** for CORTX software.
 
 1.  If reinstalling the existing system, apply the workaround for LVM metadata
 
+1.  Ensure `/etc/yum.repos.d` is empty on all participating nodes
+
 1.  Download both ISOs **and** corresponding `cortx-prep-<version>.sh` script to **both** servers to `/opt/isos`. Run:
 
     ```
