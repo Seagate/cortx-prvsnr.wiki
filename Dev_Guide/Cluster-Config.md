@@ -47,21 +47,21 @@ storage.metadata_device="/dev/sdb"
 storage.data_devices="/dev/sdc","/dev/sdd"
 
 [srvnode-1]
-hostname=srvnodes-1.localhost
+hostname=srvnode-1.localhost
 is_primary=true
 bmc.ip=10.20.30.11
 network.mgmt_nw.public_ip_addr=10.20.30.101
 network.data_nw.public_ip_addr=172.20.30.101
 
 [srvnode-2]
-hostname=srvnodes-2.localhost
+hostname=srvnode-2.localhost
 is_primary=false
 bmc.ip=10.20.30.12
 network.mgmt_nw.public_ip_addr=10.20.30.102
 network.data_nw.public_ip_addr=172.20.30.102
 
 [srvnode-3]
-hostname=srvnodes-3.localhost
+hostname=srvnode-3.localhost
 is_primary=false
 bmc.ip=10.20.30.13
 network.mgmt_nw.public_ip_addr=10.20.30.103
