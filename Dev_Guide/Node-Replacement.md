@@ -246,7 +246,11 @@
             True
         ```  
 
-1.  Execute the following commands by connecting to replaced node over ssh:
+1.  On replaced node, check if the `salt-master` service has started.  
+    ```
+    ssh <target_node> "systemctl status salt-master"  
+    ```
+    If the `salt-master` service is seen as failed, execute the following commands by connecting to replaced node over ssh:
     ```
     $ systemctl stop salt-master salt-minion
     $ umount $(mount -l | grep gluster | cut -d ' ' -f3)
