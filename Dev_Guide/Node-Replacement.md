@@ -246,6 +246,20 @@
             True
         ```  
 
+1.  Execute the following commands by connecting to replaced node over ssh:
+    ```
+    $ systemctl stop salt-master salt-minion
+    $ umount $(mount -l | grep gluster | cut -d ' ' -f3)
+    $ systemctl restart glusterd
+    $ systemctl restart glusterfsd
+    $ systemctl start glusterfssharedstorage
+    $ systemctl start salt-master salt-minion
+    ```
+    Check, if salt-master and salt-minion services are up and online:
+    ```
+    $ systemctl status salt-master salt-minion
+    ```
+
 1.  If the original setup was in-band consider setting up inband (skip for out-of-band)  
     ```
     salt "*" state.apply components.system.inband
