@@ -573,5 +573,6 @@ storage_enclosures:
   
 **Notice** here that there is no **srvnode-default** section here unlike config.ini. The reason being config.ini is supposed to be user editable, whereas cluster.sls (a salt pillar file) is code readable & editable. Repeated values here are better than the overhead of checking the override in each state file or reference in code for any of these values, which would make the code vulnerable to programmer error.  
   
-**Extras**: JQ query to filter server nodes  
+# Extras
+JQ query to filter server nodes  
 `.cluster|with_entries( select(.key | contains("srvnode-") ) )`
