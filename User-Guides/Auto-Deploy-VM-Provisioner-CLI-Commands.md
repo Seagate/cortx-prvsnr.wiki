@@ -150,6 +150,9 @@ Checklist:
         ```
 
         3. This command will ask for nodes password during initial cluster setup.
+        
+        4. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters. 
+ 
 
     1.  Once auto_deploy_vm command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
         ```
