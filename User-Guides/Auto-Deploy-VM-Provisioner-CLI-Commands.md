@@ -117,7 +117,7 @@ Checklist:
         ```
         Example:
         ```
-        provisioner auto_deploy_vm srvnode-1:ssc-vm-c-1002.colo.seagate.com srvnode-2:ssc-vm-c-1003.colo.seagate.com \
+        provisioner auto_deploy_vm srvnode-1:host1.localdomain srvnode-2:host2.localdomain \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
         --ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team>
         ```
@@ -134,9 +134,9 @@ Checklist:
         ```
         Example:
         ```
-        provisioner auto_deploy_vm srvnode-1:ssc-vm-c-1002.colo.seagate.com \
+        provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-        --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team>
+        --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team> srvnode-1:$(hostname -f)
         ```    
 
         **NOTE** : 
