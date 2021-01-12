@@ -115,9 +115,10 @@ Checklist:
         ```
         Example:
         ```
-        provisioner auto_deploy_vm srvnode-1:host1.localdomain srvnode-2:host2.localdomain \
+        provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-        --ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team>
+        --ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team> \
+        srvnode-1:host1.localdomain srvnode-2:host2.localdomain
         ```
 
     1.  Run auto_deploy_vm provisioner cli command for **single** node vm:
@@ -133,8 +134,10 @@ Checklist:
         Example:
         ```
         provisioner auto_deploy_vm \
-        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-        --dist-type bundle  srvnode-1:$(hostname -f) --target-build  <base_URL_from_Cortx_RE_team>
+        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
+        --source rpm --config-path ~/config.ini \
+        --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team> \
+        srvnode-1:$(hostname -f)
         ```    
 
         **NOTE** : 
