@@ -13,10 +13,6 @@ Checklist:
   
 # Steps: Auto Deploy VM:  
 
-1.  Run cortx-prereqs script on both nodes
-
-    `curl https://raw.githubusercontent.com/Seagate/cortx-prvsnr/cortx-1.0/cli/src/cortx-prereqs.sh -o cortx-prereqs.sh; chmod a+x cortx-prereqs.sh; ./cortx-prereqs.sh --disable-sub-mgr -t <URL to Cortx R1 stack release repo>`
-
 1.  Identify primary node and run below commands on primary node
 
     1.  Install git using yum
