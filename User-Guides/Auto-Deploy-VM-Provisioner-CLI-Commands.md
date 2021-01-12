@@ -136,7 +136,7 @@ Checklist:
         ```
         provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-        --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team> srvnode-1:$(hostname -f)
+        --dist-type bundle  srvnode-1:$(hostname -f) --target-build  <base_URL_from_Cortx_RE_team>
         ```    
 
         **NOTE** : 
