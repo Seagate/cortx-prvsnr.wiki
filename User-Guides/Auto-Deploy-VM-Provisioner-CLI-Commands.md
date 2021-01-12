@@ -36,8 +36,10 @@ Checklist:
         **Prod Environment**  
         ```  
         yum install -y yum-utils  
+        yum-config-manager --add-repo "<URL to Cortx R1 stack release repo>/3rd_party/"
+        yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion  
         yum-config-manager --add-repo "<URL to Cortx R1 stack release repo>/cortx_iso/"
-        yum install -y python3 python36-m2crypto salt salt-master salt-minion python36-cortx-prvsnr --nogpgcheck
+        yum install --nogpgcheck -y python36-cortx-prvsnr  
         rm -rf /etc/yum.repos.d/*cortx_iso_.repo
         yum clean all
         rm -rf /var/cache/yum/
