@@ -133,11 +133,10 @@ Checklist:
         ```
         Example:
         ```
-        provisioner auto_deploy_vm \
+        provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
         --source rpm --config-path ~/config.ini \
-        --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team> \
-        srvnode-1:$(hostname -f)
+        --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team>
         ```    
 
         **NOTE** : 
