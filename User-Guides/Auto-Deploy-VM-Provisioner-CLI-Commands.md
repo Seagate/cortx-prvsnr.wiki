@@ -74,7 +74,7 @@ Checklist:
         type=other
 
         [srvnode-1]
-        hostname=ssc-vm-c-1002.colo.seagate.com
+        hostname=host1.localdomain
         network.data_nw.pvt_ip_addr=None
         network.data_nw.iface=eth1, eth2
         network.mgmt_nw.iface=eth0
@@ -82,7 +82,7 @@ Checklist:
         bmc.secret=None
 
         [srvnode-2]
-        hostname=ssc-vm-c-1003.colo.seagate.com
+        hostname=host2.localdomain
         network.data_nw.pvt_ip_addr=None
         network.data_nw.iface=eth1, eth2
         network.mgmt_nw.iface=eth0
@@ -97,7 +97,7 @@ Checklist:
         type=other
 
         [srvnode-1]
-        hostname=ssc-vm-c-1002.colo.seagate.com
+        hostname=host1.localdomain
         network.data_nw.pvt_ip_addr=None
         network.data_nw.iface=eth1, eth2
         network.mgmt_nw.iface=eth0
