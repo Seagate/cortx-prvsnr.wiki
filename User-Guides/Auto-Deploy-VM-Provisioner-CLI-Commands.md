@@ -93,6 +93,9 @@ Checklist:
 
         **Sample config.ini for single node VM**
         ```
+        [cluster]
+        type=single
+
         [storage_enclosure]
         type=other
 
