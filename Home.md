@@ -13,7 +13,7 @@ The objective shall be to
 *  [Auto Deploy VM: Provisioner CLI Commands](Auto-Deploy-VM-Provisioner-CLI-Commands)
    * Old/deprecated method: [Deployment on VM: auto deploy](Deployment-on-VM_Auto-Deploy)
 *  [QuickStart Guide](QuickStart-Guide) 
-*  [Configure service port](configure-service-port)
+*  [Configure service port](Configure-the-service-port)
 *  [Manual Setup](Manual-Setup)
 *  [Teardown Guide](Teardown-Guide)
 *  [Seagate Gallium Storage Controller Configuration](Seagate-Gallium-Storage-Controller-Configuration)
