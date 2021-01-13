@@ -418,6 +418,7 @@ This is the **primary deployment method** for CORTX software.
 
         **Optional input** : `public_ip_addr`. Remaining data from `config.ini` is mandatory.
 
+** NOTE: Please add second interface for management network for srvnode-1 (e.g. network.mgmt_nw.iface=eno1,eno2), this is important for configuring the service port.**  
 
 ## Cluster installation verification
 
