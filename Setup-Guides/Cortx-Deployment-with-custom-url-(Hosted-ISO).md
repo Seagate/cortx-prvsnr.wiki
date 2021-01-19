@@ -142,7 +142,7 @@
         2. Ensure the setup is clean and no cortx rpms are installed.
         3. Ensure the ~/.ssh directory is empty.
         4. If optional arguments are skipped the default values in cluster.sls and
-        storage_enclosure.sls are used.
+        storage.sls are used.
         5. Ensure the BMC user and password are same for both nodes in the cluster.
 
         -------- Sample command ---------

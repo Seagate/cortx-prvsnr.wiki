@@ -67,7 +67,7 @@ Checklist:
         ```
         **Sample config.ini for dual node VM**
         ```
-        [storage_enclosure]
+        [storage]
         type=other
 
         [srvnode_1]
@@ -90,7 +90,7 @@ Checklist:
 
         **Sample config.ini for single node VM**
         ```
-        [storage_enclosure]
+        [enclosure_1]
         type=other
 
         [srvnode_1]

@@ -217,7 +217,7 @@ controller.type=RBOD
 **Repo path**: https://github.com/Seagate/cortx-prvsnr/blob/main/pillar/samples/config.ini  
 
 
-## cluster.sls & storage_enclosure.sls
+## cluster.sls & storage.sls
 These files are used as reference data by Salt in form of Salt Pillar.  
 These files hold data specific to Server and Storage nodes:  
 
@@ -467,7 +467,7 @@ cluster:
         - /dev/sdc
 ```  
   
-### storage_enclosure.sls
+### storage.sls
 Pillar data related to the server nodes is captured in this file.
 A diagramatic representation of the _cluster.sls_ data structure  
 ![Storage Enclosure Pillar](uploads/cluster-config/storage_enclosure_sls.png)

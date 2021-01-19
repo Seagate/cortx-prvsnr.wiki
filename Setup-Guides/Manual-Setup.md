@@ -203,17 +203,15 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
                       roaming_ip:               # Keep blank will be populated by provisioner  
                       gateway_ip: null         # Gateway IP of network, leave it default value
         ```  
-    1.  Update **/opt/seagate/cortx/provisioner/pillar/components/storage_enclosure.sls**  
+    1.  Update **/opt/seagate/cortx/provisioner/pillar/components/storage.sls**  
         ```
-        storage_enclosure:
-          id: storage_node_1            # equivalent to fqdn for server node
-          type: 5U84                    # Type of enclosure. E.g. 5U84/PODS
-          controller:
-            type: gallium               # Type of controller on storage node. E.g. gallium/indium/sati
+        storage:
+          enclosure_1:        <-------- ID for the enclosure 
+            type: RBOD                      # RBOD/JBOD/Virtual/Other            # equivalent to fqdn for server node
             primary:
               ip: 10.0.0.2    <-------- ip address of controller A (if without in-band)
               port: 80
-            secondary_mc:
+            secondary:
               ip: 10.0.0.3    <-------- ip address of controller B (if without in-band)
               port: 80
             user: manage          <-------- Controller access user

@@ -391,10 +391,10 @@ This is the **primary deployment method** for CORTX software.
         cluster_ip=172.19.222.12
         mgmt_vip=10.237.65.63
 
-        [storage_enclosure]
+        [storage]
         type=5U84
         controller.primary.ip=10.237.66.68
-        controller.secondary_mc.ip=10.237.65.123
+        controller.secondary.ip=10.237.65.123
         controller.user=manage
         controller.secret='!manage'
         controller.type=

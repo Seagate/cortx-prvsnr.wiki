@@ -114,10 +114,10 @@ Checklist:
         cluster_ip=172.19.10.10
         mgmt_vip=10.10.10.11
 
-        [storage_enclosure]
+        [storage]
         type=RBOD
         controller.primary.ip=10.0.0.1
-        controller.secondary_mc.ip=10.0.0.2
+        controller.secondary.ip=10.0.0.2
         controller.user=manage
         controller.secret='!manage'
 

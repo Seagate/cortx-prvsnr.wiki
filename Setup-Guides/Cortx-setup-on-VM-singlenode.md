@@ -94,7 +94,7 @@ https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-VM-Provisioner-CLI-Comm
 		   	    - /dev/sdc                  <--------- Update wrt lsblk e.g. /dev/vdc
          ```
          **NOTE**: No roaming_ip is needed as HA is not being deployed   
-         **NOTE**: Since deploying on VMs, No need to update `storage_enclosure.sls`   
+         **NOTE**: Since deploying on VMs, No need to update `storage.sls`   
          **NOTE**: Values above should be based on target primary/secondary node and leave any other values intact. Failing to provide these details correctly  may result in cluster deployment failure.  
    save and close the cluster.sls file  
 

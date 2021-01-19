@@ -130,7 +130,7 @@ https://github.com/Seagate/cortx-prvsnr/wiki/In-band-Setup
         -U  <USER NAME>       User for controller (default 'manage')  
         -P  <PASSWORD>        Password for controller (default 'passwd')  
     ```
-    So, -s, -p, -C, -V & -t options are mandetaory. Rest of the options can be skipped depending upon the hardware and default values in cluster.sls and storage_enclosure.sls pillars.  
+    So, -s, -p, -C, -V & -t options are mandetaory. Rest of the options can be skipped depending upon the hardware and default values in cluster.sls and storage.sls pillars.  
 
     **Run auto-deploy.**  
     e.g. for seconday node as **<FQDN_node_2>**, password seagate, cluster ip 172.19.222.27, mgmt vip 10.230.215.45, public network interface name as enp216s0f0, private network interface name enp216sof1, ip address of public network interface (enp216s0f0) is 172.19.22.27, ip address of public network interface (enp216s0f1) as 172.19.22.28, IP addresses of controller A & B as 10.230.10.2, 10.230.10.3 respectively, controller user name as 'manage' and password as '!manage' run following command to install CORTX build no 1846.  
