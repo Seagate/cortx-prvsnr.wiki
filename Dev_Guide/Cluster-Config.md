@@ -575,4 +575,4 @@ storage_enclosures:
   
 # Extras
 JQ query to filter server nodes  
-`.cluster|with_entries( select(.key | contains("srvnode-") ) )`
+`.cluster|with_entries( select(.key | contains("srvnode_") ) )`
