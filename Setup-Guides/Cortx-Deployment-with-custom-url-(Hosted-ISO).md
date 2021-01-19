@@ -103,7 +103,7 @@
 
         $ /opt/seagate/cortx/provisioner/cli/auto-deploy -h
         Usage:
-        auto-deploy { -s <secondary node hostname (srvnode-2)> -p <password for sec node>
+        auto-deploy { -s <secondary node hostname (srvnode_2)> -p <password for sec node>
         -C <cluster-ip> -V <management VIP>
         -t <target build url for CORTX> [--bundle]
         [Optional Arguments] }

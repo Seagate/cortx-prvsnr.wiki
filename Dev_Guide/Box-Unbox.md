@@ -205,16 +205,16 @@
     If above output is seen then refresh ClusterIP resource using following command from server A.  
     ``` 
     $ sudo pcs resource refresh ClusterIP:0
-      Cleaned up ClusterIP:0 on srvnode-2
-      Cleaned up ClusterIP:0 on srvnode-1
-      Cleaned up ClusterIP:1 on srvnode-2 
-      Cleaned up ClusterIP:1 on srvnode-1
+      Cleaned up ClusterIP:0 on srvnode_2
+      Cleaned up ClusterIP:0 on srvnode_1
+      Cleaned up ClusterIP:1 on srvnode_2 
+      Cleaned up ClusterIP:1 on srvnode_1
       Waiting for 4 replies from the CRMd.... OK
     $ sudo pcs resource refresh ClusterIP:1
-      Cleaned up ClusterIP:0 on srvnode-2
-      Cleaned up ClusterIP:0 on srvnode-1 
-      Cleaned up ClusterIP:1 on srvnode-2
-      Cleaned up ClusterIP:1 on srvnode-1
+      Cleaned up ClusterIP:0 on srvnode_2
+      Cleaned up ClusterIP:0 on srvnode_1 
+      Cleaned up ClusterIP:1 on srvnode_2
+      Cleaned up ClusterIP:1 on srvnode_1
       Waiting for 4 replies from the CRMd.... OK
     ```
     Check if the ClusterIP resources are started now:  

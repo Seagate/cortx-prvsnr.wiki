@@ -70,38 +70,38 @@ Checklist:
         [storage_enclosure]
         type=other
 
-        [srvnode-1]
-        hostname=host1.localdomain
-        network.data_nw.pvt_ip_addr=None
-        network.data_nw.iface=eth1, eth2
-        network.mgmt_nw.iface=eth0
+        [srvnode_1]
+        hostname=ssc-vm-c-1002.colo.seagate.com
+        network.data.private_ip=None
+        network.data.interface=eth1, eth2
+        network.mgmt.interface=eth0
         bmc.user=None
         bmc.secret=None
 
-        [srvnode-2]
-        hostname=host2.localdomain
-        network.data_nw.pvt_ip_addr=None
-        network.data_nw.iface=eth1, eth2
-        network.mgmt_nw.iface=eth0
+        [srvnode_2]
+        hostname=ssc-vm-c-1003.colo.seagate.com
+        network.data.private_ip=None
+        network.data.interface=eth1, eth2
+        network.mgmt.interface=eth0
         bmc.secret=None
         bmc.user=None
         ```
-        **NOTE** : `pvt_ip_addr, bmc_secret, bmc_user ` should be None for VM.
+        **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
 
         **Sample config.ini for single node VM**
         ```
         [storage_enclosure]
         type=other
 
-        [srvnode-1]
-        hostname=host1.localdomain
-        network.data_nw.pvt_ip_addr=None
-        network.data_nw.iface=eth1, eth2
-        network.mgmt_nw.iface=eth0
+        [srvnode_1]
+        hostname=ssc-vm-c-1002.colo.seagate.com
+        network.data.private_ip=None
+        network.data.interface=eth1, eth2
+        network.mgmt.interface=eth0
         bmc.user=None
         bmc.secret=None
         ```
-        **NOTE** : `pvt_ip_addr, bmc_secret, bmc_user ` should be None for VM.
+        **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
 
     1.  Run auto_deploy_vm provisioner cli command for **dual** node vm:
         **If using remote hosted repos**:  
@@ -111,15 +111,15 @@ Checklist:
           --config-path ~/config.ini --ha \
           --dist-type bundle \
           --target-build '<path to base url for hosted repo>' \
-          srvnode-1:<fqdn:primary_hostname> \
-          srvnode-2:<fqdn:secondary_hostname>
+          srvnode_1:<fqdn:primary_hostname> \
+          srvnode_2:<fqdn:secondary_hostname>
         ```
         Example:
         ```
         provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
         --ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team> \
-        srvnode-1:host1.localdomain srvnode-2:host2.localdomain
+        srvnode_1:host1.localdomain srvnode_2:host2.localdomain
         ```
 
     1.  Run auto_deploy_vm provisioner cli command for **single** node vm:
@@ -130,13 +130,12 @@ Checklist:
           --config-path ~/config.ini \
           --dist-type bundle \  
           --target-build '<path to base url for hosted repo>' \  
-          srvnode-1:<fqdn:primary_hostname>
+          srvnode_1:<fqdn:primary_hostname>
         ```
         Example:
         ```
-        provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
-        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
-        --source rpm --config-path ~/config.ini \
+        provisioner auto_deploy_vm srvnode_1:ssc-vm-c-1002.colo.seagate.com \
+        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
         --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team>
         ```    
 

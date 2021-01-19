@@ -11,7 +11,7 @@ S3Client provisioning formula refers to the required data in **_pillar/component
 ```
 s3client:
   s3server:
-    fqdn: srvnode-1
+    fqdn: srvnode_1
     ip: 127.0.0.1        # Optional if FQDN is under DNS
   access_key: 2lB1wnQKSw2gehG68SzHwA
   secret_key: Z/xFyapiUnfUBGAXsK+DdJbrQEEyyTie5+uOylO0

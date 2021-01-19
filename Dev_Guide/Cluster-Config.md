@@ -7,18 +7,18 @@ These are the bare minimal values that cannot be captured automatically by direc
 Or when a direct system call would return values, requiring human validation.  
 
 ### Guidelines & Rules
-1.  `storage-enclosure-*` are the sections that capture the information related to the storage enclosures  
+1.  `storage_enclosure_*` are the sections that capture the information related to the storage enclosures  
 
-1.  `srvnode-*` are the sections that capture the information related to the server nodes  
+1.  `srvnode_*` are the sections that capture the information related to the server nodes  
 
 1.  The sections suffixed with **default** are the sections that are intended to capture the default values. These are the values that are common across all the nodes (server/storage enclosure).  
-    *  storage-enclosure-default: Captures information that is common across all storage enclosures in cluster.  
-    *  srvnode-default: Captures the information that is common across all server nodes in cluster.  
+    *  storage_enclosure_default: Captures information that is common across all storage enclosures in cluster.  
+    *  srvnode_default: Captures the information that is common across all server nodes in cluster.  
 
     **_NOTE: The default section avoids repetition and thus chances of human error due to copy paste activities. Also, this reduces the size of the config.ini file._**  
 
 1.  The sections with a numeral suffix act as node identities for storage sets in the target cluster  
-    E.g. `storage-enclosure-1` for **_storage enclosure 1_** in cluster & `srvnode-1` for **_server node 1_** in the same target cluster
+    E.g. `storage_enclosure_1` for **_storage enclosure 1_** in cluster & `srvnode_1` for **_server node 1_** in the same target cluster
 
 1.  It is necessary to maintain all the sections with numeral suffix, as it helps affixing the count of the participating nodes  
 
@@ -37,7 +37,7 @@ A diagramatic representation of the _config.ini_ data structure
 ```puml
 @startjson
 {
-  "srvnode-default": {
+  "srvnode_default": {
     "search_domains": "",
     "dns_servers": "",
     "cluster_id": "14f53168-0316-43ca-a0d1-3e026718a871",
@@ -63,15 +63,15 @@ A diagramatic representation of the _config.ini_ data structure
       }
     },
     "storage": {
-      "metadata_device": "/dev/sdb",
+      "metadata_devices": "/dev/sdb",
       "data_devices": [
         "/dev/sdc",
         "/dev/sdd"
       ]
     }
   },
-  "srvnode-1": {
-    "hostname": "srvnode-1.localdomain",
+  "srvnode_1": {
+    "hostname": "srvnode_1.localdomain",
     "roles": [
       "primary",
       "openldap_master"
@@ -81,19 +81,19 @@ A diagramatic representation of the _config.ini_ data structure
     },
     "network": {
       "mgmt": {
-        "public_ip_addr": "10.20.30.101"
+        "public_ip": "10.20.30.101"
       },
       "data": {
-        "public_ip_addr":"172.20.30.101"
+        "public_ip":"172.20.30.101"
       }
     },
     "storage": {
-      "metadata_device": "",
+      "metadata_devices": "",
       "data_devices": []
     }
   },
-  "srvnode-2": {
-    "hostname": "srvnode-2.localdomain",
+  "srvnode_2": {
+    "hostname": "srvnode_2.localdomain",
     "roles": [
       "secondary",
       "openldap_master"
@@ -103,19 +103,19 @@ A diagramatic representation of the _config.ini_ data structure
     },
     "network": {
       "mgmt": {
-        "public_ip_addr": "10.20.30.102"
+        "public_ip": "10.20.30.102"
       },
       "data": {
-        "public_ip_addr":"172.20.30.102"
+        "public_ip":"172.20.30.102"
       }
     },
     "storage": {
-      "metadata_device": "",
+      "metadata_devices": "",
       "data_devices": []
     }
   },
-  "srvnode-3": {
-    "hostname": "srvnode-3.localdomain",
+  "srvnode_3": {
+    "hostname": "srvnode_3.localdomain",
     "roles": [
       "secondary",
       "openldap_master"
@@ -125,23 +125,23 @@ A diagramatic representation of the _config.ini_ data structure
     },
     "network": {
       "mgmt": {
-        "public_ip_addr": "10.20.30.103"
+        "public_ip": "10.20.30.103"
       },
       "data": {
-        "public_ip_addr":"172.20.30.103"
+        "public_ip":"172.20.30.103"
       }
     },
     "storage": {
-      "metadata_device": "",
+      "metadata_devices": "",
       "data_devices": []
     }
   },
-  "storage-enclosure-default": {
+  "storage_enclosure_default": {
     "type": "RBOD",
     "controller": {
       "user": "admin",
       "password": "",
-      "primary_mc": {
+      "primary": {
         "ip": "10.0.0.2",
         "port": "80"
       },
@@ -151,11 +151,11 @@ A diagramatic representation of the _config.ini_ data structure
       }
     }
   },
-  "storage-enclosure-1": {
+  "storage_enclosure_1": {
   },
-  "storage-enclosure-2": {
+  "storage_enclosure_2": {
   },
-  "storage-enclosure-3": {
+  "storage_enclosure_3": {
   }
 }
 @endjson
@@ -164,7 +164,7 @@ A diagramatic representation of the _config.ini_ data structure
 
 config.ini file sample:  
 ```
-[srvnode-default]
+[srvnode_default]
 search_domains=
 dns_servers=
 cluster_id="14f53168-0316-43ca-a0d1-3e026718a871"
@@ -176,43 +176,43 @@ network.mgmt.gateway=
 network.data.interfaces=enp175s0f0, enp175s1f1
 network.data.netmask=
 network.data.gateway=
-storage.metadata_device="/dev/sdb"
+storage.metadata_devices="/dev/sdb"
 storage.data_devices="/dev/sdc","/dev/sdd"
 
-[srvnode-1]
-hostname=srvnode-1.localhost
+[srvnode_1]
+hostname=srvnode_1.localhost
 roles=primary,openldap_master
 bmc.ip=10.20.30.11
-network.mgmt.public_ip_addr=10.20.30.101
-network.data.public_ip_addr=172.20.30.101
+network.mgmt.public_ip=10.20.30.101
+network.data.public_ip=172.20.30.101
 
-[srvnode-2]
-hostname=srvnode-2.localhost
+[srvnode_2]
+hostname=srvnode_2.localhost
 roles=secondary,openldap_master
 bmc.ip=10.20.30.12
-network.mgmt.public_ip_addr=10.20.30.102
-network.data.public_ip_addr=172.20.30.102
+network.mgmt.public_ip=10.20.30.102
+network.data.public_ip=172.20.30.102
 
-[srvnode-3]
-hostname=srvnode-3.localhost
+[srvnode_3]
+hostname=srvnode_3.localhost
 roles=secondary,openldap_master
 bmc.ip=10.20.30.13
-network.mgmt.public_ip_addr=10.20.30.103
-network.data.public_ip_addr=172.20.30.103
+network.mgmt.public_ip=10.20.30.103
+network.data.public_ip=172.20.30.103
 
-[storage-enclosure-default]
+[storage_enclosure_default]
 type=RBOD
-controller.primary_mc.ip=10.0.0.2
+controller.primary.ip=10.0.0.2
 controller.secondary_mc.ip=10.0.0.3
 controller.user=manage
 controller.secret=
 controller.type=RBOD
 
-[storage-enclosure-1]
+[storage_enclosure_1]
 
-[storage-enclosure-2]
+[storage_enclosure_2]
 
-[storage-enclosure-3]
+[storage_enclosure_3]
 ```
 **Repo path**: https://github.com/Seagate/cortx-prvsnr/blob/main/pillar/samples/config.ini  
 
@@ -237,8 +237,8 @@ A diagramatic representation of the _cluster.sls_ data structure
     "replace_node": {
       "minion_id": null
     },
-    "srvnode-1": {
-      "hostname": "srvnode-1",
+    "srvnode_1": {
+      "hostname": "srvnode_1",
       "roles": [
         "primary",
         "openldap_master"
@@ -253,7 +253,7 @@ A diagramatic representation of the _cluster.sls_ data structure
           "interfaces": [
             "eno1"
           ],
-          "public_ip_addr": null,
+          "public_ip": null,
           "netmask": null,
           "gateway": null
         },
@@ -262,10 +262,10 @@ A diagramatic representation of the _cluster.sls_ data structure
             "enp175s0f0",
             "enp175s0f1"
           ],
-          "public_ip_addr": null,
+          "public_ip": null,
           "netmask": null,
           "gateway": null,
-          "pvt_ip_addr": "192.168.0.1",
+          "private_ip": "192.168.0.1",
           "roaming_ip": "192.168.0.3"
         }
       },
@@ -278,8 +278,8 @@ A diagramatic representation of the _cluster.sls_ data structure
         ]
       }
     },
-    "srvnode-2": {
-      "hostname": "srvnode-2",
+    "srvnode_2": {
+      "hostname": "srvnode_2",
       "roles": [
         "secondary",
         "openldap_master"
@@ -294,7 +294,7 @@ A diagramatic representation of the _cluster.sls_ data structure
           "interfaces": [
             "eno1"
           ],
-          "public_ip_addr": null,
+          "public_ip": null,
           "netmask": null,
           "gateway": null
         },
@@ -303,10 +303,10 @@ A diagramatic representation of the _cluster.sls_ data structure
             "enp175s0f0",
             "enp175s0f1"
           ],
-          "public_ip_addr": null,
+          "public_ip": null,
           "netmask": null,
           "gateway": null,
-          "pvt_ip_addr": "192.168.0.2",
+          "private_ip": "192.168.0.2",
           "roaming_ip": "192.168.0.4"
         }
       },
@@ -319,8 +319,8 @@ A diagramatic representation of the _cluster.sls_ data structure
         ]
       }
     },
-    "srvnode-3": {
-      "hostname": "srvnode-3",
+    "srvnode_3": {
+      "hostname": "srvnode_3",
       "roles": [
         "secondary",
         "openldap_master"
@@ -335,7 +335,7 @@ A diagramatic representation of the _cluster.sls_ data structure
           "interfaces": [
             "eno1"
           ],
-          "public_ip_addr": null,
+          "public_ip": null,
           "netmask": null,
           "gateway": null
         },
@@ -344,10 +344,10 @@ A diagramatic representation of the _cluster.sls_ data structure
             "enp175s0f0",
             "enp175s0f1"
           ],
-          "public_ip_addr": null,
+          "public_ip": null,
           "netmask": null,
           "gateway": null,
-          "pvt_ip_addr": "192.168.0.2",
+          "private_ip": "192.168.0.2",
           "roaming_ip": "192.168.0.4"
         }
       },
@@ -374,9 +374,9 @@ cluster:
   dns_servers:                        # Do not update
   type: multi-node                    # single/dual/generic/multi-node
   replace_node:
-    minion_id: null                   # Could be srvnode-1, srvnode-2 or something similar
-  srvnode-1:
-    hostname: srvnode-1
+    minion_id: null                   # Could be srvnode_1, srvnode_2 or something similar
+  srvnode_1:
+    hostname: srvnode_1
     roles:                            # Could have more than one roles, only is_primary accepted from user
       - primary                       # Picked from config.ini
       - openldap_master
@@ -388,25 +388,25 @@ cluster:
       mgmt:                        # Management network interfaces
         interfaces:
           - eno1
-        public_ip_addr:               # DHCP is assumed if left blank
+        public_ip:               # DHCP is assumed if left blank
         netmask:
         gateway:                      # Gateway IP of Management Network. Not requried for DHCP.
       data:                        # Data network interfaces
         interfaces:
           - enp175s0f0                # Public Data
           - enp175s0f1                # Private Data (direct connect)
-        public_ip_addr:                       # DHCP is assumed if left blank
+        public_ip:                       # DHCP is assumed if left blank
         netmask:
         gateway:                      # Gateway IP of Public Data Network. Not requried for DHCP.
-        pvt_ip_addr: 192.168.0.1      # Fixed IP of Private Data Network
+        private_ip: 192.168.0.1      # Fixed IP of Private Data Network
         roaming_ip: 192.168.0.3       # Applies to private data network
     storage:
       metadata_devices:               # Device for /var/motr and possibly SWAP
         - /dev/sdb                    # Auto-populated by components.system.storage.multipath
       data_devices:                   # Data device/LUN from storage enclosure
         - /dev/sdc                    # Auto-populated by components.system.storage.multipath
-  srvnode-2:
-    hostname: srvnode-2
+  srvnode_2:
+    hostname: srvnode_2
     roles:                            # Could have more than one roles, only is_primary accepted from user
       - secondary                     # Picked from config.ini
       - openldap_master
@@ -418,25 +418,25 @@ cluster:
       mgmt:                        # Management network interfaces
         interfaces:
           - eno1
-        public_ip_addr:               # DHCP is assumed if left blank
+        public_ip:               # DHCP is assumed if left blank
         netmask:
         gateway:                      # Gateway IP of Management Network. Not requried for DHCP.
       data:                        # Data network interfaces
         interfaces:
           - enp175s0f0                # Public Data
           - enp175s0f1                # Private Data (direct connect)
-        public_ip_addr:               # DHCP is assumed, if left blank
+        public_ip:               # DHCP is assumed, if left blank
         netmask:
         gateway:                      # Gateway IP of Public Data Network. Not requried for DHCP.
-        pvt_ip_addr: 192.168.0.2      # Fixed IP of Private Data Network
+        private_ip: 192.168.0.2      # Fixed IP of Private Data Network
         roaming_ip: 192.168.0.4       # Applies to private data network
     storage:
       metadata_devices:               # Device for /var/motr and possibly SWAP
         - /dev/sdb
       data_devices:                   # Data device/LUN from storage enclosure
         - /dev/sdc
-  srvnode-3:
-    hostname: srvnode-3
+  srvnode_3:
+    hostname: srvnode_3
     roles:                            # Could have more than one roles, only is_primary accepted from user
       - secondary                     # Picked from config.ini
       - openldap_master
@@ -448,17 +448,17 @@ cluster:
       mgmt:                        # Management network interfaces
         interfaces:
           - eno1
-        public_ip_addr:                       # DHCP is assumed if left blank
+        public_ip:                       # DHCP is assumed if left blank
         netmask:
         gateway:                      # Gateway IP of Management Network. Not requried for DHCP.
       data:                        # Data network interfaces
         interfaces:
           - enp175s0f0                # Public Data
           - enp175s0f1                # Private Data (direct connect)
-        public_ip_addr:               # DHCP is assumed, if left blank
+        public_ip:               # DHCP is assumed, if left blank
         netmask:
         gateway:                      # Gateway IP of Public Data Network. Not requried for DHCP.
-        pvt_ip_addr: 192.168.0.2      # Fixed IP of Private Data Network
+        private_ip: 192.168.0.2      # Fixed IP of Private Data Network
         roaming_ip: 192.168.0.4       # Applies to private data network
     storage:
       metadata_devices:               # Device for /var/motr and possibly SWAP
@@ -571,7 +571,7 @@ storage_enclosures:
         secret:
 ```  
   
-**Notice** here that there is no **srvnode-default** section here unlike config.ini. The reason being config.ini is supposed to be user editable, whereas cluster.sls (a salt pillar file) is code readable & editable. Repeated values here are better than the overhead of checking the override in each state file or reference in code for any of these values, which would make the code vulnerable to programmer error.  
+**Notice** here that there is no **srvnode_default** section here unlike config.ini. The reason being config.ini is supposed to be user editable, whereas cluster.sls (a salt pillar file) is code readable & editable. Repeated values here are better than the overhead of checking the override in each state file or reference in code for any of these values, which would make the code vulnerable to programmer error.  
   
 # Extras
 JQ query to filter server nodes  

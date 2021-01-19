@@ -624,10 +624,10 @@ Even after the above error in log file the swap gets enabled most of the time. C
 Check what is the metadata device:
 ```
 [root@smc39-m09 ~]# grep -A1 metadata /opt/seagate/eos-prvsnr/pillar/user/groups/all/cluster.sls
-            metadata_device:
+            metadata_devices:
             - /dev/disk/by-id/dm-name-mpatho
 --
-            metadata_device:
+            metadata_devices:
             - /dev/disk/by-id/dm-name-mpatha
 ```  
 Check if SWAP is mounted on these devices  
@@ -635,7 +635,7 @@ Check if SWAP is mounted on these devices
 [root@smc39-m09 ~]# lsblk | grep SWAP
   ├─mpatho4              253:13   0   7.8T  0 part  [SWAP]
   ├─mpatho4              253:13   0   7.8T  0 part  [SWAP]
-[root@smc39-m09 ~]# ssh srvnode-2 "lsblk | grep SWAP"
+[root@smc39-m09 ~]# ssh srvnode_2 "lsblk | grep SWAP"
   ├─mpatha4              253:17   0   7.8T  0 part  [SWAP]
   ├─mpatha4              253:17   0   7.8T  0 part  [SWAP]
 [root@smc39-m09 ~]# 
@@ -739,7 +739,7 @@ Please follow the following steps until the way to fix this in Provisioner is id
         ```
         vgdisplay | grep vg_metadata_srvnode-|tr -s ' '|cut -d' ' -f 4
         ```   
-    1.  Remove vgroup for srvnode-1  
+    1.  Remove vgroup for srvnode_1  
         ```
         [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-1) && vgremove vg_metadata_srvnode-1 --force
           WARNING: Not using lvmetad because duplicate PVs were found.
@@ -761,7 +761,7 @@ Please follow the following steps until the way to fix this in Provisioner is id
           Logical volume "lv_raw_metadata" successfully removed
           Volume group "vg_metadata_srvnode-1" successfully removed  
         ```
-    1.  Remove vgroup for srvnode-2  
+    1.  Remove vgroup for srvnode_2  
         ```
         [root@smc49-m08 ~]# (vgdisplay | grep vg_metadata_srvnode-2) && vgremove vg_metadata_srvnode-2 --force
           WARNING: Not using lvmetad because duplicate PVs were found.
