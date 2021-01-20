@@ -401,17 +401,17 @@ This is the **primary deployment method** for CORTX software.
 
         [srvnode-1]
         hostname=iu12-r22.pun.seagate.com
-        network.mgmt.interface=eno1,eno2
+        network.mgmt.interfaces=eno1,eno2
         network.data.public_ip=172.19.22.12
-        network.data.interface=enp24s0f0, enp24s0f1
+        network.data.interfaces=enp24s0f0, enp24s0f1
         bmc.user=ADMIN
         bmc.secret='ADMIN1'
 
         [srvnode-2]
         hostname=iu10-r22.pun.seagate.com
-        network.mgmt.interface=eno1
+        network.mgmt.interfaces=eno1
         network.data.public_ip=172.19.22.10
-        network.data.interface=enp24s0f0, enp24s0f1
+        network.data.interfaces=enp24s0f0, enp24s0f1
         bmc.secret='ADMIN1'
         bmc.user=ADMIN
         ```
