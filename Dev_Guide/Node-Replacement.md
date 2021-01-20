@@ -184,12 +184,12 @@
 1.  Bootstrap provisioner
     * **Replacing secondary node**  
       ```
-      provisioner replace_node --node-id srvnode_2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
+      provisioner replace_node --node-id srvnode-2 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
       ```  
       **OR**  
     * **Replacing primary node**  
       ```
-      provisioner replace_node --node-id srvnode_1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
+      provisioner replace_node --node-id srvnode-1 --logfile --logfile-filename /var/log/seagate/provisioner/replace_node.log
       ```  
 
 1.  Test success of bootstrap from live node:  
@@ -210,29 +210,29 @@
     `kibana-vip (ocf::heartbeat:IPaddr2):       started `  
 
 1.  Execute following command on healthy node.  
-    If healthy node is srvnode_1, then execute on srvnode_1  
-    **Healthy node**: srvnode_1  
-    **Replaced node**: srvnode_2  
+    If healthy node is srvnode-1, then execute on srvnode-1  
+    **Healthy node**: srvnode-1  
+    **Replaced node**: srvnode-2  
     ```
     /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-2
     ```  
     **OR**  
-    If healthy node is srvnode_2, then execute on srvnode_2  
-    **Healthy node**: srvnode_2  
-    **Replaced node**: srvnode_1  
+    If healthy node is srvnode-2, then execute on srvnode-2  
+    **Healthy node**: srvnode-2  
+    **Replaced node**: srvnode-1  
     ```
     /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-1
     ```  
     This would be **stage one**, which would cover:  
-    1.  Setup multipath on replacement node from srvnode_1 (live node) 
+    1.  Setup multipath on replacement node from srvnode-1 (live node) 
         ```
-        salt srvnode_2/1 state.apply components.system.storage.multipath.prepare
-        salt srvnode_2/1 state.apply components.system.storage.multipath.install
-        salt srvnode_2/1 state.apply components.system.storage.multipath.config
+        salt srvnode-2/1 state.apply components.system.storage.multipath.prepare
+        salt srvnode-2/1 state.apply components.system.storage.multipath.install
+        salt srvnode-2/1 state.apply components.system.storage.multipath.config
         ```
-    1.  Reboot the replacement node (srvnode_2):
+    1.  Reboot the replacement node (srvnode-2):
         ```
-        salt srvnode_2/1 system.reboot
+        salt srvnode-2/1 system.reboot
         ```
 1.  Wait for node to come up  
     1.  Ping test: `ping <replacement_node_fqdn>`  
@@ -240,9 +240,9 @@
     1.  Salt online test:  
         ```
         $ salt "*" test.ping  
-        srvnode_2:
+        srvnode-2:
             True
-        srvnode_1:
+        srvnode-1:
             True
         ```  
 
@@ -270,16 +270,16 @@
     ```  
 
 1.  Again from healthy node, execute `deploy-replacement` script for replacement node.  
-    If healthy node is srvnode_1, then execute on srvnode_1
-    **Healthy node**: srvnode_1  
-    **Replaced node**: srvnode_2  
+    If healthy node is srvnode-1, then execute on srvnode-1
+    **Healthy node**: srvnode-1  
+    **Replaced node**: srvnode-2  
     ```
     /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-2
     ```  
     **OR**  
-    If healthy node is srvnode_2, then execute on srvnode_2
-    **Healthy node**: srvnode_2  
-    **Replaced node**: srvnode_1  
+    If healthy node is srvnode-2, then execute on srvnode-2
+    **Healthy node**: srvnode-2  
+    **Replaced node**: srvnode-1  
     ```  
     /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -Ssrvnode-1
     ```  
@@ -292,20 +292,20 @@
 
 ### Manual Commands  
 In case of issues during the deploy-replacement script and there is a need to continue manually  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --removenode-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --system-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --prereq-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --iopath-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --ctrlpath-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --sync-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --ha-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --restore-states  
-1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode_id> --addnode-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --removenode-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --system-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --prereq-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --iopath-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --ctrlpath-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --sync-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --ha-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --restore-states  
+1.  /opt/seagate/cortx/provisioner/cli/replace_node/deploy-replacement -S<srvnode-id> --addnode-states  
 1.  Recover **CSM Admin user**  
     ```
     . /opt/seagate/cortx/provisioner/cli/common_utils/utility_scripts.sh
     ensure_healthy_cluster
-    python3 /opt/seagate/cortx/provisioner/cli/csm_admin_user.py -c /usr/bin/consul -n <srvnode_id> --syncpass  
+    python3 /opt/seagate/cortx/provisioner/cli/csm_admin_user.py -c /usr/bin/consul -n <srvnode-id> --syncpass  
     ```
 
 ## Consider Cleaning-up  
@@ -317,7 +317,7 @@ Reset replacement node flag, if everything looks ok:
 If there's an issue with SSPL service startup and the issue turns out to be the following in RabbitMQ:  
 ```
 $ systemctl status rabbitmq-server -l | grep "inconsistent_cluster,"
-{"init terminating in do_boot",{rabbit,failure_during_boot,{error,{inconsistent_cluster,"Node 'rabbit@srvnode_2' thinks it's clustered with node 'rabbit@srvnode_1', but 'rabbit@srvnode_1' disagrees"}}}}
+{"init terminating in do_boot",{rabbit,failure_during_boot,{error,{inconsistent_cluster,"Node 'rabbit@srvnode-2' thinks it's clustered with node 'rabbit@srvnode-1', but 'rabbit@srvnode-1' disagrees"}}}}
 ```
 **Solution**:  
 Follow these steps to reset rabbitmq-server cluster:
@@ -326,11 +326,11 @@ hctl node maintenance --all
 salt "*" service.stop rabbitmq-server
 salt "*" cmd.run "rm -rf /var/lib/rabbitmq/mnesia/*"
 salt "*" service.start rabbitmq-server
-salt "srvnode_1" cmd.run "rabbitmqctl start_app"
-salt "srvnode_1" cmd.run "rabbitmqctl set_cluster_name rabbitmq-cluster"
-salt "srvnode_2" cmd.run "rabbitmqctl stop_app"
-salt "srvnode_2" cmd.run "rabbitmqctl join_cluster rabbit@srvnode_1"
-salt "srvnode_2" cmd.run "rabbitmqctl start_app"
+salt "srvnode-1" cmd.run "rabbitmqctl start_app"
+salt "srvnode-1" cmd.run "rabbitmqctl set_cluster_name rabbitmq-cluster"
+salt "srvnode-2" cmd.run "rabbitmqctl stop_app"
+salt "srvnode-2" cmd.run "rabbitmqctl join_cluster rabbit@srvnode-1"
+salt "srvnode-2" cmd.run "rabbitmqctl start_app"
 hctl node unmaintenance --all
 ```
 
@@ -339,4 +339,4 @@ hctl node unmaintenance --all
 *  It has to be ensured that the HA cluster has failed over and all the services are healthy after fail-over  
 *  In case, something fails during fail-over the deploy-replacement, there should be clear demarcated stages to help isolate what has broken  
 *  What happens of user hit's **CTRL+C**?
-*  What happens, if srvnode_1 reboots during the replacement process?
+*  What happens, if srvnode-1 reboots during the replacement process?
