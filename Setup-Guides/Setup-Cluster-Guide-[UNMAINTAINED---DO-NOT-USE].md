@@ -36,7 +36,7 @@ Checklist:
 
 1.  If deploying on a HW setup with mellanox cards, check if the drivers are installed:  
     ```
-    [root@srvnode_1 lsiutil]# rpm -qa|grep mlnx
+    [root@srvnode-1 lsiutil]# rpm -qa|grep mlnx
         libibverbs-41mlnx1-OFED.4.7.0.0.2.47329.x86_64
         libmlx5-41mlnx1-OFED.4.7.0.3.3.47329.x86_64
         libmlx4-41mlnx1-OFED.4.7.3.0.3.47329.x86_64
@@ -121,14 +121,14 @@ Checklist:
         controller.user=manage
         controller.secret='!manage'
 
-        [srvnode_1]
+        [srvnode-1]
         hostname=srvnodes-1.localhost
         network.data.public_ip=172.19.0.21
         network.data.interface=enp175s0f0, enp175s0f1
         bmc.user=ADMIN
         bmc.secret='adminBMC!'
 
-        [srvnode_2]
+        [srvnode-2]
         hostname=srvnodes-2.localhost
         network.data.public_ip=172.19.0.21
         network.data.interface=enp175s0f0, enp175s0f1

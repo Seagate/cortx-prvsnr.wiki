@@ -64,8 +64,8 @@ https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-VM-Provisioner-CLI-Comm
 		   dns_servers:                        # Do not update
 		   type: single                        # single/dual/3_node/generic
 		   node_list:
-		   	 - srvnode_1
-		   srvnode_1:
+		   	 - srvnode-1
+		   srvnode-1:
 		   	 hostname: ssc-vm-xxxx-colo.seagate.com  # setup-provisioner fills this
 		   	 is_primary: true
 		   	 bmc:
@@ -88,6 +88,7 @@ https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-VM-Provisioner-CLI-Comm
 		   	  roaming_ip: 192.168.0.3       <--------- Remove this roaming_ip value 
 		   	gateway_ip:                     # Gateway IP of network. Not requried for DHCP.
 		   	storage:
+          enclosure_id: enclosure-1
 		   	  metadata_devices:                # Device for /var/mero and possibly SWAP
 		   	    - /dev/sdb                  <--------- Update wrt lsblk e.g. /dev/vdb
 		   	  data_devices:                   # Data device/LUN from storage enclosure

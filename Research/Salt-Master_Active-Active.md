@@ -8,7 +8,7 @@ Source: EOS-9550
     ```  
 1.  Copy the keys from primary node located at `/etc/salt/pki` to non-primary nodes  
     ```
-    [root@srvnode_2 ~]# scp -r /etc/salt/pki srvnode_2:/etc/salt/pki
+    [root@srvnode-2 ~]# scp -r /etc/salt/pki srvnode-2:/etc/salt/pki
     master.pub                                        100%  451     1.3MB/s   00:00
     master.pem                                        100% 1675     5.8MB/s   00:00
     ```  
@@ -25,8 +25,8 @@ Source: EOS-9550
 
 1.  Configure master and related values in configuration file `/etc/salt/minion`  
     > master:  
-    >    - srvnode_1  
-    >    - srvnode_2  
+    >    - srvnode-1  
+    >    - srvnode-2  
     > 
     > master_type: str    
     > random_master: True  
@@ -40,68 +40,68 @@ Source: EOS-9550
 1.  Checked for key acceptance on both nodes
     **Node-1:**
     ```
-    [root@srvnode_2 ~]# salt-key -L
+    [root@srvnode-2 ~]# salt-key -L
     Accepted Keys:
     Denied Keys:
     Unaccepted Keys:
-    srvnode_1
-    srvnode_2
+    srvnode-1
+    srvnode-2
     Rejected Keys:
 
-    [root@srvnode_2 ~]# salt-key -A -y
+    [root@srvnode-2 ~]# salt-key -A -y
     The following keys are going to be accepted:
     Unaccepted Keys:
-    srvnode_1
-    srvnode_2
-    Key for minion srvnode_1 accepted.
-    Key for minion srvnode_2 accepted.
+    srvnode-1
+    srvnode-2
+    Key for minion srvnode-1 accepted.
+    Key for minion srvnode-2 accepted.
 
-    [root@srvnode_2 ~]# salt "*" test.ping
-    srvnode_1:
+    [root@srvnode-2 ~]# salt "*" test.ping
+    srvnode-1:
         True
-    srvnode_2:
+    srvnode-2:
         True
 
-    [root@srvnode_2 demo]# salt "*" grains.get master
-    srvnode_1:
-        srvnode_2
-    srvnode_2:
-        srvnode_2
+    [root@srvnode-2 demo]# salt "*" grains.get master
+    srvnode-1:
+        srvnode-2
+    srvnode-2:
+        srvnode-2
     ```
 
     **Node-2:**
     ```
-    [root@srvnode_1 ~]# salt-key -L
+    [root@srvnode-1 ~]# salt-key -L
     Accepted Keys:
     Denied Keys:
     Unaccepted Keys:
-    srvnode_1
-    srvnode_2
+    srvnode-1
+    srvnode-2
     Rejected Keys:
-    [root@srvnode_1 ~]# salt-key -A -y
+    [root@srvnode-1 ~]# salt-key -A -y
     The following keys are going to be accepted:
     Unaccepted Keys:
-    srvnode_1
-    srvnode_2
-    Key for minion srvnode_1 accepted.
-    Key for minion srvnode_2 accepted.
-    [root@srvnode_1 ~]# salt-key -L
+    srvnode-1
+    srvnode-2
+    Key for minion srvnode-1 accepted.
+    Key for minion srvnode-2 accepted.
+    [root@srvnode-1 ~]# salt-key -L
     Accepted Keys:
-    srvnode_1
-    srvnode_2
+    srvnode-1
+    srvnode-2
     Denied Keys:
     Unaccepted Keys:
     Rejected Keys:
-    [root@srvnode_1 ~]# salt "*" test.ping
-    srvnode_1:
+    [root@srvnode-1 ~]# salt "*" test.ping
+    srvnode-1:
         True
-    srvnode_2:
+    srvnode-2:
         True
-    [root@srvnode_1 ~]# salt "*" grains.get master
-    srvnode_1:
-        srvnode_1
-    srvnode_2:
-        srvnode_1
+    [root@srvnode-1 ~]# salt "*" grains.get master
+    srvnode-1:
+        srvnode-1
+    srvnode-2:
+        srvnode-1
     ```
 
 ## Observations

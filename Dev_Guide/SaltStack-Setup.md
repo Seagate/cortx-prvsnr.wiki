@@ -26,7 +26,7 @@
 
 6.  Modify contents of file `~/.ssh/config` on primary node as suggested below:
     ```
-    Host srvnode_1 <node-1 hostname> <node-1 fqdn>
+    Host srvnode-1 <node-1 hostname> <node-1 fqdn>
         HostName <node-1 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
@@ -34,7 +34,7 @@
         IdentityFile ~/.ssh/id_rsa_prvsnr
         IdentitiesOnly yes
 
-    Host srvnode_2 <node-2 hostname> <node-2 fqdn>
+    Host srvnode-2 <node-2 hostname> <node-2 fqdn>
         HostName <node-2 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
@@ -65,14 +65,14 @@ $ cp /opt/seagate/cortx/provisioner/srv/components/provisioner/salt_minion/files
 ```
 3.  Setup minion_id  
     $ `vim /etc/salt/minion_id`  
-    ***NOTE**: Minion id for first node is `srvnode_1`. For subsequent nodes it would be `srvnode_n`, where n is the node count.  
-    E.g. srvnode_2 for second node and so on.*  
+    ***NOTE**: Minion id for first node is `srvnode-1`. For subsequent nodes it would be `srvnode-n`, where n is the node count.  
+    E.g. srvnode-2 for second node and so on.*  
 
 4.  Set salt-master fqdn in `/etc/salt/minion`  
     ```
     # Set the location of the salt master server. If the master server cannot be
     # resolved, then the minion will fail to start.
-    master: srvnode_1                   # <== Change this value to match salt-master fqdn
+    master: srvnode-1                   # <== Change this value to match salt-master fqdn
     ```
 
 5.  Restart Salt Minion:  

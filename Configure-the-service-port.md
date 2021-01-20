@@ -1,6 +1,6 @@
 
 
-These are the workaround steps to configure the service port on primary node (srvnode_1).
+These are the workaround steps to configure the service port on primary node (srvnode-1).
 The service port could also be configured by mentioning the additional management port for primary node as shown [here](https://github.com/Seagate/cortx-prvsnr/wiki/Auto-Deploy-Provisioner-CLI-Commands#configini-example) in the sample.
 
 If the factory person misses to put in the additional management interface name in config.ini  during the factory install then following is the way to configure the service port manually: 
@@ -9,29 +9,29 @@ Note: Please run these steps on primary node:
 1. Configure the cluster pillar to have additional mgmt interface mentioned 
    First, check the current value of the management interface in cluster pillar:  
 
-`[root@srvnode_1 ~]# salt srvnode_1 pillar.get cluster:srvnode_1:network:mgmt_nw:iface `  
-`srvnode_1: `  
+`[root@srvnode-1 ~]# salt srvnode-1 pillar.get cluster:srvnode-1:network:mgmt_nw:iface `  
+`srvnode-1: `  
    `eno1 `   
-`[root@srvnode_1 ~]#  `   
+`[root@srvnode-1 ~]#  `   
 
 
 2. Update the pillar to have additional mgmt interface (eno2)  
 
-`[root@srvnode_1 ~]# provisioner pillar_set cluster/srvnode_1/network/mgmt_nw/iface [\"eno1\",\ \"eno2\"]`  
-`[root@srvnode_1 ~]# `  
+`[root@srvnode-1 ~]# provisioner pillar_set cluster/srvnode-1/network/mgmt_nw/iface [\"eno1\",\ \"eno2\"]`  
+`[root@srvnode-1 ~]# `  
   
 3. Confirm the cluster pillar is updated with new interface: 
 
-`[root@srvnode_1 ~]# salt srvnode_1 pillar.get cluster:srvnode_1:network:mgmt_nw:iface `  
-`srvnode_1: `  
+`[root@srvnode-1 ~]# salt srvnode-1 pillar.get cluster:srvnode-1:network:mgmt_nw:iface `  
+`srvnode-1: `  
     `- eno1 `  
     `- eno2 `  
-`[root@srvnode_1 ~]#` 
+`[root@srvnode-1 ~]#` 
  
 4. Run the following command to configure the eno1 as a support port.  
 
-`[root@srvnode_1 ~]# salt srvnode_1 state.apply components.system.network.mgmt.support_port  `  
-`[root@srvnode_1 ~]# `  
+`[root@srvnode-1 ~]# salt srvnode-1 state.apply components.system.network.mgmt.support_port  `  
+`[root@srvnode-1 ~]# `  
 
 5. Check if IP 10.100.100.255 got assigned to the eno2 interface:  
 

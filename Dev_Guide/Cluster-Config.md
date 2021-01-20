@@ -9,16 +9,16 @@ Or when a direct system call would return values, requiring human validation.
 ### Guidelines & Rules
 1.  `storage_enclosure_*` are the sections that capture the information related to the storage enclosures  
 
-1.  `srvnode_*` are the sections that capture the information related to the server nodes  
+1.  `srvnode-*` are the sections that capture the information related to the server nodes  
 
 1.  The sections suffixed with **default** are the sections that are intended to capture the default values. These are the values that are common across all the nodes (server/storage enclosure).  
     *  storage_enclosure_default: Captures information that is common across all storage enclosures in cluster.  
-    *  srvnode_default: Captures the information that is common across all server nodes in cluster.  
+    *  srvnode-default: Captures the information that is common across all server nodes in cluster.  
 
     **_NOTE: The default section avoids repetition and thus chances of human error due to copy paste activities. Also, this reduces the size of the config.ini file._**  
 
 1.  The sections with a numeral suffix act as node identities for storage sets in the target cluster  
-    E.g. `storage_enclosure_1` for **_storage enclosure 1_** in cluster & `srvnode_1` for **_server node 1_** in the same target cluster
+    E.g. `storage_enclosure_1` for **_storage enclosure 1_** in cluster & `srvnode-1` for **_server node 1_** in the same target cluster
 
 1.  It is necessary to maintain all the sections with numeral suffix, as it helps affixing the count of the participating nodes  
 
@@ -37,7 +37,7 @@ A diagramatic representation of the _config.ini_ data structure
 ```puml
 @startjson
 {
-  "srvnode_default": {
+  "srvnode-default": {
     "search_domains": "",
     "dns_servers": "",
     "cluster_id": "14f53168-0316-43ca-a0d1-3e026718a871",
@@ -70,8 +70,8 @@ A diagramatic representation of the _config.ini_ data structure
       ]
     }
   },
-  "srvnode_1": {
-    "hostname": "srvnode_1.localdomain",
+  "srvnode-1": {
+    "hostname": "srvnode-1.localdomain",
     "roles": [
       "primary",
       "openldap_master"
@@ -92,8 +92,8 @@ A diagramatic representation of the _config.ini_ data structure
       "data_devices": []
     }
   },
-  "srvnode_2": {
-    "hostname": "srvnode_2.localdomain",
+  "srvnode-2": {
+    "hostname": "srvnode-2.localdomain",
     "roles": [
       "secondary",
       "openldap_master"
@@ -114,8 +114,8 @@ A diagramatic representation of the _config.ini_ data structure
       "data_devices": []
     }
   },
-  "srvnode_3": {
-    "hostname": "srvnode_3.localdomain",
+  "srvnode-3": {
+    "hostname": "srvnode-3.localdomain",
     "roles": [
       "secondary",
       "openldap_master"
@@ -164,7 +164,7 @@ A diagramatic representation of the _config.ini_ data structure
 
 config.ini file sample:  
 ```
-[srvnode_default]
+[srvnode-default]
 search_domains=
 dns_servers=
 cluster_id="14f53168-0316-43ca-a0d1-3e026718a871"
@@ -179,22 +179,22 @@ network.data.gateway=
 storage.metadata_devices="/dev/sdb"
 storage.data_devices="/dev/sdc","/dev/sdd"
 
-[srvnode_1]
-hostname=srvnode_1.localhost
+[srvnode-1]
+hostname=srvnode-1.localhost
 roles=primary,openldap_master
 bmc.ip=10.20.30.11
 network.mgmt.public_ip=10.20.30.101
 network.data.public_ip=172.20.30.101
 
-[srvnode_2]
-hostname=srvnode_2.localhost
+[srvnode-2]
+hostname=srvnode-2.localhost
 roles=secondary,openldap_master
 bmc.ip=10.20.30.12
 network.mgmt.public_ip=10.20.30.102
 network.data.public_ip=172.20.30.102
 
-[srvnode_3]
-hostname=srvnode_3.localhost
+[srvnode-3]
+hostname=srvnode-3.localhost
 roles=secondary,openldap_master
 bmc.ip=10.20.30.13
 network.mgmt.public_ip=10.20.30.103
@@ -237,8 +237,8 @@ A diagramatic representation of the _cluster.sls_ data structure
     "replace_node": {
       "minion_id": null
     },
-    "srvnode_1": {
-      "hostname": "srvnode_1",
+    "srvnode-1": {
+      "hostname": "srvnode-1",
       "roles": [
         "primary",
         "openldap_master"
@@ -278,8 +278,8 @@ A diagramatic representation of the _cluster.sls_ data structure
         ]
       }
     },
-    "srvnode_2": {
-      "hostname": "srvnode_2",
+    "srvnode-2": {
+      "hostname": "srvnode-2",
       "roles": [
         "secondary",
         "openldap_master"
@@ -319,8 +319,8 @@ A diagramatic representation of the _cluster.sls_ data structure
         ]
       }
     },
-    "srvnode_3": {
-      "hostname": "srvnode_3",
+    "srvnode-3": {
+      "hostname": "srvnode-3",
       "roles": [
         "secondary",
         "openldap_master"
@@ -374,9 +374,9 @@ cluster:
   dns_servers:                        # Do not update
   type: multi-node                    # single/dual/generic/multi-node
   replace_node:
-    minion_id: null                   # Could be srvnode_1, srvnode_2 or something similar
-  srvnode_1:
-    hostname: srvnode_1
+    minion_id: null                   # Could be srvnode-1, srvnode-2 or something similar
+  srvnode-1:
+    hostname: srvnode-1
     roles:                            # Could have more than one roles, only is_primary accepted from user
       - primary                       # Picked from config.ini
       - openldap_master
@@ -405,8 +405,8 @@ cluster:
         - /dev/sdb                    # Auto-populated by components.system.storage.multipath
       data_devices:                   # Data device/LUN from storage enclosure
         - /dev/sdc                    # Auto-populated by components.system.storage.multipath
-  srvnode_2:
-    hostname: srvnode_2
+  srvnode-2:
+    hostname: srvnode-2
     roles:                            # Could have more than one roles, only is_primary accepted from user
       - secondary                     # Picked from config.ini
       - openldap_master
@@ -435,8 +435,8 @@ cluster:
         - /dev/sdb
       data_devices:                   # Data device/LUN from storage enclosure
         - /dev/sdc
-  srvnode_3:
-    hostname: srvnode_3
+  srvnode-3:
+    hostname: srvnode-3
     roles:                            # Could have more than one roles, only is_primary accepted from user
       - secondary                     # Picked from config.ini
       - openldap_master
@@ -571,8 +571,8 @@ storage_enclosures:
         secret:
 ```  
   
-**Notice** here that there is no **srvnode_default** section here unlike config.ini. The reason being config.ini is supposed to be user editable, whereas cluster.sls (a salt pillar file) is code readable & editable. Repeated values here are better than the overhead of checking the override in each state file or reference in code for any of these values, which would make the code vulnerable to programmer error.  
+**Notice** here that there is no **srvnode-default** section here unlike config.ini. The reason being config.ini is supposed to be user editable, whereas cluster.sls (a salt pillar file) is code readable & editable. Repeated values here are better than the overhead of checking the override in each state file or reference in code for any of these values, which would make the code vulnerable to programmer error.  
   
 # Extras
 JQ query to filter server nodes  
-`.cluster|with_entries( select(.key | contains("srvnode_") ) )`
+`.cluster|with_entries( select(.key | contains("srvnode-") ) )`

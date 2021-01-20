@@ -92,8 +92,8 @@
     ```  
 1.  Copy these file to both nodes  
     ```
-    $ scp -r /opt/iso/* srvnode_2:/opt/iso/
-    $ scp -r /etc/yum.repos.d/*.repo srvnode_2:/etc/yum.repos.d/
+    $ scp -r /opt/iso/* srvnode-2:/opt/iso/
+    $ scp -r /etc/yum.repos.d/*.repo srvnode-2:/etc/yum.repos.d/
     ```  
 
 ## Upgrade Stage
@@ -104,8 +104,8 @@ Manually run the following salt states
     salt "*" state.sls_id salt_master_config_updated components.provisioner.salt_master.config
     salt "*" state.sls_id salt_minion_config_updated components.provisioner.salt_minion.config
     systemctl restart salt-minion salt-master
-    ssh srvnode_2 "systemctl restart salt-minion salt-master"
-    python3 -c "from provisioner import salt_minion; salt_minion.ensure_salt_minions_are_ready(['srvnode_1', 'srvnode_2'])"
+    ssh srvnode-2 "systemctl restart salt-minion salt-master"
+    python3 -c "from provisioner import salt_minion; salt_minion.ensure_salt_minions_are_ready(['srvnode-1', 'srvnode-2'])"
     ```
     
 1.  Upgrade 3rd Party Software  
@@ -121,8 +121,8 @@ Manually run the following salt states
     salt "*" cmd.run "yum -y autoremove"
     salt "*" state.apply components.misc_pkgs.rabbitmq.install
     salt "*" state.apply components.misc_pkgs.rabbitmq.config
-    salt "srvnode_2" state.apply components.sync.software.rabbitmq
-    salt "srvnode_1" state.apply components.sync.software.rabbitmq
+    salt "srvnode-2" state.apply components.sync.software.rabbitmq
+    salt "srvnode-1" state.apply components.sync.software.rabbitmq
     ```
 
 1.  IOStack upgrades  
@@ -141,8 +141,8 @@ Manually run the following salt states
     salt "*" state.apply components.uds.install
     salt "*" state.apply components.uds.config
     salt "*" state.apply components.csm.install
-    salt "srvnode_2" state.apply components.csm.config
-    salt "srvnode_1" state.apply components.csm.config
+    salt "srvnode-2" state.apply components.csm.config
+    salt "srvnode-1" state.apply components.csm.config
     ```  
 
 ## Restore Cluster
@@ -153,8 +153,8 @@ Manually run the following salt states
 1.  Update SSPL and generate healthmap  
     ```
     salt "*" state.apply components.sspl.config
-    salt "srvnode_2" state.apply components.sspl.health_view
-    salt "srvnode_1" state.apply components.sspl.health_view
+    salt "srvnode-2" state.apply components.sspl.health_view
+    salt "srvnode-1" state.apply components.sspl.health_view
     /opt/seagate/cortx/ha/conf/script/build-ha-update /var/lib/hare/cluster.yaml /opt/seagate/cortx/iostack-ha/conf/build-ha-args.yaml /opt/seagate/cortx/ha/conf/build-ha-csm-args.yaml
     ```  
 1.  Refresh cluster  

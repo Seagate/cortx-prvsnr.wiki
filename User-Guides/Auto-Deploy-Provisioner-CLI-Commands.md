@@ -116,8 +116,8 @@ This is the **primary deployment method** for CORTX software.
       --source iso --config-path /root/config.ini --ha \
       --iso-cortx /opt/isos/cortx-<version>-single.iso 
       --iso-os /opt/isos/cortx-os-<version>.iso \
-      srvnode_1:st1-node-a.colo.seagate.com \
-      srvnode_2:st1-node-b.colo.seagate.com
+      srvnode-1:st1-node-a.colo.seagate.com \
+      srvnode-2:st1-node-b.colo.seagate.com
     ```
     Replace `<version>` with the correct version.
 
@@ -129,89 +129,89 @@ This is the **primary deployment method** for CORTX software.
     [root@smcxx-xx ~]# pcs status
     Cluster name: cortx_cluster
     Stack: corosync
-    Current DC: srvnode_2 (version 1.1.21-4.el7-f14e36fd43) - partition with quorum
+    Current DC: srvnode-2 (version 1.1.21-4.el7-f14e36fd43) - partition with quorum
     Last updated: Tue Nov 17 06:33:58 2020
-    Last change: Tue Nov 17 05:38:16 2020 by root via cibadmin on srvnode_1
+    Last change: Tue Nov 17 05:38:16 2020 by root via cibadmin on srvnode-1
     2 nodes configured
     71 resources configured
-    Online: [ srvnode_1 srvnode_2 ]
+    Online: [ srvnode-1 srvnode-2 ]
     Full list of resources:
      Clone Set: ClusterIP-clone [ClusterIP] (unique)
-         ClusterIP:0        (ocf::heartbeat:IPaddr2):       Started srvnode_1
-         ClusterIP:1        (ocf::heartbeat:IPaddr2):       Started srvnode_2
-     stonith-c1     (stonith:fence_ipmilan):        Started srvnode_2
-     stonith-c2     (stonith:fence_ipmilan):        Started srvnode_1
+         ClusterIP:0        (ocf::heartbeat:IPaddr2):       Started srvnode-1
+         ClusterIP:1        (ocf::heartbeat:IPaddr2):       Started srvnode-2
+     stonith-c1     (stonith:fence_ipmilan):        Started srvnode-2
+     stonith-c2     (stonith:fence_ipmilan):        Started srvnode-1
      Clone Set: lnet-clone [lnet]
-         Started: [ srvnode_1 srvnode_2 ]
+         Started: [ srvnode-1 srvnode-2 ]
      Resource Group: c1
-         ip-c1      (ocf::heartbeat:IPaddr2):       Started srvnode_1
-         consul-c1  (systemd:hare-consul-agent-c1): Started srvnode_1
-         lnet-c1    (ocf::cortx:lnet):      Started srvnode_1
-         var-motr1  (ocf::heartbeat:Filesystem):    Started srvnode_1
-         hax-c1     (systemd:hare-hax-c1):  Started srvnode_1
-         motr-confd-c1      (systemd:m0d@0x7200000000000001:0x9):   Started srvnode_1
-         motr-ios-c1        (systemd:m0d@0x7200000000000001:0xc):   Started srvnode_1
-         io_path_health-c1  (ocf::seagate:hw_comp_ra):      Started srvnode_1
+         ip-c1      (ocf::heartbeat:IPaddr2):       Started srvnode-1
+         consul-c1  (systemd:hare-consul-agent-c1): Started srvnode-1
+         lnet-c1    (ocf::cortx:lnet):      Started srvnode-1
+         var-motr1  (ocf::heartbeat:Filesystem):    Started srvnode-1
+         hax-c1     (systemd:hare-hax-c1):  Started srvnode-1
+         motr-confd-c1      (systemd:m0d@0x7200000000000001:0x9):   Started srvnode-1
+         motr-ios-c1        (systemd:m0d@0x7200000000000001:0xc):   Started srvnode-1
+         io_path_health-c1  (ocf::seagate:hw_comp_ra):      Started srvnode-1
      Resource Group: c2
-         ip-c2      (ocf::heartbeat:IPaddr2):       Started srvnode_2
-         consul-c2  (systemd:hare-consul-agent-c2): Started srvnode_2
-         lnet-c2    (ocf::cortx:lnet):      Started srvnode_2
-         var-motr2  (ocf::heartbeat:Filesystem):    Started srvnode_2
-         hax-c2     (systemd:hare-hax-c2):  Started srvnode_2
-         motr-confd-c2      (systemd:m0d@0x7200000000000001:0x52):  Started srvnode_2
-         motr-ios-c2        (systemd:m0d@0x7200000000000001:0x55):  Started srvnode_2
-         io_path_health-c2  (ocf::seagate:hw_comp_ra):      Started srvnode_2
+         ip-c2      (ocf::heartbeat:IPaddr2):       Started srvnode-2
+         consul-c2  (systemd:hare-consul-agent-c2): Started srvnode-2
+         lnet-c2    (ocf::cortx:lnet):      Started srvnode-2
+         var-motr2  (ocf::heartbeat:Filesystem):    Started srvnode-2
+         hax-c2     (systemd:hare-hax-c2):  Started srvnode-2
+         motr-confd-c2      (systemd:m0d@0x7200000000000001:0x52):  Started srvnode-2
+         motr-ios-c2        (systemd:m0d@0x7200000000000001:0x55):  Started srvnode-2
+         io_path_health-c2  (ocf::seagate:hw_comp_ra):      Started srvnode-2
      Clone Set: motr-kernel-clone [motr-kernel]
-         Started: [ srvnode_1 srvnode_2 ]
-     motr-free-space-mon    (systemd:motr-free-space-monitor):      Started srvnode_1
+         Started: [ srvnode-1 srvnode-2 ]
+     motr-free-space-mon    (systemd:motr-free-space-monitor):      Started srvnode-1
      Clone Set: ldap-clone [ldap]
-         Started: [ srvnode_1 srvnode_2 ]
+         Started: [ srvnode-1 srvnode-2 ]
      Clone Set: s3auth-clone [s3auth]
-         Started: [ srvnode_1 srvnode_2 ]
+         Started: [ srvnode-1 srvnode-2 ]
      Clone Set: els-search-clone [els-search]
-         Started: [ srvnode_1 srvnode_2 ]
+         Started: [ srvnode-1 srvnode-2 ]
      Clone Set: statsd-clone [statsd]
-         Started: [ srvnode_1 srvnode_2 ]
-     haproxy-c1     (systemd:haproxy):      Started srvnode_1
-     haproxy-c2     (systemd:haproxy):      Started srvnode_2
+         Started: [ srvnode-1 srvnode-2 ]
+     haproxy-c1     (systemd:haproxy):      Started srvnode-1
+     haproxy-c2     (systemd:haproxy):      Started srvnode-2
      Clone Set: rabbitmq-clone [rabbitmq]
-         Started: [ srvnode_1 srvnode_2 ]
-     s3backcons-c1  (systemd:s3backgroundconsumer): Started srvnode_1
-     s3backcons-c2  (systemd:s3backgroundconsumer): Started srvnode_2
-     s3backprod     (systemd:s3backgroundproducer): Started srvnode_2
-     s3server-c1-1  (systemd:s3server@0x7200000000000001:0x22):     Started srvnode_1
-     s3server-c1-2  (systemd:s3server@0x7200000000000001:0x25):     Started srvnode_1
-     s3server-c1-3  (systemd:s3server@0x7200000000000001:0x28):     Started srvnode_1
-     s3server-c1-4  (systemd:s3server@0x7200000000000001:0x2b):     Started srvnode_1
-     s3server-c1-5  (systemd:s3server@0x7200000000000001:0x2e):     Started srvnode_1
-     s3server-c1-6  (systemd:s3server@0x7200000000000001:0x31):     Started srvnode_1
-     s3server-c1-7  (systemd:s3server@0x7200000000000001:0x34):     Started srvnode_1
-     s3server-c1-8  (systemd:s3server@0x7200000000000001:0x37):     Started srvnode_1
-     s3server-c1-9  (systemd:s3server@0x7200000000000001:0x3a):     Started srvnode_1
-     s3server-c1-10 (systemd:s3server@0x7200000000000001:0x3d):     Started srvnode_1
-     s3server-c1-11 (systemd:s3server@0x7200000000000001:0x40):     Started srvnode_1
-     s3server-c2-1  (systemd:s3server@0x7200000000000001:0x6b):     Started srvnode_2
-     s3server-c2-2  (systemd:s3server@0x7200000000000001:0x6e):     Started srvnode_2
-     s3server-c2-3  (systemd:s3server@0x7200000000000001:0x71):     Started srvnode_2
-     s3server-c2-4  (systemd:s3server@0x7200000000000001:0x74):     Started srvnode_2
-     s3server-c2-5  (systemd:s3server@0x7200000000000001:0x77):     Started srvnode_2
-     s3server-c2-6  (systemd:s3server@0x7200000000000001:0x7a):     Started srvnode_2
-     s3server-c2-7  (systemd:s3server@0x7200000000000001:0x7d):     Started srvnode_2
-     s3server-c2-8  (systemd:s3server@0x7200000000000001:0x80):     Started srvnode_2
-     s3server-c2-9  (systemd:s3server@0x7200000000000001:0x83):     Started srvnode_2
-     s3server-c2-10 (systemd:s3server@0x7200000000000001:0x86):     Started srvnode_2
-     s3server-c2-11 (systemd:s3server@0x7200000000000001:0x89):     Started srvnode_2
+         Started: [ srvnode-1 srvnode-2 ]
+     s3backcons-c1  (systemd:s3backgroundconsumer): Started srvnode-1
+     s3backcons-c2  (systemd:s3backgroundconsumer): Started srvnode-2
+     s3backprod     (systemd:s3backgroundproducer): Started srvnode-2
+     s3server-c1-1  (systemd:s3server@0x7200000000000001:0x22):     Started srvnode-1
+     s3server-c1-2  (systemd:s3server@0x7200000000000001:0x25):     Started srvnode-1
+     s3server-c1-3  (systemd:s3server@0x7200000000000001:0x28):     Started srvnode-1
+     s3server-c1-4  (systemd:s3server@0x7200000000000001:0x2b):     Started srvnode-1
+     s3server-c1-5  (systemd:s3server@0x7200000000000001:0x2e):     Started srvnode-1
+     s3server-c1-6  (systemd:s3server@0x7200000000000001:0x31):     Started srvnode-1
+     s3server-c1-7  (systemd:s3server@0x7200000000000001:0x34):     Started srvnode-1
+     s3server-c1-8  (systemd:s3server@0x7200000000000001:0x37):     Started srvnode-1
+     s3server-c1-9  (systemd:s3server@0x7200000000000001:0x3a):     Started srvnode-1
+     s3server-c1-10 (systemd:s3server@0x7200000000000001:0x3d):     Started srvnode-1
+     s3server-c1-11 (systemd:s3server@0x7200000000000001:0x40):     Started srvnode-1
+     s3server-c2-1  (systemd:s3server@0x7200000000000001:0x6b):     Started srvnode-2
+     s3server-c2-2  (systemd:s3server@0x7200000000000001:0x6e):     Started srvnode-2
+     s3server-c2-3  (systemd:s3server@0x7200000000000001:0x71):     Started srvnode-2
+     s3server-c2-4  (systemd:s3server@0x7200000000000001:0x74):     Started srvnode-2
+     s3server-c2-5  (systemd:s3server@0x7200000000000001:0x77):     Started srvnode-2
+     s3server-c2-6  (systemd:s3server@0x7200000000000001:0x7a):     Started srvnode-2
+     s3server-c2-7  (systemd:s3server@0x7200000000000001:0x7d):     Started srvnode-2
+     s3server-c2-8  (systemd:s3server@0x7200000000000001:0x80):     Started srvnode-2
+     s3server-c2-9  (systemd:s3server@0x7200000000000001:0x83):     Started srvnode-2
+     s3server-c2-10 (systemd:s3server@0x7200000000000001:0x86):     Started srvnode-2
+     s3server-c2-11 (systemd:s3server@0x7200000000000001:0x89):     Started srvnode-2
      Master/Slave Set: sspl-master [sspl]
-         Masters: [ srvnode_1 ]
-         Slaves: [ srvnode_2 ]
+         Masters: [ srvnode-1 ]
+         Slaves: [ srvnode-2 ]
      Resource Group: csm-kibana
-         kibana-vip (ocf::heartbeat:IPaddr2):       Started srvnode_1
-         kibana     (systemd:kibana):       Started srvnode_1
-         csm-web    (systemd:csm_web):      Started srvnode_1
-         csm-agent  (systemd:csm_agent):    Started srvnode_1
-         mgmt_path_health-c1        (ocf::seagate:hw_comp_ra):      Started srvnode_1
-     uds    (systemd:uds):  Started srvnode_1
-     sspl_primary_hw        (ocf::seagate:hw_comp_ra):      Started srvnode_1
+         kibana-vip (ocf::heartbeat:IPaddr2):       Started srvnode-1
+         kibana     (systemd:kibana):       Started srvnode-1
+         csm-web    (systemd:csm_web):      Started srvnode-1
+         csm-agent  (systemd:csm_agent):    Started srvnode-1
+         mgmt_path_health-c1        (ocf::seagate:hw_comp_ra):      Started srvnode-1
+     uds    (systemd:uds):  Started srvnode-1
+     sspl_primary_hw        (ocf::seagate:hw_comp_ra):      Started srvnode-1
     Daemon Status:
       corosync: active/enabled
       pacemaker: active/enabled
@@ -276,8 +276,8 @@ This is the **primary deployment method** for CORTX software.
        --config-path ~/config.ini --ha \
        --dist-type bundle \  
        --target-build '<path to base url for hosted repo>' \  
-       srvnode_1:<fqdn:primary_hostname> \
-       srvnode_2:<fqdn:secondary_hostname>
+       srvnode-1:<fqdn:primary_hostname> \
+       srvnode-2:<fqdn:secondary_hostname>
     ```
     **NOTE:** `--target-build` should be link to base url to hosted repo.
 
@@ -399,7 +399,7 @@ This is the **primary deployment method** for CORTX software.
         controller.secret='!manage'
         controller.type=
 
-        [srvnode_1]
+        [srvnode-1]
         hostname=iu12-r22.pun.seagate.com
         network.mgmt.interface=eno1,eno2
         network.data.public_ip=172.19.22.12
@@ -407,7 +407,7 @@ This is the **primary deployment method** for CORTX software.
         bmc.user=ADMIN
         bmc.secret='ADMIN1'
 
-        [srvnode_2]
+        [srvnode-2]
         hostname=iu10-r22.pun.seagate.com
         network.mgmt.interface=eno1
         network.data.public_ip=172.19.22.10
@@ -418,7 +418,7 @@ This is the **primary deployment method** for CORTX software.
 
         **Optional input** : `public_ip`. Remaining data from `config.ini` is mandatory.
 
-**NOTE: Please add second interface for management network for srvnode_1 (e.g. network.mgmt_nw.iface=eno1,eno2), this is important for configuring the service port.**  
+**NOTE: Please add second interface for management network for srvnode-1 (e.g. network.mgmt_nw.iface=eno1,eno2), this is important for configuring the service port.**  
 
 ## Cluster installation verification
 

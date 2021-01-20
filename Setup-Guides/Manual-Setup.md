@@ -31,7 +31,7 @@ If you are in hurry consider following instructions at: [[QuickStart-Guide]]
     ```  
 1.  Modify contents of file `~/.ssh/config` on primary node as suggested below:
     ```
-    Host srvnode_1 <node-1 hostname> <node-1 fqdn>
+    Host srvnode-1 <node-1 hostname> <node-1 fqdn>
         HostName <node-1 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
@@ -39,7 +39,7 @@ If you are in hurry consider following instructions at: [[QuickStart-Guide]]
         IdentityFile ~/.ssh/id_rsa_prvsnr
         IdentitiesOnly yes
 
-    Host srvnode_2 <node-2 hostname> <node-2 fqdn>
+    Host srvnode-2 <node-2 hostname> <node-2 fqdn>
         HostName <node-2 hostname or mgmt IP>
         User root
         UserKnownHostsFile /dev/null
@@ -65,13 +65,13 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
 ```
 1.  Setup minion_id  
     $ `vim /etc/salt/minion_id`  
-    ***NOTE**: Minion id for first node is `srvnode_1`. For subsequent nodes it would be `srvnode_n`, where n is the node count.  
-    E.g. srvnode_2 for second node and so on.*  
+    ***NOTE**: Minion id for first node is `srvnode-1`. For subsequent nodes it would be `srvnode-n`, where n is the node count.  
+    E.g. srvnode-2 for second node and so on.*  
 1.  Set salt-master fqdn in `/etc/salt/minion`  
     ```
     # Set the location of the salt master server. If the master server cannot be
     # resolved, then the minion will fail to start.
-    master: srvnode_1                   # <== Change this value to match salt-master fqdn
+    master: srvnode-1                   # <== Change this value to match salt-master fqdn
     ```
 1.  Restart Salt Minion:  
     $ `systemctl restart salt-minion`  
@@ -119,7 +119,7 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
     1. $ `multipath -ll|grep -B2 prio=50|grep mpath|sort -k2.2`  
 
 1.  Identify and register list of storage SCSI devices with Provisioner (For HW node with attached storage enclosure):  
-    1.  Select device list for srvnode_1 (use command below to identify the nodes):  
+    1.  Select device list for srvnode-1 (use command below to identify the nodes):  
         $ `multipath -ll|grep mpath|sort -k2.2`  
         Sample:  
         ```
@@ -176,9 +176,9 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
             type: dual                           # single/dual/3_node/generic  
             mgmt_vip:                          <------------ Update with static ip for public network provided by infra team 
             node_list:  
-                - srvnode_1  
-                - srvnode_2  
-            srvnode_1:  
+                - srvnode-1  
+                - srvnode-2  
+            srvnode-1:  
               hostname: sm10-r20.pun.seagate.com  # setup-provisioner fills this
               is_primary: true  
               bmc:
@@ -206,16 +206,17 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
     1.  Update **/opt/seagate/cortx/provisioner/pillar/components/storage.sls**  
         ```
         storage:
-          enclosure_1:        <-------- ID for the enclosure 
+          enclosure-1:        <-------- ID for the enclosure 
             type: RBOD                      # RBOD/JBOD/Virtual/Other            # equivalent to fqdn for server node
-            primary:
-              ip: 10.0.0.2    <-------- ip address of controller A (if without in-band)
-              port: 80
-            secondary:
-              ip: 10.0.0.3    <-------- ip address of controller B (if without in-band)
-              port: 80
-            user: manage          <-------- Controller access user
-            secret: '!passwd'     <-------- Controller access secret
+            controller:
+              primary:
+                ip: 10.0.0.2    <-------- ip address of controller A (if without in-band)
+                port: 80
+              secondary:
+                ip: 10.0.0.3    <-------- ip address of controller B (if without in-band)
+                port: 80
+              user: manage          <-------- Controller access user
+              secret: '!passwd'     <-------- Controller access secret
         ```
     1.  Update **/opt/seagate/cortx/provisioner/pillar/components/release.sls**  
     1.  Update pillar data  
@@ -233,8 +234,8 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
     1. Build SSL certs rpm package for S3server  
     $ `salt '*' state.apply components.misc_pkgs.build_ssl_cert_rpms`  
     1. Setup Corosync-Pacemaker  
-    $ `salt 'srvnode_2' state.apply components.ha.corosync-pacemaker`  
-    $ `salt 'srvnode_1' state.apply components.ha.corosync-pacemaker`  
+    $ `salt 'srvnode-2' state.apply components.ha.corosync-pacemaker`  
+    $ `salt 'srvnode-1' state.apply components.ha.corosync-pacemaker`  
     1. Setup Rsyslog  
     $ `salt '*' state.apply components.misc_pkgs.rsyslog`  
     1. Setup ElasticSearch  
@@ -250,8 +251,8 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
     1. Setup node.js  
     $ `salt '*' state.apply components.misc_pkgs.nodejs`  
     1. Setup RabbitMQ  
-    $ `salt 'srvnode_1' state.apply components.misc_pkgs.rabbitmq`  
-    $ `salt 'srvnode_2' state.apply components.misc_pkgs.rabbitmq`  
+    $ `salt 'srvnode-1' state.apply components.misc_pkgs.rabbitmq`  
+    $ `salt 'srvnode-2' state.apply components.misc_pkgs.rabbitmq`  
     1. Setup statsd  
     $ `salt '*' state.apply components.misc_pkgs.statsd`  
 
@@ -263,8 +264,8 @@ $ cp /opt/seagate/cortx/provisioner/files/etc/salt/minion /etc/salt/minion
     1. Setup S3Server  
     $ `salt '*' state.apply components.s3server`  
     1. Setup Hare  
-    $ `salt 'srvnode_2' state.apply components.hare`  
-    $ `salt 'srvnode_1' state.apply components.hare`  
+    $ `salt 'srvnode-2' state.apply components.hare`  
+    $ `salt 'srvnode-1' state.apply components.hare`  
     $ `salt '*' state.apply components.ha.iostack-ha`  
     1. Check cluster status  
     ```

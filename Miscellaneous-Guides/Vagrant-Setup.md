@@ -25,13 +25,13 @@ vagrant box add http://ci-storage.mero.colo.seagate.com/prvsnr/vendor/centos/vag
 ## Start VagrantBox
 The setup comes with Vagrantfile configured to create a 2 node Vagrant setup. However, due to [limitation with iterations in Vagrantfile](https://www.vagrantup.com/docs/vagrantfile/tips.html), each node needs to be initialized independently:
 ```
-vagrant up srvnode_1 srvnode_2
+vagrant up srvnode-1 srvnode-2
 ```
 
 To connect to node console over ssh:
 ```
-vagrant ssh srvnode_1
-vagrant ssh srvnode_2
+vagrant ssh srvnode-1
+vagrant ssh srvnode-2
 ```
 
 For setting up S3Client VM node:
@@ -53,5 +53,5 @@ vagrant rsync
 ## Destroy Vagrantbox
 To cleanup Vagrant setup with deletion of all created boxes and supported virtual hardware:
 ```
-vagrant destroy -f srvnode_1 srvnode_2
+vagrant destroy -f srvnode-1 srvnode-2
 ```

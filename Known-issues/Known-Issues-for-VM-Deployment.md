@@ -7,7 +7,7 @@ If found any issues while component deployment, check the log /var/log/seagate/p
 Try to found the failed component   
 ex:   
 [INFO    Aug  3 04:35 ]: Installing 'components.sspl'   
-srvnode_1:   
+srvnode-1:   
   Name: sspl_uploads - Function: pkgrepo.managed - Result: Changed Started: - 04:36:01.788759 Duration: 31.866 ms   
   Name: sspl - Function: pkgrepo.managed - Result: Changed Started: - 04:36:01.820867 Duration: 30.468 ms   
 ----------   

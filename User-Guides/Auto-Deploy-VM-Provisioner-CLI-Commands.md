@@ -70,7 +70,7 @@ Checklist:
         [storage]
         type=other
 
-        [srvnode_1]
+        [srvnode-1]
         hostname=ssc-vm-c-1002.colo.seagate.com
         network.data.private_ip=None
         network.data.interface=eth1, eth2
@@ -78,7 +78,7 @@ Checklist:
         bmc.user=None
         bmc.secret=None
 
-        [srvnode_2]
+        [srvnode-2]
         hostname=ssc-vm-c-1003.colo.seagate.com
         network.data.private_ip=None
         network.data.interface=eth1, eth2
@@ -90,10 +90,10 @@ Checklist:
 
         **Sample config.ini for single node VM**
         ```
-        [enclosure_1]
+        [enclosure-1]
         type=other
 
-        [srvnode_1]
+        [srvnode-1]
         hostname=ssc-vm-c-1002.colo.seagate.com
         network.data.private_ip=None
         network.data.interface=eth1, eth2
@@ -111,15 +111,15 @@ Checklist:
           --config-path ~/config.ini --ha \
           --dist-type bundle \
           --target-build '<path to base url for hosted repo>' \
-          srvnode_1:<fqdn:primary_hostname> \
-          srvnode_2:<fqdn:secondary_hostname>
+          srvnode-1:<fqdn:primary_hostname> \
+          srvnode-2:<fqdn:secondary_hostname>
         ```
         Example:
         ```
         provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
         --ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team> \
-        srvnode_1:host1.localdomain srvnode_2:host2.localdomain
+        srvnode-1:host1.localdomain srvnode-2:host2.localdomain
         ```
 
     1.  Run auto_deploy_vm provisioner cli command for **single** node vm:
@@ -130,11 +130,11 @@ Checklist:
           --config-path ~/config.ini \
           --dist-type bundle \  
           --target-build '<path to base url for hosted repo>' \  
-          srvnode_1:<fqdn:primary_hostname>
+          srvnode-1:<fqdn:primary_hostname>
         ```
         Example:
         ```
-        provisioner auto_deploy_vm srvnode_1:ssc-vm-c-1002.colo.seagate.com \
+        provisioner auto_deploy_vm srvnode-1:ssc-vm-c-1002.colo.seagate.com \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
         --dist-type bundle --target-build  <base_URL_from_Cortx_RE_team>
         ```    
