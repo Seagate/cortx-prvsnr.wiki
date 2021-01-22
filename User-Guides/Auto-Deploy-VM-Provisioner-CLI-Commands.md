@@ -90,7 +90,7 @@ Checklist:
 
         **Sample config.ini for single node VM**
         ```
-        [enclosure-1]
+        [storage]
         type=other
 
         [srvnode-1]
