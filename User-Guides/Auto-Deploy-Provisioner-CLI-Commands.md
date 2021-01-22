@@ -403,7 +403,8 @@ This is the **primary deployment method** for CORTX software.
         hostname=iu12-r22.pun.seagate.com
         network.mgmt.interfaces=eno1,eno2
         network.data.public_ip=172.19.22.12
-        network.data.interfaces=enp24s0f0, enp24s0f1
+        network.data.public_interfaces=enp24s0f0, enp24s0f1
+        network.data.private_interfaces=enp24s0f2, enp24s0f3
         bmc.user=ADMIN
         bmc.secret='ADMIN1'
 
@@ -411,7 +412,8 @@ This is the **primary deployment method** for CORTX software.
         hostname=iu10-r22.pun.seagate.com
         network.mgmt.interfaces=eno1
         network.data.public_ip=172.19.22.10
-        network.data.interfaces=enp24s0f0, enp24s0f1
+        network.data.public_interfaces=enp24s0f0, enp24s0f1
+        network.data.private_interfaces=enp24s0f2, enp24s0f3
         bmc.secret='ADMIN1'
         bmc.user=ADMIN
         ```

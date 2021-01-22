@@ -73,7 +73,8 @@ Checklist:
         [srvnode-1]
         hostname=ssc-vm-c-1002.colo.seagate.com
         network.data.private_ip=None
-        network.data.interfaces=eth1, eth2
+        network.data.public_interfaces=eth1, eth2
+        network.data.private_interfaces=eth3, eth4
         network.mgmt.interfaces=eth0
         bmc.user=None
         bmc.secret=None
@@ -81,7 +82,8 @@ Checklist:
         [srvnode-2]
         hostname=ssc-vm-c-1003.colo.seagate.com
         network.data.private_ip=None
-        network.data.interfaces=eth1, eth2
+        network.data.public_interfaces=eth1, eth2
+        network.data.private_interfaces=eth3, eth4
         network.mgmt.interfaces=eth0
         bmc.secret=None
         bmc.user=None
@@ -96,7 +98,8 @@ Checklist:
         [srvnode-1]
         hostname=ssc-vm-c-1002.colo.seagate.com
         network.data.private_ip=None
-        network.data.interfaces=eth1, eth2
+        network.data.public_interfaces=eth1, eth2
+        network.data.private_interfaces=eth3, eth4
         network.mgmt.interfaces=eth0
         bmc.user=None
         bmc.secret=None
