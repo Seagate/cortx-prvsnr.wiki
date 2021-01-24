@@ -216,5 +216,38 @@ If provisioner setup is completed and you want to deploy in stages based on comp
       provisioner deploy_dual --states controlpath --setup-type single
       ```
 
+# Teardown
+## Deployment
+
+## Bootstrap
+To teardown the bootstrap step:
+1.  Stop services  
+    ```  
+    # systemctl stop glustersharedstorage glusterfsd glusterd  
+    # systemctl stop salt-minion salt-master  
+    ```  
+1.  Unmount gluster volumes  
+    ```
+    # umount $(mount -l | grep gluster | cut -d ' ' -f3)
+    ```  
+1.  Uninstall the rpms  
+    ```  
+    # yum erase -y cortx-prvsnr cortx-prvsnr-cli \  # Cortx Provisioner packages
+      python36-cortx-prvsnr \                       # Cortx Provisioner API packages
+      gluster-fuse gluster-server \                 # Gluster FS packages
+      salt-minion salt-master salt                  # Salt packages
+    ```  
+1.  Cleanup bricks and other directories  
+    ```  
+    # Bricks cleanup
+    # rm -rf /var/lib/seaagte/*
+    # Cortx software dirs
+    # rm -rf /opt/seagate/*
+    ```  
+1.  Cleanup SSH  
+    ```  
+    # rm -rf /root/.ssh
+    ```  
+
 ## Known issues:  
 1. Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)
