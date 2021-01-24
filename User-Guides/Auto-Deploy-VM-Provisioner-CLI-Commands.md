@@ -232,10 +232,10 @@ To teardown the bootstrap step:
     ```  
 1.  Uninstall the rpms  
     ```  
-    # yum erase -y cortx-prvsnr cortx-prvsnr-cli \  # Cortx Provisioner packages
-      python36-cortx-prvsnr \                       # Cortx Provisioner API packages
-      gluster-fuse gluster-server \                 # Gluster FS packages
-      salt-minion salt-master salt                  # Salt packages
+    # yum erase -y cortx-prvsnr cortx-prvsnr-cli    # Cortx Provisioner packages      \
+      python36-cortx-prvsnr                         # Cortx Provisioner API packages  \
+      gluster-fuse gluster-server                   # Gluster FS packages             \
+      salt-minion salt-master salt                  # Salt packages                   \
     ```  
 1.  Cleanup bricks and other directories  
     ```  
