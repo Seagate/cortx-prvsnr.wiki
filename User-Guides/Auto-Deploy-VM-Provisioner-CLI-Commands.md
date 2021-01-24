@@ -217,9 +217,9 @@ If provisioner setup is completed and you want to deploy in stages based on comp
       ```
 
 # Teardown
-## Deployment
+## Teardown Provisioner Deployed Environment
 
-## Bootstrap
+## Teardown Provisioner Bootstrapped Environment 
 To teardown the bootstrap step:
 1.  Stop services  
     ```  
