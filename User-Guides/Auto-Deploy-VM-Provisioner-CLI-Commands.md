@@ -216,7 +216,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
       provisioner deploy_dual --states controlpath --setup-type single
       ```
 
-# Teardown
+# VM Teardown
 ## Teardown Provisioner Deployed Environment
 Execute script  
     ```  
