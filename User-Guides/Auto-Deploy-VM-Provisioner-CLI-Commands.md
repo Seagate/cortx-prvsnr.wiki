@@ -221,21 +221,9 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 
 ## Teardown Provisioner Bootstrapped Environment 
 To teardown the bootstrap step:
-1.  Stop services  
-    ```  
-    systemctl stop glustersharedstorage glusterfsd glusterd  
-    systemctl stop salt-minion salt-master  
-    ```  
 1.  Unmount gluster volumes  
     ```
-    umount $(mount -l | grep gluster | cut -d ' ' -f3)
-    ```  
-1.  Uninstall the rpms  
-    ```  
-    yum erase -y cortx-prvsnr cortx-prvsnr-cli      # Cortx Provisioner packages
-    yum erase -y python36-cortx-prvsnr              # Cortx Provisioner API packages
-    yum erase -y gluster-fuse gluster-server        # Gluster FS packages
-    yum erase -y salt-minion salt-master salt       # Salt packages
+    timeout 5 umount $(mount -l | grep gluster | cut -d ' ' -f3)
     ```  
 1.  Cleanup bricks and other directories  
     ```  
@@ -243,6 +231,22 @@ To teardown the bootstrap step:
     rm -rf /var/lib/seaagte/*
     # Cortx software dirs
     rm -rf /opt/seagate/*
+    # Cleanup Salt
+    rm -rf /var/cache/salt
+    rm -rf /etc/salt
+    timeout 5 salt-call saltutil.sync_all
+    ```  
+1.  Stop services  
+    ```  
+    timeout 5 systemctl stop glustersharedstorage glusterfsd glusterd  
+    timeout 5 systemctl stop salt-minion salt-master  
+    ```  
+1.  Uninstall the rpms  
+    ```  
+    yum erase -y cortx-prvsnr cortx-prvsnr-cli      # Cortx Provisioner packages
+    yum erase -y python36-cortx-prvsnr              # Cortx Provisioner API packages
+    yum erase -y gluster-fuse gluster-server        # Gluster FS packages
+    yum erase -y salt-minion salt-master salt       # Salt packages
     ```  
 1.  Cleanup SSH  
     ```  
