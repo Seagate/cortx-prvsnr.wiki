@@ -223,7 +223,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 To teardown the bootstrap step:
 1.  Unmount gluster volumes  
     ```
-    timeout 5 umount $(mount -l | grep gluster | cut -d ' ' -f3)
+    umount $(mount -l | grep gluster | cut -d ' ' -f3)
     ```  
 1.  Cleanup bricks and other directories  
     ```  
@@ -238,15 +238,15 @@ To teardown the bootstrap step:
     ```  
 1.  Stop services  
     ```  
-    timeout 5 systemctl stop glustersharedstorage glusterfsd glusterd  
-    timeout 5 systemctl stop salt-minion salt-master  
+    systemctl stop glustersharedstorage glusterfsd glusterd  
+    systemctl stop salt-minion salt-master  
     ```  
 1.  Uninstall the rpms  
     ```  
     yum erase -y cortx-prvsnr cortx-prvsnr-cli      # Cortx Provisioner packages
-    yum erase -y python36-cortx-prvsnr              # Cortx Provisioner API packages
     yum erase -y gluster-fuse gluster-server        # Gluster FS packages
     yum erase -y salt-minion salt-master salt       # Salt packages
+    yum erase -y python36-cortx-prvsnr              # Cortx Provisioner API packages
     ```  
 1.  Cleanup SSH  
     ```  
