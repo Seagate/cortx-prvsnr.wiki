@@ -35,7 +35,12 @@ Checklist:
         CORTX_RELEASE_REPO="<URL to Cortx R1 stack release repo>"
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
-        yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion python36-cortx-prvsnr  
+        # Install Salt prerequisites
+        yum install --nogpgcheck -y python3 python36-m2crypto
+        # Install Salt
+        yum install --nogpgcheck -y salt salt-master salt-minion
+        # Install Provisioner API
+        yum install --nogpgcheck -y python36-cortx-prvsnr  
         rm -rf /etc/yum.repos.d/*3rd_party*.repo; rm -rf /etc/yum.repos.d/*cortx_iso*.repo  
         yum clean all; rm -rf /var/cache/yum/
         ```  
