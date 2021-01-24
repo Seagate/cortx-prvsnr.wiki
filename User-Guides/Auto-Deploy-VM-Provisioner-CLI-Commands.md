@@ -218,6 +218,15 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 
 # Teardown
 ## Teardown Provisioner Deployed Environment
+Execute script  
+    ```  
+    /opt/seagate/cortx/provisioner/cli/destroy \  
+        --ctrlpath-states  \
+        --iopath-states \
+        --prereq-states \
+        --system-states \
+        --remove-prvsnr
+    ```  
 
 ## Teardown Provisioner Bootstrapped Environment 
 To teardown the bootstrap step:
@@ -234,9 +243,9 @@ To teardown the bootstrap step:
     # Cleanup Provisioner profile directory
     rm -rf /root/.provisioner
     # Cleanup Salt
+    timeout 5 salt-call saltutil.sync_all
     rm -rf /var/cache/salt
     rm -rf /etc/salt
-    timeout 5 salt-call saltutil.sync_all
     ```  
 1.  Stop services  
     ```  
