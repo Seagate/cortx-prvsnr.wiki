@@ -223,16 +223,16 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 To teardown the bootstrap step:
 1.  Stop services  
     ```  
-    # systemctl stop glustersharedstorage glusterfsd glusterd  
-    # systemctl stop salt-minion salt-master  
+    systemctl stop glustersharedstorage glusterfsd glusterd  
+    systemctl stop salt-minion salt-master  
     ```  
 1.  Unmount gluster volumes  
     ```
-    # umount $(mount -l | grep gluster | cut -d ' ' -f3)
+    umount $(mount -l | grep gluster | cut -d ' ' -f3)
     ```  
 1.  Uninstall the rpms  
     ```  
-    # yum erase -y cortx-prvsnr cortx-prvsnr-cli    # Cortx Provisioner packages      \
+    yum erase -y cortx-prvsnr cortx-prvsnr-cli      # Cortx Provisioner packages      \
       python36-cortx-prvsnr                         # Cortx Provisioner API packages  \
       gluster-fuse gluster-server                   # Gluster FS packages             \
       salt-minion salt-master salt                  # Salt packages                   
@@ -240,13 +240,13 @@ To teardown the bootstrap step:
 1.  Cleanup bricks and other directories  
     ```  
     # Bricks cleanup
-    # rm -rf /var/lib/seaagte/*
+    rm -rf /var/lib/seaagte/*
     # Cortx software dirs
-    # rm -rf /opt/seagate/*
+    rm -rf /opt/seagate/*
     ```  
 1.  Cleanup SSH  
     ```  
-    # rm -rf /root/.ssh
+    rm -rf /root/.ssh
     ```  
 
 ## Known issues:  
