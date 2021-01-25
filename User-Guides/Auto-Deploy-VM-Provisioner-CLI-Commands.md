@@ -224,14 +224,14 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 # VM Teardown
 ## Teardown Provisioner Deployed Environment
 Execute script  
-    ```  
-    /opt/seagate/cortx/provisioner/cli/destroy \  
-        --ctrlpath-states  \
-        --iopath-states \
-        --prereq-states \
-        --system-states \
-        --remove-prvsnr
-    ```  
+```  
+/opt/seagate/cortx/provisioner/cli/destroy \
+    --ctrlpath-states \
+    --iopath-states \
+    --prereq-states \
+    --system-states \
+    --remove-prvsnr
+```  
 
 ## Teardown Provisioner Bootstrapped Environment 
 To teardown the bootstrap step:
