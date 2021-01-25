@@ -229,8 +229,7 @@ Execute script
     --ctrlpath-states \
     --iopath-states \
     --prereq-states \
-    --system-states \
-    --remove-prvsnr
+    --system-states
 ```  
 
 ## Teardown Provisioner Bootstrapped Environment 
