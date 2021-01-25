@@ -241,9 +241,9 @@ To teardown the bootstrap step:
 1.  Cleanup bricks and other directories  
     ```  
     # Bricks cleanup
-    rm -rf /var/lib/seaagte/*
+    rm -rf /var/lib/seaagte/cortx
     # Cortx software dirs
-    rm -rf /opt/seagate/*
+    rm -rf /opt/seagate/cortx
     # Cleanup Provisioner profile directory
     rm -rf /root/.provisioner
     # Cleanup Salt
