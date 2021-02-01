@@ -227,45 +227,65 @@ salt '*' grains.get roles
 If provisioner setup is completed and you want to deploy in stages based on component group
 
 ### Non-Cortx Group: System & 3rd-Party Softwares
-1.  System component group
+1.  System component group  
+    **Single Node**
     ```
     provisioner deploy_vm --states system --setup-type single
     ```
-1.  Prereq component group
+    **Multi Node**
+    ```
+    provisioner deploy_vm --states system
+    ```
+1.  Prereq component group  
+    **Single Node**
     ```
     provisioner deploy_vm --states prereq --setup-type single
     ```
+    **Multi Node**
+    ```
+    provisioner deploy_vm --states prereq
+    ```
 
 ### Cortx Group: IO Path & Control Path
-1.  IO path component group
+1.  IO path component group  
+    **Single Node**  
+    ```
+    provisioner deploy_vm --states iopath --setup-type single
+    ```
+    **Multi Node**  
     ```
     provisioner deploy_vm --states iopath
     ```
-    #### Validate
+    **Validate**  
     Verify Cortx cluster status:  
     ```
     hctl status
     ```
 
-1.  Control path component group
+1.  Control path component group  
+    **Single Node**  
     ```
-    provisioner deploy_dual --states controlpath
+    provisioner deploy_vm --states controlpath --setup-type single
+    ```
+    **Multi Node**  
+    ```
+    provisioner deploy_vm --states controlpath
     ```
 
 
 # VM Teardown
 ## Teardown Provisioner Deployed Environment
 Execute script  
-```  
+```
 /opt/seagate/cortx/provisioner/cli/destroy \
     --ctrlpath-states \
     --iopath-states \
     --prereq-states \
     --system-states
-```  
+```
 
-## Teardown Provisioner Bootstrapped Environment 
-To teardown the bootstrap step:
+## Teardown Provisioner Bootstrapped Environment
+To teardown the bootstrap step:  
 1.  Unmount gluster volumes  
     ```
     umount $(mount -l | grep gluster | cut -d ' ' -f3)
