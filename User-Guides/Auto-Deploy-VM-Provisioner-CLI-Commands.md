@@ -20,12 +20,17 @@ Checklist:
     ```
 1.  Install provisioner api  
     ## Production Environment
+    1.  Set repository URL  
+    ```
+    CORTX_RELEASE_REPO="<URL to Cortx R1 stack release repo>"
+    ```
+    1.  Install Provisioner API and requisite packages  
     ```  
     yum install -y yum-utils  
-    yum-config-manager --add-repo "<URL to Cortx R1 stack release repo>/3rd_party/"
+    yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
     yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion  
     rm -rf /etc/yum.repos.d/*3rd_party*.repo  
-    yum-config-manager --add-repo "<URL to Cortx R1 stack release repo>/cortx_iso/"
+    yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
     yum install --nogpgcheck -y python36-cortx-prvsnr  
     rm -rf /etc/yum.repos.d/*cortx_iso*.repo  
     yum clean all
@@ -67,7 +72,7 @@ Checklist:
     type=other
 
     [srvnode-1]
-    hostname=ssc-vm-c-1002.colo.seagate.com
+    hostname=host1.localdomain
     network.data.private_ip=None
     network.data.public_interfaces=eth1, eth2
     network.data.private_interfaces=eth3, eth4
@@ -82,7 +87,7 @@ Checklist:
     type=other
 
     [srvnode-1]
-    hostname=hostname-1.colo.seagate.com
+    hostname=host1.localdomain
     network.data.private_ip=None
     network.data.public_interfaces=eth1, eth2
     network.data.private_interfaces=eth3, eth4
@@ -91,7 +96,7 @@ Checklist:
     bmc.secret=None
 
     [srvnode-2]
-    hostname=hostname-2.colo.seagate.com
+    hostname=host2.localdomain
     network.data.private_ip=None
     network.data.public_interfaces=eth1, eth2
     network.data.private_interfaces=eth3, eth4
@@ -100,7 +105,7 @@ Checklist:
     bmc.user=None
 
     [srvnode-3]
-    hostname=hostname-3.colo.seagate.com
+    hostname=host3.localdomain
     network.data.private_ip=None
     network.data.public_interfaces=eth1, eth2
     network.data.private_interfaces=eth3, eth4
@@ -119,7 +124,7 @@ Checklist:
 ```
 provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---dist-type bundle --target-build  <base_URL_from_Cortx_RE_team>
+--dist-type bundle --target-build ${CORTX_RELEASE_REPO}
 ```
 
 ## Multi Node VM
@@ -138,7 +143,7 @@ Example:
 ```
 provisioner auto_deploy_vm \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team> \
+--ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
 srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
 ```
 
@@ -168,7 +173,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
 ```
 provisioner setup_provisioner srvnode-1:$(hostname -f) \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---dist-type bundle --target-build  <base_URL_from_Cortx_RE_team>
+--dist-type bundle --target-build ${CORTX_RELEASE_REPO}
 ```
 
 ## Multi Node VM: Bootstrap
@@ -178,7 +183,7 @@ provisioner setup_provisioner --console-formatter full --logfile \
     --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
     --config-path ~/config.ini --ha \
     --dist-type bundle \
-    --target-build '<path to base url for hosted repo>' \
+    --target-build ${CORTX_RELEASE_REPO} \
     srvnode-1:<fqdn:primary_hostname> \
     srvnode-2:<fqdn:secondary_hostname> \
     srvnode-3:<fqdn:secondary_hostname>
@@ -187,7 +192,7 @@ Example:
 ```
 provisioner auto_deploy_vm \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---ha --dist-type bundle --target-build <base_URL_from_Cortx_RE_team> \
+--ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
 srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
 ```
 
@@ -289,6 +294,9 @@ To teardown the bootstrap step:
     yum erase -y gluster-fuse gluster-server        # Gluster FS packages
     yum erase -y salt-minion salt-master salt       # Salt packages
     yum erase -y python36-cortx-prvsnr              # Cortx Provisioner API packages
+    yum autoremove -y
+    yum clean all
+    rm -rf /var/cache/yum
     ```  
 1.  Cleanup SSH  
     ```  
