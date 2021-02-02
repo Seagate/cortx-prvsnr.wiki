@@ -25,14 +25,14 @@ Checklist:
     CORTX_RELEASE_REPO="<URL to Cortx R1 stack release repo>"
     ```
     1.  Install Provisioner API and requisite packages  
-    ```  
-    yum install -y yum-utils  
+    ```
+    yum install -y yum-utils
     yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
-    yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion  
-    rm -rf /etc/yum.repos.d/*3rd_party*.repo  
+    yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion
+    rm -rf /etc/yum.repos.d/*3rd_party*.repo
     yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
-    yum install --nogpgcheck -y python36-cortx-prvsnr  
-    rm -rf /etc/yum.repos.d/*cortx_iso*.repo  
+    yum install --nogpgcheck -y python36-cortx-prvsnr
+    rm -rf /etc/yum.repos.d/*cortx_iso*.repo
     yum clean all
     rm -rf /var/cache/yum/
     ```  
@@ -54,7 +54,7 @@ Checklist:
 
 1.  Verify provisioner version (0.36.0 and above)
     ```
-    $ provisioner --version
+    provisioner --version
     ```
 
 1.  Create config.ini file to some location:   
@@ -74,8 +74,8 @@ Checklist:
     [srvnode-1]
     hostname=host1.localdomain
     network.data.private_ip=None
-    network.data.public_interfaces=eth1, eth2
-    network.data.private_interfaces=eth3, eth4
+    network.data.public_interfaces=eth1,eth2
+    network.data.private_interfaces=eth3,eth4
     network.mgmt.interfaces=eth0
     bmc.user=None
     bmc.secret=None
@@ -89,8 +89,8 @@ Checklist:
     [srvnode-1]
     hostname=host1.localdomain
     network.data.private_ip=None
-    network.data.public_interfaces=eth1, eth2
-    network.data.private_interfaces=eth3, eth4
+    network.data.public_interfaces=eth1,eth2
+    network.data.private_interfaces=eth3,eth4
     network.mgmt.interfaces=eth0
     bmc.user=None
     bmc.secret=None
@@ -98,8 +98,8 @@ Checklist:
     [srvnode-2]
     hostname=host2.localdomain
     network.data.private_ip=None
-    network.data.public_interfaces=eth1, eth2
-    network.data.private_interfaces=eth3, eth4
+    network.data.public_interfaces=eth1,eth2
+    network.data.private_interfaces=eth3,eth4
     network.mgmt.interfaces=eth0
     bmc.secret=None
     bmc.user=None
@@ -107,8 +107,8 @@ Checklist:
     [srvnode-3]
     hostname=host3.localdomain
     network.data.private_ip=None
-    network.data.public_interfaces=eth1, eth2
-    network.data.private_interfaces=eth3, eth4
+    network.data.public_interfaces=eth1,eth2
+    network.data.private_interfaces=eth3,eth4
     network.mgmt.interfaces=eth0
     bmc.secret=None
     bmc.user=None
@@ -190,7 +190,7 @@ provisioner setup_provisioner --console-formatter full --logfile \
 ```
 Example:
 ```
-provisioner auto_deploy_vm \
+provisioner setup_provisioner \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
 --ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
 srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
@@ -277,11 +277,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 ## Teardown Provisioner Deployed Environment
 Execute script  
 ```
-/opt/seagate/cortx/provisioner/cli/destroy \
-    --ctrlpath-states \
-    --iopath-states \
-    --prereq-states \
-    --system-states
+/opt/seagate/cortx/provisioner/cli/destroy --ctrlpath-states --iopath-states --prereq-states --system-states
 ```
 
 ## Teardown Provisioner Bootstrapped Environment
