@@ -4,7 +4,6 @@
 
 Salt configuration will have multi-master support to recover/replace a node, if failed. 
 
-![Single node VM bootstrap](uploads/VMDeployment/Provisioner-Single-Node-VM-Bootstrap-Demo.mp4)
 
 # Before You Start  
 Checklist:  
