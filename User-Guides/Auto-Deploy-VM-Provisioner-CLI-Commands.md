@@ -4,8 +4,9 @@
 
 Salt configuration will have multi-master support to recover/replace a node, if failed. 
 
-# Before You Start  
+![Single node VM bootstrap](uploads/VMDeployment/Provisioner-Single-Node-VM-Bootstrap-Demo.mp4)
 
+# Before You Start  
 Checklist:  
 -  [x]  Do you see the devices on execution of this command: lsblk ?  
 -  [x]  Do both the systems on your setup have valid hostnames, are the hostnames accessible: ping <hostname>?  
@@ -21,21 +22,21 @@ Checklist:
 1.  Install provisioner api  
     ## Production Environment
     1.  Set repository URL  
-    ```
-    CORTX_RELEASE_REPO="<URL to Cortx R1 stack release repo>"
-    ```
+        ```
+        CORTX_RELEASE_REPO="<URL to Cortx R1 stack release repo>"
+        ```
     1.  Install Provisioner API and requisite packages  
-    ```
-    yum install -y yum-utils
-    yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
-    yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion
-    rm -rf /etc/yum.repos.d/*3rd_party*.repo
-    yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
-    yum install --nogpgcheck -y python36-cortx-prvsnr
-    rm -rf /etc/yum.repos.d/*cortx_iso*.repo
-    yum clean all
-    rm -rf /var/cache/yum/
-    ```  
+        ```
+        yum install -y yum-utils
+        yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
+        yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion
+        rm -rf /etc/yum.repos.d/*3rd_party*.repo
+        yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
+        yum install --nogpgcheck -y python36-cortx-prvsnr
+        rm -rf /etc/yum.repos.d/*cortx_iso*.repo
+        yum clean all
+        rm -rf /var/cache/yum/
+        ```  
 
     ## Developer Environment
     ```
@@ -208,6 +209,7 @@ Contact Cortx RE team for latest URL.
 This is one time activity required to setup passwordless ssh across nodes.  
 
 1. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters. 
+
 
 ## Bootstrap Validation
 Once deployment is bootstrapped (auto_deploy or setup_provisioner) command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
