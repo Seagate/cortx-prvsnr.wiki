@@ -305,7 +305,9 @@ To teardown the bootstrap step:
 1.  Cleanup bricks and other directories  
     ```  
     # Bricks cleanup
-    rm -rf /var/lib/seaagte/cortx
+    test -e /var/lib/seagate && rm -rf /var/lib/seagate
+    test -e /srv/glusterfs && rm -rf /srv/glusterfs
+    test -e /var/cache/salt && rm -rf /var/cache/salt
     # Cortx software dirs
     rm -rf /opt/seagate/cortx
     rm -rf /opt/seagate/cortx_configs
