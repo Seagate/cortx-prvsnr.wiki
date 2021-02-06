@@ -293,6 +293,8 @@ To teardown the bootstrap step:
     rm -rf /var/lib/seaagte/cortx
     # Cortx software dirs
     rm -rf /opt/seagate/cortx
+    rm -rf /opt/seagate/cortx_configs
+    rm -rf /opt/seagate
     # Cleanup Provisioner profile directory
     rm -rf /root/.provisioner
     # Cleanup Salt
