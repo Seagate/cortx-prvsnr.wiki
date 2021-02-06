@@ -278,6 +278,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 ## Teardown Provisioner Deployed Environment
 Execute script  
 ```
+salt "*" state.apply components.hare.teardown
 /opt/seagate/cortx/provisioner/cli/destroy --ctrlpath-states --iopath-states --prereq-states --system-states
 ```
 
