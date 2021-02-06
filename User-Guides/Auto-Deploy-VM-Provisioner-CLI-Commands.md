@@ -290,6 +290,7 @@ To teardown the bootstrap step:
 1.  Stop services  
     ```  
     systemctl stop glustersharedstorage glusterfsd glusterd  
+    timeout 5 salt-call saltutil.sync_all
     systemctl stop salt-minion salt-master  
     ```  
 1.  Uninstall the rpms  
@@ -304,20 +305,19 @@ To teardown the bootstrap step:
     ```  
 1.  Cleanup bricks and other directories  
     ```  
-    # Bricks cleanup
-    test -e /var/lib/seagate && rm -rf /var/lib/seagate
-    test -e /srv/glusterfs && rm -rf /srv/glusterfs
-    test -e /var/cache/salt && rm -rf /var/cache/salt
     # Cortx software dirs
     rm -rf /opt/seagate/cortx
     rm -rf /opt/seagate/cortx_configs
     rm -rf /opt/seagate
-    # Cleanup Provisioner profile directory
-    rm -rf /root/.provisioner
+    # Bricks cleanup
+    test -e /var/lib/seagate && rm -rf /var/lib/seagate
+    test -e /srv/glusterfs && rm -rf /srv/glusterfs
+    test -e /var/cache/salt && rm -rf /var/cache/salt
     # Cleanup Salt
-    timeout 5 salt-call saltutil.sync_all
     rm -rf /var/cache/salt
     rm -rf /etc/salt
+    # Cleanup Provisioner profile directory
+    rm -rf /root/.provisioner
     ```  
 1.  Cleanup SSH  
     ```  
