@@ -287,21 +287,6 @@ To teardown the bootstrap step:
     ```
     umount $(mount -l | grep gluster | cut -d ' ' -f3)
     ```  
-1.  Cleanup bricks and other directories  
-    ```  
-    # Bricks cleanup
-    rm -rf /var/lib/seaagte/cortx
-    # Cortx software dirs
-    rm -rf /opt/seagate/cortx
-    rm -rf /opt/seagate/cortx_configs
-    rm -rf /opt/seagate
-    # Cleanup Provisioner profile directory
-    rm -rf /root/.provisioner
-    # Cleanup Salt
-    timeout 5 salt-call saltutil.sync_all
-    rm -rf /var/cache/salt
-    rm -rf /etc/salt
-    ```  
 1.  Stop services  
     ```  
     systemctl stop glustersharedstorage glusterfsd glusterd  
@@ -316,6 +301,21 @@ To teardown the bootstrap step:
     yum autoremove -y
     yum clean all
     rm -rf /var/cache/yum
+    ```  
+1.  Cleanup bricks and other directories  
+    ```  
+    # Bricks cleanup
+    rm -rf /var/lib/seaagte/cortx
+    # Cortx software dirs
+    rm -rf /opt/seagate/cortx
+    rm -rf /opt/seagate/cortx_configs
+    rm -rf /opt/seagate
+    # Cleanup Provisioner profile directory
+    rm -rf /root/.provisioner
+    # Cleanup Salt
+    timeout 5 salt-call saltutil.sync_all
+    rm -rf /var/cache/salt
+    rm -rf /etc/salt
     ```  
 1.  Cleanup SSH  
     ```  
