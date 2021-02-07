@@ -174,6 +174,8 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
 provisioner setup_provisioner srvnode-1:$(hostname -f) \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
 --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
+provisioner configure_setup ./config.ini 1
+provisioner pillar_export
 ```
 
 ## Multi Node VM: Bootstrap
