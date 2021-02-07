@@ -292,7 +292,6 @@ To teardown the bootstrap step:
 1.  Stop services  
     ```  
     systemctl stop glustersharedstorage glusterfsd glusterd  
-    timeout 5 salt-call saltutil.sync_all
     systemctl stop salt-minion salt-master  
     ```  
 1.  Uninstall the rpms  
