@@ -307,6 +307,8 @@ To teardown the bootstrap step:
     rm -rf /var/cache/yum
     # Remove cortx-py-utils
     pip3 uninstall -y cortx-py-utils
+    # Cleanup pip packages
+    pip3 freeze|xargs pip3 uninstall -y
     ```  
 1.  Cleanup bricks and other directories  
     ```  
