@@ -297,11 +297,14 @@ To teardown the bootstrap step:
     ```  
     yum erase -y cortx-prvsnr cortx-prvsnr-cli      # Cortx Provisioner packages
     yum erase -y gluster-fuse gluster-server        # Gluster FS packages
-    yum erase -y salt-minion salt-master salt       # Salt packages
+    yum erase -y salt-minion salt-master salt-api   # Salt packages
+    yum erase -y python36-m2crypto                  # Salt dependency
     yum erase -y python36-cortx-prvsnr              # Cortx Provisioner API packages
     yum autoremove -y
     yum clean all
     rm -rf /var/cache/yum
+    # Remove cortx-py-utils
+    pip3 uninstall -y cortx-py-utils
     ```  
 1.  Cleanup bricks and other directories  
     ```  
