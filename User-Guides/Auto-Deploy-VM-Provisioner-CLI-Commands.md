@@ -236,7 +236,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 1.  System component group  
     **Single Node**
     ```
-    provisioner deploy_vm --states system --setup-type single
+    provisioner deploy_vm --setup-type single --states system
     ```
     **Multi Node**
     ```
@@ -245,7 +245,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 1.  Prereq component group  
     **Single Node**
     ```
-    provisioner deploy_vm --states prereq --setup-type single
+    provisioner deploy_vm --setup-type single --states prereq
     ```
     **Multi Node**
     ```
@@ -256,7 +256,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 1.  IO path component group  
     **Single Node**  
     ```
-    provisioner deploy_vm --states iopath --setup-type single
+    provisioner deploy_vm --setup-type single --states iopath
     ```
     **Multi Node**  
     ```
@@ -271,7 +271,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 1.  Control path component group  
     **Single Node**  
     ```
-    provisioner deploy_vm --states controlpath --setup-type single
+    provisioner deploy_vm --setup-type single --states controlpath
     ```
     **Multi Node**  
     ```
@@ -294,8 +294,8 @@ To teardown the bootstrap step:
     ```  
 1.  Stop services  
     ```  
-    systemctl stop glustersharedstorage glusterfsd glusterd  
-    systemctl stop salt-minion salt-master  
+    systemctl stop glustersharedstorage glusterfsd glusterd
+    systemctl stop salt-minion salt-master
     ```  
 1.  Uninstall the rpms  
     ```  
