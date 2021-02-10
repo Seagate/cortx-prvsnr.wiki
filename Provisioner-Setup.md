@@ -75,41 +75,6 @@ Checklist:
     bmc.secret=None
     ```
 
-    ## Sample config.ini for dual node VM
-    ```
-    [storage]
-    type=other
-
-    [srvnode-1]
-    hostname=host1.localdomain
-    network.data.private_ip=None
-    network.data.public_interfaces=eth1,eth2
-    network.data.private_interfaces=eth3,eth4
-    network.mgmt.interfaces=eth0
-    bmc.user=None
-    bmc.secret=None
-
-    [srvnode-2]
-    hostname=host2.localdomain
-    network.data.private_ip=None
-    network.data.public_interfaces=eth1,eth2
-    network.data.private_interfaces=eth3,eth4
-    network.mgmt.interfaces=eth0
-    bmc.secret=None
-    bmc.user=None
-
-    [srvnode-3]
-    hostname=host3.localdomain
-    network.data.private_ip=None
-    network.data.public_interfaces=eth1,eth2
-    network.data.private_interfaces=eth3,eth4
-    network.mgmt.interfaces=eth0
-    bmc.secret=None
-    bmc.user=None
-    ```
-    **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
-
-
 # Bootstrap Provisioner  
 1.  Run provisioner_setup cli command:
     ```
@@ -139,6 +104,7 @@ salt '*' grains.get node_id
 salt '*' grains.get cluster_id  
 salt '*' grains.get roles  
 ``` 
+
 ## System States Deployment
    Deploy system related components
    ```
@@ -165,43 +131,6 @@ This is one time activity required to setup password-less ssh across nodes.
 4. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
 
 
-# Deploy VM Manually:
-
-Manual deployment of VM consists of following steps from Auto-Deploy, which could be individually executed:  
-**NOTE**: Ensure [VM Preparation for Deployment](#vm-preparation-for-deployment) has been addressed successfully before proceeding  
-
-**Bootstrap VM(s)**: Run setup_provisioner provisioner cli command:
-    
-## Single Node VM: Bootstrap
-**If using remote hosted repos**:  
-```
-provisioner setup_provisioner srvnode-1:$(hostname -f) \
---logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---dist-type bundle --target-build ${CORTX_RELEASE_REPO}
-provisioner configure_setup ./config.ini 1
-provisioner pillar_export
-```
-
-## Multi Node VM: Bootstrap
-**If using remote hosted repos**:  
-```
-provisioner setup_provisioner --console-formatter full --logfile \
-    --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
-    --config-path ~/config.ini --ha \
-    --dist-type bundle \
-    --target-build ${CORTX_RELEASE_REPO} \
-    srvnode-1:<fqdn:primary_hostname> \
-    srvnode-2:<fqdn:secondary_hostname> \
-    srvnode-3:<fqdn:secondary_hostname>
-```
-Example:
-```
-provisioner setup_provisioner \
---logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
-srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
-```
-
 **NOTE** : 
 1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos  
 
@@ -214,7 +143,6 @@ Contact Cortx RE team for latest URL.
 This is one time activity required to setup passwordless ssh across nodes.  
 
 1. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters. 
-
 
 
 # VM Teardown
