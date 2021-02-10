@@ -128,7 +128,8 @@ Contact Cortx RE team for latest URL.
 3. This command will ask for each node's **root password** during initial cluster setup.  
 This is one time activity required to setup password-less ssh across nodes.  
 
-4. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
+
+ 
 
 # VM Teardown
 ## Teardown Provisioner Deployed Environment
