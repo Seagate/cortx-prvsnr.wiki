@@ -5,7 +5,7 @@
 Checklist:  
 -  [x]  Do you see the devices on execution of this command: lsblk ?  
 -  [x]  Do both the systems on your setup have valid hostnames, are the hostnames accessible: ping <hostname>?  
--  [x]  Do you have IPs' assigned to all NICs eth0, eth1 and eth2?  
+-  [x]  Do you have IPs' assigned to all NICs eth0, eth1, eth2, eth3 and eth4?  
 -  [x]  Identify primary node and run below commands on primary node  
     **NOTE**: For single-node VM, the VM node itself is treated as primary node.  
 
