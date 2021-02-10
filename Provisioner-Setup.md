@@ -130,21 +130,6 @@ This is one time activity required to setup password-less ssh across nodes.
 
 4. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
 
-
-**NOTE** : 
-1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos  
-
-1. For `--target_build` use builds from below url based on OS:  
-**centos-7.8.2003**: _<build_url>/centos-7.8.2003/_
-OR
-Contact Cortx RE team for latest URL.  
-
-1. This command will ask for each node's **root password** during initial cluster setup.  
-This is one time activity required to setup passwordless ssh across nodes.  
-
-1. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters. 
-
-
 # VM Teardown
 ## Teardown Provisioner Deployed Environment
 Execute script  
