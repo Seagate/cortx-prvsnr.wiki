@@ -308,6 +308,8 @@ To teardown the bootstrap step:
     pip3 uninstall -y cortx-py-utils
     # Cleanup pip packages
     pip3 freeze|xargs pip3 uninstall -y
+    # Cleanup pip config
+    rm -f /etc/pip.conf
     ```  
 1.  Cleanup bricks and other directories  
     ```  
