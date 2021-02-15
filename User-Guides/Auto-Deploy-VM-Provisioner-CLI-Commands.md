@@ -310,6 +310,7 @@ To teardown the bootstrap step:
     pip3 freeze|xargs pip3 uninstall -y
     # Cleanup pip config
     rm -f /etc/pip.conf
+    rm -rf ~/.cache/pip
     ```  
 1.  Cleanup bricks and other directories  
     ```  
