@@ -309,7 +309,7 @@ To teardown the bootstrap step:
     # Cleanup pip packages
     pip3 freeze|xargs pip3 uninstall -y
     # Cleanup pip config
-    rm -f /etc/pip.conf
+    test -e /etc/pip.conf && rm -f /etc/pip.conf
     rm -rf ~/.cache/pip
     ```  
 1.  Cleanup bricks and other directories  
@@ -321,10 +321,9 @@ To teardown the bootstrap step:
     # Bricks cleanup
     test -e /var/lib/seagate && rm -rf /var/lib/seagate
     test -e /srv/glusterfs && rm -rf /srv/glusterfs
-    test -e /var/cache/salt && rm -rf /var/cache/salt
     # Cleanup Salt
-    rm -rf /var/cache/salt
-    rm -rf /etc/salt
+    test -e /var/cache/salt && rm -rf /var/cache/salt
+    test -e /etc/salt && rm -rf /etc/salt
     # Cleanup Provisioner profile directory
     rm -rf /root/.provisioner
     ```  
