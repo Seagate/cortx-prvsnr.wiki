@@ -325,6 +325,7 @@ To teardown the bootstrap step:
     # Cleanup Salt
     test -e /var/cache/salt && rm -rf /var/cache/salt
     test -e /etc/salt && rm -rf /etc/salt
+    test -e /etc/yum.repos.d/RELEASE_FACTORY.INFO && rm -f /etc/yum.repos.d/RELEASE_FACTORY.INFO
     # Cleanup Provisioner profile directory
     rm -rf /root/.provisioner
     ```  
