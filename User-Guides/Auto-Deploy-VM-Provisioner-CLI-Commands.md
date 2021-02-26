@@ -7,6 +7,7 @@ Salt configuration will have multi-master support to recover/replace a node, if 
 
 # Before You Start  
 Checklist:  
+-  [x]  For Single Node VM Deployment, ensure the VM is created with exactly 2 attached disks.  
 -  [x]  Do you see the devices on execution of this command: lsblk ?  
 -  [x]  Do both the systems on your setup have valid hostnames, are the hostnames accessible: ping <hostname>?  
 -  [x]  Do you have IPs' assigned to all NICs eth0, eth1 and eth2?  
@@ -14,7 +15,7 @@ Checklist:
     **NOTE**: For single-node VM, the VM node itself is treated as primary node.  
 
 # VM Preparation for Deployment
-1.  Set root user password on both nodes:
+1.  Set root user password on all nodes:
     ```  
     sudo passwd root
     ```
