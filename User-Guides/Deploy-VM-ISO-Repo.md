@@ -27,6 +27,7 @@ Checklist:
     cat /etc/machine-id
     ```
 1.  Download ISOs and shell-scripts  
+    NOTE: Contact Cortx RE team for latest ISO.  
     ```
     mkdir /opt/isos
     pushd /opt/isos
@@ -151,7 +152,6 @@ Checklist:
         srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
     ```
     **NOTE**:  
-    1.  Contact Cortx RE team for latest ISO.  
     1.  This command will ask for each node's **root password** during initial cluster setup.  
     This is one time activity required to setup password-less ssh across nodes.  
     1.  [OPTIONAL] For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
@@ -206,7 +206,6 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     ```
 
     **NOTE**:  
-    1.  Contact Cortx RE team for latest ISO.  
     1.  This command will ask for each node's **root password** during initial cluster setup.  
     This is one time activity required to setup passwordless ssh across nodes.  
     1.  [OPTIONAL] For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters. 
