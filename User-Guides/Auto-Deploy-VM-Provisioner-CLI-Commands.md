@@ -281,6 +281,17 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     provisioner deploy_vm --states controlpath
     ```
 
+### Cortx Group: HA
+1.  HA component group  
+    **Single Node**  
+    ```
+    provisioner deploy_vm --setup-type single --states ha
+    ```
+    **Multi Node**  
+    ```
+    provisioner deploy_vm --states ha
+    ```
+
 ### Start cluster (irrespective of number of nodes):  
 1.  Execute the following command on primary node to start the cluster:
     ```
