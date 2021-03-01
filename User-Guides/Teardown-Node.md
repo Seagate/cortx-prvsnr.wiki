@@ -33,19 +33,20 @@ Since there are various inter dependencies of Cortx cluster services the same sc
 ```
 
 ## Teardown Provisioner Bootstrapped Environment
-To teardown the bootstrap step:  
+To teardown the bootstrap step (execute on each node):  
 1.  Unmount gluster volumes  
     ```
     umount $(mount -l | grep gluster | cut -d ' ' -f3)
     ```  
 1.  Stop services  
     ```  
-    salt "*" service.stop glustersharedstorage
-    salt "*" service.stop glusterfsd glusterd
-    salt "*" service.stop salt-minion
-    salt "*" service.stop salt-master
+    systemctl stop glustersharedstorage
+    systemctl stop glusterfsd
+    systemctl stop glusterd
+    systemctl stop salt-minion
+    systemctl stop salt-master
     ```  
-1.  Uninstall the rpms (execute on each node)  
+1.  Uninstall the rpms  
     ```  
     yum erase -y cortx-prvsnr cortx-prvsnr-cli      # Cortx Provisioner packages
     yum erase -y gluster-fuse gluster-server        # Gluster FS packages
