@@ -27,7 +27,7 @@ Checklist:
     cat /etc/machine-id
     ```
 1.  Download ISOs and shell-scripts  
-    NOTE: Contact Cortx RE team for latest ISO.  
+    **NOTE**: Contact Cortx RE team for latest ISO.  
     ```
     mkdir /opt/isos
     pushd /opt/isos
