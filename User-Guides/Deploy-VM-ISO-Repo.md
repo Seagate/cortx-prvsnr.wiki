@@ -30,15 +30,16 @@ Checklist:
     **NOTE**: Contact Cortx RE team for latest ISO.  
     ```
     mkdir /opt/isos
-    pushd /opt/isos
     ```
 
+    **NOTE**: If you are outside Seagate corporate network, download these files manually to `/opt/isos` directory and skip to **Prepare cortx-prvsnr API** step.  
     ```
     # Set source URL
     # It should have the following: cortx-2.0.0-*-single.iso, cortx-os-1.0.0-*.iso, cortx-prep-2.0.0-*.sh
     CORTX_RELEASE_REPO=<URL to Cortx ISO hosting>
 
     # Download Single ISO
+    pushd /opt/isos
     SINGLE_ISO=\$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' ' | grep 'single.iso')
     curl -O ${CORTX_RELEASE_REPO}/iso/\${SINGLE_ISO}
     # Download OS ISO
@@ -47,7 +48,6 @@ Checklist:
     # Download cortx_prep script
     CORTX_PREP=\$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' '|grep  ".sh")
     curl -O ${CORTX_RELEASE_REPO}/iso/\${CORTX_PREP}
-    
     popd    
     ```
 1.  Prepare cortx-prvsnr API
