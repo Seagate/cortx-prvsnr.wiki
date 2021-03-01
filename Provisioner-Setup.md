@@ -42,8 +42,6 @@ Checklist:
         yum clean all
         rm -rf /var/cache/yum/
 
-        # pip3 dependencies
-        pip3 install jsonschema==3.0.2 requests
         ```  
 
 1.  Verify provisioner version (0.36.0 and above)
