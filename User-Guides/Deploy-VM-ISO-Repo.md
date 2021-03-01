@@ -31,6 +31,12 @@ Checklist:
     ```
     mkdir /opt/isos
     pushd /opt/isos
+    ```
+
+    ```
+    # Set source URL
+    # It should have the following: cortx-2.0.0-*-single.iso, cortx-os-1.0.0-*.iso, cortx-prep-2.0.0-*.sh
+    CORTX_RELEASE_REPO=<URL to Cortx ISO hosting>
 
     # Download Single ISO
     SINGLE_ISO=\$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' ' | grep 'single.iso')
