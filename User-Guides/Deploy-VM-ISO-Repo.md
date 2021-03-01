@@ -40,14 +40,14 @@ Checklist:
 
     # Download Single ISO
     pushd /opt/isos
-    SINGLE_ISO=\$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' ' | grep 'single.iso')
-    curl -O ${CORTX_RELEASE_REPO}/iso/\${SINGLE_ISO}
+    SINGLE_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' ' | grep 'single.iso')
+    curl -O ${CORTX_RELEASE_REPO}/iso/${SINGLE_ISO}
     # Download OS ISO
-    OS_ISO=\$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' '|grep  "cortx-os")
-    curl -O ${CORTX_RELEASE_REPO}/iso/\${OS_ISO}
+    OS_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' '|grep  "cortx-os")
+    curl -O ${CORTX_RELEASE_REPO}/iso/${OS_ISO}
     # Download cortx_prep script
-    CORTX_PREP=\$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' '|grep  ".sh")
-    curl -O ${CORTX_RELEASE_REPO}/iso/\${CORTX_PREP}
+    CORTX_PREP=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' '|grep  ".sh")
+    curl -O ${CORTX_RELEASE_REPO}/iso/${CORTX_PREP}
     popd    
     ```
 1.  Prepare cortx-prvsnr API
@@ -124,8 +124,8 @@ Checklist:
 # Auto Deploy VM (One Click Deployment - Provided Component Mini-Provisioners Comply)  
 1.  Define ISO variables
     ```
-    SINGLE_ISO=\$(ls -1 /opt/isos/cortx-*-single.iso)
-    OS_ISO=\$(ls -1 /opt/isos/cortx-os-*.iso)
+    SINGLE_ISO=$(ls -1 /opt/isos/cortx-*-single.iso)
+    OS_ISO=$(ls -1 /opt/isos/cortx-os-*.iso)
     ```
 1.  Run auto_deploy_vm provisioner cli command:
     ## Single Node VM
