@@ -120,33 +120,43 @@ Checklist:
 # Auto Deploy VM (One Click Deployment - Provided Component Mini-Provisioners Comply)  
 1.  Run auto_deploy_vm provisioner cli command:
     
-## Single Node VM
-**If using remote hosted repos**:  
-```
-provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
---logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---dist-type bundle --target-build ${CORTX_RELEASE_REPO}
-```
+    ## Single Node VM
+    **If using remote hosted repos**:  
+    ```
+    provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
+    --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
+    --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
+    ```
 
-## Multi Node VM
-**If using remote hosted repos**:  
-```
-provisioner auto_deploy_vm --console-formatter full --logfile \
-    --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
-    --config-path ~/config.ini --ha \
-    --dist-type bundle \
-    --target-build '<path to base url for hosted repo>' \
-    srvnode-1:<fqdn:primary_hostname> \
-    srvnode-2:<fqdn:secondary_hostname> \
-    srvnode-3:<fqdn:secondary_hostname>
-```
-Example:
-```
-provisioner auto_deploy_vm \
---logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
---ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
-srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
-```
+    ## Multi Node VM
+    **If using remote hosted repos**:  
+    ```
+    provisioner auto_deploy_vm --console-formatter full --logfile \
+        --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
+        --config-path ~/config.ini --ha \
+        --dist-type bundle \
+        --target-build '<path to base url for hosted repo>' \
+        srvnode-1:<fqdn:primary_hostname> \
+        srvnode-2:<fqdn:secondary_hostname> \
+        srvnode-3:<fqdn:secondary_hostname>
+    ```
+    Example:
+    ```
+    provisioner auto_deploy_vm \
+    --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
+    --ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
+    srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
+    ```
+
+1.  Start cluster (irrespective of number of nodes):  
+    **NOTE**: Execute this command only on primary node (srvnode-1).  
+    ```
+    cortx cluster start
+    ```
+1.  Check if the cluster is running:  
+    ```
+    hctl status
+    ```
 
 **NOTE** : 
 1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos  
@@ -260,11 +270,6 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     provisioner deploy_vm --states iopath
     ```
-    **Validate**  
-    Verify Cortx cluster status:  
-    ```
-    hctl status
-    ```
 
 1.  Control path component group  
     **Single Node**  
@@ -276,6 +281,19 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     provisioner deploy_vm --states controlpath
     ```
 
+### Start cluster (irrespective of number of nodes):  
+1.  Execute the following command on primary node to start the cluster:
+    ```
+    cortx cluster start
+    ```
+
+1.  Verify Cortx cluster status:  
+    ```
+    hctl status
+    ```
+    ```
+    hctl status
+    ```
 
 # VM Teardown
 ## Teardown Provisioner Deployed Environment
