@@ -9,13 +9,11 @@ The objective shall be to
 
 # Setup Guides
 *  [Auto Deploy HW: Provisioner CLI Commands](Auto-Deploy-Provisioner-CLI-Commands).
-   * Old/deprecated method: [Deployment on HW: auto deploy](Deployment-on-HW_Auto-Deploy)
-*  [Auto Deploy VM: Provisioner CLI Commands](Auto-Deploy-VM-Provisioner-CLI-Commands)
-   * Old/deprecated method: [Deployment on VM: auto deploy](Deployment-on-VM_Auto-Deploy)
+*  [Deploy VM: Hosted Repo](Deploy-VM-Hosted-Repo)  
+*  [Deploy VM: ISO Repo](Deploy-VM-ISO-Repo)  
 *  [QuickStart Guide](QuickStart-Guide) 
 *  [Configure service port](Configure-the-service-port)
-*  [Manual Setup](Manual-Setup)
-*  [Teardown Guide](Teardown-Guide)
+*  [Teardown Node](Teardown-Node)
 *  [Seagate Gallium Storage Controller Configuration](Seagate-Gallium-Storage-Controller-Configuration)
 *  [Known Issues and Work Around for VM Deployment](Known-Issues-for-VM-Deployment)
 

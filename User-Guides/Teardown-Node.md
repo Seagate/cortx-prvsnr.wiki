@@ -1,0 +1,86 @@
+# Teardown Node
+Teardown allows user to remove components and cleanup what had been setup as part of provisioning.
+This could be achieved either for entire system or for each component individually.
+
+Since there are various inter dependencies of Cortx cluster services the same script to teardown cluster does not always work and the Cortx cluster needs different ways of teardown in different situation/scenarios.  
+
+## Teardown Provisioner Deployed Environment
+### Teardown All 
+```
+/opt/seagate/cortx/provisioner/cli/destroy-vm --ha-states --ctrlpath-states --iopath-states --prereq-states --system-states
+```
+
+### Targeted Teardown
+#### HA States
+```
+/opt/seagate/cortx/provisioner/cli/destroy-vm --ha-states
+```
+#### Control-path States
+```
+/opt/seagate/cortx/provisioner/cli/destroy-vm --ctrlpath-states
+```
+#### IO-path States
+```
+/opt/seagate/cortx/provisioner/cli/destroy-vm --iopath-states
+```
+#### 3rd Party Components
+```
+/opt/seagate/cortx/provisioner/cli/destroy-vm --prereq-states
+```
+#### Platform States
+```
+/opt/seagate/cortx/provisioner/cli/destroy-vm --system-states
+```
+
+## Teardown Provisioner Bootstrapped Environment
+To teardown the bootstrap step:  
+1.  Unmount gluster volumes  
+    ```
+    umount $(mount -l | grep gluster | cut -d ' ' -f3)
+    ```  
+1.  Stop services  
+    ```  
+    salt "*" service.stop glustersharedstorage
+    salt "*" service.stop glusterfsd glusterd
+    salt "*" service.stop salt-minion
+    salt "*" service.stop salt-master
+    ```  
+1.  Uninstall the rpms (execute on each node)  
+    ```  
+    yum erase -y cortx-prvsnr cortx-prvsnr-cli      # Cortx Provisioner packages
+    yum erase -y gluster-fuse gluster-server        # Gluster FS packages
+    yum erase -y salt-minion salt-master salt-api   # Salt packages
+    yum erase -y python36-m2crypto                  # Salt dependency
+    yum erase -y python36-cortx-prvsnr              # Cortx Provisioner API packages
+    yum erase -y *cortx*                            # Brute force cleanup for any remnants
+    yum autoremove -y
+    yum clean all
+    rm -rf /var/cache/yum
+    # Remove cortx-py-utils
+    pip3 uninstall -y cortx-py-utils
+    # Cleanup pip packages
+    pip3 freeze|xargs pip3 uninstall -y
+    # Cleanup pip config
+    test -e /etc/pip.conf && rm -f /etc/pip.conf
+    rm -rf ~/.cache/pip
+    ```  
+1.  Cleanup bricks and other directories  
+    ```  
+    # Cortx software dirs
+    rm -rf /opt/seagate/cortx
+    rm -rf /opt/seagate/cortx_configs
+    rm -rf /opt/seagate
+    # Bricks cleanup
+    test -e /var/lib/seagate && rm -rf /var/lib/seagate
+    test -e /srv/glusterfs && rm -rf /srv/glusterfs
+    # Cleanup Salt
+    test -e /var/cache/salt && rm -rf /var/cache/salt
+    test -e /etc/salt && rm -rf /etc/salt
+    test -e /etc/yum.repos.d/RELEASE_FACTORY.INFO && rm -f /etc/yum.repos.d/RELEASE_FACTORY.INFO
+    # Cleanup Provisioner profile directory
+    rm -rf /root/.provisioner
+    ```  
+1.  Cleanup SSH  
+    ```  
+    rm -rf /root/.ssh
+    ```  

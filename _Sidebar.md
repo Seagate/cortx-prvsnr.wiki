@@ -49,7 +49,9 @@
 *  [Sprints-planning-and-exit-info](Sprints-planning-and-exit-info)  
 *  User-Guides  
     *  [Auto-Deploy-Provisioner-CLI-Commands](Auto-Deploy-Provisioner-CLI-Commands)  
-    *  [Auto-Deploy-VM-Provisioner-CLI-Commands](Auto-Deploy-VM-Provisioner-CLI-Commands)  
     *  [Client-Setup](Client-Setup)
+    *  [Deploy VM: Hosted Repo](Deploy-VM-Hosted-Repo)  
+    *  [Deploy VM: ISO Repo](Deploy-VM-ISO-Repo)  
+    *  [Teardown Node](Teardown-Node)
 *  [Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes](Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes)
 *  [Provisioner-KnowledgeBase](Provisioner-KnowledgeBase)
