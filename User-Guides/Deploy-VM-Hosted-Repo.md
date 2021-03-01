@@ -1,4 +1,5 @@
-# Auto Deploy VM - Provisioner CLI Commands for Single and Dual node VM
+# Deploy VM: Hosted Repo Method
+## Provisioner CLI Commands for Single and Multi-node VM
 
 `auto_deploy_vm` CLI command will setup Salt, Provisioner and deploy all components.
 
