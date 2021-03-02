@@ -303,9 +303,6 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     hctl status
     ```
-    ```
-    hctl status
-    ```
 
 ## Known issues:  
 1.  Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)  
