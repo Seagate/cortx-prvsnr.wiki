@@ -40,13 +40,13 @@ Checklist:
 
     # Download Single ISO
     pushd /opt/isos
-    SINGLE_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' ' | grep 'single.iso')
+    SINGLE_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\/*[^>]*>//g' | cut -f1 -d' ' | grep 'single.iso')
     curl -O ${CORTX_RELEASE_REPO}/iso/${SINGLE_ISO}
     # Download OS ISO
-    OS_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' '|grep  "cortx-os")
+    OS_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\/*[^>]*>//g' | cut -f1 -d' '|grep  "cortx-os")
     curl -O ${CORTX_RELEASE_REPO}/iso/${OS_ISO}
     # Download cortx_prep script
-    CORTX_PREP=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\\/*[^>]*>//g' | cut -f1 -d' '|grep  ".sh")
+    CORTX_PREP=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\/*[^>]*>//g' | cut -f1 -d' '|grep  ".sh")
     curl -O ${CORTX_RELEASE_REPO}/iso/${CORTX_PREP}
     popd    
     ```
