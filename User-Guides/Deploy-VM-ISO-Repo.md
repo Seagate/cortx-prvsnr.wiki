@@ -33,6 +33,11 @@ Checklist:
     ```
 
     **NOTE**: If you are outside Seagate corporate network, download these files manually to `/opt/isos` directory and skip to **Prepare cortx-prvsnr API** step.  
+    Get details for ISO download URL from Cortx RE team. The URL should have the following files:  
+    * cortx-2.0.0-*-single.iso
+    * cortx-os-1.0.0-*.iso or centos-7.8-minimal.iso
+    * cortx-prep-2.0.0-*.sh or download https://github.com/Seagate/cortx-prvsnr/blob/stable/cli/src/cortx_prep.sh
+
     ```
     # Set source URL
     # It should have the following: cortx-2.0.0-*-single.iso, cortx-os-1.0.0-*.iso, cortx-prep-2.0.0-*.sh
