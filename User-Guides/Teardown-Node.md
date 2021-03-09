@@ -41,11 +41,11 @@ To teardown the bootstrap step (execute on each node):
     ```  
 1.  Stop services  
     ```  
-    systemctl stop glustersharedstorage
-    systemctl stop glusterfsd
-    systemctl stop glusterd
-    systemctl stop salt-minion
-    systemctl stop salt-master
+    systemctl status glustersharedstorage >/dev/null 2>&1 && systemctl stop glustersharedstorage
+    systemctl status glusterfsd>/dev/null 2>&1 && systemctl stop glusterfsd
+    systemctl status glusterd>/dev/null 2>&1 && systemctl stop glusterd
+    systemctl status salt-minion >/dev/null 2>&1 && systemctl stop salt-minion
+    systemctl status salt-master >/dev/null 2>&1 && systemctl stop salt-master
     ```  
 1.  Uninstall the rpms  
     ```  
