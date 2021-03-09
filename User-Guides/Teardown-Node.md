@@ -36,7 +36,8 @@ Since there are various inter dependencies of Cortx cluster services the same sc
 To teardown the bootstrap step (execute on each node):  
 1.  Unmount gluster volumes  
     ```
-    umount $(mount -l | grep gluster | cut -d ' ' -f3)
+    MOUNT_ENDPOINT=$(mount -l | grep gluster | cut -d ' ' -f3)
+    [[ -n ${MOUNT_ENDPOINT} ]] && umount 
     ```  
 1.  Stop services  
     ```  
