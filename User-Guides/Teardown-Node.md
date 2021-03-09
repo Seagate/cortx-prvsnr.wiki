@@ -37,7 +37,7 @@ To teardown the bootstrap step (execute on each node):
 1.  Unmount gluster volumes  
     ```
     MOUNT_ENDPOINT=$(mount -l | grep gluster | cut -d ' ' -f3)
-    [[ -n ${MOUNT_ENDPOINT} ]] && umount 
+    [[ -n ${MOUNT_ENDPOINT} ]] && umount ${MOUNT_ENDPOINT}
     ```  
 1.  Stop services  
     ```  
