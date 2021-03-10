@@ -5,13 +5,13 @@
     Maintain the PR by frequently rebasing/merging your code against the pre-cortx-1.0 branch
 
 # Maintainer's Workflow
-1.  Once PR has all the reviews cleared and the mandatory checks passed, merge the PR
+1.  Once PR on feature branch has all the reviews cleared and the mandatory checks passed, merge the PR
 1.  Create a PR against main branch
     ```
     git fetch origin
-    git checkout -B main_<DDMMYY> origin/main
+    git checkout -B main origin/main
     git merge --ff-only origin/pre-cortx-1.0
-    git push origin HEAD:main_<DDMMYY>
+    git push origin HEAD:main-candidate-<DDMMYY>
     ```
     Create a PR for branch **_main_<DDMMYY>_** against **_main_** branch  
     **NOTE**: Do not ever merge this PR  
@@ -20,11 +20,31 @@
     ```
     git fetch origin
     git checkout -B main origin/main
-    git merge --ff-only origin/main_<DDMMYY>
+    git merge --ff-only origin/main-candidate-<DDMMYY>
     git push origin main
-    
+
     # Delete the temporary branch
-    git push origin :main_<DDMMYY>
+    git push origin :main-candidate-<DDMMYY>
     ```
     **NOTE**: Do not force push to main
-1.  Follow the steps to merge to main branch for stable branch (only if the main CI-CD job for single-node deployment has cleared against main branch build)
+1.  Create a PR against stable branch
+    ```
+    git fetch origin
+    git checkout -B stable origin/stable
+    git merge --ff-only origin/main
+    git push origin HEAD:stable-candidate-<DDMMYY>
+    ```
+    Create a PR for branch **_stable_<DDMMYY>_** against **_main_** branch  
+    **NOTE**: Do not ever merge this PR  
+1.  If the checks pass and you have 2 approvals proceed further, else check with **admin**
+1.  On a local workspace manually merge the **_main_<DDMMYY>_** branch to **_main_** branch
+    ```
+    git fetch origin
+    git checkout -B stable origin/stable
+    git merge --ff-only origin/stable-candidate-<DDMMYY>
+    git push origin stable
+
+    # Delete the temporary branch
+    git push origin :stable-candidate-<DDMMYY>
+    ```
+    **NOTE**: Do not force push to main
