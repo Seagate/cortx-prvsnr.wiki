@@ -7,33 +7,41 @@ Since there are various inter dependencies of Cortx cluster services the same sc
 ## Teardown Provisioner Deployed Environment
 ### Teardown All 
 ```
-/opt/seagate/cortx/provisioner/cli/destroy-vm --ha-states --ctrlpath-states --iopath-states --prereq-states --system-states
+provisioner destroy
 ```
 
 ### Targeted Teardown
 #### HA States
 ```
-/opt/seagate/cortx/provisioner/cli/destroy-vm --ha-states
+provisioner destroy --states ha
 ```
 #### Control-path States
 ```
-/opt/seagate/cortx/provisioner/cli/destroy-vm --ctrlpath-states
+provisioner destroy --states controlpath
 ```
 #### IO-path States
 ```
-/opt/seagate/cortx/provisioner/cli/destroy-vm --iopath-states
+provisioner destroy --states iopath
 ```
 #### 3rd Party Components
 ```
-/opt/seagate/cortx/provisioner/cli/destroy-vm --prereq-states
+provisioner destroy --states prereq
 ```
 #### Platform States
 ```
-/opt/seagate/cortx/provisioner/cli/destroy-vm --system-states
+provisioner destroy --states system
 ```
 
 ## Teardown Provisioner Bootstrapped Environment
-To teardown the bootstrap step (execute on each node):  
+1. Using provisioner CLI
+    ```
+    provisioner destroy --states bootstrap
+    ```   
+2.  Cleanup SSH  
+    ```  
+    rm -rf /root/.ssh
+    ```  
+## Manual steps to teardown the bootstrap step (execute on each node):  
 1.  Unmount gluster volumes  
     ```
     MOUNT_ENDPOINT=$(mount -l | grep gluster | cut -d ' ' -f3)
