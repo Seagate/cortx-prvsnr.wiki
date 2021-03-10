@@ -41,7 +41,7 @@ provisioner destroy --states system
     ```  
     rm -rf /root/.ssh
     ```  
-## Manual steps to teardown the bootstrap step (execute on each node):  
+## Manual steps to teardown the  Bootstrapped Environment (execute on each node):  
 1.  Unmount gluster volumes  
     ```
     MOUNT_ENDPOINT=$(mount -l | grep gluster | cut -d ' ' -f3)
