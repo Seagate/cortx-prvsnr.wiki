@@ -37,7 +37,7 @@ provisioner destroy --states system
     ```
     provisioner destroy --states bootstrap
     ```   
-2.  Cleanup SSH  
+2.  Cleanup SSH (execute on each node) 
     ```  
     rm -rf /root/.ssh
     ```  
