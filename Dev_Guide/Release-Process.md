@@ -14,7 +14,7 @@
     git push origin HEAD:main-candidate-<DDMMYY>
     ```
     Create a PR for branch **_main_<DDMMYY>_** against **_main_** branch  
-    **NOTE**: Do not ever merge this PR  
+    **NOTE**: Do not ever merge this PR. To ensure this, **set the PR to Draft**.  
 1.  If the checks pass and you have 2 approvals proceed further, else check with **admin**
 1.  On a local workspace manually merge the **_main_<DDMMYY>_** branch to **_main_** branch
     ```
@@ -35,7 +35,7 @@
     git push origin HEAD:stable-candidate-<DDMMYY>
     ```
     Create a PR for branch **_stable_<DDMMYY>_** against **_main_** branch  
-    **NOTE**: Do not ever merge this PR  
+    **NOTE**: Do not ever merge this PR. To ensure this, **set the PR to Draft**  
 1.  If the checks pass and you have 2 approvals proceed further, else check with **admin**
 1.  On a local workspace manually merge the **_main_<DDMMYY>_** branch to **_main_** branch
     ```
