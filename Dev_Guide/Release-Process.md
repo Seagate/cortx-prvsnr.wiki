@@ -26,7 +26,7 @@
     # Delete the temporary branch
     git push origin :main-candidate-<DDMMYY>
     ```
-    **NOTE**: Do not force push to main
+    **NOTE**: Do not force push to main branch  
 1.  Create a PR against stable branch
     ```
     git fetch origin
@@ -34,7 +34,7 @@
     git merge --ff-only origin/main
     git push origin HEAD:stable-candidate-<DDMMYY>
     ```
-    Create a PR for branch **_stable_<DDMMYY>_** against **_main_** branch  
+    Create a PR for branch **_stable_<DDMMYY>_** against **_stable_** branch  
     **NOTE**: Do not ever merge this PR. To ensure this, **set the PR to Draft**  
 1.  If the checks pass and you have 2 approvals proceed further, else check with **admin**
 1.  On a local workspace manually merge the **_main_<DDMMYY>_** branch to **_main_** branch
@@ -47,4 +47,4 @@
     # Delete the temporary branch
     git push origin :stable-candidate-<DDMMYY>
     ```
-    **NOTE**: Do not force push to main
+    **NOTE**: Do not force push to stable branch  
