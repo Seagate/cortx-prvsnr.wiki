@@ -126,59 +126,6 @@ Checklist:
     **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
 
 
-# Auto Deploy VM (One Click Deployment - Provided Component Mini-Provisioners Comply)  
-1.  Define ISO variables
-    ```
-    SINGLE_ISO=$(ls -1 /opt/isos/cortx-*-single.iso)
-    OS_ISO=$(ls -1 /opt/isos/cortx-os-*.iso)
-    ```
-1.  Run auto_deploy_vm provisioner cli command:
-    ## Single Node VM
-    **If using remote hosted repos**:  
-    ```
-    provisioner auto_deploy_vm \
-        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
-        --source iso --config-path ~/config.ini \
-        --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
-        srvnode-1:$(hostname -f)
-    ```
-
-    ## Multi Node VM
-    **If using remote hosted repos**:  
-    ```
-    provisioner auto_deploy_vm \
-        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
-        --source iso --config-path ~/config.ini \
-        --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
-        srvnode-1:<fqdn:primary_hostname> \
-        srvnode-2:<fqdn:secondary_hostname> \
-        srvnode-3:<fqdn:secondary_hostname>
-    ```
-    Example:
-    ```
-    provisioner auto_deploy_vm \
-        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
-        --source iso --config-path ~/config.ini \
-        --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
-        srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
-    ```
-    **NOTE**:  
-    1.  This command will ask for each node's **root password** during initial cluster setup.  
-    This is one time activity required to setup password-less ssh across nodes.  
-    1.  [OPTIONAL] For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
-
-1.  Start cluster (irrespective of number of nodes):  
-    **NOTE**: Execute this command only on primary node (srvnode-1).  
-    ```
-    cortx cluster start
-    ```
-
-1.  Check if the cluster is running:  
-    ```
-    hctl status
-    ```
-
-
 # Deploy VM Manually:
 
 Manual deployment of VM consists of following steps from Auto-Deploy, which could be individually executed:  
@@ -295,6 +242,59 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
         ```
         hctl status
         ```
+
+# Auto Deploy VM (One Click Deployment - Provided Component Mini-Provisioners Comply)  
+1.  Define ISO variables
+    ```
+    SINGLE_ISO=$(ls -1 /opt/isos/cortx-*-single.iso)
+    OS_ISO=$(ls -1 /opt/isos/cortx-os-*.iso)
+    ```
+1.  Run auto_deploy_vm provisioner cli command:
+    ## Single Node VM
+    **If using remote hosted repos**:  
+    ```
+    provisioner auto_deploy_vm \
+        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
+        --source iso --config-path ~/config.ini \
+        --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
+        srvnode-1:$(hostname -f)
+    ```
+
+    ## Multi Node VM
+    **If using remote hosted repos**:  
+    ```
+    provisioner auto_deploy_vm \
+        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
+        --source iso --config-path ~/config.ini \
+        --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
+        srvnode-1:<fqdn:primary_hostname> \
+        srvnode-2:<fqdn:secondary_hostname> \
+        srvnode-3:<fqdn:secondary_hostname>
+    ```
+    Example:
+    ```
+    provisioner auto_deploy_vm \
+        --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
+        --source iso --config-path ~/config.ini \
+        --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
+        srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
+    ```
+    **NOTE**:  
+    1.  This command will ask for each node's **root password** during initial cluster setup.  
+    This is one time activity required to setup password-less ssh across nodes.  
+    1.  [OPTIONAL] For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
+
+1.  Start cluster (irrespective of number of nodes):  
+    **NOTE**: Execute this command only on primary node (srvnode-1).  
+    ```
+    cortx cluster start
+    ```
+
+1.  Check if the cluster is running:  
+    ```
+    hctl status
+    ```
+
 
 ## Known issues:  
 1.  Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)  
