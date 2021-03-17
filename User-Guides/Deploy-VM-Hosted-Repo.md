@@ -118,61 +118,6 @@ Checklist:
     **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
 
 
-# Auto Deploy VM (One Click Deployment - Provided Component Mini-Provisioners Comply)  
-1.  Run auto_deploy_vm provisioner cli command:
-    
-    ## Single Node VM
-    **If using remote hosted repos**:  
-    ```
-    provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
-    --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-    --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
-    ```
-
-    ## Multi Node VM
-    **If using remote hosted repos**:  
-    ```
-    provisioner auto_deploy_vm --console-formatter full --logfile \
-        --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
-        --config-path ~/config.ini --ha \
-        --dist-type bundle \
-        --target-build '<path to base url for hosted repo>' \
-        srvnode-1:<fqdn:primary_hostname> \
-        srvnode-2:<fqdn:secondary_hostname> \
-        srvnode-3:<fqdn:secondary_hostname>
-    ```
-    Example:
-    ```
-    provisioner auto_deploy_vm \
-    --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
-    --ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
-    srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
-    ```
-
-1.  Start cluster (irrespective of number of nodes):  
-    **NOTE**: Execute this command only on primary node (srvnode-1).  
-    ```
-    cortx cluster start
-    ```
-1.  Check if the cluster is running:  
-    ```
-    hctl status
-    ```
-
-**NOTE** : 
-1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos  
-
-2. For `--target_build` use builds from below url based on OS:  
-**centos-7.8.2003**: _<build_url>/centos-7.8.2003/_
-OR
-Contact Cortx RE team for latest URL.  
-
-3. This command will ask for each node's **root password** during initial cluster setup.  
-This is one time activity required to setup password-less ssh across nodes.  
-
-4. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
-
-
 # Deploy VM Manually:
 
 Manual deployment of VM consists of following steps from Auto-Deploy, which could be individually executed:  
@@ -303,6 +248,62 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     hctl status
     ```
+
+
+# Auto Deploy VM (One Click Deployment - Provided Component Mini-Provisioners Comply)  
+1.  Run auto_deploy_vm provisioner cli command:
+    
+    ## Single Node VM
+    **If using remote hosted repos**:  
+    ```
+    provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
+    --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
+    --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
+    ```
+
+    ## Multi Node VM
+    **If using remote hosted repos**:  
+    ```
+    provisioner auto_deploy_vm --console-formatter full --logfile \
+        --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
+        --config-path ~/config.ini --ha \
+        --dist-type bundle \
+        --target-build '<path to base url for hosted repo>' \
+        srvnode-1:<fqdn:primary_hostname> \
+        srvnode-2:<fqdn:secondary_hostname> \
+        srvnode-3:<fqdn:secondary_hostname>
+    ```
+    Example:
+    ```
+    provisioner auto_deploy_vm \
+    --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
+    --ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
+    srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
+    ```
+
+1.  Start cluster (irrespective of number of nodes):  
+    **NOTE**: Execute this command only on primary node (srvnode-1).  
+    ```
+    cortx cluster start
+    ```
+1.  Check if the cluster is running:  
+    ```
+    hctl status
+    ```
+
+**NOTE** : 
+1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos  
+
+2. For `--target_build` use builds from below url based on OS:  
+**centos-7.8.2003**: _<build_url>/centos-7.8.2003/_
+OR
+Contact Cortx RE team for latest URL.  
+
+3. This command will ask for each node's **root password** during initial cluster setup.  
+This is one time activity required to setup password-less ssh across nodes.  
+
+4. For setting up a cluster of more than 3 nodes do append `--name <setup_profile_name>` to auto_deploy_vm command input parameters.  
+
 
 ## Known issues:  
 1.  Known Issue 19: [Known Issue 19: LVM issue - auto-deploy fails during provisioning of storage component (EOS-12289)](https://github.com/Seagate/cortx-prvsnr/wiki/Deploy-Stack#manual-fix-in-case-the-node-has-been-reimaged)  
