@@ -132,7 +132,7 @@ provisioner setup_provisioner srvnode-1:$(hostname -f) \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
 --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
 provisioner configure_setup ./config.ini 1
-salt '*' cmd.run "provisioner pillar_export"
+provisioner pillar_export
 ```
 
 ## Multi Node VM: Bootstrap
