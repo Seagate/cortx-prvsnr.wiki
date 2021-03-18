@@ -131,8 +131,6 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
 provisioner setup_provisioner srvnode-1:$(hostname -f) \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
 --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
-provisioner configure_setup ./config.ini 1
-provisioner pillar_export
 ```
 
 ## Multi Node VM: Bootstrap
@@ -154,6 +152,13 @@ provisioner setup_provisioner \
 --ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
 srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
 ```
+
+## Prepare Pillar Data
+Update data from config.ini into Salt pillar. Export pillar data to provisioner_cluster.json.  
+    ```
+    provisioner configure_setup ./config.ini 1
+    provisioner pillar_export
+    ```
 
 **NOTE** : 
 1. target-build should be link to base url for hosted 3rd_party and cortx_iso repos  
