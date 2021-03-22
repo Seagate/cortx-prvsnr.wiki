@@ -181,7 +181,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     ```
     provisioner configure_setup /root/config.ini 1
     salt-call state.apply components.system.config.pillar_encrypt
-    provisioner pillar_export
+    provisioner confstore_export
     ```
 
 
