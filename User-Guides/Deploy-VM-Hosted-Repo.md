@@ -81,7 +81,7 @@ Checklist:
     network.data.private_ip=None
 
     [srvnode-1]
-    hostname=${HOST_NAME}
+    hostname=srvnode-1.localdomain
     roles=primary,openldap_server
 
     [enclosure_default]
@@ -92,7 +92,7 @@ Checklist:
 
     ## Sample config.ini for 3 Node VM
     ```
-    	[srvnode_default]
+	[srvnode_default]
 	network.data.private_interfaces=eth3,eth4
 	network.data.public_interfaces=eth1,eth2
 	network.mgmt.interfaces=eth0
