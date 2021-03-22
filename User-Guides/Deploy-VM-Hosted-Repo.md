@@ -70,17 +70,24 @@ Checklist:
     
     ## Sample config.ini for single node VM
     ```
-    [storage]
-    type=other
-
-    [srvnode-1]
-    hostname=host1.localdomain
-    network.data.private_ip=None
-    network.data.public_interfaces=eth1,eth2
+    [srvnode_default]
     network.data.private_interfaces=eth3,eth4
+    network.data.public_interfaces=eth1,eth2
     network.mgmt.interfaces=eth0
     bmc.user=None
     bmc.secret=None
+    storage.cvg.0.data_devices=/dev/sdc
+    storage.cvg.0.metadata_devices=/dev/sdb
+    network.data.private_ip=None
+
+    [srvnode-1]
+    hostname=${HOST_NAME}
+    roles=primary,openldap_server
+
+    [enclosure_default]
+    type=other
+
+    [enclosure-1]
     ```
 
     ## Sample config.ini for dual node VM
