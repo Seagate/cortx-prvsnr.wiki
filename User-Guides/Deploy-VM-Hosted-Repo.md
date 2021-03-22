@@ -90,37 +90,38 @@ Checklist:
     [enclosure-1]
     ```
 
-    ## Sample config.ini for dual node VM
+    ## Sample config.ini for 3 Node VM
     ```
-    [storage]
-    type=other
+    	[srvnode_default]
+	network.data.private_interfaces=eth3,eth4
+	network.data.public_interfaces=eth1,eth2
+	network.mgmt.interfaces=eth0
+	bmc.user=None
+	bmc.secret=None
+	storage.cvg.0.data_devices=/dev/sdc,/dev/sdd
+	storage.cvg.0.metadata_devices=/dev/sdb
+	network.data.private_ip=None
 
-    [srvnode-1]
-    hostname=host1.localdomain
-    network.data.private_ip=None
-    network.data.public_interfaces=eth1,eth2
-    network.data.private_interfaces=eth3,eth4
-    network.mgmt.interfaces=eth0
-    bmc.user=None
-    bmc.secret=None
+	[srvnode-1]
+	hostname=srvnode-1.localdomain
+	roles=primary,openldap_server
 
-    [srvnode-2]
-    hostname=host2.localdomain
-    network.data.private_ip=None
-    network.data.public_interfaces=eth1,eth2
-    network.data.private_interfaces=eth3,eth4
-    network.mgmt.interfaces=eth0
-    bmc.secret=None
-    bmc.user=None
+	[srvnode-2]
+	hostname=srvnode-2.localdomain
+	roles=primary,openldap_server
 
-    [srvnode-3]
-    hostname=host3.localdomain
-    network.data.private_ip=None
-    network.data.public_interfaces=eth1,eth2
-    network.data.private_interfaces=eth3,eth4
-    network.mgmt.interfaces=eth0
-    bmc.secret=None
-    bmc.user=None
+	[srvnode-3]
+	hostname=srvnode-3.localdomain
+	roles=primary,openldap_server
+
+	[enclosure_default]
+	type=other
+
+	[enclosure-1]
+
+	[enclosure-2]
+
+	[enclosure-3]
     ```
     **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
 
