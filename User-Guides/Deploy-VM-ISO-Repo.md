@@ -93,7 +93,7 @@ Checklist:
 	roles=primary,openldap_server
 
 	[enclosure_default]
-	type=other
+	type=virtual
 
 	[enclosure-1]
 
@@ -101,36 +101,36 @@ Checklist:
 
     ## Sample config.ini for 3 node VM
     ```
-	[srvnode_default]
-	network.data.private_interfaces=eth3,eth4
-	network.data.public_interfaces=eth1,eth2
-	network.mgmt.interfaces=eth0
-	bmc.user=None
-	bmc.secret=None
-	storage.cvg.0.data_devices=/dev/sdc,/dev/sdd
-	storage.cvg.0.metadata_devices=/dev/sdb
-	network.data.private_ip=None
+    [srvnode_default]
+    network.data.private_interfaces=eth3,eth4
+    network.data.public_interfaces=eth1,eth2
+    network.mgmt.interfaces=eth0
+    bmc.user=None
+    bmc.secret=None
+    storage.cvg.0.data_devices=/dev/sdc,/dev/sdd
+    storage.cvg.0.metadata_devices=/dev/sdb
+    network.data.private_ip=None
 
-	[srvnode-1]
-	hostname=srvnode-1.localdomain
-	roles=primary,openldap_server
+    [srvnode-1]
+    hostname=srvnode-1.localdomain
+    roles=primary,openldap_server
 
-	[srvnode-2]
-	hostname=srvnode-2.localdomain
-	roles=primary,openldap_server
+    [srvnode-2]
+    hostname=srvnode-2.localdomain
+    roles=primary,openldap_server
 
-	[srvnode-3]
-	hostname=srvnode-3.localdomain
-	roles=primary,openldap_server
+    [srvnode-3]
+    hostname=srvnode-3.localdomain
+    roles=primary,openldap_server
 
-	[enclosure_default]
-	type=other
+    [enclosure_default]
+    type=virtual
 
-	[enclosure-1]
+    [enclosure-1]
 
-	[enclosure-2]
+    [enclosure-2]
 
-	[enclosure-3]
+    [enclosure-3]
     ```
     **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
 
