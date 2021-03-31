@@ -33,7 +33,7 @@ Checklist:
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
 
         # Cortx Pre-requisites
-        yum install --nogpgcheck -y python3 cortx-prereq
+        yum install --nogpgcheck -y python3 cortx-prereq sshpass
         # Pre-reqs for Provisioner
         yum install --nogpgcheck -y python36-m2crypto salt salt-master salt-minion
         # Provisioner API
