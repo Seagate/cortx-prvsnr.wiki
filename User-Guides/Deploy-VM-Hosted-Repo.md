@@ -51,6 +51,7 @@ Checklist:
         rm -rf /etc/yum.repos.d/*cortx_iso*.repo
         yum clean all
         rm -rf /var/cache/yum/
+        rm -rf /etc/pip.conf
         ```  
 
     ## Developer Environment
