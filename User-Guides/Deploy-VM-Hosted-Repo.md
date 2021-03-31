@@ -32,11 +32,11 @@ Checklist:
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
 
-        cat <<EOF >>/etc/pip.conf
+        cat <<EOF >/etc/pip.conf
         [global]
         timeout: 60
         index-url: $CORTX_RELEASE_REPO/python_deps/
-        trusted-host: $CORTX_RELEASE_REPO
+        trusted-host: $(echo $CORTX_RELEASE_REPO | awk -F '/' '{print $3}')
         EOF
 
         # Cortx Pre-requisites
