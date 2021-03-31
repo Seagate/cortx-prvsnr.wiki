@@ -32,10 +32,10 @@ Checklist:
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
 
-        # Pre-reqs for Provisioner
-        yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion
         # Cortx Pre-requisites
         yum install --nogpgcheck -y cortx-prereq
+        # Pre-reqs for Provisioner
+        yum install --nogpgcheck -y python3 python36-m2crypto salt salt-master salt-minion
         # Provisioner API
         yum install --nogpgcheck -y python36-cortx-prvsnr
 
