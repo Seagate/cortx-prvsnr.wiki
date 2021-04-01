@@ -156,7 +156,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     ```
     provisioner setup_provisioner  \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
-        --source iso --config-path ~/config.ini \
+        --ha --source iso --config-path ~/config.ini \
         --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
         srvnode-1:<fqdn:primary_hostname> \
         srvnode-2:<fqdn:secondary_hostname> \
@@ -166,7 +166,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     ```
     provisioner setup_provisioner \
             --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
-            --source iso --config-path ~/config.ini \
+            --ha --source iso --config-path ~/config.ini \
             --iso-cortx ${SINGLE_ISO} --iso-os ${OS_ISO} \
             srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
     ```
