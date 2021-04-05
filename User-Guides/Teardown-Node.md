@@ -31,8 +31,7 @@ provisioner destroy --states prereq
 ```
 provisioner destroy --states system
 ```
-
-## Teardown Provisioner Bootstrapped Environment
+#### Teardown Provisioner Bootstrapped Environment
 1. Using provisioner CLI
     ```
     provisioner destroy --states bootstrap
@@ -41,6 +40,7 @@ provisioner destroy --states system
     ```  
     rm -rf /root/.ssh
     ```  
+
 ## Manual steps to teardown the  Bootstrapped Environment (execute on each node):  
 1.  Unmount gluster volumes  
     ```
