@@ -83,6 +83,7 @@ provisioner destroy --states system
     # Bricks cleanup
     test -e /var/lib/seagate && rm -rf /var/lib/seagate
     test -e /srv/glusterfs && rm -rf /srv/glusterfs
+    test -e /var/lib/glusterd && rm -rf /var/lib/glusterd || true
     # Cleanup Salt
     test -e /var/cache/salt && rm -rf /var/cache/salt
     test -e /etc/salt && rm -rf /etc/salt
