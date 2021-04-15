@@ -223,7 +223,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     **Multi Node**
     ```
-    provisioner deploy_vm --states system
+    provisioner deploy_vm --setup-type 3_node --states system
     ```
 1.  Prereq component group  
     **Single Node**
@@ -232,7 +232,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     **Multi Node**
     ```
-    provisioner deploy_vm --states prereq
+    provisioner deploy_vm --setup-type 3_node --states prereq
     ```
 
 ### Cortx Group: IO Path & Control Path
@@ -243,7 +243,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     **Multi Node**  
     ```
-    provisioner deploy_vm --states iopath
+    provisioner deploy_vm --setup-type 3_node --states iopath
     ```
 
 1.  Control path component group  
@@ -253,7 +253,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     **Multi Node**  
     ```
-    provisioner deploy_vm --states controlpath
+    provisioner deploy_vm --setup-type 3_node --states controlpath
     ```
 
 ### Cortx Group: HA
@@ -264,7 +264,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     ```
     **Multi Node**  
     ```
-    provisioner deploy_vm --states ha
+    provisioner deploy_vm --setup-type 3_node --states ha
     ```
 
 ### Start cluster (irrespective of number of nodes):  
