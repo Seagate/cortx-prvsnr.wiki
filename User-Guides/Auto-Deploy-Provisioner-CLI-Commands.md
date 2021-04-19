@@ -383,7 +383,8 @@ This is the **primary deployment method** for CORTX software.
 
 ## `config.ini` example
      
-**IMPORTANT NOTE: Please check every detail in this file correctly according to your node.**  
+**IMPORTANT NOTE: Here is a sample for single node HW.**  
+**Please check every detail in this file correctly according to your node.**  
 **Verify interface names are correct as per your node**  
 
         ```
@@ -391,36 +392,32 @@ This is the **primary deployment method** for CORTX software.
         cluster_ip=172.19.222.12
         mgmt_vip=10.237.65.63
 
-        [storage]
+        [enclosure_default]
         type=5U84
-        controller.primary.ip=10.237.66.68
-        controller.secondary.ip=10.237.65.123
+        primary.ip=10.0.0.2
+        secondary.ip=10.0.0.3
         controller.user=manage
         controller.secret='!manage'
         controller.type=
 
-        [srvnode-1]
-        hostname=iu12-r22.pun.seagate.com
+        [enclosure-1]
+        type=5U84
+
+        [srvnode_default]
         network.mgmt.interfaces=eno1,eno2
-        network.data.public_ip=172.19.22.12
         network.data.public_interfaces=enp24s0f0, enp24s0f1
         network.data.private_interfaces=enp24s0f2, enp24s0f3
         bmc.user=ADMIN
         bmc.secret='ADMIN1'
 
-        [srvnode-2]
-        hostname=iu10-r22.pun.seagate.com
-        network.mgmt.interfaces=eno1
-        network.data.public_ip=172.19.22.10
-        network.data.public_interfaces=enp24s0f0, enp24s0f1
-        network.data.private_interfaces=enp24s0f2, enp24s0f3
-        bmc.secret='ADMIN1'
-        bmc.user=ADMIN
+        [srvnode-1]
+        hostname=iu12-r22.pun.seagate.com
+        network.data.public_ip=172.19.22.12
         ```
 
         **Optional input** : `public_ip`. Remaining data from `config.ini` is mandatory.
 
-**NOTE: Please add second interface for management network for srvnode-1 (e.g. network.mgmt_nw.iface=eno1,eno2), this is important for configuring the service port.**  
+**NOTE: Please add second interface for management network for srvnode-1 (e.g. network.mgmt.interfaces=eno1,eno2), this is important for configuring the service port.**  
 
 ## Cluster installation verification
 
