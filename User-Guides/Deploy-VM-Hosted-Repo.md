@@ -181,6 +181,7 @@ srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdom
 Update data from config.ini into Salt pillar. Export pillar data to provisioner_cluster.json.  
 ```  
 provisioner configure_setup ./config.ini 1
+salt-call state.apply components.system.config.pillar_encrypt
 provisioner confstore_export
 ```  
 
@@ -235,7 +236,16 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     provisioner deploy_vm --setup-type 3_node --states prereq
     ```
 
-### Cortx Group: IO Path & Control Path
+### Cortx Group: Utils, IO Path & Control Path
+1.  Utils component 
+    **Single Node**  
+    ```
+    provisioner deploy_vm --setup-type single --states utils
+    ```
+    **Multi Node**  
+    ```
+    provisioner deploy_vm --setup-type 3_node --states utils
+
 1.  IO path component group  
     **Single Node**  
     ```
