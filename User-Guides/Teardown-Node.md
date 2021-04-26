@@ -77,17 +77,21 @@ provisioner destroy --states system
 1.  Cleanup bricks and other directories  
     ```  
     # Cortx software dirs
-    rm -rf /opt/seagate/cortx
-    rm -rf /opt/seagate/cortx_configs
-    rm -rf /opt/seagate
+    test -e /opt/seagate/cortx && rm -rf /opt/seagate/cortx
+    test -e /opt/seagate/cortx && rm -rf /opt/seagate/cortx_configs
+    test -e /opt/seagate/cortx && rm -rf /opt/seagate
+    test -e /etc/csm && rm -rf /etc/csm
+
     # Bricks cleanup
     test -e /var/lib/seagate && rm -rf /var/lib/seagate
     test -e /srv/glusterfs && rm -rf /srv/glusterfs
     test -e /var/lib/glusterd && rm -rf /var/lib/glusterd || true
+
     # Cleanup Salt
     test -e /var/cache/salt && rm -rf /var/cache/salt
     test -e /etc/salt && rm -rf /etc/salt
     test -e /etc/yum.repos.d/RELEASE_FACTORY.INFO && rm -f /etc/yum.repos.d/RELEASE_FACTORY.INFO
+
     # Cleanup Provisioner profile directory
     rm -rf /root/.provisioner
     ```  
