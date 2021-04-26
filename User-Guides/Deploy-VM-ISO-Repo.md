@@ -1,10 +1,7 @@
 # Deploy VM: ISO Repo Method
 ## Provisioner CLI Commands for Single and Multi-node VM
 
-`auto_deploy_vm` CLI command will setup Salt, Provisioner and deploy all components.
-
-Salt configuration will have multi-master support to recover/replace a node, if failed. 
-
+**NOTE**: We recommend not using `auto_deploy_vm` CLI command for deployments as it is not actively maintained anymore.
 
 # Before You Start  
 Checklist:  
