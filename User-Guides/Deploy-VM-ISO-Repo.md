@@ -178,7 +178,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
 
 1.  Update pillar and export pillar data for confstore:  
     ```
-    provisioner configure_setup /root/config.ini 1
+    provisioner configure_setup /root/config.ini _**<number of nodes in cluster>**_
     salt-call state.apply components.system.config.pillar_encrypt
     provisioner confstore_export
     ```
