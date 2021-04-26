@@ -93,7 +93,9 @@ provisioner destroy --states system
     test -e /etc/yum.repos.d/RELEASE_FACTORY.INFO && rm -f /etc/yum.repos.d/RELEASE_FACTORY.INFO
 
     # Cleanup Provisioner profile directory
-    rm -rf /root/.provisioner
+    test -e /opt/isos && rm -rf /opt/isos || true
+    test -e /root/.provisioner && rm -rf /root/.provisioner || true
+    test -e /etc/yum.repos.d/RELEASE_FACTORY.INFO && rm -f /etc/yum.repos.d/RELEASE_FACTORY.INFO || true
     ```  
 1.  Cleanup SSH  
     ```  
