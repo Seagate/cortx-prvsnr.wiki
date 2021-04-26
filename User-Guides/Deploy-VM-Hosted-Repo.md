@@ -23,7 +23,7 @@ OR
     ## Production Environment
     1.  Set repository URL  
         ```
-        CORTX_RELEASE_REPO="<URL to Cortx R1 stack release repo>"
+        CORTX_RELEASE_REPO="<URL to Cortx R2 stack release repo>"
         ```
     1.  Install Provisioner API and requisite packages  
         ```
