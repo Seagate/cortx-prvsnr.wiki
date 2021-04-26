@@ -180,7 +180,7 @@ srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdom
 ## Prepare Pillar Data
 Update data from config.ini into Salt pillar. Export pillar data to provisioner_cluster.json.  
 ```  
-provisioner configure_setup ./config.ini 1
+provisioner configure_setup ./config.ini _**<number of nodes in cluster>**_
 salt-call state.apply components.system.config.pillar_encrypt
 provisioner confstore_export
 ```  
