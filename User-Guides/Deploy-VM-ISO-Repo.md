@@ -5,7 +5,9 @@
 
 # Before You Start  
 Checklist:  
--  [x]  For Single Node VM Deployment, ensure the VM is created with exactly 2 attached disks.  
+-  [x]  For single-node VM deployment, ensure the VM is created with 2+ attached disks.  
+OR
+-  [x]  For multi-node VM deployment, ensure the VM is created with 6+ attached disks.    
 -  [x]  Do you see the devices on execution of this command: lsblk ?  
 -  [x]  Do both the systems on your setup have valid hostnames, are the hostnames accessible: ping <hostname>?  
 -  [x]  Do you have IPs' assigned to all NICs eth0, eth1 and eth2?  
