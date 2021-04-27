@@ -21,32 +21,46 @@ OR
     ```
 1.  Install provisioner api  
     ## Production Environment
-    1.  Set repository URL  
+     1. Set repository URL  
         ```
         CORTX_RELEASE_REPO="<URL to Cortx R2 stack release repo>"
         ```
-    1.  Install Provisioner API and requisite packages  
+
+     2. Install Provisioner API and requisite packages  
         ```
         yum install -y yum-utils
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/3rd_party/"
         yum-config-manager --add-repo "${CORTX_RELEASE_REPO}/cortx_iso/"
+        ```
 
+     3. Run following command (this is one command starting from cat to EOF) to create /etc/pip.conf
+        ```
         cat <<EOF >/etc/pip.conf
         [global]
         timeout: 60
         index-url: $CORTX_RELEASE_REPO/python_deps/
         trusted-host: $(echo $CORTX_RELEASE_REPO | awk -F '/' '{print $3}')
         EOF
-
-        # Cortx Pre-requisites
+        ```
+        
+     4. Cortx Pre-requisites
+        ```
         yum install --nogpgcheck -y java-1.8.0-openjdk-headless
         yum install --nogpgcheck -y python3 cortx-prereq sshpass
-        # Pre-reqs for Provisioner
-        yum install --nogpgcheck -y python36-m2crypto salt salt-master salt-minion
-        # Provisioner API
-        yum install --nogpgcheck -y python36-cortx-prvsnr
+        ```
 
-        # Cleanup temporary repos
+     5. Pre-reqs for Provisioner
+        ```
+        yum install --nogpgcheck -y python36-m2crypto salt salt-master salt-minion
+        ```
+
+     6. Provisioner API
+        ```
+        yum install --nogpgcheck -y python36-cortx-prvsnr
+        ```
+ 
+     7. Cleanup temporary repos
+        ```
         rm -rf /etc/yum.repos.d/*3rd_party*.repo
         rm -rf /etc/yum.repos.d/*cortx_iso*.repo
         yum clean all
@@ -150,7 +164,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     
 ## Single Node VM: Bootstrap
 **If using remote hosted repos**:  
-```
+```sh
 provisioner setup_provisioner srvnode-1:$(hostname -f) \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
 --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
@@ -158,7 +172,7 @@ provisioner setup_provisioner srvnode-1:$(hostname -f) \
 
 ## Multi Node VM: Bootstrap
 **If using remote hosted repos**:  
-```
+```sh
 provisioner setup_provisioner --console-formatter full --logfile \
     --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
     --config-path ~/config.ini --ha \
@@ -169,7 +183,7 @@ provisioner setup_provisioner --console-formatter full --logfile \
     srvnode-3:<fqdn:secondary_hostname>
 ```
 Example:
-```
+```sh
 provisioner setup_provisioner \
 --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
 --ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
@@ -178,7 +192,7 @@ srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdom
 
 ## Prepare Pillar Data
 Update data from config.ini into Salt pillar. Export pillar data to provisioner_cluster.json.  
-```  
+```sh  
 provisioner configure_setup ./config.ini <number of nodes in cluster>
 salt-call state.apply components.system.config.pillar_encrypt
 provisioner confstore_export
@@ -200,7 +214,7 @@ This is one time activity required to setup passwordless ssh across nodes.
 
 ## Bootstrap Validation
 Once deployment is bootstrapped (auto_deploy or setup_provisioner) command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
-```
+```sh
 salt '*' test.ping  
 salt "*" service.stop puppet
 salt "*" service.disable puppet
@@ -218,72 +232,72 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 ### Non-Cortx Group: System & 3rd-Party Softwares
 1.  System component group  
     **Single Node**
-    ```
+    ```sh
     provisioner deploy_vm --setup-type single --states system
     ```
     **Multi Node**
-    ```
+    ```sh
     provisioner deploy_vm --setup-type 3_node --states system
     ```
 1.  Prereq component group  
     **Single Node**
-    ```
+    ```sh
     provisioner deploy_vm --setup-type single --states prereq
     ```
     **Multi Node**
-    ```
+    ```sh
     provisioner deploy_vm --setup-type 3_node --states prereq
     ```
 
 ### Cortx Group: Utils, IO Path & Control Path
 1.  Utils component 
     **Single Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type single --states utils
     ```
     **Multi Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type 3_node --states utils
 
 1.  IO path component group  
     **Single Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type single --states iopath
     ```
     **Multi Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type 3_node --states iopath
     ```
 
 1.  Control path component group  
     **Single Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type single --states controlpath
     ```
     **Multi Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type 3_node --states controlpath
     ```
 
 ### Cortx Group: HA
 1.  HA component group  
     **Single Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type single --states ha
     ```
     **Multi Node**  
-    ```
+    ```sh
     provisioner deploy_vm --setup-type 3_node --states ha
     ```
 
 ### Start cluster (irrespective of number of nodes):  
 1.  Execute the following command on primary node to start the cluster:
-    ```
+    ```sh
     cortx cluster start
     ```
 
 1.  Verify Cortx cluster status:  
-    ```
+    ```sh
     hctl status
     ```
 
@@ -293,7 +307,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
     
     ## Single Node VM
     **If using remote hosted repos**:  
-    ```
+    ```sh
     provisioner auto_deploy_vm srvnode-1:$(hostname -f) \
     --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
     --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
@@ -301,7 +315,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 
     ## Multi Node VM
     **If using remote hosted repos**:  
-    ```
+    ```sh
     provisioner auto_deploy_vm --console-formatter full --logfile \
         --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm \
         --config-path ~/config.ini --ha \
@@ -312,7 +326,7 @@ If provisioner setup is completed and you want to deploy in stages based on comp
         srvnode-3:<fqdn:secondary_hostname>
     ```
     Example:
-    ```
+    ```sh
     provisioner auto_deploy_vm \
     --logfile --logfile-filename /var/log/seagate/provisioner/setup.log --source rpm --config-path ~/config.ini \
     --ha --dist-type bundle --target-build ${CORTX_RELEASE_REPO} \
@@ -321,11 +335,11 @@ If provisioner setup is completed and you want to deploy in stages based on comp
 
 1.  Start cluster (irrespective of number of nodes):  
     **NOTE**: Execute this command only on primary node (srvnode-1).  
-    ```
+    ```sh
     cortx cluster start
     ```
 1.  Check if the cluster is running:  
-    ```
+    ```sh
     hctl status
     ```
 
