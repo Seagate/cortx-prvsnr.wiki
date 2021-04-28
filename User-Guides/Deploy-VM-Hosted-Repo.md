@@ -193,9 +193,9 @@ srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdom
 ## Prepare Pillar Data (Run this command only on primary node)
 Update data from config.ini into Salt pillar. Export pillar data to provisioner_cluster.json.  
 ```sh  
-provisioner configure_setup ./config.ini <number of nodes in cluster>
-salt-call state.apply components.system.config.pillar_encrypt
-provisioner confstore_export
+$provisioner configure_setup ./config.ini <number of nodes in cluster>
+$salt-call state.apply components.system.config.pillar_encrypt
+$provisioner confstore_export
 ```  
 
 **NOTE** : 
@@ -213,7 +213,7 @@ This is one time activity required to setup passwordless ssh across nodes.
 
 
 ## Bootstrap Validation
-Once deployment is bootstrapped (auto_deploy or setup_provisioner) command is executed successfully, verify salt master setup on both nodes (setup verification checklist)
+Once deployment is bootstrapped (auto_deploy or setup_provisioner command is executed successfully), verify salt master setup on both nodes (setup verification checklist)
 ```sh
 salt '*' test.ping  
 salt "*" service.stop puppet
