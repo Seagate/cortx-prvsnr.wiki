@@ -68,21 +68,6 @@ OR
         rm -rf /etc/pip.conf
         ```  
 
-    ## Developer Environment
-    ```
-    yum install git -y
-    yum install -y python3
-    python3 -m venv venv_cortx
-    source venv_cortx/bin/activate
-    ```  
-
-    For latest **main** branch:  
-    ```
-    pip3 install -U git+https://github.com/Seagate/cortx-prvsnr@main#subdirectory=api/python
-    ```  
-    Append `/usr/local/bin/` to path:  
-    `export PATH=$PATH:/usr/local/bin/`  
-
 1.  Verify provisioner version (0.36.0 and above)
     ```
     provisioner --version
