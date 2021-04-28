@@ -119,7 +119,7 @@ OR
     [enclosure-1]
     ```
 
-    ## Sample config.ini for 3 Node VM
+    ## Sample config.ini for 3 Node VM (config.ini should be available only on primary node)
     ```
     [srvnode_default]
     network.data.private_interfaces=eth3,eth4
@@ -170,7 +170,7 @@ provisioner setup_provisioner srvnode-1:$(hostname -f) \
 --dist-type bundle --target-build ${CORTX_RELEASE_REPO}
 ```
 
-## Multi Node VM: Bootstrap
+## Multi Node VM: Bootstrap (Run this command only on primary node)
 **If using remote hosted repos**:  
 ```sh
 provisioner setup_provisioner --console-formatter full --logfile \
@@ -190,7 +190,7 @@ provisioner setup_provisioner \
 srvnode-1:host1.localdomain srvnode-2:host2.localdomain srvnode-3:host3.localdomain
 ```
 
-## Prepare Pillar Data
+## Prepare Pillar Data (Run this command only on primary node)
 Update data from config.ini into Salt pillar. Export pillar data to provisioner_cluster.json.  
 ```sh  
 provisioner configure_setup ./config.ini <number of nodes in cluster>
