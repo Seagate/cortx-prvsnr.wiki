@@ -81,9 +81,9 @@ provisioner destroy --states system
 1.  Cleanup bricks and other directories  
     ```  
     # Cortx software dirs
+    test -e /opt/seagate/cortx_configs && rm -rf /opt/seagate/cortx_configs
     test -e /opt/seagate/cortx && rm -rf /opt/seagate/cortx
-    test -e /opt/seagate/cortx && rm -rf /opt/seagate/cortx_configs
-    test -e /opt/seagate/cortx && rm -rf /opt/seagate
+    test -e /opt/seagate && rm -rf /opt/seagate
     test -e /etc/csm && rm -rf /etc/csm
 
     # Bricks cleanup
