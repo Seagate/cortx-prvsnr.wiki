@@ -201,76 +201,78 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     ### Non-Cortx Group: System & 3rd-Party Softwares
     1.  System component group  
         **Single Node**
-        ```
+        ```sh
         provisioner deploy_vm --setup-type single --states system
         ```
         **Multi Node**
-        ```
+        ```sh
         provisioner deploy_vm --states system
         ```
 
     1.  Prereq component group  
         **Single Node**
-        ```
+        ```sh
         provisioner deploy_vm --setup-type single --states prereq
         ```
         **Multi Node**
-        ```
+        ```sh
         provisioner deploy_vm --states prereq
         ```
 
-    1.  Utils component group  
-        **Single Node**
-        ```
+    
+    ### Cortx Group: Utils, IO Path & Control Path
+    1.  Utils component 
+        **Single Node**  
+        ```sh
         provisioner deploy_vm --setup-type single --states utils
         ```
-        **Multi Node**
-        ```
-        provisioner deploy_vm --states utils
+        **Multi Node**  
+        ```sh
+        provisioner deploy_vm --setup-type 3_node --states utils
         ```
 
     ### Cortx Group: IO Path
     1.  IO path component group  
         **Single Node**  
-        ```
+        ```sh
         provisioner deploy_vm --setup-type single --states iopath
         ```
         **Multi Node**  
-        ```
+        ```sh
         provisioner deploy_vm --states iopath
         ```
     ### Cortx Group: Control Path
     1.  Control path component group  
         **Single Node**  
-        ```
+        ```sh
         provisioner deploy_vm --setup-type single --states controlpath
         ```
         **Multi Node**  
-        ```
+        ```sh
         provisioner deploy_vm --states controlpath
         ```
 
     ### Start Cluster (irrespective of number of nodes):  
     1.  Execute the following command on primary node to start the cluster:
-        ```
+        ```sh
         cortx cluster start
         ```
 
     1.  Verify Cortx cluster status:  
-        ```
+        ```sh
         hctl status
         ```
 
 # Auto Deploy VM (One Click Deployment - Provided Component Mini-Provisioners Comply)  
 1.  Define ISO variables
-    ```
+    ```sh
     SINGLE_ISO=$(ls -1 /opt/isos/cortx-*-single.iso)
     OS_ISO=$(ls -1 /opt/isos/cortx-os-*.iso)
     ```
 1.  Run auto_deploy_vm provisioner cli command:
     ## Single Node VM
     **If using remote hosted repos**:  
-    ```
+    ```sh
     provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
         --source iso --config-path ~/config.ini \
@@ -280,7 +282,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
 
     ## Multi Node VM
     **If using remote hosted repos**:  
-    ```
+    ```sh
     provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
         --source iso --config-path ~/config.ini \
@@ -290,7 +292,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
         srvnode-3:<fqdn:secondary_hostname>
     ```
     Example:
-    ```
+    ```sh
     provisioner auto_deploy_vm \
         --logfile --logfile-filename /var/log/seagate/provisioner/setup.log \
         --source iso --config-path ~/config.ini \
@@ -304,12 +306,12 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
 
 1.  Start cluster (irrespective of number of nodes):  
     **NOTE**: Execute this command only on primary node (srvnode-1).  
-    ```
+    ```sh
     cortx cluster start
     ```
 
 1.  Check if the cluster is running:  
-    ```
+    ```sh
     hctl status
     ```
 
