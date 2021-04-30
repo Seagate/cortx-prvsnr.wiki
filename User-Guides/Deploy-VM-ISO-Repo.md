@@ -220,7 +220,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
         ```
 
     
-    ### Cortx Group: Utils, IO Path & Control Path
+    ### Cortx Group: Utils
     1.  Utils component 
         **Single Node**  
         ```sh
