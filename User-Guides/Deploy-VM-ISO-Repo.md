@@ -208,6 +208,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
         ```
         provisioner deploy_vm --states system
         ```
+
     1.  Prereq component group  
         **Single Node**
         ```
@@ -216,6 +217,16 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
         **Multi Node**
         ```
         provisioner deploy_vm --states prereq
+        ```
+
+    1.  Utils component group  
+        **Single Node**
+        ```
+        provisioner deploy_vm --setup-type single --states utils
+        ```
+        **Multi Node**
+        ```
+        provisioner deploy_vm --states utils
         ```
 
     ### Cortx Group: IO Path
