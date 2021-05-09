@@ -15,4 +15,3 @@
     *  [Sanity-Testing](Sanity-Testing)
     *  [Software-Updates](Software-Updates)  
     *  [Software-Upgrade-Manual](Software-Upgrade-Manual)  
-    *  [Steps-to-Debug-Motr](Steps-to-Debug-Motr)  
