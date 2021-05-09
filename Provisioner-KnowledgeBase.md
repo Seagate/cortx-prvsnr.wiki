@@ -86,21 +86,6 @@ backend s3-auth
 systemctl restart haprxoy
 ```
 
-## **Issue.** Vagrant doesn't rsync OR Files on VM not in sync with files on host after `vagrant up` or `vagrant rsync`  
-### Solution  
-The issue lies with VM in Virtualbox not destroying correctly. To resolve this issue:
-* Open Virtualbox
-* Try to find the concerning VM
-* Select VM -> Right click -> Select Remove  
-![image](uploads/ab8d2bcba0ec831542f703eefec03140/image.png)
-* Select **_Delete all files_**  
-![image](uploads/a2460723c575aae2c86925306788603d/image.png)
-* Select **_Virtual Media Manager_**  
-![image](uploads/e2fbc348ecc16fff0653a0fb993e4345/image.png)
-* Delete any suspicious vdi entries or entries with errors  
-* Close Virtualbox  
-* Attempt `vagrant up` again and verify the results.  
-
 ## **Issue.** s3server is not getting online while Bootstrap.
 ### Solution
 * set the "S3_REUSEPORT" parameter to "true" in /opt/seagate/s3/config/s3config.yaml file.]]
@@ -189,7 +174,7 @@ use some temporary layer of active VBox machine to apply initial solution if we 
 *  packer operates the term "provisioner" for the configuration engines that applies changes to the environment. e.g. shell, salt, ansible and [many others|https://www.packer.io/docs/provisioners/index.html]. It is builder engine (docker, vagrant, virtualbox) agnostic. Thus we can use the same scripts for all providers   
  
 ## Vargant
-**NOTE**: `vagrant snapshop push/pop [--no-start] [--no-delete]` may provide a good way for the fast env reset if a machine is used by a sequence of isolated tests
+**NOTE**: `vagrant snapshot push/pop [--no-start] [--no-delete]` may provide a good way for the fast env reset if a machine is used by a sequence of isolated tests
 
 ### Overview what vagrant does when installing initial connection to VBox machine:
 *  it uses ssh configuration that comes from vagrantfiles (it merges a set of them)
