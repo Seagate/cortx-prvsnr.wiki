@@ -45,7 +45,6 @@
     *  [Seagate-Gallium-Storage-Controller-Configuration](Seagate-Gallium-Storage-Controller-Configuration)  
     *  [Setup-Cluster-Guide](Setup-Cluster-Guide-[UNMAINTAINED---DO-NOT-USE])
     *  [Single-node-setup](Single-node-setup)  
-    *  [Teardown-Guide](Teardown-Guide)  
 *  [Sprints-planning-and-exit-info](Sprints-planning-and-exit-info)  
 *  User-Guides  
     *  [Auto-Deploy-Provisioner-CLI-Commands](Auto-Deploy-Provisioner-CLI-Commands)  
