@@ -52,6 +52,6 @@
     *  [Client-Setup](Client-Setup)
     *  [Deploy VM: Hosted Repo](Deploy-VM-Hosted-Repo)  
     *  [Deploy VM: ISO Repo](Deploy-VM-ISO-Repo)  
-    *  [Teardown Node](Teardown-Node)
+    *  [Teardown Node(s)](Teardown-Node(s))
 *  [Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes](Alternative-method-for-removing-LVM-metadata-information-from-enclosure-volumes)
 *  [Provisioner-KnowledgeBase](Provisioner-KnowledgeBase)
