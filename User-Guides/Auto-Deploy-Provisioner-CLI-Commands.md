@@ -394,14 +394,14 @@ This is the **primary deployment method** for CORTX software.
 
         [enclosure_default]
         type=5U84
+
+        [enclosure-1]
+        type=5U84
         primary.ip=10.0.0.2
         secondary.ip=10.0.0.3
         controller.user=manage
         controller.secret='!manage'
         controller.type=
-
-        [enclosure-1]
-        type=5U84
 
         [srvnode_default]
         network.mgmt.interfaces=eno1,eno2
@@ -409,13 +409,18 @@ This is the **primary deployment method** for CORTX software.
         network.data.private_interfaces=enp24s0f2, enp24s0f3
         bmc.user=ADMIN
         bmc.secret='ADMIN1'
+        storage.cvg.0.data_devices=/dev/sdc,/dev/sdd
+        storage.cvg.0.metadata_devices=/dev/sdb
+
 
         [srvnode-1]
         hostname=iu12-r22.pun.seagate.com
         network.data.public_ip=172.19.22.12
+
         ```
 
         **Optional input** : `public_ip`. Remaining data from `config.ini` is mandatory.
+        **Note** : `controller` details must be provided in individual enclosure section and not in `enclosure_default`.
 
 **NOTE: Please add second interface for management network for srvnode-1 (e.g. network.mgmt.interfaces=eno1,eno2), this is important for configuring the service port.**  
 
