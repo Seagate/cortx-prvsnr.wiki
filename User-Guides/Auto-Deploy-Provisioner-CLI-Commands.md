@@ -380,7 +380,6 @@ This is the **primary deployment method** for CORTX software.
 
 1.  Using `lsiutil`, re-enable cross-connect
 
-
 ## `config.ini` example
      
 **IMPORTANT NOTE: Here is a sample for single node HW.**  
@@ -412,11 +411,9 @@ This is the **primary deployment method** for CORTX software.
         storage.cvg.0.data_devices=/dev/sdc,/dev/sdd
         storage.cvg.0.metadata_devices=/dev/sdb
 
-
         [srvnode-1]
         hostname=iu12-r22.pun.seagate.com
         network.data.public_ip=172.19.22.12
-
         ```
 
         **Optional input** : `public_ip`. Remaining data from `config.ini` is mandatory.
