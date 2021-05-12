@@ -19,7 +19,7 @@ OR
     ```  
     sudo passwd root
     ```
-1.  Install provisioner api  
+1.  Install provisioner api  (NOTE: To be run on all 3 nodes)
     ## Production Environment
      1. Set repository URL  
         ```
@@ -96,7 +96,7 @@ OR
 
     [srvnode-1]
     hostname=srvnode-1.localdomain
-    roles=primary,openldap_server
+    roles=primary,openldap_server,kafka_server
 
     [enclosure_default]
     type=virtual
@@ -118,15 +118,15 @@ OR
 
     [srvnode-1]
     hostname=srvnode-1.localdomain
-    roles=primary,openldap_server
+    roles=primary,openldap_server,kafka_server
 
     [srvnode-2]
     hostname=srvnode-2.localdomain
-    roles=primary,openldap_server
+    roles=secondary,openldap_server,kafka_server
 
     [srvnode-3]
     hostname=srvnode-3.localdomain
-    roles=primary,openldap_server
+    roles=secondary,openldap_server,kafka_server
 
     [enclosure_default]
     type=virtual
