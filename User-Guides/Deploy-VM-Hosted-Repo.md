@@ -212,7 +212,10 @@ salt '*' grains.get roles
 
 ## Deployment Based On Component Groups:
 
-If provisioner setup is completed and you want to deploy in stages based on component group
+If provisioner setup is completed and you want to deploy in stages based on component group.  
+
+**NOTE**: At any stage, if there is a failure, it is advised to run destroy for that particular group.  
+For help on destroy commands, refer to https://github.com/Seagate/cortx-prvsnr/wiki/Teardown-Node(s)#targeted-teardown  
 
 ### Non-Cortx Group: System & 3rd-Party Softwares
 1.  System component group  
