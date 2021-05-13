@@ -77,6 +77,9 @@ OR
     
     ## Sample config.ini for single node VM
     ```
+    [cluster]
+    mgmt_vip=
+
     [srvnode_default]
     network.data.private_interfaces=eth3,eth4
     network.data.public_interfaces=eth1,eth2
@@ -99,6 +102,9 @@ OR
 
     ## Sample config.ini for 3 node VM
     ```
+    [cluster]
+    mgmt_vip=
+
     [srvnode_default]
     network.data.private_interfaces=eth3,eth4
     network.data.public_interfaces=eth1,eth2
