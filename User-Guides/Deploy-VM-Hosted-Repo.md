@@ -143,7 +143,9 @@ OR
 
     [enclosure-3]
     ```
-    **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
+    **NOTE** : 
+     1. `private_ip, bmc_secret, bmc_user ` should be None for VM.  
+     2. `mgmt_vip` **must be provided** for 3 node deployments.  
 
 
 # Deploy VM Manually:
