@@ -15,7 +15,7 @@ Minimum 2GB space should be available under /opt/ directory or partition
 Minimum 2 LUNs available from storage controller or 2 raw disks available locally to the system: one for        metadata and one for data                                                                                                      
 
 1. **Miscellaneous**:                                                                                                           
-Connectivity to cortx-storage.colo.seagate.com                                               
+Connectivity to <cortx_release_repo>                                               
 Connectivity to internet to be able to download and install third party open source softwares                                                                                                                                                                                                                                                                                                                                                                                         
 
    Following ports needs to be opened:                                                                                                

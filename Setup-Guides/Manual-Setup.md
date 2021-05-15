@@ -25,7 +25,7 @@ If you are in hurry consider following instructions at: [[QuickStart-Guide]]
 1.  Install Provisioner CLI rpm (cortx-prvsnr-cli) from the release repo on all nodes to be provisioned (This rpm is required to setup passwordless `ssh` communication across nodes. Can be neglected for single node setup):  
     ```    
     yum install -y yum-utils  
-    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/cortx/github/master/rhel-7.7.1908/last_successful/"  
+    yum-config-manager --add-repo "http://<cortx_release_repo>/releases/cortx/github/master/rhel-7.7.1908/last_successful/"  
     yum install -y cortx-prvsnr-cli --nogpgcheck
     rm -rf /etc/yum.repos.d/cortx-storage*
     ```  
@@ -51,7 +51,7 @@ If you are in hurry consider following instructions at: [[QuickStart-Guide]]
 1.  Install Provisioner rpm (cortx-prvsnr) from the cortx release repo:  
     ```    
     yum install -y yum-utils  
-    yum-config-manager --add-repo "http://cortx-storage.colo.seagate.com/releases/cortx/github/master/rhel-7.7.1908/last_successful/"  
+    yum-config-manager --add-repo "http://<cortx_release_repo>/releases/cortx/github/master/rhel-7.7.1908/last_successful/"  
     yum install -y cortx-prvsnr --nogpgcheck
     rm -rf /etc/yum.repos.d/cortx-storage*
     ```  

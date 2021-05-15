@@ -35,16 +35,9 @@
     *  [PyPi-Hosted](PyPi-Hosted)
 *  [Provisioner-KnowledgeBase](Provisioner-KnowledgeBase)  
 *  Setup-Guides  
-    *  [Cortx-setup-on-VM-singlenode](Cortx-setup-on-VM-singlenode)  
-    *  [Deployment-on-HW_Auto-Deploy](Deployment-on-HW_Auto-Deploy)  
     *  [Manual-Setup](Manual-Setup)  
     *  [Prerequisites](Prerequisites)  
-    *  [QuickStart-Guide](QuickStart-Guide)  
-    *  [ReImage-LCO-System](ReImage-LCO-System)  
-    *  [ReImage-Pune-System](ReImage-Pune-System)  
     *  [Seagate-Gallium-Storage-Controller-Configuration](Seagate-Gallium-Storage-Controller-Configuration)  
-    *  [Setup-Cluster-Guide](Setup-Cluster-Guide-[UNMAINTAINED---DO-NOT-USE])
-    *  [Single-node-setup](Single-node-setup)  
 *  [Sprints-planning-and-exit-info](Sprints-planning-and-exit-info)  
 *  User-Guides  
     *  [Auto-Deploy-Provisioner-CLI-Commands](Auto-Deploy-Provisioner-CLI-Commands)  

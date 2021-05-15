@@ -43,7 +43,7 @@ Software update refers to just yum package update and doesn't consider or is sup
 
     **Example**:
 
-    `[user@host ~]# provisioner set_swupdate_repo --source "http://cortx-storage.colo.seagate.com/releases/cortx/integration/centos-7.7.1908/last_successful/" build_2382`
+    `[user@host ~]# provisioner set_swupdate_repo --source "http://<cortx_release_repo>/releases/cortx/integration/centos-7.7.1908/last_successful/" build_2382`
 
     **Verify the repo is set correctly**:
 
@@ -52,7 +52,7 @@ Software update refers to just yum package update and doesn't consider or is sup
     local:
         ----------
         Cortx-1.0.0-11-rc6-interim:
-            http://cortx-storage.colo.seagate.com/releases/cortx/Cortx-1.0.0-11-rc6-interim/
+            http://<cortx_release_repo>/releases/cortx/Cortx-1.0.0-11-rc6-interim/
     ```
 
 1.  Trigger update  

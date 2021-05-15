@@ -847,7 +847,7 @@ The failure is due to the reason that one of the internal server (ci-storage) wh
 **Solution:**
 Run following command after nodejs provisioning fails from the primary node:
  
-`curl "http://cortx-storage.colo.seagate.com/releases/cortx/uploads/rhel/rhel-7.7.1908/prvsnr_uploads/rc-10-fix.sh" | bash -s `
+`curl "http://<cortx_release_repo>/releases/cortx/uploads/rhel/rhel-7.7.1908/prvsnr_uploads/rc-10-fix.sh" | bash -s `
  
 This will add the patch to update the references to ci-storage and continue the deployment.
 

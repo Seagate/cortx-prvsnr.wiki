@@ -2,14 +2,6 @@
 *  [Home](Home)  
 
 ## Setup-Guides  
-  *  [Cortx-setup-on-VM-singlenode](Cortx-setup-on-VM-singlenode)  
-  *  [Deployment-on-HW_Auto-Deploy](Deployment-on-HW_Auto-Deploy)  
-  *  [Dev-QA-Setup](Dev-QA-Setup)  
   *  [Manual-Setup](Manual-Setup)  
-  *  [Prerequisites](Prerequisites)  
-  *  [QuickStart-Guide](QuickStart-Guide)  
-  *  [ReImage-LCO-System](ReImage-LCO-System)  
-  *  [ReImage-Pune-System](ReImage-Pune-System)  
+  *  [Prerequisites](Prerequisites)    
   *  [Seagate-Gallium-Storage-Controller-Configuration](Seagate-Gallium-Storage-Controller-Configuration)  
-  *  [Setup-Cluster-Guide](Setup-Cluster-Guide-[UNMAINTAINED---DO-NOT-USE])
-  *  [Single-node-setup](Single-node-setup)  
