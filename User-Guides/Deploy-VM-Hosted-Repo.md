@@ -5,6 +5,7 @@
 
 # Before You Start  
 Checklist:  
+-  [x]  Please create VM(s) with at least 4 CPUs and 8GB of RAM.  
 -  [x]  For single-node VM deployment, ensure the VM is created with 2+ attached disks.  
 OR
 -  [x]  For multi-node VM deployment, ensure the VM is created with 8+ attached disks.  
