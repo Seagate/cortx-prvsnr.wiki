@@ -100,7 +100,14 @@ OR
     [enclosure-1]
     ```
 
-    ## Sample config.ini for 3 node VM
+    **Note**: Find the devices on each node separately using the command provided below, to fill into respective config.ini sections.  
+    Complete list of attached devices:  
+    `device_list=$(lsblk -nd -o NAME -e 11|grep -v sda|sed 's|sd|/dev/sd|g'|paste -s -d, -)`  
+    Values for storage.cvg.0.metadata_devices:  
+    `echo ${device_list%%,*}`  
+    Values for storage.cvg.0.data_devices:  
+    `echo ${device_list#*,}`  
+
     ```
     [cluster]
     mgmt_vip=
@@ -111,21 +118,25 @@ OR
     network.mgmt.interfaces=eth0
     bmc.user=None
     bmc.secret=None
-    storage.cvg.0.data_devices=/dev/sdc,/dev/sdd
-    storage.cvg.0.metadata_devices=/dev/sdb
     network.data.private_ip=None
 
     [srvnode-1]
     hostname=srvnode-1.localdomain
-    roles=primary,openldap_server
+    roles=primary,openldap_server,kafka_server
+    storage.cvg.0.data_devices=/dev/sdc,/dev/sdd,/dev/sde,/dev/sdf,/dev/sdg,/dev/sdh,/dev/sdi
+    storage.cvg.0.metadata_devices=/dev/sdb
 
     [srvnode-2]
     hostname=srvnode-2.localdomain
-    roles=primary,openldap_server
+    roles=secondary,openldap_server,kafka_server
+    storage.cvg.0.data_devices=/dev/sdc,/dev/sdd,/dev/sde,/dev/sdf,/dev/sdg,/dev/sdh,/dev/sdi
+    storage.cvg.0.metadata_devices=/dev/sdb
 
     [srvnode-3]
     hostname=srvnode-3.localdomain
-    roles=primary,openldap_server
+    roles=secondary,openldap_server,kafka_server
+    storage.cvg.0.data_devices=/dev/sdc,/dev/sdd,/dev/sde,/dev/sdf,/dev/sdg,/dev/sdh,/dev/sdi
+    storage.cvg.0.metadata_devices=/dev/sdb
 
     [enclosure_default]
     type=virtual
