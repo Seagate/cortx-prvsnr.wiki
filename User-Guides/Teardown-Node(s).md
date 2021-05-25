@@ -5,16 +5,17 @@ This could be achieved either for entire system or for each component individual
 Since there are various inter dependencies of Cortx cluster services the same script to teardown cluster does not always work and the Cortx cluster needs different ways of teardown in different situation/scenarios.  
 
 ## Teardown Provisioner Deployed Environment
+#### Stopping Cluster
+```
+cortx cluster stop --all
+``` 
+This might take some time.
 ### Teardown All 
 ```
 provisioner destroy
 ```
 
 ### Targeted Teardown
-#### Remove mgmt_vip from network-interface
-```
-cortx cluster stop --all
-``` 
 #### HA States
 ```
 provisioner destroy --states ha
