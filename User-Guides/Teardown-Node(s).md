@@ -11,6 +11,10 @@ provisioner destroy
 ```
 
 ### Targeted Teardown
+#### Remove mgmt_vip from interface
+```
+cortx cluster stop --all
+``` 
 #### HA States
 ```
 provisioner destroy --states ha
