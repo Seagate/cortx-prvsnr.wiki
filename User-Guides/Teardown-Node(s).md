@@ -11,7 +11,7 @@ provisioner destroy
 ```
 
 ### Targeted Teardown
-#### Remove mgmt_vip from interface
+#### Remove mgmt_vip from network-interface
 ```
 cortx cluster stop --all
 ``` 
