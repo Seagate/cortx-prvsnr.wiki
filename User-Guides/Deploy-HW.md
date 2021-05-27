@@ -328,6 +328,17 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
         provisioner deploy --states controlpath
         ```
 
+    ### Cortx Group: HA Path
+    1.  Ha path component group  
+        **Single Node**  
+        ```sh
+        provisioner deploy --setup-type single --states ha
+        ```
+        **Multi Node**  
+        ```sh
+        provisioner deploy --states ha
+        ```
+
     ### Start Cluster (irrespective of number of nodes):  
     1.  Execute the following command on primary node to start the cluster:
         ```sh
