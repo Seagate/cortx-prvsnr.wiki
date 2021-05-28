@@ -5,6 +5,7 @@
     *  [Box-Unbox](Box-Unbox)
     *  [Client-Setup](Client-Setup)
     *  [Cluster-Config](Cluster-Config)  
+    *  [Contributor-Guide](Contributor-Guide)  
     *  [Dependency-Graph](Dependency-Graph)  
     *  [In-band-Setup](In-band-Setup)
     *  [Node-Replacement](Node-Replacement)
