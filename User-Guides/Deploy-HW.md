@@ -55,7 +55,7 @@ Checklist:
 -  [x]  Identify primary node and run below commands on primary node  
     **NOTE**: For single-node VM, the VM node itself is treated as primary node.  
 
-# VM Preparation for Deployment
+# HW Preparation for Deployment
 1.  Set root user password on all nodes:
     ```  
     sudo passwd root
@@ -122,20 +122,20 @@ Checklist:
     vi ~/config.ini
     ```  
     
-    ## Sample config.ini for single node VM  
+    ## Sample config.ini for single node HW  
     ```
     [cluster]
+    cluster_ip=
     mgmt_vip=
 
     [srvnode_default]
-    network.data.private_interfaces=eth3,eth4
-    network.data.public_interfaces=eth1,eth2
-    network.mgmt.interfaces=eth0
-    bmc.user=None
-    bmc.secret=None
+    network.data.private_interfaces=enp175s0f1
+    network.data.public_interfaces=enp175s0f0
+    network.mgmt.interfaces=eno1
+    bmc.user=ADMIN
+    bmc.secret=bmcADMIN!
     storage.cvg.0.data_devices=/dev/disk/by-id/dm-name-mpathc,/dev/disk/by-id/dm-name-mpathd,/dev/disk/by-id/dm-name-mpathe,/dev/disk/by-id/dm-name-mpathf,/dev/disk/by-id/dm-name-mpathg,/dev/disk/by-id/dm-name-mpathh,/dev/disk/by-id/dm-name-mpathi,/dev/disk/by-id/dm-name-mpathj,/dev/disk/by-id/dm-name-mpathk
     storage.cvg.0.metadata_devices=/dev/disk/by-id/dm-name-mpathb
-    network.data.private_ip=None
 
     [srvnode-1]
     hostname=srvnode-1.localdomain
@@ -151,18 +151,18 @@ Checklist:
     [enclosure-1]
     ```
 
-    ## Sample config.ini for 3 node VM
+    ## Sample config.ini for 3 node HW
     ```
     [cluster]
+    cluster_ip=
     mgmt_vip=
 
     [srvnode_default]
-    network.data.private_interfaces=eth3,eth4
-    network.data.public_interfaces=eth1,eth2
-    network.mgmt.interfaces=eth0
-    bmc.user=None
-    bmc.secret=None
-    network.data.private_ip=None
+    network.data.private_interfaces=enp175s0f1
+    network.data.public_interfaces=enp175s0f0
+    network.mgmt.interfaces=eno1
+    bmc.user=ADMIN
+    bmc.secret=bmcADMIN!
 
     [srvnode-1]
     hostname=srvnode-1.localdomain
@@ -198,19 +198,19 @@ Checklist:
     **NOTE** : `private_ip, bmc_secret, bmc_user ` should be None for VM.
 
 
-# Deploy VM Manually:
+# Deploy HW Manually:
 
-Manual deployment of VM consists of following steps from Auto-Deploy, which could be individually executed:  
+Manual deployment of HW consists of following steps from Auto-Deploy, which could be individually executed:  
 **NOTE**: Ensure [VM Preparation for Deployment](#vm-preparation-for-deployment) has been addressed successfully before proceeding  
 
-1.  **Bootstrap VM(s)**: Run setup_provisioner provisioner cli command:
+1.  **Bootstrap HW(s)**: Run setup_provisioner provisioner cli command:
     
     NOTE: Run this command as part of temporary HW patch:  
     ```
     sed -i "s|'components.system.storage.enclosure_id',|#'components.system.storage.enclosure_id',|g" /usr/lib/python3.6/site-packages/provisioner/commands/setup_provisioner.py
     ```
 
-    ## Single Node VM: Bootstrap
+    ## Single Node HW: Bootstrap
     **If using remote hosted repos**:  
     ```
     provisioner setup_provisioner \
@@ -220,7 +220,7 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
         srvnode-1:$(hostname -f)
     ```
 
-    ## Multi Node VM: Bootstrap
+    ## Multi Node HW: Bootstrap
     **If using remote hosted repos**:  
     ```
     provisioner setup_provisioner  \
