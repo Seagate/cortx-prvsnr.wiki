@@ -17,41 +17,41 @@ Checklist:
         $ ping <hostname>
         ```  
 -  [x]  Do you have IPs' assigned to all NICs?  
-        ```  
-        $ ip a
-        1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
-            link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-            inet 127.0.0.1/8 scope host lo
-            valid_lft forever preferred_lft forever
-            inet6 ::1/128 scope host
-            valid_lft forever preferred_lft forever
-        2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
-            link/ether ac:1f:6b:c8:91:ec brd ff:ff:ff:ff:ff:ff
-            inet 10.xxx.yyy.zzz/20 brd 10.xxx.255.255 scope global noprefixroute dynamic eno1
-            valid_lft 342949sec preferred_lft 342949sec
-            inet6 fe80::ae1f:6bff:fec8:91ec/64 scope link
-            valid_lft forever preferred_lft forever
-        3: enp175s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc mq state UP group default qlen 1000
-            link/ether 98:03:9b:06:a6:4c brd ff:ff:ff:ff:ff:ff
-            inet 192.168.lll.mmm/19 brd 192.168.nnn.255 scope global dynamic enp175s0f0
-            valid_lft 27277sec preferred_lft 27277sec
-            inet6 fe80::9a03:9bff:fe06:a64c/64 scope link
-            valid_lft forever preferred_lft forever
-        4: enp175s0f1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc mq state UP group default qlen 1000
-            link/ether 98:03:9b:06:a6:4d brd ff:ff:ff:ff:ff:ff
-            inet 192.168.ooo.ppp/19 brd 192.168.qqq.255 scope global dynamic enp175s0f1
-            valid_lft 32354sec preferred_lft 32354sec
-            inet6 fe80::9a03:9bff:fe06:a64d/64 scope link
-            valid_lft forever preferred_lft forever
-        5: eno2: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
-            link/ether ac:1f:6b:c8:91:ed brd ff:ff:ff:ff:ff:ff
-        6: tap0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN group default qlen 1000
-            link/ether c2:01:e2:4e:b9:27 brd ff:ff:ff:ff:ff:ff
-            inet 10.0.0.4/24 scope global tap0
-            valid_lft forever preferred_lft forever
-            inet6 fe80::c001:e2ff:fe4e:b927/64 scope link
-            valid_lft forever preferred_lft forever
-        ```  
+    ```  
+    $ ip a  
+    1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000  
+        link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00  
+        inet 127.0.0.1/8 scope host lo  
+        valid_lft forever preferred_lft forever  
+        inet6 ::1/128 scope host  
+        valid_lft forever preferred_lft forever  
+    2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000  
+        link/ether ac:1f:6b:c8:91:ec brd ff:ff:ff:ff:ff:ff  
+        inet 10.xxx.yyy.zzz/20 brd 10.xxx.255.255 scope global noprefixroute dynamic eno1  
+        valid_lft 342949sec preferred_lft 342949sec  
+        inet6 fe80::ae1f:6bff:fec8:91ec/64 scope link  
+        valid_lft forever preferred_lft forever  
+    3: enp175s0f0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc mq state UP group default qlen 1000  
+        link/ether 98:03:9b:06:a6:4c brd ff:ff:ff:ff:ff:ff  
+        inet 192.168.lll.mmm/19 brd 192.168.nnn.255 scope global dynamic enp175s0f0  
+        valid_lft 27277sec preferred_lft 27277sec  
+        inet6 fe80::9a03:9bff:fe06:a64c/64 scope link  
+        valid_lft forever preferred_lft forever  
+    4: enp175s0f1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc mq state UP group default qlen 1000  
+        link/ether 98:03:9b:06:a6:4d brd ff:ff:ff:ff:ff:ff  
+        inet 192.168.ooo.ppp/19 brd 192.168.qqq.255 scope global dynamic enp175s0f1  
+        valid_lft 32354sec preferred_lft 32354sec  
+        inet6 fe80::9a03:9bff:fe06:a64d/64 scope link  
+        valid_lft forever preferred_lft forever  
+    5: eno2: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000  
+        link/ether ac:1f:6b:c8:91:ed brd ff:ff:ff:ff:ff:ff  
+    6: tap0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN group default qlen 1000  
+        link/ether c2:01:e2:4e:b9:27 brd ff:ff:ff:ff:ff:ff  
+        inet 10.0.0.4/24 scope global tap0  
+        valid_lft forever preferred_lft forever  
+        inet6 fe80::c001:e2ff:fe4e:b927/64 scope link  
+        valid_lft forever preferred_lft forever  
+    ```  
 -  [x]  Identify primary node and run below commands on primary node  
     **NOTE**: For single-node VM, the VM node itself is treated as primary node.  
 
