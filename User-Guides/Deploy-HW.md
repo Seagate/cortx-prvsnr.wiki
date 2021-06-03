@@ -53,7 +53,7 @@ Checklist:
         valid_lft forever preferred_lft forever  
     ```  
 -  [x]  Identify primary node and run below commands on primary node  
-    **NOTE**: For single-node VM, the VM node itself is treated as primary node.  
+    **NOTE**: For single-node, the node itself is treated as primary node.  
 
 # HW Preparation for Deployment
 1.  Set root user password on all nodes:
