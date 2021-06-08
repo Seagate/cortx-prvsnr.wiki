@@ -89,22 +89,28 @@ provisioner destroy --states system
     yum erase -y *cortx*                            # Brute force cleanup for any remnants
     yum autoremove -y
     yum clean all
-    rm -rf /var/cache/yum
     # Remove cortx-py-utils
     pip3 uninstall -y cortx-py-utils
     # Cleanup pip packages
     pip3 freeze|xargs pip3 uninstall -y
-    # Cleanup pip config
-    test -e /etc/pip.conf && rm -f /etc/pip.conf
-    rm -rf ~/.cache/pip
     ```  
 1.  Cleanup bricks and other directories  
     ```  
+    unalias rm
+
+    # Cleanup yum
+    test -e /var/cache/yum && rm -rf /var/cache/yum
+
+    # Cleanup pip config
+    test -e /etc/pip.conf && rm -f /etc/pip.conf
+    test -e ~/.cache/pip && rm -rf ~/.cache/pip
+
     # Cortx software dirs
     test -e /opt/seagate/cortx_configs && rm -rf /opt/seagate/cortx_configs
     test -e /opt/seagate/cortx && rm -rf /opt/seagate/cortx
     test -e /opt/seagate && rm -rf /opt/seagate
     test -e /etc/csm && rm -rf /etc/csm
+    test -e /etc/cortx/ha && rm -rf /etc/cortx
 
     # Bricks cleanup
     test -e /var/lib/seagate && rm -rf /var/lib/seagate
