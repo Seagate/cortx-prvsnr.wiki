@@ -222,21 +222,21 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     1.  System component group  
         **Single Node**
         ```sh
-        provisioner deploy_vm --setup-type single --states system
+        provisioner deploy --setup-type single --states system
         ```
         **Multi Node**
         ```sh
-        provisioner deploy_vm --states system
+        provisioner deploy --states system
         ```
 
     1.  Prereq component group  
         **Single Node**
         ```sh
-        provisioner deploy_vm --setup-type single --states prereq
+        provisioner deploy --setup-type single --states prereq
         ```
         **Multi Node**
         ```sh
-        provisioner deploy_vm --states prereq
+        provisioner deploy --states prereq
         ```
 
     
@@ -244,32 +244,32 @@ Manual deployment of VM consists of following steps from Auto-Deploy, which coul
     1.  Utils component 
         **Single Node**  
         ```sh
-        provisioner deploy_vm --setup-type single --states utils
+        provisioner deploy --setup-type single --states utils
         ```
         **Multi Node**  
         ```sh
-        provisioner deploy_vm --setup-type 3_node --states utils
+        provisioner deploy --setup-type 3_node --states utils
         ```
 
     ### Cortx Group: IO Path
     1.  IO path component group  
         **Single Node**  
         ```sh
-        provisioner deploy_vm --setup-type single --states iopath
+        provisioner deploy --setup-type single --states iopath
         ```
         **Multi Node**  
         ```sh
-        provisioner deploy_vm --states iopath
+        provisioner deploy --states iopath
         ```
     ### Cortx Group: Control Path
     1.  Control path component group  
         **Single Node**  
         ```sh
-        provisioner deploy_vm --setup-type single --states controlpath
+        provisioner deploy --setup-type single --states controlpath
         ```
         **Multi Node**  
         ```sh
-        provisioner deploy_vm --states controlpath
+        provisioner deploy --states controlpath
         ```
 
     ### Start Cluster (irrespective of number of nodes):  
