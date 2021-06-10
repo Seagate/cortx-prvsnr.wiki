@@ -242,61 +242,61 @@ For help on destroy commands, refer to https://github.com/Seagate/cortx-prvsnr/w
 1.  System component group  
     **Single Node**
     ```sh
-    provisioner deploy_vm --setup-type single --states system
+    provisioner deploy --setup-type single --states system
     ```
     **Multi Node**
     ```sh
-    provisioner deploy_vm --setup-type 3_node --states system
+    provisioner deploy --setup-type 3_node --states system
     ```
 1.  Prereq component group  
     **Single Node**
     ```sh
-    provisioner deploy_vm --setup-type single --states prereq
+    provisioner deploy --setup-type single --states prereq
     ```
     **Multi Node**
     ```sh
-    provisioner deploy_vm --setup-type 3_node --states prereq
+    provisioner deploy --setup-type 3_node --states prereq
     ```
 
 ### Cortx Group: Utils, IO Path & Control Path
 1.  Utils component 
     **Single Node**  
     ```sh
-    provisioner deploy_vm --setup-type single --states utils
+    provisioner deploy --setup-type single --states utils
     ```
     **Multi Node**  
     ```sh
-    provisioner deploy_vm --setup-type 3_node --states utils
+    provisioner deploy --setup-type 3_node --states utils
 
 1.  IO path component group  
     **Single Node**  
     ```sh
-    provisioner deploy_vm --setup-type single --states iopath
+    provisioner deploy --setup-type single --states iopath
     ```
     **Multi Node**  
     ```sh
-    provisioner deploy_vm --setup-type 3_node --states iopath
+    provisioner deploy --setup-type 3_node --states iopath
     ```
 
 1.  Control path component group  
     **Single Node**  
     ```sh
-    provisioner deploy_vm --setup-type single --states controlpath
+    provisioner deploy --setup-type single --states controlpath
     ```
     **Multi Node**  
     ```sh
-    provisioner deploy_vm --setup-type 3_node --states controlpath
+    provisioner deploy --setup-type 3_node --states controlpath
     ```
 
 ### Cortx Group: HA
 1.  HA component group  
     **Single Node**  
     ```sh
-    provisioner deploy_vm --setup-type single --states ha
+    provisioner deploy --setup-type single --states ha
     ```
     **Multi Node**  
     ```sh
-    provisioner deploy_vm --setup-type 3_node --states ha
+    provisioner deploy --setup-type 3_node --states ha
     ```
 
 ### Start cluster (irrespective of number of nodes):  
