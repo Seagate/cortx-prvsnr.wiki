@@ -97,6 +97,9 @@ OR
     storage.cvg.0.data_devices=/dev/sdc
     storage.cvg.0.metadata_devices=/dev/sdb
     network.data.private_ip=None
+    storage.durability.sns.data=1
+    storage.durability.sns.parity=0
+    storage.durability.sns.spare=0
 
     [srvnode-1]
     hostname=srvnode-1.localdomain
@@ -104,6 +107,7 @@ OR
 
     [enclosure_default]
     type=virtual
+    controller.type=virtual
 
     [enclosure-1]
     ```
