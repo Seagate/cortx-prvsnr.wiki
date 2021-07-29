@@ -70,30 +70,32 @@ Checklist:
     Get details for ISO download URL from Cortx RE team. The URL should have the following files:  
     * cortx-2.0.0-*-single.iso
     * cortx-os-1.0.0-*.iso or centos-7.8-minimal.iso
-    * cortx-prep-2.0.0-*.sh or download https://github.com/Seagate/cortx-prvsnr/blob/stable/cli/src/cortx_prep.sh
+    * cortx-prep.sh 
 
     ```
     # Set source URL
-    # It should have the following: cortx-2.0.0-*-single.iso, cortx-os-1.0.0-*.iso, cortx-prep-2.0.0-*.sh
+    # It should have the following: cortx-2.0.0-*-single.iso, cortx-os-2.0.0-*.iso
     CORTX_RELEASE_REPO=<URL to Cortx ISO hosting>
 
     # Download Single ISO
     pushd /opt/isos
     SINGLE_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\/*[^>]*>//g' | cut -f1 -d' ' | grep 'single.iso')
     curl -O ${CORTX_RELEASE_REPO}/iso/${SINGLE_ISO}
+    
     # Download OS ISO
     OS_ISO=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\/*[^>]*>//g' | cut -f1 -d' '|grep  "cortx-os")
     curl -O ${CORTX_RELEASE_REPO}/iso/${OS_ISO}
+    
     # Download cortx_prep script
-    CORTX_PREP=$(curl -s ${CORTX_RELEASE_REPO}/iso/ | sed 's/<\/*[^>]*>//g' | cut -f1 -d' '|grep  ".sh")
-    curl -O ${CORTX_RELEASE_REPO}/iso/${CORTX_PREP}
+    curl -O https://raw.githubusercontent.com/Seagate/cortx-prvsnr/stable/cli/src/cortx_prep.sh
     popd    
     ```
 1.  Prepare cortx-prvsnr API
     ```
     pushd /opt/isos
     # Execute cortx-prep script
-    sh /opt/isos/cortx-prep*.sh
+    chmod +x /opt/isos/cortx-prep.sh
+    sh /opt/isos/cortx-prep.sh
     popd
     ```
 1.  Verify provisioner version (0.36.0 and above)
