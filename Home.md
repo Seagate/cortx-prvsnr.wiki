@@ -11,7 +11,6 @@ The objective shall be to
 *  [Auto Deploy HW: Provisioner CLI Commands](Auto-Deploy-Provisioner-CLI-Commands).
 *  [Deploy VM: Hosted Repo](Deploy-VM-Hosted-Repo)  
 *  [Deploy VM: ISO Repo](Deploy-VM-ISO-Repo)  
-*  [QuickStart Guide](QuickStart-Guide) 
 *  [Configure service port](Configure-the-service-port)
 *  [Teardown Node](Teardown-Node)
 *  [Seagate Gallium Storage Controller Configuration](Seagate-Gallium-Storage-Controller-Configuration)
